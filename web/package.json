@@ -1,0 +1,8 @@
+{
+  "name": "yugan-mahjong-table",
+  "version": "2.0.0",
+  "private": true,
+  "description": "临桌：自定义余干麻将网页体验",
+  "scripts": { "build": "node scripts/build.js", "dev": "node scripts/serve.js", "start": "node scripts/serve.js" },
+  "engines": { "node": ">=18" }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "yugan-mahjong-local",
+  "version": "2.0.0",
+  "private": true,
+  "description": "临桌：自定义余干麻将网页与可独立测试的规则引擎",
+  "scripts": {
+    "dev": "node web/scripts/serve.js",
+    "start": "node web/scripts/serve.js",
+    "build": "node web/scripts/build.js",
+    "test": "node --test tests/*.test.js",
+    "check": "node scripts/check.js",
+    "simulate": "node scripts/simulate.js",
+    "test:browser": "node scripts/browser-test.js"
+  },
+  "engines": { "node": ">=18" }
+}
