@@ -1,0 +1,13 @@
+# Preserve the full archive locally. Track compact measurements and key screenshots.
+/evidence/**/*
+!/evidence/**/
+!/evidence/**/*.json
+!/evidence/**/*.jsonl
+!/evidence/gallery-front.png
+!/evidence/stage-two/final/home-1440x900.png
+!/evidence/stage-three/animation/opening-ready.png
+!/evidence/stage-four/natural-challenge-result.png
+!/evidence/stage-five/advice-quick-and-highlight.png
+!/evidence/stage-five/advice-full-comparison.png
+!/evidence/stage-five/advice-390x844.png
+!/evidence/stage-five/advice-844x390.png

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 140" width="320" height="448" shape-rendering="geometricPrecision">
+<title>一条</title>
+<g data-pip="" stroke-linejoin="round">
+  <path d="M46 94C32 98 22 115 18 121c15 0 35-7 48-16 14-11 21-28 21-44C77 68 66 78 56 86Z" fill="#164f3e"/>
+  <path d="M49 85C58 88 75 80 84 64 90 51 86 35 75 29 77 41 65 52 57 59 48 65 44 73 49 85Z" fill="#2e7654"/>
+  <path d="M52 86C61 75 78 66 80 48 M49 95C57 93 72 81 78 74 M37 108C47 105 55 99 62 95" fill="none" stroke="#b2c891" stroke-width="2.1" stroke-linecap="round"/>
+  <path d="M31 58C24 52 22 46 25 39 30 30 40 32 45 38 49 44 43 50 46 55 49 59 57 61 64 60 68 75 59 86 46 88 32 91 26 79 29 69Z" fill="#176347"/>
+  <path d="M38 43c-5 1-7 7-3 12 3 4 7 5 9 10 6 9 0 15-7 15 12 5 23-5 24-14-10-2-17-6-20-11-2-4 0-7-3-12Z" fill="#cedbab"/>
+  <path d="M26 42 15 47l11 3Z" fill="#a82332"/>
+  <circle cx="32.1" cy="42.4" r="2.1" fill="#edf2d5"/><circle cx="32.1" cy="42.4" r="1" fill="#26312a"/>
+  <path d="M34 34q-2-9-7-12m12 11q1-7 7-11" fill="none" stroke="#176347" stroke-width="2.1" stroke-linecap="round"/>
+  <path d="M37 86l-4 11-10 4m25-14-3 12-9 4" fill="none" stroke="#a82332" stroke-width="2.3" stroke-linecap="round"/>
+  <path d="M17 115q15-3 24-1" fill="none" stroke="#a82332" stroke-width="2.1" stroke-linecap="round"/>
+</g>
+</svg>

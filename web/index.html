@@ -7,11 +7,13 @@
   <meta name="description" content="余干麻将网页牌桌：自定义规则、真实牌面、宝牌高亮与四家亮牌查验。">
   <title>临桌 · 余干麻将</title>
   <link rel="icon" href="./assets/tiles/Chun.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./styles.css?v=20261126-classic-table">
-  <script src="./app.js?v=20261126-classic-table" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=table-depth-1">
+  <script src="./app.js?v=table-depth-1" defer></script>
 </head>
 <body>
   <div id="app"></div>
+  <div id="dice-layer" hidden></div>
+  <div id="feedback-layer" class="feedback-layer" hidden></div>
   <dialog id="dialog" aria-labelledby="dialog-title"><div id="dialog-content"></div></dialog>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <input id="replay-file" type="file" accept=".json,application/json" hidden>

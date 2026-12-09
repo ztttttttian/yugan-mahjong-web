@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 140" width="320" height="448" shape-rendering="geometricPrecision">
+<title>二筒</title>
+<g data-pip="" fill="none" stroke="#136347" transform="translate(50 37)">
+  <circle r="19" stroke-width="3.04"/><circle r="12.540000000000001" stroke-width="1.9949999999999999"/>
+  <circle r="7.03" stroke-width="1.71"/><circle r="2.47" fill="#136347" stroke="none"/>
+</g><g data-pip="" fill="none" stroke="#136347" transform="translate(50 103)">
+  <circle r="19" stroke-width="3.04"/><circle r="12.540000000000001" stroke-width="1.9949999999999999"/>
+  <circle r="7.03" stroke-width="1.71"/><circle r="2.47" fill="#136347" stroke="none"/>
+</g>
+</svg>

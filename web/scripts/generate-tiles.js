@@ -3,16 +3,16 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { FILES } = require('../src/tiles');
 const { name } = require('../src/engine/tiles');
-const INK = '#131d18', GREEN = '#08682d', RED = '#b91e23';
+const INK = '#142520', GREEN = '#075b38', RED = '#b11d29';
 const font = "KaiTi,STKaiti,Kaiti SC,Noto Serif CJK SC,SimSun,serif";
 const ranks = ['一','二','三','四','五','六','七','八','九'];
 const text = (value, x, y, size, color) => '<text x="'+x+'" y="'+y+'" text-anchor="middle" font-family="'+font+'" font-size="'+size+'" font-weight="600" fill="'+color+'">'+value+'</text>';
 
-function bamboo(x,y,h=27,color=GREEN) {
+function bamboo(x,y,h=27,color=GREEN,simple=false) {
   return '<g transform="translate('+x+' '+y+') scale(1.65 1)" fill="'+color+'">' +
     '<path d="M-4 '+(-h/2)+'Q0 '+(-h/2-3)+' 4 '+(-h/2)+'L3 -3Q6 0 3 3L4 '+(h/2)+'Q0 '+(h/2+3)+' -4 '+(h/2)+'L-3 3Q-6 0-3-3Z"/>' +
-    '<path d="M-1 '+(-h/2+4)+'V-5M-1 5V'+(h/2-4)+'" fill="none" stroke="#f4f4de" stroke-width="1.4" stroke-linecap="round"/>' +
-    '<path d="M-4-1H4M-4 1H4" fill="none" stroke="#e1e8cd" stroke-width=".9"/></g>';
+    (simple?'':'<path d="M-1 '+(-h/2+4)+'V-5M-1 5V'+(h/2-4)+'" fill="none" stroke="#f4f4de" stroke-width="1.6" stroke-linecap="round"/>') +
+    '<path d="M-4 0H4" fill="none" stroke="#e9e8cf" stroke-width="1.5"/></g>';
 }
 function bird() {
   return '<g stroke="'+GREEN+'" stroke-width="2.4" stroke-linejoin="round">' +
@@ -30,7 +30,7 @@ function bird() {
 function bambooLink(a,b) {
   const dx=b[0]-a[0],dy=b[1]-a[1];
   const angle=-Math.atan2(dx,dy)*180/Math.PI;
-  return '<g transform="translate('+((a[0]+b[0])/2)+' '+((a[1]+b[1])/2)+') rotate('+angle+')">'+bamboo(0,0,Math.hypot(dx,dy),GREEN)+'</g>';
+  return '<g transform="translate('+((a[0]+b[0])/2)+' '+((a[1]+b[1])/2)+') rotate('+angle+')">'+bamboo(0,0,Math.hypot(dx,dy),GREEN,true)+'</g>';
 }
 function bambooFace(rank) {
   if(rank===1) return bird();
@@ -43,11 +43,15 @@ function bambooFace(rank) {
     2:[[50,42],[50,96]], 3:[[50,36],[30,95],[70,95]],
     4:[[30,39],[70,39],[30,99],[70,99]],
     5:[[28,34],[72,34],[50,70],[28,106],[72,106]],
-    6:[[24,38],[50,38],[76,38],[24,102],[50,102],[76,102]],
-    7:[[50,28],[25,65],[50,65],[75,65],[25,106],[50,106],[75,106]],
+    6:[[24,40],[50,40],[76,40],[24,100],[50,100],[76,100]],
+    7:[[50,25],[24,67],[50,67],[76,67],[24,108],[50,108],[76,108]],
     9:[[25,29],[50,29],[75,29],[25,70],[50,70],[75,70],[25,111],[50,111],[75,111]]
   };
-  return positions[rank].map(([x,y],i) => bamboo(x,y,rank===6?40:rank<6?37:27,(rank===5&&i===2)||(rank===7&&i===0)||(rank===9&&x===50)?RED:GREEN)).join('');
+  const stems=positions[rank].map(([x,y],i)=>{
+    const red=(rank===5&&i===2)||(rank===7&&i===0)||(rank===9&&x===50);
+    return bamboo(x,y,rank===6?43:rank===7&&i===0?32:rank<6?37:27,red?RED:GREEN,rank===6||rank===7);
+  }).join('');
+  return rank===6||rank===7?'<g data-pattern="bamboo-'+rank+'">'+stems+'</g>':stems;
 }
 function dot(x,y,r,color) {
   return '<g fill="none" stroke="'+color+'"><circle cx="'+x+'" cy="'+y+'" r="'+r+'" stroke-width="4"/><circle cx="'+x+'" cy="'+y+'" r="'+(r-5)+'" stroke-width="2"/><circle cx="'+x+'" cy="'+y+'" r="2.3" fill="'+color+'" stroke-width="1"/></g>';
@@ -81,7 +85,7 @@ function faceSVG(type) {
   else if(type<27)drawing=dotFace(rank);
   else if(type===33)drawing='<rect x="25" y="29" width="50" height="81" rx="1" fill="none" stroke="#285980" stroke-width="4"/><rect x="30" y="34" width="40" height="71" rx="1" fill="none" stroke="#285980" stroke-width="1.2"/>';
   else drawing=text(['東','南','西','北','中','發'][type-27],50,type===31?107:103,type===31?92:86,type===31?RED:type===32?GREEN:INK);
-  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 140" width="100" height="140"><title>'+name(type)+'</title>'+drawing+'</svg>\n';
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 140" width="100" height="140" shape-rendering="geometricPrecision"><title>'+name(type)+'</title>'+drawing+'</svg>\n';
 }
 function generateTiles() {
   const directory=path.resolve(__dirname,'../public/assets/tiles');fs.mkdirSync(directory,{recursive:true});

@@ -23,10 +23,10 @@ function reviewView(state) {
       singleWait: d.singleWait, kongWin: d.kongWin, special: d.special,
       groups: d.candidate.groups.map(g => ({ kind: g.kind, cards: g.cards.map(c => ({ ...face(c.id), asType: c.asType, wild: c.wild })) })),
       open: d.candidate.openMelds.map(m=>meldView(m,d.seat)),
-      substitutions: d.candidate.substitutions.map(c => ({ from: name(c.fromType), to: name(c.toType) }))
+      substitutions: d.candidate.substitutions.map(c => ({ ...c, from: name(c.fromType), to: name(c.toType) }))
     })),
     lines: state.ledger.filter(l => l.roundId === state.roundId).map(l => ({ id: l.id, from: state.players[l.from].nickname,
-      to: state.players[l.to].nickname, amount: l.amount, reason: l.reason,
+      to: state.players[l.to].nickname, fromSeat:l.from, toSeat:l.to, amount: l.amount, reason: l.reason,
       formula: l.factors ? l.factors.base + ' × 胡' + l.factors.win + ' × 庄' + l.factors.dealer + ' × 杠开' + l.factors.kong + ' × 单吊' + l.factors.single : null
     }))
   };

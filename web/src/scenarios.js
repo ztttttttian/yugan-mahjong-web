@@ -2,7 +2,7 @@
 const g = require('./engine/game');
 const { TILES, tile, nextBao } = require('./engine/tiles');
 
-// 固定实体场景仅供本机自动检查；正常页面不提供入口，行动仍走同一规则入口。
+// 固定实体场景用于测试与独立教学，行动仍走同一规则入口。
 function table(hands, currentSeat, bao) {
   let s = g.createGame({ seed:'practice', sessionId:'practice', names:['我','小竹','阿万','圆圆'] });
   for (const type of ['ROLL_DEALER','ROLL_OPEN','DEAL','BEGIN']) s = g.dispatch(s,g.makeAction(s,type,null)).state;
@@ -29,4 +29,4 @@ function createScenario(kind) {
   for(const seat of [1,2,3]) s=send(s,'RESPOND',seat,g.legalActions(s,seat).find(a=>a.choice==='HU'));
   return s;
 }
-module.exports={ createScenario };
+module.exports={ createScenario, table, send };

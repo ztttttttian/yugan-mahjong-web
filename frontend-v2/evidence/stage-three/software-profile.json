@@ -1,0 +1,11 @@
+{
+  "rendererName": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "ms": 2232.399999976158,
+  "frames": 21,
+  "drawCalls": 243,
+  "triangles": 24298,
+  "geometricResources": 13,
+  "textures": 34,
+  "averageFrameMs": 101.41904761961528,
+  "fps": 9.406916323340027
+}

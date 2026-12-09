@@ -11,8 +11,7 @@ function copyDirectory(source,destination) {
     else throw Error('素材目录不接受符号链接');
   }
 }
-function build() {
-  require('./generate-tiles').generateTiles();
+function bundleEntry(file) {
   const modules=new Map();
   function collect(file) {
     const absolute=path.resolve(file), id=path.relative(ROOT,absolute).replace(/\\/g,'/');
@@ -26,13 +25,20 @@ function build() {
     });
     modules.set(id,source); return id;
   }
-  const entry=collect(path.join(ROOT,'src/app.js'));
+  const entry=collect(path.join(ROOT,file));
   const bundle="'use strict';\n(()=>{\nconst __modules={\n"+Array.from(modules,([id,source])=>JSON.stringify(id)+':function(module,exports,__require){\n'+source+'\n}').join(',\n')+'\n};\nconst __cache={};function __require(id){if(__cache[id])return __cache[id].exports;const m=__cache[id]={exports:{}};__modules[id](m,m.exports,__require);return m.exports;}\n__require('+JSON.stringify(entry)+');\n})();\n';
+  return {bundle,modules:modules.size};
+}
+function build() {
+  require('./generate-tiles').generateTiles();
+  const {bundle,modules}=bundleEntry('src/app.js');
+  const worker=bundleEntry('src/advice-worker.js');
   const out=path.join(ROOT,'dist'); fs.mkdirSync(out,{recursive:true});
   fs.writeFileSync(path.join(out,'app.js'),bundle);
+  fs.writeFileSync(path.join(out,'advice-worker.js'),worker.bundle);
   for(const name of ['index.html','styles.css']) fs.copyFileSync(path.join(ROOT,name),path.join(out,name));
   copyDirectory(path.join(ROOT,'public'),out);
-  return {modules:modules.size,bytes:Buffer.byteLength(bundle),directory:out};
+  return {modules,bytes:Buffer.byteLength(bundle),workerBytes:Buffer.byteLength(worker.bundle),directory:out};
 }
 if(require.main===module) console.log(JSON.stringify(build()));
 module.exports={build,ROOT};

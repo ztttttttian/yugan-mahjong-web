@@ -1,8 +1,12 @@
 node_modules/
+dist/
+.npm-cache/
+.cache/
 project.private.config.json
 coverage/
 *.log
-web/dist/
+*.bak
+*.tmp
 *.tar.gz
 
 # Local credentials and deployment settings
@@ -25,3 +29,8 @@ artifacts/*
 !artifacts/新版结算预览.png
 !artifacts/吃牌特效预览.png
 !artifacts/摸宝特效预览.png
+
+# Local design references and archived browser captures
+/Mahjong_3D_Preview.png
+/麻将参考.jpg
+/docs/frontend-experience/

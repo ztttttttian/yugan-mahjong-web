@@ -1,0 +1,251 @@
+{
+  "dealSample": {
+    "ms": 2418.7313999999997,
+    "rendered": 93,
+    "draws": 174,
+    "triangles": 19284,
+    "textures": 34,
+    "geometries": 15
+  },
+  "opening": [
+    {
+      "id": "demo-2:1:0",
+      "type": "OPEN",
+      "seat": 0,
+      "time": 1115.5999999642372
+    },
+    {
+      "id": "demo-2:2:0",
+      "type": "DICE",
+      "seat": 0,
+      "time": 1214.199999988079
+    },
+    {
+      "id": "demo-2:3:0",
+      "type": "DICE",
+      "seat": 0,
+      "time": 2759.7999999523163
+    },
+    {
+      "id": "demo-2:4:0",
+      "type": "SHUFFLE",
+      "seat": null,
+      "time": 4288.299999952316
+    },
+    {
+      "id": "demo-2:5:0",
+      "type": "STACK",
+      "seat": null,
+      "time": 5007
+    },
+    {
+      "id": "demo-2:6:0",
+      "type": "DEAL",
+      "seat": 0,
+      "time": 5766
+    },
+    {
+      "id": "demo-2:7:0",
+      "type": "REVEAL_BAO",
+      "seat": null,
+      "time": 8172
+    },
+    {
+      "id": "demo-2:8:0",
+      "type": "SORT",
+      "seat": 0,
+      "time": 9037.399999976158
+    },
+    {
+      "id": "demo-2:9:0",
+      "type": "PREPARE",
+      "seat": null,
+      "time": 9729.399999976158
+    }
+  ],
+  "continuous": [
+    {
+      "id": "demo-6:1:0",
+      "type": "OPEN",
+      "seat": 0,
+      "time": 14054.099999964237
+    },
+    {
+      "id": "demo-6:2:0",
+      "type": "DICE",
+      "seat": 0,
+      "time": 14254.099999964237
+    },
+    {
+      "id": "demo-6:3:0",
+      "type": "DICE",
+      "seat": 0,
+      "time": 15793.5
+    },
+    {
+      "id": "demo-6:4:0",
+      "type": "SHUFFLE",
+      "seat": null,
+      "time": 17326.69999998808
+    },
+    {
+      "id": "demo-6:5:0",
+      "type": "STACK",
+      "seat": null,
+      "time": 18065.899999976158
+    },
+    {
+      "id": "demo-6:6:0",
+      "type": "DEAL",
+      "seat": 0,
+      "time": 18804.899999976158
+    },
+    {
+      "id": "demo-6:7:0",
+      "type": "REVEAL_BAO",
+      "seat": null,
+      "time": 20957.899999976158
+    },
+    {
+      "id": "demo-6:8:0",
+      "type": "SORT",
+      "seat": 0,
+      "time": 21817.899999976158
+    },
+    {
+      "id": "demo-6:9:0",
+      "type": "PREPARE",
+      "seat": null,
+      "time": 22172.69999998808
+    },
+    {
+      "id": "demo-6:10:0",
+      "type": "DISCARD",
+      "seat": 0,
+      "time": 22181.099999964237
+    },
+    {
+      "id": "demo-6:11:0",
+      "type": "DRAW",
+      "seat": 1,
+      "time": 23083.299999952316
+    },
+    {
+      "id": "demo-6:12:0",
+      "type": "DRAW",
+      "seat": 2,
+      "time": 23672
+    },
+    {
+      "id": "demo-6:13:0",
+      "type": "DRAW",
+      "seat": 3,
+      "time": 24260.899999976158
+    },
+    {
+      "id": "demo-6:14:0",
+      "type": "DRAW_BAO",
+      "seat": 0,
+      "time": 24834.599999964237
+    },
+    {
+      "id": "demo-6:15:0",
+      "type": "DISCARD",
+      "seat": 0,
+      "time": 25416.399999976158
+    },
+    {
+      "id": "demo-6:15:1",
+      "type": "FLY_BAO",
+      "seat": 0,
+      "time": 25725.399999976158
+    },
+    {
+      "id": "demo-6:16:0",
+      "type": "DISCARD",
+      "seat": 3,
+      "time": 26482.69999998808
+    },
+    {
+      "id": "demo-6:17:0",
+      "type": "PREPARE",
+      "seat": null,
+      "time": 27058.799999952316
+    },
+    {
+      "id": "demo-6:18:0",
+      "type": "CHOW",
+      "seat": 0,
+      "time": 27064.599999964237
+    },
+    {
+      "id": "demo-6:19:0",
+      "type": "PREPARE",
+      "seat": null,
+      "time": 28034.69999998808
+    },
+    {
+      "id": "demo-6:20:0",
+      "type": "DISCARD",
+      "seat": 0,
+      "time": 28040.599999964237
+    },
+    {
+      "id": "demo-6:21:0",
+      "type": "PONG",
+      "seat": 1,
+      "time": 28622
+    },
+    {
+      "id": "demo-6:22:0",
+      "type": "DISCARD",
+      "seat": 1,
+      "time": 29563.099999964237
+    },
+    {
+      "id": "demo-6:23:0",
+      "type": "EXPOSED_KONG",
+      "seat": 2,
+      "time": 30143.799999952316
+    },
+    {
+      "id": "demo-6:24:0",
+      "type": "CONCEALED_KONG",
+      "seat": 3,
+      "time": 31155.399999976158
+    },
+    {
+      "id": "demo-6:25:0",
+      "type": "PREPARE",
+      "seat": null,
+      "time": 32301.399999976158
+    },
+    {
+      "id": "demo-6:26:0",
+      "type": "ADDED_KONG",
+      "seat": 0,
+      "time": 32308.799999952316
+    },
+    {
+      "id": "demo-6:27:0",
+      "type": "FOUR_BAO",
+      "seat": 0,
+      "time": 33215.799999952316
+    },
+    {
+      "id": "demo-6:28:0",
+      "type": "HU",
+      "seat": 2,
+      "time": 34451.19999998808
+    },
+    {
+      "id": "demo-6:29:0",
+      "type": "SETTLE",
+      "seat": null,
+      "time": 35614.89999997616
+    }
+  ],
+  "contextRecovery": true,
+  "dicePairs": 36,
+  "rendererName": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000468B) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+}

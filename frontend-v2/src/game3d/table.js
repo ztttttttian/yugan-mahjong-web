@@ -1,0 +1,352 @@
+import * as THREE from 'three';
+import { createStage } from './renderer.js';
+import { createTileKit, tileSize } from './tiles.js';
+import { createProps, dieNormals } from './props.js';
+import { demo, seats } from '../adapters/demo.js';
+import { demoDice, demoSnapshot, makeDemoFlow } from '../adapters/demo-flow.js';
+import { eventLabel } from '../adapters/public-events.js';
+import { frameTable, handPosition, place, screenPoint } from './layout.js';
+import { killSelection, selectionMotion, showDice } from './motion.js';
+import { arrangement } from './table-layout.js';
+import { animateBatch } from './table-animations.js';
+import { createAnimationQueue } from './animation-queue.js';
+
+export function createTable(host, handlers, { live = false } = {}) {
+  const stage = createStage(host, { resize, error: handlers.error, context: recoverContext });
+  const { scene, camera, renderer, canvas, invalidate } = stage;
+  const tiles = createTileKit(scene, invalidate, Math.min(8, renderer.capabilities.getMaxAnisotropy()));
+  const props = createProps(scene, tiles.ivory, live ? { round: '', remaining: 0, turn: null } : demo, seats);
+  const entries = new Map();
+  const pool = new Map();
+  const effects = [];
+  const ray = new THREE.Raycaster();
+  const pointer = new THREE.Vector2();
+  let portrait = false;
+  let inset = 0;
+  let selected = null;
+  let suggested = null;
+  let previewed = null;
+  let motion = true;
+  let roundSerial = 0;
+  let lastProducedRevision = 0;
+  let rendered = new Map();
+  const history = [];
+  const boxes = new THREE.Box3();
+  const lift = () => portrait ? 0.45 : 0.34;
+  const layout = snapshot => arrangement(snapshot, { camera, portrait, inset, height: stage.size.height, baoDock: props.baoDock });
+  const queue = createAnimationQueue({
+    animate(before, batch, feedback, done) {
+      killSelection([...entries.values()]);
+      return animateBatch({
+        before: layout(before), after: layout(batch.snapshot), batch, get, entries,
+        temporary, dice: props.dice, invalidate, emit: feedback, done,
+      });
+    },
+    reconcile,
+    state(status) {
+      stage.setAnimationQuality(status.busy && !status.suspended);
+      handlers.playing(status);
+    },
+    notify(event) {
+      history.push({ id: event.eventId, type: event.type, seat: event.seat, time: performance.now() });
+      if (history.length > 200) history.shift();
+      handlers.event?.(event, eventLabel(event));
+    },
+    fail(error) { console.warn(error); handlers.result('动画已恢复到目标快照'); },
+  });
+
+  function acquire(face) {
+    const tile = pool.get(face)?.pop() ?? tiles.create(face);
+    scene.add(tile.root);
+    tile.root.visible = true;
+    tile.face = face;
+    tile.recommend(false);
+    return tile;
+  }
+  function release(tile) {
+    killSelection([tile]);
+    scene.remove(tile.root);
+    if (!pool.has(tile.face)) pool.set(tile.face, []);
+    const spare = pool.get(tile.face);
+    if (spare.length < (tile.face ? 4 : 74)) spare.push(tile);
+  }
+  function get(entry) {
+    const existing = entries.get(entry.id);
+    if (existing?.face === entry.face) return existing;
+    if (existing) release(existing);
+    const tile = acquire(entry.face);
+    entries.set(entry.id, tile);
+    return tile;
+  }
+  function temporary(face) {
+    const tile = acquire(face);
+    effects.push(tile);
+    return tile;
+  }
+  function reconcile(snapshot) {
+    effects.splice(0).forEach(release);
+    const next = layout(snapshot);
+    for (const [id, tile] of entries) {
+      if (!next.has(id)) {
+        release(tile);
+        entries.delete(id);
+      }
+    }
+    if (selected && next.get(selected)?.area !== 'hand') {
+      selected = null;
+      handlers.pick(null);
+    }
+    if (suggested && next.get(suggested)?.area !== 'hand') {
+      suggested = null;
+      handlers.recommend?.(null);
+    }
+    if (previewed && next.get(previewed)?.area !== 'hand') previewed = null;
+    for (const entry of next.values()) {
+      const tile = get(entry);
+      const position = entry.point.clone();
+      if (entry.id === selected) position.y += lift();
+      tile.root.visible = true;
+      place(tile, position, entry.yaw, entry.pitch, entry.scale);
+      tile.recommend(entry.id === suggested, entry.id === previewed, live);
+    }
+    rendered = next;
+    showDice(props.dice, snapshot.dice);
+    props.updateDisplay(snapshot);
+    handlers.snapshot?.(snapshot);
+    invalidate();
+  }
+  function resize(width, height) {
+    const safeBottom = parseFloat(getComputedStyle(host).getPropertyValue('--safe-bottom')) || 0;
+    inset = 2 * safeBottom / height;
+    portrait = frameTable(camera, width, height, safeBottom);
+    props.extend(portrait ? Math.max(0, handPosition(camera, portrait, 13, inset).point.z - 7.8) : 0);
+    if (queue.busy) skip();
+    else queue.refresh();
+    const center = screenPoint(new THREE.Vector3(0, 0, 1.46), camera, stage.size);
+    const west = screenPoint(new THREE.Vector3(6.62, 1.3, -7.35), camera, stage.size);
+    const sideEnd = screenPoint(new THREE.Vector3(7.85, 0, 5.8), camera, stage.size);
+    host.parentElement.style.setProperty('--center-y', center.y + 'px');
+    host.parentElement.style.setProperty('--west-y', west.y + 'px');
+    host.parentElement.style.setProperty('--west-x', west.x + 'px');
+    host.parentElement.style.setProperty('--side-end-y', sideEnd.y + 'px');
+    positionOwnPlayer();
+  }
+  function bounds(tile) {
+    boxes.setFromObject(tile.root);
+    const points = [];
+    for (const x of [boxes.min.x, boxes.max.x]) for (const y of [boxes.min.y, boxes.max.y]) {
+      for (const z of [boxes.min.z, boxes.max.z]) points.push(screenPoint(new THREE.Vector3(x, y, z), camera, stage.size));
+    }
+    return {
+      left: Math.min(...points.map(p => p.x)), right: Math.max(...points.map(p => p.x)),
+      top: Math.min(...points.map(p => p.y)), bottom: Math.max(...points.map(p => p.y)),
+    };
+  }
+  const rackEntries = () => [...rendered.values()].filter(tile => tile.area === 'rack');
+  function positionOwnPlayer() {
+    const parent = host.parentElement;
+    parent.style.removeProperty('--east-x');
+    parent.style.removeProperty('--east-y');
+    if (portrait) return;
+    const { width, height } = stage.size;
+    const box = parent.querySelector('.player-0').getBoundingClientRect();
+    if (height <= 510) {
+      parent.style.setProperty('--east-x', '10px');
+      parent.style.setProperty('--east-y', (height * 0.64 - box.height / 2) + 'px');
+      return;
+    }
+    const side = rackEntries().filter(entry => entry.seat === 3).map(entry => bounds(entries.get(entry.id)));
+    const status = parent.querySelector('.player-3').getBoundingClientRect();
+    const gutter = width >= 1100 ? 22 : 10;
+    const room = top => side.filter(rect => rect.top < top + box.height + 8 && rect.bottom > top - 8);
+    const ideal = Math.max(status.bottom + 14, height * 0.74 - box.height);
+    let top = ideal;
+    let left = gutter;
+    while (top > status.bottom + 16 && room(top).some(tile => tile.left < gutter + box.width + 8)) top -= 6;
+    if (room(top).some(tile => tile.left < gutter + box.width + 8)) {
+      top = ideal;
+      left = Math.max(gutter, ...room(top).map(tile => tile.right + 11));
+    }
+    parent.style.setProperty('--east-x', left + 'px');
+    parent.style.setProperty('--east-y', top + 'px');
+  }
+  function select(id) {
+    if (queue.busy || !queue.current?.canDiscard || handlers.canPick?.() === false || rendered.get(id)?.area !== 'hand') return;
+    updateSelection(selected === id ? null : id);
+  }
+  function updateSelection(id) {
+    selected = id;
+    for (const tile of queue.current.own) selectionMotion(entries.get(tile.id), tile.id === selected ? lift() : 0, motion, invalidate);
+    const card = queue.current.own.find(tile => tile.id === selected);
+    handlers.pick(card || null);
+  }
+  function recommend() {
+    if (queue.busy || !queue.current.canDiscard) return null;
+    if (live) return null;
+    const choice = queue.current.own.find(tile => tile.face === 'Man5') || queue.current.own[0];
+    suggested = suggested === choice?.id ? null : choice?.id ?? null;
+    for (const tile of queue.current.own) entries.get(tile.id).recommend(tile.id === suggested);
+    invalidate();
+    return queue.current.own.find(tile => tile.id === suggested) || null;
+  }
+  function pick(event) {
+    if (!queue.current?.canDiscard || handlers.canPick?.() === false) return;
+    const rect = canvas.getBoundingClientRect();
+    pointer.set((event.clientX - rect.left) / rect.width * 2 - 1, 1 - (event.clientY - rect.top) / rect.height * 2);
+    ray.setFromCamera(pointer, camera);
+    const map = new Map(queue.current.own.map(({ id }) => [entries.get(id)?.root, id]).filter(([root]) => root?.visible));
+    const hit = ray.intersectObjects([...map.keys()], true)[0];
+    let node = hit?.object;
+    while (node && !map.has(node)) node = node.parent;
+    if (node) select(map.get(node));
+  }
+  canvas.addEventListener('pointerup', pick);
+  function begin(snapshot) {
+    selected = suggested = previewed = null;
+    history.length = 0;
+    lastProducedRevision = snapshot.revision;
+    handlers.pick(null);
+    handlers.recommend?.(null);
+    handlers.clearFeedback?.();
+    queue.begin(snapshot);
+  }
+  function reset() {
+    begin(demoSnapshot('demo-' + ++roundSerial));
+  }
+  function skip() { queue.skip(); handlers.clearFeedback?.(); }
+  function cancel() { queue.cancel(); handlers.clearFeedback?.(); }
+  function recoverContext(lost) {
+    if (lost) queue.pause('context');
+    else { skip(); queue.resume('context'); }
+  }
+  function play(key, options = {}) {
+    if (live || queue.busy) return false;
+    if (['opening', 'continuous'].includes(key)) begin(demoSnapshot('demo-' + ++roundSerial, true));
+    else if (key === 'deal') reset();
+    const flow = makeDemoFlow(queue.desired, lastProducedRevision);
+    switch (key) {
+      case 'opening': flow.opening(options.sorted); break;
+      case 'continuous': flow.continuous(options.sorted); break;
+      case 'dice': flow.dice(options.dice); break;
+      case 'wash': flow.wall(); break;
+      case 'deal': flow.deal(false); break;
+      case 'sort': flow.sort(true); break;
+      case 'draw': flow.draw(0); break;
+      case 'draw-east': flow.draw(0); break;
+      case 'draw-south': flow.draw(1); break;
+      case 'draw-west': flow.draw(2); break;
+      case 'draw-north': flow.draw(3); break;
+      case 'discard': flow.discard(selected); break;
+      case 'chow': flow.claim('CHOW'); break;
+      case 'pong': flow.claim('PONG'); break;
+      case 'kong': flow.claim('EXPOSED_KONG'); break;
+      case 'concealed': flow.claim('CONCEALED_KONG', 2); break;
+      case 'added': flow.claim('ADDED_KONG'); break;
+      case 'hu': flow.finish('HU', 2); break;
+      case 'self-draw': flow.finish('HU', 2, true); break;
+      case 'four-bao': flow.fourBao(); break;
+      case 'fly-bao': {
+        if (queue.current.own.length === 14) flow.discard(queue.current.own.at(-1).id);
+        flow.draw(0, queue.current.bao || 'Haku');
+        flow.discard('draw-' + flow.batches.at(-1)?.snapshot.revision);
+        break;
+      }
+      case 'drawn': flow.finish('DRAWN'); break;
+      default: return false;
+    }
+    if (!flow.batches.length) return false;
+    for (const batch of flow.batches) {
+      if (queue.accept(batch)) lastProducedRevision = batch.snapshot.revision;
+    }
+    return true;
+  }
+
+  function inspect() {
+    const { width, height } = stage.size;
+    const point = new THREE.Vector3();
+    return {
+      ...stage.stats, width, height, portrait, texturesReady: tiles.texturesReady,
+      snapshot: queue.current, goalRevision: queue.desired.revision, busy: queue.busy,
+      visibleModels: [...entries.values(), ...effects].filter(tile => tile.root.visible).length,
+      unknownRackFaces: [...entries].filter(([id, tile]) => /^@(rack|wall|kong)-/.test(id) && tile.face !== null).length,
+      feedback: [...history],
+      opposingRacks: rackEntries().map(entry => bounds(entries.get(entry.id))),
+      failedTextures: scene.userData.failedTextures || 0,
+      hand: queue.current.own.map(({ id }) => {
+        const tile = entries.get(id);
+        let left = Infinity, right = -Infinity, bottom = -Infinity;
+        tile.pivot.children.slice(0, 2).forEach(mesh => {
+          const positions = mesh.geometry.attributes.position;
+          for (let i = 0; i < positions.count; i++) {
+            point.fromBufferAttribute(positions, i).applyMatrix4(mesh.matrixWorld);
+            const { x, y } = screenPoint(point, camera, stage.size);
+            left = Math.min(left, x);
+            right = Math.max(right, x);
+            bottom = Math.max(bottom, y);
+          }
+        });
+        tile.pivot.localToWorld(point.set(0, 0, tileSize.depth / 2));
+        return { ...screenPoint(point, camera, stage.size), id, recommended: id === suggested, previewed: id === previewed, selected: id === selected,
+          lift: tile.root.position.y, visible: tile.root.visible, width: right - left, left, right, bottom };
+      }),
+      dice: props.dice.filter(cube => cube.visible).map(cube => {
+        const up = new THREE.Vector3(0, 1, 0);
+        return dieNormals.findIndex(normal => normal &&
+          new THREE.Vector3(...normal).applyQuaternion(cube.quaternion).dot(up) > 0.999);
+      }),
+      expectedDice: demoDice,
+    };
+  }
+  if (!live) reset();
+  return {
+    play, select, recommend, reset, skip, cancel, inspect,
+    measure: () => ({ ...stage.stats, busy: queue.busy }),
+    begin, accept: queue.accept,
+    checkpoint(snapshot) {
+      return queue.accept({ snapshot, events: [{
+        eventId: snapshot.roundId + ':checkpoint:' + snapshot.revision,
+        roundId: snapshot.roundId, revision: snapshot.revision, type: 'PREPARE', seat: null, demo: snapshot.demo,
+      }] });
+    },
+    clearSelection() {
+      if (!selected) return;
+      if (queue.busy) selected = null;
+      else updateSelection(null);
+    },
+    highlight(id, previewId = null) {
+      for (const tileId of new Set([suggested, previewed, id, previewId])) {
+        if (!tileId || rendered.get(tileId)?.area !== 'hand') continue;
+        entries.get(tileId)?.recommend(tileId === id, tileId === previewId, live);
+      }
+      suggested = id;
+      previewed = previewId;
+      invalidate();
+    },
+    synchronize(snapshot) {
+      const applied = queue.synchronize(snapshot);
+      if (applied) handlers.clearFeedback?.();
+      return applied;
+    },
+    pause: queue.pause, resume: queue.resume,
+    setSpeed: queue.setSpeed,
+    setMotion(value) {
+      motion = value;
+      queue.setMotion(value);
+      if (!value) {
+        queue.refresh();
+        handlers.clearFeedback?.();
+      }
+    },
+    dispose() {
+      queue.dispose();
+      killSelection([...entries.values()]);
+      canvas.removeEventListener('pointerup', pick);
+      entries.clear();
+      pool.clear();
+      effects.length = 0;
+      tiles.dispose();
+      props.dispose();
+      stage.dispose();
+    },
+  };
+}

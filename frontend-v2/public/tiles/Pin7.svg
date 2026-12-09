@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 140" width="320" height="448" shape-rendering="geometricPrecision">
+<title>七筒</title>
+<g data-pip="" fill="none" stroke="#136347" transform="translate(25 22)">
+  <circle r="11.8" stroke-width="1.8880000000000001"/><circle r="7.788000000000001" stroke-width="1.239"/>
+  <circle r="4.3660000000000005" stroke-width="1.062"/><circle r="1.5340000000000003" fill="#136347" stroke="none"/>
+</g><g data-pip="" fill="none" stroke="#136347" transform="translate(50 39)">
+  <circle r="11.8" stroke-width="1.8880000000000001"/><circle r="7.788000000000001" stroke-width="1.239"/>
+  <circle r="4.3660000000000005" stroke-width="1.062"/><circle r="1.5340000000000003" fill="#136347" stroke="none"/>
+</g><g data-pip="" fill="none" stroke="#136347" transform="translate(75 56)">
+  <circle r="11.8" stroke-width="1.8880000000000001"/><circle r="7.788000000000001" stroke-width="1.239"/>
+  <circle r="4.3660000000000005" stroke-width="1.062"/><circle r="1.5340000000000003" fill="#136347" stroke="none"/>
+</g><g data-pip="" fill="none" stroke="#a82332" transform="translate(28 85)">
+  <circle r="11.8" stroke-width="1.8880000000000001"/><circle r="7.788000000000001" stroke-width="1.239"/>
+  <circle r="4.3660000000000005" stroke-width="1.062"/><circle r="1.5340000000000003" fill="#a82332" stroke="none"/>
+</g><g data-pip="" fill="none" stroke="#a82332" transform="translate(72 85)">
+  <circle r="11.8" stroke-width="1.8880000000000001"/><circle r="7.788000000000001" stroke-width="1.239"/>
+  <circle r="4.3660000000000005" stroke-width="1.062"/><circle r="1.5340000000000003" fill="#a82332" stroke="none"/>
+</g><g data-pip="" fill="none" stroke="#a82332" transform="translate(28 117)">
+  <circle r="11.8" stroke-width="1.8880000000000001"/><circle r="7.788000000000001" stroke-width="1.239"/>
+  <circle r="4.3660000000000005" stroke-width="1.062"/><circle r="1.5340000000000003" fill="#a82332" stroke="none"/>
+</g><g data-pip="" fill="none" stroke="#a82332" transform="translate(72 117)">
+  <circle r="11.8" stroke-width="1.8880000000000001"/><circle r="7.788000000000001" stroke-width="1.239"/>
+  <circle r="4.3660000000000005" stroke-width="1.062"/><circle r="1.5340000000000003" fill="#a82332" stroke="none"/>
+</g>
+</svg>

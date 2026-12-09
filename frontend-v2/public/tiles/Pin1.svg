@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 140" width="320" height="448" shape-rendering="geometricPrecision">
+<title>一筒</title>
+<g data-pip="" transform="translate(50 70)" fill="none" stroke="#136347">
+    <circle r="32" stroke-width="3.4"/><circle r="26" stroke-width="1.8"/><circle r="21" stroke-width="2.4"/>
+    <circle r="15" stroke-width="1.5"/><circle r="9" fill="#a82332" stroke="none"/>
+    <circle r="4" fill="none" stroke="#f3d7ba" stroke-width="1.1"/></g>
+</svg>

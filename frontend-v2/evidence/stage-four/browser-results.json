@@ -1,0 +1,104 @@
+{
+  "viewports": [
+    {
+      "width": 1920,
+      "height": 1080,
+      "ownTiles": 14,
+      "remaining": 82,
+      "denseRiverTiles": 64
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "ownTiles": 14,
+      "remaining": 82,
+      "denseRiverTiles": 64
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "ownTiles": 14,
+      "remaining": 82,
+      "denseRiverTiles": 64
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "ownTiles": 14,
+      "remaining": 82,
+      "denseRiverTiles": 64
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "ownTiles": 14,
+      "remaining": 82,
+      "denseRiverTiles": 64
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "ownTiles": 14,
+      "remaining": 82,
+      "denseRiverTiles": 64
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "ownTiles": 14,
+      "remaining": 82,
+      "denseRiverTiles": 64
+    }
+  ],
+  "fixtures": [
+    "CHOW",
+    "PONG",
+    "EXPOSED_KONG",
+    "HU"
+  ],
+  "rounds": [
+    {
+      "difficulty": "casual",
+      "ownDiscards": 7,
+      "expectedOpening": "local-1796811886165-1:1",
+      "revision": 141,
+      "remaining": 57,
+      "bao": "Man6",
+      "result": "点炮胡牌",
+      "scores": [
+        -2,
+        -4,
+        8,
+        -2
+      ],
+      "seed": "random-b38b4cd05dfb693d6a3d9e1b38492c0f"
+    },
+    {
+      "difficulty": "challenge",
+      "ownDiscards": 7,
+      "expectedOpening": "local-1796811889328-2:1",
+      "revision": 144,
+      "remaining": 58,
+      "bao": "Sou7",
+      "result": "点炮胡牌",
+      "scores": [
+        -3,
+        -3,
+        11,
+        -5
+      ],
+      "seed": "random-c9bd23ca0b227b0d71a2c567d7e2bf73"
+    }
+  ],
+  "restore": {
+    "displayedAtExit": 13,
+    "restoredCommitted": 14
+  },
+  "contextRestored": true,
+  "skipOpening": {
+    "round": 2,
+    "revision": 8
+  },
+  "gallery": 34,
+  "prototypeIsolated": true
+}

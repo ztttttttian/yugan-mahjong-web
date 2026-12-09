@@ -1,0 +1,105 @@
+{
+  "viewports": [
+    {
+      "width": 1920,
+      "height": 1080,
+      "draws": 240,
+      "triangles": 22276,
+      "geometries": 9,
+      "textures": 31,
+      "renderMs": 2.7,
+      "bottomGap": 9,
+      "minTileWidth": 109.5
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "draws": 240,
+      "triangles": 22276,
+      "geometries": 9,
+      "textures": 31,
+      "renderMs": 2.5,
+      "bottomGap": 8.7,
+      "minTileWidth": 91.3
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "draws": 240,
+      "triangles": 22276,
+      "geometries": 9,
+      "textures": 31,
+      "renderMs": 1.4,
+      "bottomGap": 8.4,
+      "minTileWidth": 77.9
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "draws": 240,
+      "triangles": 22276,
+      "geometries": 9,
+      "textures": 31,
+      "renderMs": 1,
+      "bottomGap": 8.2,
+      "minTileWidth": 67.6
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "draws": 240,
+      "triangles": 22276,
+      "geometries": 9,
+      "textures": 31,
+      "renderMs": 1.3,
+      "bottomGap": 24.5,
+      "minTileWidth": 92.2
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "draws": 240,
+      "triangles": 22276,
+      "geometries": 9,
+      "textures": 31,
+      "renderMs": 1.3,
+      "bottomGap": 12.4,
+      "minTileWidth": 46.8
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "draws": 240,
+      "triangles": 22276,
+      "geometries": 9,
+      "textures": 31,
+      "renderMs": 1.5,
+      "bottomGap": 7.7,
+      "minTileWidth": 39.5
+    }
+  ],
+  "repeatedMounts": [
+    {
+      "textures": 31,
+      "geometries": 9
+    },
+    {
+      "textures": 31,
+      "geometries": 9
+    },
+    {
+      "textures": 31,
+      "geometries": 9
+    },
+    {
+      "textures": 31,
+      "geometries": 9
+    }
+  ],
+  "gallery": 34,
+  "firstTexturedTableMs": 2342,
+  "animation": {
+    "seconds": 1.212600000023842,
+    "rendered": 10
+  }
+}

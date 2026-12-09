@@ -1,0 +1,11 @@
+{
+  "rendererName": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000468B) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "ms": 2121.300000011921,
+  "frames": 175,
+  "drawCalls": 243,
+  "triangles": 24298,
+  "geometricResources": 13,
+  "textures": 34,
+  "averageFrameMs": 12.092571428503309,
+  "fps": 82.49658228398462
+}

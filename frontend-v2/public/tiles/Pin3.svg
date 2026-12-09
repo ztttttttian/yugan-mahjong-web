@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 140" width="320" height="448" shape-rendering="geometricPrecision">
+<title>三筒</title>
+<g data-pip="" fill="none" stroke="#136347" transform="translate(26 31)">
+  <circle r="15.5" stroke-width="2.48"/><circle r="10.23" stroke-width="1.6275"/>
+  <circle r="5.735" stroke-width="1.395"/><circle r="2.015" fill="#136347" stroke="none"/>
+</g><g data-pip="" fill="none" stroke="#a82332" transform="translate(50 70)">
+  <circle r="15.5" stroke-width="2.48"/><circle r="10.23" stroke-width="1.6275"/>
+  <circle r="5.735" stroke-width="1.395"/><circle r="2.015" fill="#a82332" stroke="none"/>
+</g><g data-pip="" fill="none" stroke="#26312a" transform="translate(74 109)">
+  <circle r="15.5" stroke-width="2.48"/><circle r="10.23" stroke-width="1.6275"/>
+  <circle r="5.735" stroke-width="1.395"/><circle r="2.015" fill="#26312a" stroke="none"/>
+</g>
+</svg>
