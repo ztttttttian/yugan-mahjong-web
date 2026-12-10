@@ -1,39 +1,64 @@
 import * as THREE from 'three';
 import { flatAngle, tileSize } from './tiles.js';
 import { handPosition, onGround, riverPosition, seatAngle, seatPoint } from './layout.js';
+import { stacksPerSide, wallSlots } from './wall-layout.js';
 
-export function wallSlot(index) {
-  const stack = index % 10;
+export function wallSlot(index, layer = 0) {
+  const stack = Math.floor(index / 2);
   const x = (stack % 5) * 0.83 + (stack < 5 ? 3.55 : -6.87);
-  return new THREE.Vector3(x, Math.floor(index / 10) * tileSize.depth * 0.83, -5.92);
+  return new THREE.Vector3(x, layer * tileSize.depth * 0.83, -5.92);
 }
 function shuffleSlot(index) {
   const slot = (index * 13) % 20;
   return new THREE.Vector3((slot % 5 - 2) * 0.86 + 0.06 * Math.sin(slot), 0,
     -4.04 + (Math.floor(slot / 5) - 1.5) * 1.04);
 }
-function crowdedRiver(seat, index, count) {
-  const columns = count <= 18 ? 6 : count <= 32 ? 8 : 10;
-  const scale = count <= 18 ? 0.68 : count <= 32 ? 0.60 : 0.50;
-  const pitch = scale * 1.03;
+export const zones = {
+  wall: { radius: 6.08, scale: 0.61, step: 0.625 },
+  river: { width: 4.05, depth: 1.98, center: 3.55, sideCenter: 3.75 },
+  meld: { radius: 5.17, sideRadius: 5.25, maxWidth: 9.60 },
+};
+function liveRiver(seat, index, count) {
+  const zone = zones.river;
+  const columns = count <= 12 ? 6 : count <= 24 ? 8 : 10;
   const rows = Math.ceil(count / columns);
-  const inner = seat % 2 ? 4.96 : seat === 0 ? 2.76 : 2.89;
-  const span = seat === 0 ? 2.14 : 2.56;
+  const scale = Math.min(0.73, zone.width / (columns * 0.99), zone.depth / (rows * 1.34));
+  const radius = seat % 2 ? zone.sideCenter : zone.center;
   return {
-    point: seatPoint(seat, (index % columns - (columns - 1) / 2) * pitch,
-      inner + Math.floor(index / columns) * Math.min(scale * 1.35, span / Math.max(1, rows - 1))),
+    point: seatPoint(seat, (index % columns - (columns - 1) / 2) * scale * 0.99,
+      radius + (Math.floor(index / columns) - (rows - 1) / 2) * scale * 1.34),
     scale,
   };
+}
+
+function meldBand(groups, side) {
+  const total = groups.reduce((sum, group) => sum + (group.hidden ? group.count : group.cards.length), 0);
+  const spacing = 0.25;
+  const scale = Math.min(side ? 0.64 : 0.72, (zones.meld.maxWidth - spacing * Math.max(0, groups.length - 1)) / (Math.max(1, total) * 0.99));
+  let start = (total * scale * 0.99 + spacing * Math.max(0, groups.length - 1)) / 2;
+  return groups.map(group => {
+    start -= (group.hidden ? group.count : group.cards.length) * scale * 0.99;
+    const x = start + scale * 0.495;
+    start -= spacing;
+    return { x, scale };
+  });
 }
 
 export function arrangement(snapshot, { camera, portrait, inset, height, baoDock }) {
   const entries = new Map();
   const add = (id, face, area, seat, point, yaw = 0, pitch = 0, scale = 1) =>
     entries.set(id, { id, face, area, seat, point, yaw, pitch, scale });
-  for (let i = 0; i < snapshot.wall; i++) {
+  for (const slot of wallSlots(snapshot.wall, snapshot.demo ? 0 : snapshot.wallHead)) {
+    const { order, side, column, layer } = slot;
     const scattered = snapshot.wallPose === 'shuffle';
-    add('@wall-' + i, null, 'wall', null, scattered ? shuffleSlot(i) : wallSlot(i),
-      scattered ? 0.32 * Math.sin(i * 2.4) : 0, -flatAngle, scattered ? 0.64 : 0.83);
+    const { radius, scale, step } = zones.wall;
+    const point = snapshot.demo ? (scattered ? shuffleSlot(order) : wallSlot(order, layer))
+      : seatPoint(side, (column - (stacksPerSide - 1) / 2) * step, radius, layer * tileSize.depth * scale);
+    // Live shuffle shows the anonymous stacks entering the perimeter from the center.
+    if (!snapshot.demo && scattered) { point.x *= 0.85; point.z *= 0.85; }
+    add('@wall-' + order, null, 'wall', null, point,
+      snapshot.demo ? (scattered ? 0.32 * Math.sin(order * 2.4) : 0) : seatAngle(side),
+      -flatAngle, snapshot.demo ? (scattered ? 0.64 : 0.83) : scale);
   }
   snapshot.own.forEach(({ id, face }, index) => {
     const drawn = snapshot.drawnId === id && index === snapshot.own.length - 1;
@@ -48,17 +73,20 @@ export function arrangement(snapshot, { camera, portrait, inset, height, baoDock
     for (let slot = 0; slot < count; slot++) {
       const card = shown[slot];
       add(card?.id ?? '@rack-' + seat + '-' + slot, card?.face ?? null, card ? 'reveal' : 'rack', seat,
-        seatPoint(seat, (slot - (count - 1) / 2) * 0.99 * scale, seat === 2 ? (card ? 7.91 : 7.35) : 7.85),
+        seatPoint(seat, (slot - (count - 1) / 2) * 0.99 * scale,
+          seat === 2 ? (card ? 7.91 : 7.35) : (card && !snapshot.demo ? 8.12 : 7.85)),
         seatAngle(seat), card ? flatAngle : 0, scale);
     }
   }
   snapshot.rivers.forEach((river, seat) => river.forEach(({ id, face }, index) => {
-    const compact = !snapshot.demo && river.length > 6 ? crowdedRiver(seat, index, river.length) : null;
+    const compact = snapshot.demo ? null : liveRiver(seat, index, river.length);
     const point = compact?.point ?? riverPosition(seat, index);
-    if (seat === 0 && portrait) point.z += onGround(camera, 0, 0.04).z - riverPosition(0, 0).z;
+    if (snapshot.demo && seat === 0 && portrait) point.z += onGround(camera, 0, 0.04).z - riverPosition(0, 0).z;
     add(id, face, 'river', seat, point, seatAngle(seat), flatAngle, compact?.scale ?? 0.82);
   }));
-  snapshot.melds.forEach((groups, seat) => groups.forEach((group, index) => {
+  snapshot.melds.forEach((groups, seat) => {
+    const band = snapshot.demo ? null : meldBand(groups, seat % 2);
+    groups.forEach((group, index) => {
     const cards = group.hidden
       ? Array.from({ length: group.count }, (_, i) => ({ id: '@kong-' + seat + '-' + index + '-' + i, face: null }))
       : group.cards;
@@ -71,17 +99,15 @@ export function arrangement(snapshot, { camera, portrait, inset, height, baoDock
         z = onGround(camera, 0, 0.04).z - 0.6;
       } else if (seat === 0 && height <= 510) z = 3.72;
       let scale = 0.82;
-      if (!snapshot.demo && (groups.length > 1 || side)) {
-        scale = 0.66;
-        x = (index % 2 ? -6.3 : 4.02) + i * 0.68;
-        if (seat === 0 && portrait) {
-          x = (index % 2 ? -5.6 : 2.6) + i * 0.68;
-          z += Math.floor(index / 2) * 1.0;
-        } else z = (side ? 6.35 : 4.15) + Math.floor(index / 2) * 0.92;
+      if (band) {
+        scale = band[index].scale;
+        x = band[index].x + i * scale * 0.99;
+        z = side ? zones.meld.sideRadius : zones.meld.radius;
       }
       add(id, face, 'meld', seat, seatPoint(seat, x, z), seatAngle(seat), face ? flatAngle : -flatAngle, scale);
     });
-  }));
+    });
+  });
   if (snapshot.bao) add('@bao', snapshot.bao, 'bao', null, baoDock, 0, flatAngle, 0.82);
   return entries;
 }

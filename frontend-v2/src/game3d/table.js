@@ -10,13 +10,16 @@ import { killSelection, selectionMotion, showDice } from './motion.js';
 import { arrangement } from './table-layout.js';
 import { animateBatch } from './table-animations.js';
 import { createAnimationQueue } from './animation-queue.js';
+import { wallSize } from './wall-layout.js';
 
 export function createTable(host, handlers, { live = false } = {}) {
-  const stage = createStage(host, { resize, error: handlers.error, context: recoverContext });
+  const stage = createStage(host, { resize, error: handlers.error, context: recoverContext,
+    frame: () => { wallInstances?.update(entries); } });
   const { scene, camera, renderer, canvas, invalidate } = stage;
   const tiles = createTileKit(scene, invalidate, Math.min(8, renderer.capabilities.getMaxAnisotropy()));
   const props = createProps(scene, tiles.ivory, live ? { round: '', remaining: 0, turn: null } : demo, seats);
   const entries = new Map();
+  const wallInstances = live ? tiles.createWallInstances(wallSize) : null;
   const pool = new Map();
   const effects = [];
   const ray = new THREE.Raycaster();
@@ -40,6 +43,7 @@ export function createTable(host, handlers, { live = false } = {}) {
       return animateBatch({
         before: layout(before), after: layout(batch.snapshot), batch, get, entries,
         temporary, dice: props.dice, invalidate, emit: feedback, done,
+        wallProgress: remaining => props.updateDisplay({ ...before, remaining }),
       });
     },
     reconcile,
@@ -59,6 +63,7 @@ export function createTable(host, handlers, { live = false } = {}) {
     const tile = pool.get(face)?.pop() ?? tiles.create(face);
     scene.add(tile.root);
     tile.root.visible = true;
+    tile.pivot.children.forEach(mesh => { mesh.visible = true; });
     tile.face = face;
     tile.recommend(false);
     return tile;
@@ -75,6 +80,7 @@ export function createTable(host, handlers, { live = false } = {}) {
     if (existing?.face === entry.face) return existing;
     if (existing) release(existing);
     const tile = acquire(entry.face);
+    if (wallInstances && entry.area === 'wall') tile.pivot.children.forEach(mesh => { mesh.visible = false; });
     entries.set(entry.id, tile);
     return tile;
   }
@@ -110,6 +116,7 @@ export function createTable(host, handlers, { live = false } = {}) {
       tile.recommend(entry.id === suggested, entry.id === previewed, live);
     }
     rendered = next;
+    if (live) placeControls();
     showDice(props.dice, snapshot.dice);
     props.updateDisplay(snapshot);
     handlers.snapshot?.(snapshot);
@@ -143,20 +150,32 @@ export function createTable(host, handlers, { live = false } = {}) {
     };
   }
   const rackEntries = () => [...rendered.values()].filter(tile => tile.area === 'rack');
+  function placeControls() {
+    const surface = host.parentElement;
+    const { width, height } = stage.size;
+    const own = [...rendered.values()].filter(entry => entry.area === 'meld' && entry.seat === 0)
+      .map(entry => bounds(entries.get(entry.id))).filter(rect => rect.left < width / 2 + 150 && rect.right > width / 2 - 150);
+    if (!portrait && own.length) {
+      surface.style.setProperty('--meld-control-bottom', (height - Math.min(...own.map(rect => rect.top)) + 8) + 'px');
+    } else surface.style.removeProperty('--meld-control-bottom');
+  }
   function positionOwnPlayer() {
     const parent = host.parentElement;
     parent.style.removeProperty('--east-x');
     parent.style.removeProperty('--east-y');
     if (portrait) return;
     const { width, height } = stage.size;
-    const box = parent.querySelector('.player-0').getBoundingClientRect();
+    const avatar = parent.querySelector('.player-0');
+    const opponent = parent.querySelector('.player-3');
+    if (!avatar || !opponent) return;
+    const box = avatar.getBoundingClientRect();
     if (height <= 510) {
       parent.style.setProperty('--east-x', '10px');
       parent.style.setProperty('--east-y', (height * 0.64 - box.height / 2) + 'px');
       return;
     }
     const side = rackEntries().filter(entry => entry.seat === 3).map(entry => bounds(entries.get(entry.id)));
-    const status = parent.querySelector('.player-3').getBoundingClientRect();
+    const status = opponent.getBoundingClientRect();
     const gutter = width >= 1100 ? 22 : 10;
     const room = top => side.filter(rect => rect.top < top + box.height + 8 && rect.bottom > top - 8);
     const ideal = Math.max(status.bottom + 14, height * 0.74 - box.height);
@@ -265,10 +284,14 @@ export function createTable(host, handlers, { live = false } = {}) {
     const { width, height } = stage.size;
     const point = new THREE.Vector3();
     return {
-      ...stage.stats, width, height, portrait, texturesReady: tiles.texturesReady,
+      ...stage.stats, width, height, portrait, graphics: stage.graphics, texturesReady: tiles.texturesReady,
       snapshot: queue.current, goalRevision: queue.desired.revision, busy: queue.busy,
       visibleModels: [...entries.values(), ...effects].filter(tile => tile.root.visible).length,
       unknownRackFaces: [...entries].filter(([id, tile]) => /^@(rack|wall|kong)-/.test(id) && tile.face !== null).length,
+      wallTiles: [...rendered.values()].filter(entry => entry.area === 'wall').map(entry => ({
+        x: entry.point.x, y: entry.point.y, z: entry.point.z, visible: entries.get(entry.id).root.visible,
+      })),
+      movingModels: effects.filter(tile => tile.root.visible).length,
       feedback: [...history],
       opposingRacks: rackEntries().map(entry => bounds(entries.get(entry.id))),
       failedTextures: scene.userData.failedTextures || 0,
@@ -344,6 +367,7 @@ export function createTable(host, handlers, { live = false } = {}) {
       entries.clear();
       pool.clear();
       effects.length = 0;
+      wallInstances?.dispose();
       tiles.dispose();
       props.dispose();
       stage.dispose();

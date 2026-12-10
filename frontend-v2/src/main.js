@@ -15,6 +15,8 @@ const router = createRouter({
     { path: '/setup', component: () => import('./views/SetupView.vue') },
     { path: '/prototype', component: () => import('./views/TableView.vue') },
     { path: '/game', component: () => import('./views/GameView.vue') },
+    { path: '/rules', component: () => import('./views/RulesView.vue') },
+    { path: '/algorithm', component: () => import('./views/AlgorithmView.vue') },
     { path: '/tiles', component: () => import('./views/TilesView.vue') },
     { path: '/:rest(.*)', redirect: '/home' },
   ],

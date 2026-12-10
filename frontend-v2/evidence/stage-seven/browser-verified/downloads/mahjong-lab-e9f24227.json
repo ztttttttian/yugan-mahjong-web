@@ -1,0 +1,561 @@
+{
+  "id": "e9f24227-a1d2-4484-a394-3b4bb12234ef",
+  "type": "batch",
+  "status": "finished",
+  "config": {
+    "name": "策略对照",
+    "seed": "stage-seven-fixed",
+    "rounds": 4,
+    "mode": "mixed"
+  },
+  "version": "315e65d-engine/stage-seven-v1",
+  "rules": {
+    "wallOrder": "right-to-left-clockwise",
+    "normalDraw": "head",
+    "supplementDraw": "tail",
+    "reservedTiles": 0,
+    "remainingAfterDeal": 82,
+    "dealerPolicy": "dealer-win-or-draw-stays-else-clockwise",
+    "robAddedKong": false,
+    "immediateRewardsSurviveDraw": true,
+    "fixedHeavenEarth": true,
+    "highestPayout": true,
+    "naturalFirstPerPattern": true,
+    "fourBaoSource": "dealt-or-self-drawn-and-still-concealed",
+    "concealedBaoKongAutoReward": false,
+    "claimOrder": "hu-pong-kong-chow",
+    "nonHuTie": "nearest-clockwise",
+    "twoHuTie": "nearest-counterclockwise",
+    "restrictPassedHu": false,
+    "revealFourChangesTurn": false,
+    "heavenPayment": 20,
+    "earthDealerPayment": 20,
+    "earthOtherPayment": 10,
+    "tripleHuBonus": 20,
+    "fourBaoPerPayer": 20,
+    "baoKongLiability": 40,
+    "exposedKongPerPayer": 1,
+    "concealedKongPerPayer": 2,
+    "flyRewards": [
+      0,
+      15,
+      45,
+      135,
+      405
+    ],
+    "bases": {
+      "normalNatural": 2,
+      "normalWild": 1,
+      "tripletsNatural": 8,
+      "tripletsWild": 2,
+      "scattered": 4,
+      "sevenStars": 8
+    }
+  },
+  "elapsedMs": 10628.60000000894,
+  "wallClockMs": 10630.10000000149,
+  "rows": [
+    {
+      "index": 0,
+      "seed": "stage-seven-fixed:0",
+      "strategies": [
+        "challenge",
+        "casual",
+        "casual",
+        "casual"
+      ],
+      "status": "win",
+      "steps": 273,
+      "dealer": 2,
+      "winners": [
+        3
+      ],
+      "scores": [
+        -2,
+        -1,
+        -2,
+        5
+      ],
+      "actions": {
+        "CHOW": 4,
+        "PONG": 1,
+        "EXPOSED_KONG": 0,
+        "CONCEALED_KONG": 0,
+        "ADDED_KONG": 0,
+        "FLY_BAO": 0,
+        "FOUR_BAO": 0,
+        "HU": 1
+      },
+      "decisions": [
+        [
+          135.9,
+          90.6,
+          95.2,
+          5.5,
+          0.7,
+          2.7,
+          0.4,
+          3.2,
+          5.1,
+          2.4,
+          3.2,
+          1,
+          4,
+          4.1,
+          2,
+          0.8,
+          1.7
+        ],
+        [
+          122.3,
+          107.9,
+          110.5,
+          121.5,
+          87.8,
+          120.3,
+          5.8,
+          69.7,
+          63.6,
+          7.7,
+          87.9,
+          121.7,
+          65.9,
+          88.2,
+          70.7,
+          56
+        ],
+        [
+          141.9,
+          131.7,
+          7.8,
+          117,
+          100.1,
+          119.4,
+          91.4,
+          71.9,
+          105,
+          89.1,
+          54.8,
+          75.6,
+          103.7,
+          82.7,
+          61.7,
+          66.5
+        ],
+        [
+          160.9,
+          118.5,
+          103.8,
+          112.2,
+          94.5,
+          13.4,
+          0.7,
+          6.8,
+          3.3,
+          3.4,
+          6.5,
+          2.9,
+          4.5,
+          1.4,
+          2.6,
+          3.8,
+          0
+        ]
+      ]
+    },
+    {
+      "index": 1,
+      "seed": "stage-seven-fixed:0",
+      "strategies": [
+        "casual",
+        "challenge",
+        "casual",
+        "casual"
+      ],
+      "status": "win",
+      "steps": 225,
+      "dealer": 2,
+      "winners": [
+        0
+      ],
+      "scores": [
+        8,
+        -2,
+        -4,
+        -2
+      ],
+      "actions": {
+        "CHOW": 3,
+        "PONG": 2,
+        "EXPOSED_KONG": 0,
+        "CONCEALED_KONG": 0,
+        "ADDED_KONG": 0,
+        "FLY_BAO": 0,
+        "FOUR_BAO": 0,
+        "HU": 1
+      },
+      "decisions": [
+        [
+          59,
+          45.8,
+          50.4,
+          91.9,
+          9.3,
+          0.5,
+          5.3,
+          6.4,
+          0.8,
+          5,
+          3.5,
+          5.9,
+          3.3,
+          0.1
+        ],
+        [
+          60.8,
+          58.2,
+          3,
+          0.4,
+          5,
+          7.4,
+          3.1,
+          2.7,
+          0.4,
+          3.1,
+          3,
+          8,
+          2.2
+        ],
+        [
+          76.9,
+          3.8,
+          59.1,
+          58.5,
+          55.2,
+          90.8,
+          108.4,
+          62.6,
+          0.5,
+          57.3,
+          78.7,
+          62.8,
+          67
+        ],
+        [
+          71.7,
+          59.1,
+          60.7,
+          90.4,
+          99.4,
+          66.8,
+          29.2,
+          33.5,
+          30.5,
+          42.7,
+          23.5,
+          28.1,
+          26.8
+        ]
+      ]
+    },
+    {
+      "index": 2,
+      "seed": "stage-seven-fixed:0",
+      "strategies": [
+        "casual",
+        "casual",
+        "challenge",
+        "casual"
+      ],
+      "status": "win",
+      "steps": 213,
+      "dealer": 2,
+      "winners": [
+        3
+      ],
+      "scores": [
+        -2,
+        -1,
+        -2,
+        5
+      ],
+      "actions": {
+        "CHOW": 5,
+        "PONG": 0,
+        "EXPOSED_KONG": 0,
+        "CONCEALED_KONG": 0,
+        "ADDED_KONG": 0,
+        "FLY_BAO": 0,
+        "FOUR_BAO": 0,
+        "HU": 1
+      },
+      "decisions": [
+        [
+          58.4,
+          44.1,
+          50.2,
+          81.4,
+          10.2,
+          1,
+          2.8,
+          3.3,
+          3,
+          3.1,
+          5.9,
+          4.9,
+          3.2
+        ],
+        [
+          62.8,
+          59.4,
+          8,
+          0.4,
+          5.3,
+          5.1,
+          2.7,
+          2.7,
+          2.6,
+          3.2,
+          2.4,
+          0.4
+        ],
+        [
+          75,
+          58.2,
+          8.7,
+          61.7,
+          53.8,
+          118.7,
+          100,
+          59.6,
+          57.2,
+          58.5,
+          75.8,
+          61.3
+        ],
+        [
+          70.5,
+          60.2,
+          64.6,
+          55.9,
+          104.6,
+          65.4,
+          49.5,
+          51.9,
+          92.2,
+          16,
+          0.7,
+          6.2,
+          1.4,
+          0
+        ]
+      ]
+    },
+    {
+      "index": 3,
+      "seed": "stage-seven-fixed:0",
+      "strategies": [
+        "casual",
+        "casual",
+        "casual",
+        "challenge"
+      ],
+      "status": "win",
+      "steps": 204,
+      "dealer": 2,
+      "winners": [
+        1
+      ],
+      "scores": [
+        -2,
+        12,
+        -8,
+        -2
+      ],
+      "actions": {
+        "CHOW": 3,
+        "PONG": 1,
+        "EXPOSED_KONG": 0,
+        "CONCEALED_KONG": 0,
+        "ADDED_KONG": 0,
+        "FLY_BAO": 0,
+        "FOUR_BAO": 0,
+        "HU": 1
+      },
+      "decisions": [
+        [
+          56.9,
+          49.5,
+          43.2,
+          3,
+          1.1,
+          4.9,
+          3.5,
+          7.5,
+          3.1,
+          3.3,
+          3.3
+        ],
+        [
+          62.3,
+          56.9,
+          3.2,
+          0.5,
+          3,
+          2.9,
+          2.9,
+          2.9,
+          2.6,
+          2,
+          0.4,
+          2.9,
+          0
+        ],
+        [
+          83.3,
+          60.4,
+          3.2,
+          60.5,
+          52.3,
+          56.1,
+          87,
+          83.1,
+          64.2,
+          63.4,
+          53.5,
+          50.1
+        ],
+        [
+          69.3,
+          61.3,
+          58.7,
+          59.3,
+          60.5,
+          97.3,
+          55.3,
+          0.8,
+          33.8,
+          37.5,
+          0.7
+        ]
+      ]
+    }
+  ],
+  "summary": {
+    "wins": 4,
+    "draws": 0,
+    "errors": 0,
+    "natural": 4,
+    "lengths": [
+      273,
+      225,
+      213,
+      204
+    ],
+    "actions": {
+      "CHOW": 15,
+      "PONG": 4,
+      "EXPOSED_KONG": 0,
+      "CONCEALED_KONG": 0,
+      "ADDED_KONG": 0,
+      "FLY_BAO": 0,
+      "FOUR_BAO": 0,
+      "HU": 4
+    },
+    "strategies": {
+      "casual": {
+        "games": 4,
+        "wonGames": 4,
+        "players": 12,
+        "wins": 4,
+        "score": 8,
+        "cumulative": [
+          2,
+          4,
+          6,
+          8
+        ],
+        "seats": [
+          {
+            "n": 3,
+            "wins": 1,
+            "score": 4
+          },
+          {
+            "n": 3,
+            "wins": 1,
+            "score": 10
+          },
+          {
+            "n": 3,
+            "wins": 0,
+            "score": -14
+          },
+          {
+            "n": 3,
+            "wins": 2,
+            "score": 8
+          }
+        ],
+        "timing": {
+          "n": 164,
+          "mean": 43.91890243902437,
+          "median": 49.5,
+          "p95": 118.5
+        },
+        "winRate": 0.3333333333333333,
+        "gameRate": 1,
+        "meanScore": 0.6666666666666666
+      },
+      "challenge": {
+        "games": 4,
+        "wonGames": 0,
+        "players": 4,
+        "wins": 0,
+        "score": -8,
+        "cumulative": [
+          -2,
+          -4,
+          -6,
+          -8
+        ],
+        "seats": [
+          {
+            "n": 1,
+            "wins": 0,
+            "score": -2
+          },
+          {
+            "n": 1,
+            "wins": 0,
+            "score": -2
+          },
+          {
+            "n": 1,
+            "wins": 0,
+            "score": -2
+          },
+          {
+            "n": 1,
+            "wins": 0,
+            "score": -2
+          }
+        ],
+        "timing": {
+          "n": 53,
+          "mean": 34.69433962264151,
+          "median": 8,
+          "p95": 100
+        },
+        "winRate": 0,
+        "gameRate": 0,
+        "meanScore": -2
+      }
+    },
+    "meanLength": 228.75
+  },
+  "environment": {
+    "runtime": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+    "hardwareConcurrency": 20
+  }
+}

@@ -236,6 +236,7 @@ function leave(abandon = false) {
   router.push('/home');
 }
 function nextRound() {
+  if (!current.value?.review) return;
   result.value.close();
   session.hold('result', false);
   notice.value = '';

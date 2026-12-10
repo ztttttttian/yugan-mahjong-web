@@ -1,4 +1,5 @@
 import { projectLegacyView, projectLegacyEvents, publicCard } from './public-events.js';
+import { wallSize } from '../game3d/wall-layout.js';
 
 const stride = 16;
 export const visualVersion = revision => revision * stride + stride - 1;
@@ -14,6 +15,8 @@ export function project(state, view) {
     dealer: state.dealer,
     players: view.players.map(({ seat, nickname, score, dealer, active }) => ({ seat, nickname, score, dealer, active })),
     dice: state.dealt ? null : view.dice,
+    wallHead: state.dealt ? wallSize - view.wallRemaining -
+      state.actionLog.filter(action => action.roundId === state.roundId && action.type === 'SUPPLEMENT').length : 0,
   };
 }
 
@@ -40,11 +43,12 @@ export function presentationBatches(api, previous, next, options) {
       phase: action.type === 'ROLL_DEALER' ? '定庄' : '开牌' }]);
   } else if (action.type === 'DEAL' && events.some(event => event.type === 'DEAL')) {
     const actualOrder = project(next, api.buildView(next, false));
-    const wall = { ...project(previous, api.buildView(previous, false)), remaining: goal.remaining,
-      engineRevision: next.revision, dealer: goal.dealer, players: goal.players, dice: null, wall: goal.wall };
+    const wall = { ...project(previous, api.buildView(previous, false)), remaining: wallSize,
+      engineRevision: next.revision, dealer: goal.dealer, players: goal.players, dice: null, wall: wallSize };
     push(events.filter(event => event.type === 'SHUFFLE'), { ...wall, wallPose: 'shuffle' });
     push([{ type: 'STACK' }], { ...wall, wallPose: 'stack' });
-    push(events.filter(event => event.type === 'DEAL'), { ...actualOrder, bao: null, indicator: null });
+    push(events.filter(event => event.type === 'DEAL'), { ...actualOrder, bao: null, indicator: null,
+      wall: actualOrder.wall + 1, remaining: actualOrder.remaining + 1, wallHead: actualOrder.wallHead - 1 });
     push([{ type: 'REVEAL_BAO' }], { ...actualOrder });
     if (options.sorted) push([{ type: 'SORT', seat: 0 }]);
   } else if (events.length) {

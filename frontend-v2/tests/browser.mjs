@@ -129,8 +129,17 @@ try {
   await dimensions(1440, 900);
   const started = performance.now();
   const formal = process.env.STAGE_FOUR || process.env.STAGE_FIVE;
-  await call('Page.navigate', { url: process.env.STAGE_TWO || formal ? base : base + '#/prototype' });
-  if (formal) {
+  await call('Page.navigate', { url: process.env.STAGE_TWO || formal || process.env.STAGE_SIX || process.env.STAGE_SEVEN ? base : base + '#/prototype' });
+  if (process.env.STAGE_SEVEN) {
+    const { verifyStageSeven } = await import('./stage-seven-browser.mjs');
+    await verifyStageSeven({ call, evaluate, select, until, dimensions, delay, shot, output, encodeRecording });
+    assert.deepEqual(issues, []);
+    assert.deepEqual([...externals], []);
+  } else if (process.env.STAGE_SIX) {
+    const { verifyStageSix } = await import('./stage-six-browser.mjs');
+    await verifyStageSix({ call, evaluate, inspect, select, shot, dimensions, until, tableReady, delay, output, encodeRecording });
+    assert.deepEqual(issues, []);
+  } else if (formal) {
     const { verifyGame } = await import('./live-browser.mjs');
     await verifyGame({ base, output, call, evaluate, until, inspect, tableReady, homeReady, dimensions, select,
       delay, escape, shot, encodeRecording });

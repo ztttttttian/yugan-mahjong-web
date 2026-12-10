@@ -23,8 +23,6 @@ onMounted(async () => {
   }
 });
 const upcoming = [
-  { label: '玩法教学', icon: BookOpen },
-  { label: '算法实验室', icon: Swords },
   { label: '历史记录', icon: History },
 ];
 </script>
@@ -49,7 +47,9 @@ const upcoming = [
           <GameButton v-else disabled class="resume-game">继续对局 <small>暂无存档</small></GameButton>
           <small v-if="storageNotice" class="ui-note" role="status">{{ storageNotice }}</small>
         </div>
-        <ul class="home-upcoming" aria-label="开发中的功能">
+        <ul class="home-upcoming" aria-label="游戏功能">
+          <li><RouterLink class="home-rules" to="/rules"><BookOpen :size="18" />玩法教学<ArrowRight :size="16" /></RouterLink></li>
+          <li><RouterLink class="home-rules" to="/algorithm"><Swords :size="18" />算法实验室<ArrowRight :size="16" /></RouterLink></li>
           <li v-for="{ label, icon } in upcoming" :key="label"><component :is="icon" :size="18" :stroke-width="1.65" /><span>{{ label }}</span><small>待开放</small></li>
         </ul>
       </div>
@@ -66,3 +66,9 @@ const upcoming = [
     <SettingsDialog ref="settings" />
   </main>
 </template>
+
+<style scoped>
+.home-rules { display:flex; align-items:center; width:100%; gap:10px; color:#edf4ed; font-weight:700; text-decoration:none; }
+.home-rules svg:last-child { margin-left:auto; }
+.home-rules:hover { color:#f2cd84; }
+</style>

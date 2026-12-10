@@ -86,8 +86,34 @@ export function createTileKit(scene, invalidate, anisotropy) {
     }
     for (const resource of [body, back, art, ivory, jade, highlight, advice, preview]) resource.dispose();
   }
+  function createWallInstances(capacity) {
+    const layers = [[body, ivory], [back, jade]].map(([shape, material]) => {
+      const mesh = new THREE.InstancedMesh(shape, material, capacity);
+      mesh.count = 0;
+      mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+      mesh.frustumCulled = false;
+      mesh.castShadow = mesh.receiveShadow = true;
+      scene.add(mesh);
+      return mesh;
+    });
+    return {
+      update(entries) {
+        let index = 0;
+        for (const [id, tile] of entries) {
+          if (!id.startsWith('@wall-') || !tile.root.visible) continue;
+          tile.root.updateMatrixWorld(true);
+          layers.forEach((layer, part) => layer.setMatrixAt(index, tile.pivot.children[part].matrixWorld));
+          index++;
+        }
+        layers.forEach(layer => { layer.count = index; layer.instanceMatrix.needsUpdate = true; });
+      },
+      dispose() {
+        for (const layer of layers) { scene.remove(layer); layer.dispose(); }
+      },
+    };
+  }
   return {
-    create, dispose, ivory,
+    create, dispose, ivory, createWallInstances,
     get loaded() { return loaded; },
     get texturesReady() { return loaded === decals.size; },
   };

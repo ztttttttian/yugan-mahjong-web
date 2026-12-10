@@ -1,0 +1,174 @@
+{
+  "viewports": [
+    {
+      "width": 1920,
+      "height": 1080,
+      "horizontal": 0,
+      "charts": 2,
+      "close": "fixed"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "horizontal": 0,
+      "charts": 2,
+      "close": "fixed"
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "horizontal": 0,
+      "charts": 2,
+      "close": "fixed"
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "horizontal": 0,
+      "charts": 2,
+      "close": "fixed"
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "horizontal": 0,
+      "charts": 2,
+      "close": "fixed"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "horizontal": 0,
+      "charts": 2,
+      "close": "fixed"
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "horizontal": 0,
+      "charts": 2,
+      "close": "fixed"
+    }
+  ],
+  "batch": {
+    "wins": 4,
+    "draws": 0,
+    "errors": 0,
+    "natural": 4,
+    "lengths": [
+      273,
+      225,
+      213,
+      204
+    ],
+    "actions": {
+      "CHOW": 15,
+      "PONG": 4,
+      "EXPOSED_KONG": 0,
+      "CONCEALED_KONG": 0,
+      "ADDED_KONG": 0,
+      "FLY_BAO": 0,
+      "FOUR_BAO": 0,
+      "HU": 4
+    },
+    "strategies": {
+      "casual": {
+        "games": 4,
+        "wonGames": 4,
+        "players": 12,
+        "wins": 4,
+        "score": 8,
+        "cumulative": [
+          2,
+          4,
+          6,
+          8
+        ],
+        "seats": [
+          {
+            "n": 3,
+            "wins": 1,
+            "score": 4
+          },
+          {
+            "n": 3,
+            "wins": 1,
+            "score": 10
+          },
+          {
+            "n": 3,
+            "wins": 0,
+            "score": -14
+          },
+          {
+            "n": 3,
+            "wins": 2,
+            "score": 8
+          }
+        ],
+        "timing": {
+          "n": 164,
+          "mean": 39.21951219512194,
+          "median": 47.3,
+          "p95": 95.8
+        },
+        "winRate": 0.3333333333333333,
+        "gameRate": 1,
+        "meanScore": 0.6666666666666666
+      },
+      "challenge": {
+        "games": 4,
+        "wonGames": 0,
+        "players": 4,
+        "wins": 0,
+        "score": -8,
+        "cumulative": [
+          -2,
+          -4,
+          -6,
+          -8
+        ],
+        "seats": [
+          {
+            "n": 1,
+            "wins": 0,
+            "score": -2
+          },
+          {
+            "n": 1,
+            "wins": 0,
+            "score": -2
+          },
+          {
+            "n": 1,
+            "wins": 0,
+            "score": -2
+          },
+          {
+            "n": 1,
+            "wins": 0,
+            "score": -2
+          }
+        ],
+        "timing": {
+          "n": 53,
+          "mean": 36.96037735849056,
+          "median": 6,
+          "p95": 106.1
+        },
+        "winRate": 0,
+        "gameRate": 0,
+        "meanScore": -2
+      }
+    },
+    "meanLength": 228.75
+  },
+  "paused": 1,
+  "imported": 100,
+  "downloads": [
+    "mahjong-lab-68ffebfe-rounds.csv",
+    "mahjong-lab-68ffebfe-summary.csv",
+    "mahjong-lab-68ffebfe.json",
+    "累计积分.png"
+  ]
+}

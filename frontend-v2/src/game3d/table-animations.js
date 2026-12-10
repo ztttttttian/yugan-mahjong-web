@@ -8,7 +8,7 @@ import { moveTile, rollDice } from './motion.js';
 
 const delays = { OPEN: 0.2, FOUR_BAO: 0.88, HU: 0.78, DRAWN: 0.72, SETTLE: 0.58, PREPARE: 0.01 };
 
-function dealOffsets(after, dealer) {
+function dealOffsets(after, dealer, sources) {
   const lines = Array.from({ length: 4 }, (_, seat) =>
     [...after.values()].filter(entry => (entry.area === 'hand' || entry.area === 'rack') && entry.seat === seat));
   const order = Array.from({ length: 4 }, (_, i) => (dealer + i) % 4);
@@ -17,24 +17,29 @@ function dealOffsets(after, dealer) {
   for (const [seat, slot] of [...order.map(seat => [seat, 12]), [dealer, 13]]) {
     if (lines[seat][slot]) group.push([lines[seat][slot]]);
   }
-  return new Map(group.flatMap((entries, pack) => entries.map((entry, i) =>
-    [entry.id, { time: pack * 0.105 + i * 0.022, source: wallSlot(10 + (pack * 4 + i) % 10) }])));
+  let taken = 0;
+  return new Map(group.flatMap((entries, pack) => entries.map((entry, i) => {
+    const slot = sources[taken++];
+    return [entry.id, { time: pack * 0.105 + i * 0.022, slot, taken,
+      source: slot?.point ?? wallSlot(10 + (pack * 4 + i) % 10) }];
+  })));
 }
 
-export function animateBatch({ before, after, batch, get, entries, temporary, dice, invalidate, emit, done }) {
+export function animateBatch({ before, after, batch, get, entries, temporary, dice, invalidate, emit, done, wallProgress }) {
   const first = batch.events[0];
   const type = first.type;
   const track = gsap.timeline({ paused: true, onComplete: done, onUpdate: invalidate });
   const removals = [...before.values()].filter(entry => !after.has(entry.id));
-  const movingDeal = type === 'DEAL' ? dealOffsets(after, first.seat ?? 0) : null;
+  const wallSources = removals.filter(entry => entry.area === 'wall');
+  const movingDeal = type === 'DEAL' ? dealOffsets(after, first.seat ?? 0, wallSources) : null;
   const claims = claimTypes.includes(type);
   const rackSources = Array.from({ length: 4 }, (_, seat) =>
     removals.filter(entry => entry.area === 'rack' && entry.seat === seat));
-  const drawSource = removals.find(entry => entry.area === 'wall');
+  const drawSource = wallSources[0];
   const typesWithTravel = type !== 'PREPARE' && type !== 'DICE';
   for (const entry of removals) {
     const prior = entries.get(entry.id);
-    if (prior) prior.root.visible = false;
+    if (prior && !(movingDeal && entry.area === 'wall')) prior.root.visible = false;
   }
 
   if (type === 'DICE') rollDice(track, dice, first.dice);
@@ -46,15 +51,19 @@ export function animateBatch({ before, after, batch, get, entries, temporary, di
     const tile = get(target);
     const deal = movingDeal?.get(target.id);
     if (deal) {
-      place(tile, deal.source, target.yaw, -flatAngle, 0.83);
+      place(tile, deal.source, deal.slot?.yaw ?? target.yaw, -flatAngle, deal.slot?.scale ?? 0.83);
       tile.root.visible = false;
+      if (deal.slot) {
+        track.set(entries.get(deal.slot.id).root, { visible: false }, deal.time);
+        track.call(wallProgress, [batch.snapshot.wall + wallSources.length - deal.taken], deal.time);
+      }
       track.set(tile.root, { visible: true }, deal.time);
       moveTile(track, tile, target.point, target.yaw, target.pitch, target.scale, deal.time, 0.46, 0.73);
       continue;
     }
     if (!typesWithTravel) continue;
     if (prior && prior.point.distanceToSquared(target.point) < 0.0001 && prior.area === target.area &&
-        prior.face === target.face && prior.pitch === target.pitch && prior.yaw === target.yaw) continue;
+        prior.face === target.face && prior.pitch === target.pitch && prior.yaw === target.yaw && prior.scale === target.scale) continue;
     if (!prior) {
       const removed = ['river', 'meld', 'reveal'].includes(target.area) ? rackSources[target.seat]?.shift() : null;
       let source = drawSource?.point ?? wallSlot(10 + sourceIndex % 10);
@@ -64,9 +73,11 @@ export function animateBatch({ before, after, batch, get, entries, temporary, di
         pitch = removed.pitch;
       } else if (target.area === 'wall') {
         const index = Number(target.id.slice(6));
-        source = new THREE.Vector3((index % 5 - 2) * 0.81, Math.floor(index / 10) * 0.53, -5.65 + (index % 2) * 0.96);
+        source = batch.snapshot.demo
+          ? new THREE.Vector3((index % 5 - 2) * 0.81, Math.floor(index / 10) * 0.53, -5.65 + (index % 2) * 0.96)
+          : target.point.clone().multiply(new THREE.Vector3(0.72, 1, 0.72));
       }
-      place(tile, source, target.yaw, pitch, target.scale);
+      place(tile, source, drawSource?.yaw ?? target.yaw, pitch, drawSource?.scale ?? target.scale);
       sourceIndex++;
     }
     const isClaim = claims && target.area === 'meld' && (!prior || prior.area !== 'meld');
@@ -84,7 +95,7 @@ export function animateBatch({ before, after, batch, get, entries, temporary, di
       const bao = entries.get(target.id);
       bao.root.visible = false;
       const indicator = temporary(batch.snapshot.indicator.face);
-      const start = wallSlot(13);
+      const start = drawSource?.point ?? wallSlot(13);
       place(indicator, start, 0, -flatAngle, 0.82);
       const display = target.point.clone();
       moveTile(track, indicator, display, 0, flatAngle, 0.82, 0, 0.67, 0.8);

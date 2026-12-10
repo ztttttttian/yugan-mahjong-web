@@ -1,0 +1,123 @@
+{
+  "viewports": [
+    {
+      "width": 1920,
+      "height": 1080,
+      "ownTiles": 14,
+      "remaining": 82,
+      "denseRiverTiles": 64
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "ownTiles": 14,
+      "remaining": 82,
+      "denseRiverTiles": 64
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "ownTiles": 14,
+      "remaining": 82,
+      "denseRiverTiles": 64
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "ownTiles": 14,
+      "remaining": 82,
+      "denseRiverTiles": 64
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "ownTiles": 14,
+      "remaining": 82,
+      "denseRiverTiles": 64
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "ownTiles": 14,
+      "remaining": 82,
+      "denseRiverTiles": 64
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "ownTiles": 14,
+      "remaining": 82,
+      "denseRiverTiles": 64
+    }
+  ],
+  "fixtures": [
+    "CHOW",
+    "PONG",
+    "EXPOSED_KONG",
+    "HU"
+  ],
+  "rounds": [
+    {
+      "difficulty": "casual",
+      "ownDiscards": 7,
+      "hints": 3,
+      "expectedOpening": "local-1796823643285-1:1",
+      "revision": 150,
+      "remaining": 56,
+      "bao": "Pin8",
+      "result": "点炮胡牌",
+      "scores": [
+        -2,
+        8,
+        -4,
+        -2
+      ],
+      "seed": "random-e63ce11dba259c7e1d58c28a521d0ea7"
+    },
+    {
+      "difficulty": "challenge",
+      "ownDiscards": 8,
+      "hints": 3,
+      "expectedOpening": "local-1796823647918-2:1",
+      "revision": 151,
+      "remaining": 55,
+      "bao": "Sou8",
+      "result": "点炮胡牌",
+      "scores": [
+        -16,
+        -16,
+        40,
+        -8
+      ],
+      "seed": "random-6de2ce7b89909671465e60f87853f9b4"
+    }
+  ],
+  "timing": {
+    "worker": "算法 59.3 ms · 调度 44.3 ms",
+    "frontend": [
+      {
+        "name": "advice:quick-dom",
+        "duration": 9.599999999627471
+      },
+      {
+        "name": "advice:3d-update",
+        "duration": 0.20000000018626451
+      },
+      {
+        "name": "advice:panel-dom",
+        "duration": 1.2000000001862645
+      }
+    ]
+  },
+  "restore": {
+    "displayedAtExit": 18,
+    "restoredCommitted": 19
+  },
+  "contextRestored": true,
+  "skipOpening": {
+    "round": 2,
+    "revision": 8
+  },
+  "gallery": 34,
+  "prototypeIsolated": true
+}

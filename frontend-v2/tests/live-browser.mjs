@@ -157,6 +157,12 @@ export async function verifyGame(browser) {
     await move('/tiles');
     await until(() => present('.model-scene canvas'));
     assert.equal(await evaluate('location.pathname'), new URL(base).pathname);
+    if (process.env.STAGE_SIX_STATIC) {
+      await move('/rules');
+      await until(() => present('.rules-page .tile-strip img'));
+      assert.ok(await evaluate("Promise.all([...document.querySelectorAll('.catalogue img')].map(img => img.decode())).then(() => true)"));
+      await shot('production-rules-subpath');
+    }
     return;
   }
 

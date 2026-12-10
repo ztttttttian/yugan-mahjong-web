@@ -3,6 +3,7 @@ import { gameOptions } from './game-storage.js';
 import { project, presentationBatches } from './engine-presentation.js';
 import { publicCard } from './public-events.js';
 import { adviceInput } from './discard-advice.js';
+import { roundReview } from './round-review.js';
 
 export function createLiveSession(api, initial, config) {
   const { game, buildView, LocalSession } = api;
@@ -29,14 +30,7 @@ export function createLiveSession(api, initial, config) {
     const snapshot = project(state, view);
     const actions = [...view.groups].map(([type, items]) => ({ type, choices: items.map(({ key, label, cards }) =>
       ({ key, label, cards: cards.map(publicCard) })) }));
-    const review = view.review && {
-      title: view.review.title, subtitle: view.review.subtitle, kind: view.review.kind,
-      winners: [...view.review.winners],
-      players: view.review.players.map(({ seat, nickname, score, delta }) => ({ seat, nickname, score, delta })),
-      groups: view.review.details.map(({ seat, label, groups, open }) => ({
-        seat, label, groups: groups.concat(open).map(group => ({ cards: group.cards.map(publicCard) })),
-      })),
-    };
+    const review = roundReview(state, view);
     config.update({ snapshot, revision: state.revision, phase: view.phase, status: view.status,
       paused: manual, actions, review, difficulty: options.difficulty, speed: options.speed, sorted: options.sorted });
   }

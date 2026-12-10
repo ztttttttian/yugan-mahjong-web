@@ -1,0 +1,16 @@
+{
+  "graphics": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "renderMs": 3.300000000745058,
+  "frames": 15,
+  "elapsedMs": 4493.8469000000005,
+  "fps": 3.337897425922543,
+  "readyMs": 6633.374,
+  "visibleDuringDeal": [
+    122,
+    111,
+    100,
+    88,
+    83,
+    82
+  ]
+}

@@ -11,6 +11,7 @@ const labels = {
 const visualSteps = new Set(['DICE', 'STACK', 'REVEAL_BAO', 'SORT', 'PREPARE']);
 export const eventLabel = event => event.type === 'HU' && event.selfDraw ? '自摸' : labels[event.type];
 export const claimTypes = ['CHOW', 'PONG', 'EXPOSED_KONG', 'CONCEALED_KONG', 'ADDED_KONG'];
+export const faceOfType = type => faces[type];
 
 export function publicCard({ id, type }) {
   if (typeof id !== 'string' || !faces[type]) throw new Error('Invalid public tile');
@@ -32,7 +33,7 @@ export function projectLegacyView(view, { roundId, revision, turn = null }) {
         ? { hidden: true, count: meld.cards.length }
         : { id: meld.id, cards: meld.cards.map(publicCard), claimedId: meld.claimedId };
     })),
-    wall: Math.min(20, Math.ceil(view.wallRemaining / 4)),
+    wall: view.wallRemaining,
     dice: view.dice ? [...view.dice] : null,
     indicator: view.indicator ? publicCard(view.indicator) : null,
     bao: faces[view.baoType] ?? null,
