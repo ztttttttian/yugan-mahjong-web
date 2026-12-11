@@ -1,6 +1,21 @@
 # 临桌 · 余干麻将三维前端
 
-在 Windows 双击根目录的 `启动新版网页.bat`，从[首页](http://localhost:5174/#/home)开始或继续正式对局。第五阶段加入了[智能出牌助手](STAGE-FIVE.md)。[第二阶段](STAGE-TWO.md)、[第三阶段](STAGE-THREE.md)和[第四阶段](STAGE-FOUR.md)分别记录首页、三维动画和规则引擎接入。以下保留第一阶段的工程和视觉验证记录。
+在 Windows 双击根目录的 `启动新版网页.bat`。脚本会检查 Node.js、npm 和前端依赖，启动本机 5174 服务，打开游戏首页。已有新版服务会被复用。
+
+新版使用 Vue、Three.js、GSAP、Vite、Pinia、Vue Router、ECharts 和 Web Worker。包含正式三维对局、智能出牌提示、玩法教学、详细结算、算法实验室、真实对局历史及逐步复盘。旧版是独立的 2.5D 前端，在仓库根目录运行 `npm.cmd run dev` 启动 5173。新版和旧版复用同一套规则和 AI 引擎。
+
+| 路由 | 功能 |
+| --- | --- |
+| `#/home`、`#/setup`、`#/game` | 首页、开局设置、正式牌桌 |
+| `#/rules`、`#/algorithm` | 15 课教学、算法实验 |
+| `#/history`、`#/review?id=…` | 棋谱历史、选定棋谱的逐步复盘 |
+| `#/tiles`、`#/prototype` | 34 种麻将图册、独立三维原型 |
+
+`cd frontend-v2` 后可依次运行 `npm.cmd ci`、`npm.cmd run dev` 或 `npm.cmd run build`。生产输出为 `frontend-v2/dist/`，使用 HTTP 静态服务器访问。Edge 或 Chrome 开启硬件加速可改善发牌和三维动画表现。旧版在 768px 时有一处局况与牌列重叠。
+
+声音设置里的音乐、动作音效和中文语音分别保存。浏览器允许播放前需要一次点击、触摸或按键。自然录音放入 `public/audio/voice/zh-CN/`，按清单的文件名替换后刷新网页。当前未附正式录音。两首背景音乐和动作音效的来源、格式以及待确认的再分发许可见报告。[配音文件清单](public/audio/voice/zh-CN/README.md) · [第九阶段](STAGE-NINE.md) · [第八阶段](STAGE-EIGHT.md)
+
+## 第一阶段历史记录
 
 仓库保留小型测试数据及代表截图。各阶段报告中的其余截图、录屏和日志链接指向开发工作树的本地证据。
 

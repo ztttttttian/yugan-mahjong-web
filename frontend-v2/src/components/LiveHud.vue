@@ -8,7 +8,7 @@ import SettingsDialog from './SettingsDialog.vue';
 
 defineProps({
   current: Object, visual: Object, selected: String, adviceOpen: Boolean, canHint: Boolean, hintPending: Boolean,
-  busy: Boolean, status: String, ready: Boolean,
+  busy: Boolean, status: String, ready: Boolean, terminal: Object,
 });
 const emit = defineEmits(['action', 'modal', 'exit', 'pause', 'skip', 'hint', 'sort', 'review']);
 const menu = ref(false);
@@ -51,6 +51,9 @@ function actionLabel(action, phase) {
       <div class="player-name"><strong>{{ visual?.players?.[index]?.nickname || seat.name }}</strong>
         <span v-if="visual?.dealer === index" class="dealer" aria-label="庄家">庄</span></div>
       <div class="player-score"><b>{{ visual?.players?.[index]?.score ?? 0 }}</b><span>分</span></div>
+      <strong v-if="terminal?.players[index].delta" class="terminal-delta" :class="{ loss: terminal.players[index].delta < 0 }">
+        {{ terminal.players[index].delta > 0 ? '+' : '' }}{{ terminal.players[index].delta }}
+      </strong>
       <span v-if="visual?.turn === index && preferences.seatStatus" class="turn-label">行动中</span>
     </div>
   </div>
@@ -77,3 +80,12 @@ function actionLabel(action, phase) {
   </section>
   <SettingsDialog ref="settings" @open-change="$emit('modal', 'settings', $event)" />
 </template>
+
+<style scoped>
+.terminal-delta { position:absolute; right:4px; top:100%; z-index:2; color:#ffdb86; font-size:clamp(13px,2.15vw,28px);
+  line-height:1.05; padding:2px 6px; background:#182e36ed; border-radius:5px; text-shadow:0 1px 2px #071b20;
+  animation:score-enter .48s both; }
+.terminal-delta.loss { color:#a8d9ff; }
+@keyframes score-enter { from { opacity:0; transform:translateY(8px); } }
+:global([data-reduced-motion]) .terminal-delta { animation:none; }
+</style>

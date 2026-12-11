@@ -4,6 +4,7 @@ import { project, presentationBatches } from './engine-presentation.js';
 import { publicCard } from './public-events.js';
 import { adviceInput } from './discard-advice.js';
 import { roundReview } from './round-review.js';
+import { trackedSession } from '../replay/tracked-session.js';
 
 export function createLiveSession(api, initial, config) {
   const { game, buildView, LocalSession } = api;
@@ -13,6 +14,11 @@ export function createLiveSession(api, initial, config) {
   let view;
   let session;
   let closed = false;
+  let pendingTrace;
+  let tracking = config.tracking?.roundId === initial.roundId && Array.isArray(config.tracking?.decisions)
+    ? { ...config.tracking, decisions: [...config.tracking.decisions] } :
+    { roundId: initial.roundId, startedAt: initial.revision === 0 ? Date.now() : null, decisions: [] };
+  let archived;
   let manual = config.paused === true || initial.paused;
   const locks = new Set();
   if (manual) setHold('manual', true);
@@ -23,7 +29,7 @@ export function createLiveSession(api, initial, config) {
     clock.hold(name, value);
   }
   function save() {
-    try { config.save?.(state, options, manual); return true; }
+    try { config.save?.(state, options, manual, config.complete ? tracking : undefined); return true; }
     catch { config.error?.('无法保存牌局，请检查浏览器存储空间。'); return false; }
   }
   function publish() {
@@ -38,6 +44,22 @@ export function createLiveSession(api, initial, config) {
     if (closed) return;
     const previous = state;
     state = next;
+    if (previous.roundId !== next.roundId) tracking = { roundId: next.roundId, startedAt: Date.now(), decisions: [] };
+    if (pendingTrace && next.actionLog[pendingTrace.revision]?.actionId === pendingTrace.actionId) tracking.decisions.push(pendingTrace);
+    if (next.settlement && config.complete && archived !== next.roundId) {
+      archived = next.roundId;
+      const endedAt = tracking.endedAt ?? (previous !== next && !previous.settlement ? Date.now() : null);
+      tracking = { ...tracking, endedAt };
+      try {
+        Promise.resolve(config.complete(next, options, tracking)).catch(() => {
+          archived = null;
+          config.error?.('历史棋谱未能保存，请检查浏览器存储。');
+        });
+      } catch {
+        archived = null;
+        config.error?.('历史棋谱未能保存，请检查浏览器存储。');
+      }
+    }
     view = buildView(next, options.sorted);
     save();
     const final = project(next, view);
@@ -68,7 +90,8 @@ export function createLiveSession(api, initial, config) {
     }
     publish();
   }
-  session = new LocalSession(initial, { difficulty: options.difficulty, speed: options.speed,
+  const Session = config.complete ? trackedSession(api, trace => { pendingTrace = trace; }) : LocalSession;
+  session = new Session(initial, { difficulty: options.difficulty, speed: options.speed,
     animations: false, setTimer: clock.setTimer, clearTimer: clock.clearTimer, onChange: committed, onError: config.error });
 
   function reject(error) { return { ok: false, error }; }

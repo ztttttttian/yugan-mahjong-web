@@ -1,0 +1,123 @@
+{
+  "viewports": [
+    {
+      "width": 1920,
+      "height": 1080,
+      "ownTiles": 14,
+      "remaining": 82,
+      "denseRiverTiles": 64
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "ownTiles": 14,
+      "remaining": 82,
+      "denseRiverTiles": 64
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "ownTiles": 14,
+      "remaining": 82,
+      "denseRiverTiles": 64
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "ownTiles": 14,
+      "remaining": 82,
+      "denseRiverTiles": 64
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "ownTiles": 14,
+      "remaining": 82,
+      "denseRiverTiles": 64
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "ownTiles": 14,
+      "remaining": 82,
+      "denseRiverTiles": 64
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "ownTiles": 14,
+      "remaining": 82,
+      "denseRiverTiles": 64
+    }
+  ],
+  "fixtures": [
+    "CHOW",
+    "PONG",
+    "EXPOSED_KONG",
+    "HU"
+  ],
+  "rounds": [
+    {
+      "difficulty": "casual",
+      "ownDiscards": 7,
+      "hints": 3,
+      "expectedOpening": "local-1796889962520-1:1",
+      "revision": 167,
+      "remaining": 55,
+      "bao": "Pin4",
+      "result": "点炮胡牌",
+      "scores": [
+        -2,
+        -2,
+        12,
+        -8
+      ],
+      "seed": "random-0bb2a0521780cdc930eff7fe47b61b41"
+    },
+    {
+      "difficulty": "challenge",
+      "ownDiscards": 7,
+      "hints": 3,
+      "expectedOpening": "local-1796889966363-2:1",
+      "revision": 129,
+      "remaining": 61,
+      "bao": "Pin7",
+      "result": "点炮胡牌",
+      "scores": [
+        -2,
+        -1,
+        5,
+        -2
+      ],
+      "seed": "random-aaa4531ffbce14b3b6db633bded0a044"
+    }
+  ],
+  "timing": {
+    "worker": "算法 45.1 ms · 调度 21.7 ms",
+    "frontend": [
+      {
+        "name": "advice:3d-update",
+        "duration": 0.09999999403953552
+      },
+      {
+        "name": "advice:quick-dom",
+        "duration": 4
+      },
+      {
+        "name": "advice:panel-dom",
+        "duration": 0.7000000029802322
+      }
+    ]
+  },
+  "restore": {
+    "displayedAtExit": 12,
+    "restoredCommitted": 12
+  },
+  "contextRestored": true,
+  "skipOpening": {
+    "round": 2,
+    "revision": 8
+  },
+  "gallery": 34,
+  "prototypeIsolated": true
+}

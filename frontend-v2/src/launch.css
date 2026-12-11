@@ -28,11 +28,14 @@
 .home-brand p { font-size:clamp(23px, 3vw, 49px); line-height:1.15; letter-spacing:.18em; color:#c3d6d0; margin:17px 0 clamp(22px, 4vh, 41px) 4px; white-space:nowrap; }
 .home-actions { display:grid; align-items:start; gap:10px; max-width: min(100%, 312px); }
 .home-actions .ui-button { justify-content:flex-start; padding-inline:16px; }
+.home-actions .start-game { font-size:clamp(20px,1.65vw,26px); }
+.home-actions .resume-game, .home-header .ui-button { font-size:clamp(16px,1.43vw,21px); }
 .start-game svg:last-child, .resume-game small { margin-left:auto; }
 .resume-game { background:#1a333a; border-color:#355058; }
 .resume-game small { font-size:13px; color:#a6c1ba; }
 .home-upcoming { width:min(100%,312px); list-style:none; padding:0; margin:21px 0 0; display:grid; gap:0; }
 .home-upcoming li { display:flex; align-items:center; gap:10px; min-height:36px; border-top:1px solid #4b696855; color:#b8cec7; font-size:15px; }
+.home-upcoming .home-rules { font-size:clamp(17px,1.42vw,22px); min-height:38px; }
 .home-upcoming small { margin-left:auto; font-size:13px; color:#a4bcb6; }
 .home-footer {
   position:relative; z-index:2; display:flex; align-items:center; justify-content:space-between; gap:10px;
@@ -51,7 +54,7 @@
 .setup-heading { align-self:start; margin-top:14px; }
 .site-label { color:#9fcbc0; font-size:15px; font-weight:650; }
 .setup-heading h1 { font-size:var(--ui-heading); color:#f4eddd; margin:9px 0 22px; line-height:1.05; letter-spacing:-.04em; }
-.setup-notice { border-left:2px solid #70a79a; padding-left:14px; max-width:265px; }
+.setup-notice { background:#24434a; border-radius:7px; padding:10px 14px; max-width:265px; }
 .setup-notice strong { color:#c8e5db; font-size:16px; }
 .setup-notice p { color:var(--ui-muted); font-size:15px; margin:4px 0 0; }
 .setup-form { display:grid; gap:22px; }
@@ -103,6 +106,7 @@
   .home-actions .ui-button { min-height:39px; font-size:15px; }
   .home-upcoming { margin-top:9px; width:min(100%, 259px); }
   .home-upcoming li { min-height:25px; font-size:13px; }
+  .home-upcoming .home-rules { min-height:28px; font-size:15px; }
   .home-upcoming small { font-size:11px; }
   .home-footer { min-height:37px; }
   .home-dev summary { min-height:35px; }

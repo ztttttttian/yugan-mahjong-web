@@ -1,5 +1,6 @@
 <script setup>
 import { defineAsyncComponent, ref } from 'vue';
+import { useRoute } from 'vue-router';
 import { Activity, ArrowDown, ArrowRight, ChartNoAxesCombined, Cpu, FlaskConical, GitBranch, Layers3 } from '@lucide/vue';
 import CloseButton from '../components/ui/CloseButton.vue';
 import './algorithm.css';
@@ -11,7 +12,14 @@ const modules = [
   ['overview','算法总览', GitBranch], ['hu','胡牌算法', Layers3], ['shape','向听与进张', Activity],
   ['discard','智能出牌', FlaskConical], ['batch','AI 策略对照', ChartNoAxesCombined], ['performance','算法性能', Cpu],
 ];
-const panel = ref('overview');
+const labDraft = ref(null);
+if (useRoute().query.from === 'review') {
+  try {
+    labDraft.value = JSON.parse(sessionStorage.getItem('lintable.v2.replay-lab'));
+    sessionStorage.removeItem('lintable.v2.replay-lab');
+  } catch { labDraft.value = null; }
+}
+const panel = ref(labDraft.value ? 'discard' : 'overview');
 const activeNode = ref(0);
 const flow = [
   { label:'读取当前席位', file:'game.js · getPlayerView', text:'输入为引擎状态和座位。返回自己的手牌、公开局况，以及该席位可提交的动作。' },
@@ -31,7 +39,7 @@ function open(key) { panel.value = key; window.scrollTo({ top: 0, behavior: 'ins
       <div class="lab-brand"><FlaskConical :size="24" /><span>临桌<small>余干麻将 · 算法实验室</small></span></div>
       <nav aria-label="实验室模块">
         <button v-for="[key,label, Icon] in modules" :key="key" type="button" :aria-current="panel === key ? 'page' : undefined" :data-module="key" @click="open(key)">
-          <component :is="Icon" :size="18" />{{ label }}<ArrowRight v-if="panel === key" :size="15" />
+          <component :is="Icon" :size="23" />{{ label }}<ArrowRight v-if="panel === key" :size="18" />
         </button>
       </nav>
       <label class="lab-mobile-nav">切换模块 <select :value="panel" @change="open($event.target.value)">
@@ -46,8 +54,8 @@ function open(key) { panel.value = key; window.scrollTo({ top: 0, behavior: 'ins
           <div class="lab-inline"><button type="button" class="lab-action primary" @click="open('discard')">分析一手牌 <ArrowRight :size="17" /></button>
             <button type="button" class="lab-action" @click="open('batch')">运行策略对照</button></div>
         </header>
-        <section class="lab-flow">
-          <h2>一次决策如何产生</h2>
+        <section class="lab-flow" aria-labelledby="lab-flow-title">
+          <h2 id="lab-flow-title">一次决策如何产生</h2>
           <ol>
             <li v-for="(node,i) in flow" :key="node.label">
               <button type="button" :aria-pressed="i === activeNode" @click="activeNode = i">{{ node.label }}</button>
@@ -55,13 +63,14 @@ function open(key) { panel.value = key; window.scrollTo({ top: 0, behavior: 'ins
             </li>
           </ol>
           <div class="lab-node" role="status">
-            <strong>{{ flow[activeNode].label }}</strong><p>{{ flow[activeNode].text }}</p><code>{{ flow[activeNode].file }}</code>
+            <div><h3>{{ flow[activeNode].label }}</h3><p>{{ flow[activeNode].text }}</p></div>
+            <code>{{ flow[activeNode].file }}</code>
           </div>
         </section>
         <div class="lab-editor"><p>上图按源码整理。引擎已有胡牌证明和候选排序，递归节点、缓存命中和逐项评分尚无追踪输出。</p>
           <p>核心规则和策略由成员 B 实现。成员 A 负责实验适配、交互图表与对照分析。</p></div>
       </section>
-      <HandLab v-else-if="['hu','shape','discard'].includes(panel)" :key="panel" :mode="panel" />
+      <HandLab v-else-if="['hu','shape','discard'].includes(panel)" :key="panel" :mode="panel" :initial-draft="panel === 'discard' ? labDraft : null" />
       <BatchLab v-else-if="panel === 'batch'" />
       <PerformanceLab v-else />
     </article>

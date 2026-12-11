@@ -1,19 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 140" width="320" height="448" shape-rendering="geometricPrecision">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 140" width="320" height="448">
 <title>五筒</title>
-<g data-pip="" fill="none" stroke="#26312a" transform="translate(25 31)">
-  <circle r="13.5" stroke-width="2.16"/><circle r="8.91" stroke-width="1.4175"/>
-  <circle r="4.995" stroke-width="1.2149999999999999"/><circle r="1.7550000000000001" fill="#26312a" stroke="none"/>
-</g><g data-pip="" fill="none" stroke="#26312a" transform="translate(75 31)">
-  <circle r="13.5" stroke-width="2.16"/><circle r="8.91" stroke-width="1.4175"/>
-  <circle r="4.995" stroke-width="1.2149999999999999"/><circle r="1.7550000000000001" fill="#26312a" stroke="none"/>
-</g><g data-pip="" fill="none" stroke="#a82332" transform="translate(50 70)">
-  <circle r="13.5" stroke-width="2.16"/><circle r="8.91" stroke-width="1.4175"/>
-  <circle r="4.995" stroke-width="1.2149999999999999"/><circle r="1.7550000000000001" fill="#a82332" stroke="none"/>
-</g><g data-pip="" fill="none" stroke="#26312a" transform="translate(25 109)">
-  <circle r="13.5" stroke-width="2.16"/><circle r="8.91" stroke-width="1.4175"/>
-  <circle r="4.995" stroke-width="1.2149999999999999"/><circle r="1.7550000000000001" fill="#26312a" stroke="none"/>
-</g><g data-pip="" fill="none" stroke="#26312a" transform="translate(75 109)">
-  <circle r="13.5" stroke-width="2.16"/><circle r="8.91" stroke-width="1.4175"/>
-  <circle r="4.995" stroke-width="1.2149999999999999"/><circle r="1.7550000000000001" fill="#26312a" stroke="none"/>
-</g>
+<defs><linearGradient id="ink" x1="0" x2=".56" y1="0" y2="1"><stop stop-color="#50504a"/><stop offset=".33" stop-color="#1d1d19"/><stop offset="1" stop-color="#0e100f"/></linearGradient><linearGradient id="green" x1="0" x2=".56" y1="0" y2="1"><stop stop-color="#34654a"/><stop offset=".33" stop-color="#205233"/><stop offset="1" stop-color="#0d3521"/></linearGradient><linearGradient id="red" x1="0" x2=".56" y1="0" y2="1"><stop stop-color="#c65452"/><stop offset=".33" stop-color="#a53034"/><stop offset="1" stop-color="#761f26"/></linearGradient></defs>
+<g data-pip="" data-color="green" transform="translate(30 51) scale(0.875)">
+    <path d="M0-20C11-20 20-12 20-1C20 11 12 20 0 20C-12 20-20 11-20 0C-20-11-11-20 0-20ZM0-14.8A14.8 14.8 0 1 0 0 14.8A14.8 14.8 0 1 0 0-14.8Z" fill="url(#green)" fill-rule="evenodd" />
+    <path d="M0-11.7A11.7 11.7 0 1 1 0 11.7A11.7 11.7 0 1 1 0-11.7ZM0-7.9A7.9 7.9 0 1 0 0 7.9A7.9 7.9 0 1 0 0-7.9Z" fill="url(#green)" fill-rule="evenodd" />
+    <circle r="4.7" fill="url(#green)"/>
+    <path d="M-17-1A17 17 0 0 1 0-17" fill="none" stroke="#fff" stroke-width="1" opacity=".23"/>
+  </g><g data-pip="" data-color="ink" transform="translate(71 51) scale(0.875)">
+    <path d="M0-20C11-20 20-12 20-1C20 11 12 20 0 20C-12 20-20 11-20 0C-20-11-11-20 0-20ZM0-14.8A14.8 14.8 0 1 0 0 14.8A14.8 14.8 0 1 0 0-14.8Z" fill="url(#ink)" fill-rule="evenodd" />
+    <path d="M0-11.7A11.7 11.7 0 1 1 0 11.7A11.7 11.7 0 1 1 0-11.7ZM0-7.9A7.9 7.9 0 1 0 0 7.9A7.9 7.9 0 1 0 0-7.9Z" fill="url(#ink)" fill-rule="evenodd" />
+    <circle r="4.7" fill="url(#ink)"/>
+    <path d="M-17-1A17 17 0 0 1 0-17" fill="none" stroke="#fff" stroke-width="1" opacity=".23"/>
+  </g><g data-pip="" data-color="red" transform="translate(50 80) scale(0.875)">
+    <path d="M0-20C11-20 20-12 20-1C20 11 12 20 0 20C-12 20-20 11-20 0C-20-11-11-20 0-20ZM0-14.8A14.8 14.8 0 1 0 0 14.8A14.8 14.8 0 1 0 0-14.8Z" fill="url(#red)" fill-rule="evenodd" />
+    <path d="M0-11.7A11.7 11.7 0 1 1 0 11.7A11.7 11.7 0 1 1 0-11.7ZM0-7.9A7.9 7.9 0 1 0 0 7.9A7.9 7.9 0 1 0 0-7.9Z" fill="url(#red)" fill-rule="evenodd" />
+    <circle r="4.7" fill="url(#red)"/>
+    <path d="M-17-1A17 17 0 0 1 0-17" fill="none" stroke="#fff" stroke-width="1" opacity=".23"/>
+  </g><g data-pip="" data-color="ink" transform="translate(30 109) scale(0.875)">
+    <path d="M0-20C11-20 20-12 20-1C20 11 12 20 0 20C-12 20-20 11-20 0C-20-11-11-20 0-20ZM0-14.8A14.8 14.8 0 1 0 0 14.8A14.8 14.8 0 1 0 0-14.8Z" fill="url(#ink)" fill-rule="evenodd" />
+    <path d="M0-11.7A11.7 11.7 0 1 1 0 11.7A11.7 11.7 0 1 1 0-11.7ZM0-7.9A7.9 7.9 0 1 0 0 7.9A7.9 7.9 0 1 0 0-7.9Z" fill="url(#ink)" fill-rule="evenodd" />
+    <circle r="4.7" fill="url(#ink)"/>
+    <path d="M-17-1A17 17 0 0 1 0-17" fill="none" stroke="#fff" stroke-width="1" opacity=".23"/>
+  </g><g data-pip="" data-color="green" transform="translate(71 109) scale(0.875)">
+    <path d="M0-20C11-20 20-12 20-1C20 11 12 20 0 20C-12 20-20 11-20 0C-20-11-11-20 0-20ZM0-14.8A14.8 14.8 0 1 0 0 14.8A14.8 14.8 0 1 0 0-14.8Z" fill="url(#green)" fill-rule="evenodd" />
+    <path d="M0-11.7A11.7 11.7 0 1 1 0 11.7A11.7 11.7 0 1 1 0-11.7ZM0-7.9A7.9 7.9 0 1 0 0 7.9A7.9 7.9 0 1 0 0-7.9Z" fill="url(#green)" fill-rule="evenodd" />
+    <circle r="4.7" fill="url(#green)"/>
+    <path d="M-17-1A17 17 0 0 1 0-17" fill="none" stroke="#fff" stroke-width="1" opacity=".23"/>
+  </g>
 </svg>

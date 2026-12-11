@@ -73,9 +73,7 @@ export async function verifyStageSeven(browser) {
   await value('.lab-results select', 'value');
   await until(() => exists('.lab-results canvas'));
   await snap('discard-ranking', '.lab-results');
-  const point = await evaluate(`(() => { const rect = document.querySelector('.lab-chart').getBoundingClientRect();
-    const n = document.querySelectorAll('.lab-candidates button').length;
-    return {x:rect.left+64+(rect.width-80)*2.5/n, y:rect.top+133}; })()`);
+  const point = await evaluate("document.querySelector('.lab-chart').chartPoint(2)");
   await call('Input.dispatchMouseEvent', { type:'mouseMoved', ...point });
   await call('Input.dispatchMouseEvent', { type:'mousePressed', button:'left', clickCount:1, ...point });
   await call('Input.dispatchMouseEvent', { type:'mouseReleased', button:'left', clickCount:1, ...point });

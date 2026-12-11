@@ -1,6 +1,6 @@
 export const GAME_SAVE = 'lintable.v2.game';
 export const LEGACY_SAVE = 'yugan.web.game.v2';
-const HISTORY = 'lintable.v2.result.';
+export const HISTORY = 'lintable.v2.result.';
 const LEGACY_IMPORTED = 'lintable.v2.legacy-imported';
 const difficulties = ['casual', 'challenge'];
 const speeds = ['fast', 'normal', 'relaxed'];
@@ -23,14 +23,15 @@ export function gameOptions(input = {}) {
   };
 }
 
-export function createGameStorage(game, storage) {
+export function createGameStorage(game, storage, { keepLegacyResults = true } = {}) {
   function read(fallback) {
     try {
       const native = storage.getItem(GAME_SAVE);
       if (native !== null) {
         const envelope = JSON.parse(native);
         if (envelope.format !== 1 || typeof envelope.state !== 'string') throw Error('存档格式不兼容');
-        return { state: game.restore(envelope.state), options: gameOptions(envelope.options), paused: envelope.paused === true };
+        return { state: game.restore(envelope.state), options: gameOptions(envelope.options), paused: envelope.paused === true,
+          tracking: envelope.tracking };
       }
       const legacy = storage.getItem(LEGACY_SAVE);
       if (!legacy) return {};
@@ -41,15 +42,15 @@ export function createGameStorage(game, storage) {
       return { error: '存档损坏或无法读取。你可以在开局设置中确认新建一局。' };
     }
   }
-  function write(state, options, paused = false) {
+  function write(state, options, paused = false, tracking) {
     const serialized = game.serialize(state);
-    if (state.settlement) {
+    if (state.settlement && keepLegacyResults) {
       const key = HISTORY + state.roundId;
       if (storage.getItem(key) === null) storage.setItem(key, serialized);
     }
     const version = legacyVersion(storage.getItem(LEGACY_SAVE));
     if (version && storage.getItem(LEGACY_IMPORTED) !== version) storage.setItem(LEGACY_IMPORTED, version);
-    storage.setItem(GAME_SAVE, JSON.stringify({ format: 1, state: serialized, options: gameOptions(options), paused }));
+    storage.setItem(GAME_SAVE, JSON.stringify({ format: 1, state: serialized, options: gameOptions(options), paused, tracking }));
   }
   function abandon(roundId) {
     const stored = storage.getItem(GAME_SAVE);

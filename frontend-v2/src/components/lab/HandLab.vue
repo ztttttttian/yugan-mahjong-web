@@ -9,10 +9,10 @@ import { faceUrl, names } from '../../game3d/tiles.js';
 import TileStrip from '../TileStrip.vue';
 import LabChart from './LabChart.vue';
 
-const props = defineProps({ mode: String });
+const props = defineProps({ mode: String, initialDraft: Object });
 const titles = { hu: '胡牌判定', shape: '向听数与有效进张', discard: '智能出牌实验' };
 const faces = Array.from({ length: 34 }, (_, type) => ({ type, face: faceOfType(type) }));
-const preset = ref(0);
+const preset = ref(props.initialDraft ? -1 : 0);
 const target = ref('hand');
 const pending = ref(false);
 const draft = ref({});
@@ -55,8 +55,8 @@ function load() {
   validation.value = '';
   result.value = previous.value = null;
   const example = examples[preset.value];
-  draft.value = { hand: example.hand.slice(0, props.mode === 'shape' ? -1 : undefined),
-    bao: example.bao, melds: plain(example.melds ?? []), discards: [...(example.discards ?? [])] };
+  draft.value = example ? { hand: example.hand.slice(0, props.mode === 'shape' ? -1 : undefined),
+    bao: example.bao, melds: plain(example.melds ?? []), discards: [...(example.discards ?? [])] } : plain(props.initialDraft);
   group.value.types = [];
 }
 load();
@@ -102,7 +102,8 @@ function save() { download('手牌算法实验.json', JSON.stringify({ mode: pro
       <p>使用独立构造的手牌与公开牌。点击牌面添加，点击已选牌可移除。</p></header>
     <div class="lab-editor">
       <div class="lab-form">
-        <label>预设 <select v-model="preset" @change="load"><option v-for="(item, i) in examples" :key="item.name" :value="i">{{ item.name }}</option></select></label>
+        <label>预设 <select v-model="preset" @change="load"><option v-if="initialDraft" :value="-1">复盘动作前的实验草稿</option><option v-for="(item, i) in examples" :key="item.name" :value="i">{{ item.name }}</option></select></label>
+        <p v-if="preset === -1">编辑和运行仅影响实验草稿，原棋谱保持原样。</p>
         <label>宝牌 <select v-model.number="draft.bao"><option v-for="item in faces" :key="item.type" :value="item.type">{{ names[item.face] }}</option></select></label>
         <button type="button" class="lab-action" @click="load"><RotateCcw :size="15" />重置预设</button>
       </div>
@@ -167,7 +168,7 @@ function save() { download('手牌算法实验.json', JSON.stringify({ mode: pro
         <p v-for="decision in result.decisions.filter(item => item.difficulty === selectedStrategy)" :key="decision.difficulty">
           当前策略在仅允许弃牌的实验状态选择 <strong>{{ names[decision.face] }}</strong>。
         </p>
-        <LabChart :title="metric[0]" :subtitle="'真实 rankDiscards · ' + result.candidates.length + ' 个牌种'" :unit="metric[1]"
+        <LabChart presentation :title="metric[0]" :subtitle="'真实 rankDiscards · ' + result.candidates.length + ' 个牌种'" :unit="metric[1]"
           :labels="result.candidates.map(row => names[row.face])" :series="[{ type:'bar', data:result.candidates.map(row => row[selectedMetric]) }]"
           :selected="chosen" @select="selectCandidate" />
         <div class="lab-candidates" aria-label="候选列表">
@@ -187,7 +188,7 @@ function save() { download('手牌算法实验.json', JSON.stringify({ mode: pro
       <section v-if="mode !== 'hu'" class="lab-effective">
         <h2>有效进张</h2>
         <p>{{ kinds.length }} 种 · 估计 {{ candidate?.estimatedCopies ?? result.estimated }} 张。根据可见牌扣除，包含可能在其他玩家手中的牌张。</p>
-        <LabChart v-if="kinds.length" title="逐牌种有效余张" :subtitle="'逐张调用真实判定 · ' + kinds.length + ' 种'" unit="张"
+        <LabChart v-if="kinds.length" presentation title="逐牌种有效余张" :subtitle="'逐张调用真实判定 · ' + kinds.length + ' 种'" unit="张"
           :labels="kinds.map(row => names[row.face])" :series="[{ type:'bar', data:kinds.map(row => row.available) }]" :selected="chosenKind" @select="chosenKind = $event" />
         <div v-if="selectedKind" class="lab-inline"><TileStrip :cards="[selectedKind]" /><ArrowRight :size="17" />
           <span>估计 {{ selectedKind.available }} 张 · {{ selectedKind.win ? '此牌可形成引擎认可的胡牌' : selectedKind.before + ' → ' + selectedKind.after + ' 向听估值' }}</span></div>

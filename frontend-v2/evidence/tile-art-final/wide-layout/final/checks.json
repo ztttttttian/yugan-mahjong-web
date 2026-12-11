@@ -1,0 +1,90 @@
+{
+  "measurements": [
+    {
+      "width": 1920,
+      "height": 1080,
+      "left": 0,
+      "sidebarWidth": 320,
+      "sidebarHeight": 1080,
+      "inputTop": 256.53125,
+      "outputTop": 256.53125,
+      "outputWidth": 773.5,
+      "close": "fixed"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "left": 0,
+      "sidebarWidth": 302.390625,
+      "sidebarHeight": 900,
+      "inputTop": 252.9375,
+      "outputTop": 252.9375,
+      "outputWidth": 530.875,
+      "close": "fixed"
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "left": 0,
+      "sidebarWidth": 286.859375,
+      "sidebarHeight": 768,
+      "inputTop": 247.59375,
+      "outputTop": 247.59375,
+      "outputWidth": 501.46875,
+      "close": "fixed"
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "left": 0,
+      "sidebarWidth": 280,
+      "sidebarHeight": 768,
+      "inputTop": 204.96875,
+      "outputTop": 679.046875,
+      "outputWidth": 631.21875,
+      "close": "fixed"
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "left": 0,
+      "sidebarWidth": 753,
+      "sidebarHeight": 127.53125,
+      "inputTop": 300.15625,
+      "outputTop": 714.671875,
+      "outputWidth": 721,
+      "close": "fixed"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "left": 0,
+      "sidebarWidth": 390,
+      "sidebarHeight": 127.53125,
+      "inputTop": 309.5625,
+      "outputTop": 993.078125,
+      "outputWidth": 358,
+      "close": "fixed"
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "left": 0,
+      "sidebarWidth": 829,
+      "sidebarHeight": 127.53125,
+      "inputTop": 300.15625,
+      "outputTop": 714.671875,
+      "outputWidth": 797,
+      "close": "fixed"
+    }
+  ],
+  "stats": {
+    "games": "4",
+    "won": "0",
+    "lost": "4",
+    "draw": "0",
+    "rate": "0%",
+    "points": "-15"
+  },
+  "importedExcluded": true
+}

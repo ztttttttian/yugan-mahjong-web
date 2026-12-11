@@ -22,9 +22,6 @@ onMounted(async () => {
     storageNotice.value = '暂时无法读取牌局。';
   }
 });
-const upcoming = [
-  { label: '历史记录', icon: History },
-];
 </script>
 
 <template>
@@ -50,7 +47,7 @@ const upcoming = [
         <ul class="home-upcoming" aria-label="游戏功能">
           <li><RouterLink class="home-rules" to="/rules"><BookOpen :size="18" />玩法教学<ArrowRight :size="16" /></RouterLink></li>
           <li><RouterLink class="home-rules" to="/algorithm"><Swords :size="18" />算法实验室<ArrowRight :size="16" /></RouterLink></li>
-          <li v-for="{ label, icon } in upcoming" :key="label"><component :is="icon" :size="18" :stroke-width="1.65" /><span>{{ label }}</span><small>待开放</small></li>
+          <li><RouterLink class="home-rules" to="/history"><History :size="18" />历史记录<ArrowRight :size="16" /></RouterLink></li>
         </ul>
       </div>
     </section>

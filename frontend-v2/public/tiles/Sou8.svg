@@ -1,28 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 140" width="320" height="448" shape-rendering="geometricPrecision">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 140" width="320" height="448">
 <title>八条</title>
-<g data-pip="" transform="translate(20 25) rotate(0) scale(1 0.7894736842105263)">
-    <path fill="#136347" d="M-4.7-18 Q0-21 4.7-18 C7-15 4.2-11.5 4.4-5.2 Q4.5-3.4 6.1-2.1 Q7 0 6.1 2.1 Q4.5 3.4 4.4 5.2 C4.2 11.5 7 15 4.7 18 Q0 21-4.7 18 C-7 15-4.2 11.5-4.4 5.2 Q-4.5 3.4-6.1 2.1 Q-7 0-6.1-2.1 Q-4.5-3.4-4.4-5.2 C-4.2-11.5-7-15-4.7-18Z"/>
-    <path d="M-2-15 Q-3-10-2-5 M-2 5 Q-3 10-2 15 M-4.3 0 Q0 1.2 4 0" fill="none" stroke="#edf2d1" stroke-opacity=".82" stroke-width="1.65" stroke-linecap="round"/>
-  </g><g data-pip="" transform="translate(39 44) rotate(53) scale(1 0.7894736842105263)">
-    <path fill="#136347" d="M-4.7-18 Q0-21 4.7-18 C7-15 4.2-11.5 4.4-5.2 Q4.5-3.4 6.1-2.1 Q7 0 6.1 2.1 Q4.5 3.4 4.4 5.2 C4.2 11.5 7 15 4.7 18 Q0 21-4.7 18 C-7 15-4.2 11.5-4.4 5.2 Q-4.5 3.4-6.1 2.1 Q-7 0-6.1-2.1 Q-4.5-3.4-4.4-5.2 C-4.2-11.5-7-15-4.7-18Z"/>
-    <path d="M-2-15 Q-3-10-2-5 M-2 5 Q-3 10-2 15 M-4.3 0 Q0 1.2 4 0" fill="none" stroke="#edf2d1" stroke-opacity=".82" stroke-width="1.65" stroke-linecap="round"/>
-  </g><g data-pip="" transform="translate(61 44) rotate(-53) scale(1 0.7894736842105263)">
-    <path fill="#136347" d="M-4.7-18 Q0-21 4.7-18 C7-15 4.2-11.5 4.4-5.2 Q4.5-3.4 6.1-2.1 Q7 0 6.1 2.1 Q4.5 3.4 4.4 5.2 C4.2 11.5 7 15 4.7 18 Q0 21-4.7 18 C-7 15-4.2 11.5-4.4 5.2 Q-4.5 3.4-6.1 2.1 Q-7 0-6.1-2.1 Q-4.5-3.4-4.4-5.2 C-4.2-11.5-7-15-4.7-18Z"/>
-    <path d="M-2-15 Q-3-10-2-5 M-2 5 Q-3 10-2 15 M-4.3 0 Q0 1.2 4 0" fill="none" stroke="#edf2d1" stroke-opacity=".82" stroke-width="1.65" stroke-linecap="round"/>
-  </g><g data-pip="" transform="translate(80 25) rotate(0) scale(1 0.7894736842105263)">
-    <path fill="#136347" d="M-4.7-18 Q0-21 4.7-18 C7-15 4.2-11.5 4.4-5.2 Q4.5-3.4 6.1-2.1 Q7 0 6.1 2.1 Q4.5 3.4 4.4 5.2 C4.2 11.5 7 15 4.7 18 Q0 21-4.7 18 C-7 15-4.2 11.5-4.4 5.2 Q-4.5 3.4-6.1 2.1 Q-7 0-6.1-2.1 Q-4.5-3.4-4.4-5.2 C-4.2-11.5-7-15-4.7-18Z"/>
-    <path d="M-2-15 Q-3-10-2-5 M-2 5 Q-3 10-2 15 M-4.3 0 Q0 1.2 4 0" fill="none" stroke="#edf2d1" stroke-opacity=".82" stroke-width="1.65" stroke-linecap="round"/>
-  </g><g data-pip="" transform="translate(20 115) rotate(0) scale(1 0.7894736842105263)">
-    <path fill="#136347" d="M-4.7-18 Q0-21 4.7-18 C7-15 4.2-11.5 4.4-5.2 Q4.5-3.4 6.1-2.1 Q7 0 6.1 2.1 Q4.5 3.4 4.4 5.2 C4.2 11.5 7 15 4.7 18 Q0 21-4.7 18 C-7 15-4.2 11.5-4.4 5.2 Q-4.5 3.4-6.1 2.1 Q-7 0-6.1-2.1 Q-4.5-3.4-4.4-5.2 C-4.2-11.5-7-15-4.7-18Z"/>
-    <path d="M-2-15 Q-3-10-2-5 M-2 5 Q-3 10-2 15 M-4.3 0 Q0 1.2 4 0" fill="none" stroke="#edf2d1" stroke-opacity=".82" stroke-width="1.65" stroke-linecap="round"/>
-  </g><g data-pip="" transform="translate(39 96) rotate(-53) scale(1 0.7894736842105263)">
-    <path fill="#136347" d="M-4.7-18 Q0-21 4.7-18 C7-15 4.2-11.5 4.4-5.2 Q4.5-3.4 6.1-2.1 Q7 0 6.1 2.1 Q4.5 3.4 4.4 5.2 C4.2 11.5 7 15 4.7 18 Q0 21-4.7 18 C-7 15-4.2 11.5-4.4 5.2 Q-4.5 3.4-6.1 2.1 Q-7 0-6.1-2.1 Q-4.5-3.4-4.4-5.2 C-4.2-11.5-7-15-4.7-18Z"/>
-    <path d="M-2-15 Q-3-10-2-5 M-2 5 Q-3 10-2 15 M-4.3 0 Q0 1.2 4 0" fill="none" stroke="#edf2d1" stroke-opacity=".82" stroke-width="1.65" stroke-linecap="round"/>
-  </g><g data-pip="" transform="translate(61 96) rotate(53) scale(1 0.7894736842105263)">
-    <path fill="#136347" d="M-4.7-18 Q0-21 4.7-18 C7-15 4.2-11.5 4.4-5.2 Q4.5-3.4 6.1-2.1 Q7 0 6.1 2.1 Q4.5 3.4 4.4 5.2 C4.2 11.5 7 15 4.7 18 Q0 21-4.7 18 C-7 15-4.2 11.5-4.4 5.2 Q-4.5 3.4-6.1 2.1 Q-7 0-6.1-2.1 Q-4.5-3.4-4.4-5.2 C-4.2-11.5-7-15-4.7-18Z"/>
-    <path d="M-2-15 Q-3-10-2-5 M-2 5 Q-3 10-2 15 M-4.3 0 Q0 1.2 4 0" fill="none" stroke="#edf2d1" stroke-opacity=".82" stroke-width="1.65" stroke-linecap="round"/>
-  </g><g data-pip="" transform="translate(80 115) rotate(0) scale(1 0.7894736842105263)">
-    <path fill="#136347" d="M-4.7-18 Q0-21 4.7-18 C7-15 4.2-11.5 4.4-5.2 Q4.5-3.4 6.1-2.1 Q7 0 6.1 2.1 Q4.5 3.4 4.4 5.2 C4.2 11.5 7 15 4.7 18 Q0 21-4.7 18 C-7 15-4.2 11.5-4.4 5.2 Q-4.5 3.4-6.1 2.1 Q-7 0-6.1-2.1 Q-4.5-3.4-4.4-5.2 C-4.2-11.5-7-15-4.7-18Z"/>
-    <path d="M-2-15 Q-3-10-2-5 M-2 5 Q-3 10-2 15 M-4.3 0 Q0 1.2 4 0" fill="none" stroke="#edf2d1" stroke-opacity=".82" stroke-width="1.65" stroke-linecap="round"/>
+<defs><linearGradient id="ink" x1="0" x2=".56" y1="0" y2="1"><stop stop-color="#50504a"/><stop offset=".33" stop-color="#1d1d19"/><stop offset="1" stop-color="#0e100f"/></linearGradient><linearGradient id="green" x1="0" x2=".56" y1="0" y2="1"><stop stop-color="#34654a"/><stop offset=".33" stop-color="#205233"/><stop offset="1" stop-color="#0d3521"/></linearGradient><linearGradient id="red" x1="0" x2=".56" y1="0" y2="1"><stop stop-color="#c65452"/><stop offset=".33" stop-color="#a53034"/><stop offset="1" stop-color="#761f26"/></linearGradient></defs>
+<g transform="translate(50 48) scale(1 1) translate(-50 0)">
+    <g data-pip="" data-color="green" transform="translate(18 0) scale(.85 .94)"><path d="M-7-20C-5-25 2-26 6-22C10-18 10-12 7-8C5-5 6-4 8-1C10 3 9 7 6 10C5 12 8 15 8 19C8 24 4 26-1 26C-6 25-10 22-10 18C-10 15-6 11-7 9C-11 4-10-1-7-5C-6-8-10-13-9-17Z" fill="url(#green)" fill-rule="evenodd" /></g>
+    <g data-pip="" data-color="green"><path d="M22 0C29-5 35-12 43-14C47-16 52-12 54-8C47-10 42-5 37 0L23 13Z" fill="url(#green)" fill-rule="evenodd" /></g>
+    <g data-pip="" data-color="green" transform="translate(100 0) scale(-1 1)"><path d="M22 0C29-5 35-12 43-14C47-16 52-12 54-8C47-10 42-5 37 0L23 13Z" fill="url(#green)" fill-rule="evenodd" /></g>
+    <g data-pip="" data-color="green" transform="translate(82 0) scale(.85 .94)"><path d="M-7-20C-5-25 2-26 6-22C10-18 10-12 7-8C5-5 6-4 8-1C10 3 9 7 6 10C5 12 8 15 8 19C8 24 4 26-1 26C-6 25-10 22-10 18C-10 15-6 11-7 9C-11 4-10-1-7-5C-6-8-10-13-9-17Z" fill="url(#green)" fill-rule="evenodd" /></g>
+    <path d="M16-18Q13-13 16-6L15 12Q15 18 18 20M25 5Q38-8 47-10Q54-11 62-2L74 8M80-18Q77-14 80-7L80 12Q78 16 82 18" fill="none" stroke="#fffdf1" stroke-width="1.05" opacity=".66" stroke-linecap="round"/>
+  </g><g transform="translate(50 107) scale(1 -1) translate(-50 0)">
+    <g data-pip="" data-color="green" transform="translate(18 0) scale(.85 .94)"><path d="M-7-20C-5-25 2-26 6-22C10-18 10-12 7-8C5-5 6-4 8-1C10 3 9 7 6 10C5 12 8 15 8 19C8 24 4 26-1 26C-6 25-10 22-10 18C-10 15-6 11-7 9C-11 4-10-1-7-5C-6-8-10-13-9-17Z" fill="url(#green)" fill-rule="evenodd" /></g>
+    <g data-pip="" data-color="green"><path d="M22 0C29-5 35-12 43-14C47-16 52-12 54-8C47-10 42-5 37 0L23 13Z" fill="url(#green)" fill-rule="evenodd" /></g>
+    <g data-pip="" data-color="green" transform="translate(100 0) scale(-1 1)"><path d="M22 0C29-5 35-12 43-14C47-16 52-12 54-8C47-10 42-5 37 0L23 13Z" fill="url(#green)" fill-rule="evenodd" /></g>
+    <g data-pip="" data-color="green" transform="translate(82 0) scale(.85 .94)"><path d="M-7-20C-5-25 2-26 6-22C10-18 10-12 7-8C5-5 6-4 8-1C10 3 9 7 6 10C5 12 8 15 8 19C8 24 4 26-1 26C-6 25-10 22-10 18C-10 15-6 11-7 9C-11 4-10-1-7-5C-6-8-10-13-9-17Z" fill="url(#green)" fill-rule="evenodd" /></g>
+    <path d="M16-18Q13-13 16-6L15 12Q15 18 18 20M25 5Q38-8 47-10Q54-11 62-2L74 8M80-18Q77-14 80-7L80 12Q78 16 82 18" fill="none" stroke="#fffdf1" stroke-width="1.05" opacity=".66" stroke-linecap="round"/>
   </g>
 </svg>

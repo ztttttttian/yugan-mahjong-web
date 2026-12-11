@@ -6,8 +6,8 @@ import GameButton from './ui/GameButton.vue';
 import TileStrip from './TileStrip.vue';
 import { names } from '../game3d/tiles.js';
 
-const props = defineProps({ review: Object });
-const emit = defineEmits(['leave', 'next', 'open-change']);
+const props = defineProps({ review: Object, replayTools: Boolean, readonly: Boolean });
+const emit = defineEmits(['leave', 'next', 'open-change', 'replay', 'export']);
 const dialog = ref(null);
 const focusSeat = ref(null);
 const marked = ref(null);
@@ -34,7 +34,9 @@ defineExpose({ open: trigger => dialog.value.open(trigger), close: () => dialog.
           <td>{{ signed(player.delta) }}</td><td>{{ player.score }}</td>
         </tr></tbody>
       </table>
-      <div class="result-actions">
+      <div v-if="!readonly" class="result-actions">
+        <GameButton v-if="replayTools" @click="emit('replay')">本局复盘</GameButton>
+        <GameButton v-if="replayTools" @click="emit('export')">导出棋谱</GameButton>
         <GameButton @click="emit('leave')">返回首页</GameButton>
         <GameButton variant="primary" @click="emit('next')">下一局 <ArrowRight :size="18" /></GameButton>
       </div>

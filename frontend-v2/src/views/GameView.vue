@@ -1,5 +1,5 @@
 <script setup>
-import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue';
+import { computed, inject, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue';
 import { useRouter } from 'vue-router';
 import { engine, storage } from '../adapters/browser-game.js';
 import { createLiveSession } from '../adapters/live-session.js';
@@ -13,10 +13,15 @@ import ActionFeedback from '../components/ActionFeedback.vue';
 import GameDialog from '../components/ui/GameDialog.vue';
 import GameButton from '../components/ui/GameButton.vue';
 import GameResult from '../components/GameResult.vue';
+import { seal } from '../replay/archive.js';
+import { history } from '../replay/history-store.js';
+import { exportRound } from '../replay/export.js';
 import DiscardAdvice from '../components/DiscardAdvice.vue';
+import TerminalReveal from '../components/TerminalReveal.vue';
 
 const router = useRouter();
 const preferences = usePreferences();
+const audio = inject('gameAudio');
 const host = ref(null);
 const exitDialog = ref(null);
 const choiceDialog = ref(null);
@@ -34,12 +39,15 @@ const busy = ref(false);
 const suspended = ref(false);
 const skipOpening = ref(false);
 const cue = shallowRef(null);
+const terminal = shallowRef(null);
 const opening = new Set(['DEALER_ROLL', 'OPEN_ROLL', 'DEAL', 'INITIAL']);
 const feedbackTypes = new Set(['CHOW','PONG','EXPOSED_KONG','CONCEALED_KONG','ADDED_KONG','HU','DRAW_BAO','FOUR_BAO','FLY_BAO','DRAWN']);
 let table;
 let session;
 let closed = false;
 let shownResult = null;
+let terminalTimer;
+let restoredResult;
 let cachedAdvice;
 let hintTrigger;
 const adviceKey = computed(() => {
@@ -64,19 +72,25 @@ onMounted(() => {
     failure.value = saved.error || '当前没有可继续的牌局。';
     return;
   }
+  restoredResult = saved.state.settlement ? saved.state.roundId : null;
   try {
     table = createTable(host.value, {
-      error(value) { notice.value = value; session?.hold('gpu', Boolean(value)); },
+      error(value) { notice.value = value; session?.hold('gpu', Boolean(value)); if (value) audio.cancelClips(); },
       playing(state) {
         busy.value = state.busy;
         suspended.value = state.suspended;
         session?.hold('animation', state.busy);
       },
       canPick: () => !suspended.value && !current.value?.paused && current.value?.snapshot.canDiscard,
-      pick(card) { selected.value = card?.id ?? null; notice.value = card ? '已选中 · ' + names[card.face] : ''; },
+      pick(card) {
+        if (card?.id && card.id !== selected.value) audio.select();
+        selected.value = card?.id ?? null;
+        notice.value = card ? '已选中 · ' + names[card.face] : '';
+      },
       snapshot(snapshot) { visual.value = snapshot; },
       clearFeedback() { cue.value = null; },
       event(event, label) {
+        audio.event(event);
         if (event.type === 'DICE') notice.value = event.phase + ' · ' + event.dice.join('、');
         if (feedbackTypes.has(event.type)) cue.value = { ...event, label };
       },
@@ -85,6 +99,8 @@ onMounted(() => {
     table.setMotion(preferences.motion);
     session = createLiveSession(engine, saved.state, {
       options: saved.options, paused: saved.paused,
+      tracking: saved.tracking,
+      complete: (state, options, tracking) => history.add(seal(engine, state, options, tracking)),
       save: storage.write, abandon: storage.abandon, error: value => { notice.value = value; },
       update(value) {
         if (current.value && (current.value.revision !== value.revision || current.value.snapshot.roundId !== value.snapshot.roundId)) {
@@ -95,7 +111,7 @@ onMounted(() => {
         current.value = value;
       },
       present(type, payload) {
-        if (type === 'begin') table.begin(payload);
+        if (type === 'begin') { audio.begin(payload.roundId); table.begin(payload); }
         else if (type === 'batch') {
           if (!table.accept(payload)) table.synchronize(payload.snapshot);
         } else if (type === 'silent') table.checkpoint(payload);
@@ -118,10 +134,14 @@ watch(() => current.value?.phase, phase => {
 watch([current, busy], ([data, animating]) => {
   if (!data || animating || !data.review || closed || shownResult === data.snapshot.roundId) return;
   shownResult = data.snapshot.roundId;
+  terminal.value = data.review;
+  if (restoredResult !== shownResult) audio.settle(data.review);
   if (data.paused) pause();
-  nextTick(() => result.value?.open());
+  terminalTimer = setTimeout(() => openResult(), restoredResult === shownResult ? 0 : 2350);
 });
 onBeforeUnmount(() => {
+  clearTimeout(terminalTimer);
+  audio.cancelClips();
   document.removeEventListener('visibilitychange', visibility);
   adviceClient.dispose();
   if (!closed) session?.save();
@@ -131,13 +151,13 @@ onBeforeUnmount(() => {
 function visibility() { modal('background', document.hidden); }
 function modal(name, open) {
   session?.hold(name, open);
-  if (open) table?.pause(name);
+  if (open) { table?.pause(name); audio.cancelClips(); }
   else table?.resume(name);
 }
 function pause() {
   const value = !current.value.paused;
   session.pause(value);
-  if (value) table.pause('user');
+  if (value) { table.pause('user'); audio.cancelClips(); }
   else table.resume('user');
 }
 function submit(action) {
@@ -219,6 +239,7 @@ function hint(trigger) {
   adviceClient.request(key, input);
 }
 function skip() {
+  audio.cancelClips();
   if (opening.has(current.value?.phase)) skipOpening.value = true;
   table?.skip();
 }
@@ -241,18 +262,37 @@ function nextRound() {
   session.hold('result', false);
   notice.value = '';
   const outcome = session.nextRound();
-  if (!outcome.ok) notice.value = outcome.error;
+  if (outcome.ok) terminal.value = null;
+  else notice.value = outcome.error;
+}
+function openResult(trigger) {
+  clearTimeout(terminalTimer);
+  if (closed || !current.value?.review) return;
+  nextTick(() => { if (!closed) result.value?.open(trigger); });
+}
+async function reviewRound(jump) {
+  try {
+    const saved = storage.read(preferences.setup);
+    if (!saved.state?.settlement || saved.state.roundId !== current.value?.snapshot.roundId) return;
+    const record = seal(engine, saved.state, saved.options, saved.tracking);
+    await history.add(record);
+    if (jump) router.push({ path:'/review', query:{ id:record.id, from:'game' } });
+    else exportRound(record, 'json');
+  } catch {
+    notice.value = '无法访问本局棋谱。';
+  }
 }
 </script>
 
 <template>
   <main class="game live-game" aria-label="余干麻将正式对局">
     <div ref="host" class="scene" data-table-canvas></div>
-    <ActionFeedback :cue="cue" :paused="suspended" />
+    <ActionFeedback v-if="!terminal" :cue="cue" :paused="suspended" />
+    <TerminalReveal v-if="terminal" :review="terminal" @details="openResult" />
     <LiveHud :current="current" :visual="visual" :selected="selected" :advice-open="!!advice" :busy="busy"
       :can-hint="!!adviceKey" :hint-pending="hintPending" :status="hintPending ? '正在分析出牌…' : notice"
       :ready="!failure && !suspended" @action="act" @modal="modal" @exit="openExit" @pause="pause"
-      @skip="skip" @hint="hint" @sort="session?.sort(!current.sorted)" @review="result.open($event)">
+      :terminal="terminal" @skip="skip" @hint="hint" @sort="session?.sort(!current.sorted)" @review="openResult">
       <template v-if="advice" #prompt>
         <DiscardAdvice :result="advice" @dismiss="dismissAdvice(true)" @locate="locateAdvice" @open-change="adviceModal" />
       </template>
@@ -276,6 +316,7 @@ function nextRound() {
       </div>
       <div class="dialog-actions"><GameButton @click="choiceDialog.close()">取消</GameButton></div>
     </GameDialog>
-    <GameResult ref="result" :review="current?.review" @open-change="modal('result', $event)" @leave="leave()" @next="nextRound" />
+    <GameResult ref="result" :review="current?.review" replay-tools @open-change="modal('result', $event)"
+      @leave="leave()" @next="nextRound" @replay="reviewRound(true)" @export="reviewRound(false)" />
   </main>
 </template>

@@ -1,0 +1,2228 @@
+{
+  "format": "lintable-mahjong-history",
+  "version": 1,
+  "engineVersion": "519bf0e",
+  "id": "import:978cd632-c5ff-4d37-8207-ca5960a1bdbf",
+  "source": "import",
+  "roundId": "stage-eight-casual:1",
+  "sessionId": "stage-eight-casual",
+  "difficulty": "casual",
+  "startedAt": 1796879286697,
+  "endedAt": 1796879289086,
+  "replay": {
+    "version": 1,
+    "seed": "stage-eight-casual",
+    "sessionId": "stage-eight-casual",
+    "names": [
+      "我",
+      "小竹",
+      "阿万",
+      "圆圆"
+    ],
+    "actions": [
+      {
+        "type": "ROLL_DEALER",
+        "seat": null,
+        "roundId": "stage-eight-casual:1",
+        "revision": 0,
+        "actionId": "stage-eight-casual:1:a:0:null:ROLL_DEALER"
+      },
+      {
+        "type": "ROLL_OPEN",
+        "seat": null,
+        "roundId": "stage-eight-casual:1",
+        "revision": 1,
+        "actionId": "stage-eight-casual:1:a:1:null:ROLL_OPEN"
+      },
+      {
+        "type": "DEAL",
+        "seat": null,
+        "roundId": "stage-eight-casual:1",
+        "revision": 2,
+        "actionId": "stage-eight-casual:1:a:2:null:DEAL"
+      },
+      {
+        "type": "BEGIN",
+        "seat": null,
+        "roundId": "stage-eight-casual:1",
+        "revision": 3,
+        "actionId": "stage-eight-casual:1:a:3:null:BEGIN"
+      },
+      {
+        "type": "DISCARD",
+        "tileId": "t28-0",
+        "label": "出 南",
+        "seat": 2,
+        "roundId": "stage-eight-casual:1",
+        "revision": 4,
+        "actionId": "stage-eight-casual:1:a:4:2:DISCARD"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "stage-eight-casual:1:discard:1",
+        "targetId": "t28-0",
+        "automatic": true,
+        "seat": 3,
+        "roundId": "stage-eight-casual:1",
+        "revision": 5,
+        "actionId": "stage-eight-casual:1:a:5:3:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "stage-eight-casual:1:discard:1",
+        "targetId": "t28-0",
+        "automatic": true,
+        "seat": 0,
+        "roundId": "stage-eight-casual:1",
+        "revision": 6,
+        "actionId": "stage-eight-casual:1:a:6:0:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "stage-eight-casual:1:discard:1",
+        "targetId": "t28-0",
+        "automatic": true,
+        "seat": 1,
+        "roundId": "stage-eight-casual:1",
+        "revision": 7,
+        "actionId": "stage-eight-casual:1:a:7:1:RESPOND"
+      },
+      {
+        "type": "DRAW",
+        "seat": null,
+        "roundId": "stage-eight-casual:1",
+        "revision": 8,
+        "actionId": "stage-eight-casual:1:a:8:null:DRAW"
+      },
+      {
+        "type": "DISCARD",
+        "tileId": "t33-1",
+        "label": "出 白",
+        "seat": 3,
+        "roundId": "stage-eight-casual:1",
+        "revision": 9,
+        "actionId": "stage-eight-casual:1:a:9:3:DISCARD"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "stage-eight-casual:1:discard:2",
+        "targetId": "t33-1",
+        "automatic": true,
+        "seat": 0,
+        "roundId": "stage-eight-casual:1",
+        "revision": 10,
+        "actionId": "stage-eight-casual:1:a:10:0:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "stage-eight-casual:1:discard:2",
+        "targetId": "t33-1",
+        "automatic": true,
+        "seat": 1,
+        "roundId": "stage-eight-casual:1",
+        "revision": 11,
+        "actionId": "stage-eight-casual:1:a:11:1:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "stage-eight-casual:1:discard:2",
+        "targetId": "t33-1",
+        "automatic": true,
+        "seat": 2,
+        "roundId": "stage-eight-casual:1",
+        "revision": 12,
+        "actionId": "stage-eight-casual:1:a:12:2:RESPOND"
+      },
+      {
+        "type": "DRAW",
+        "seat": null,
+        "roundId": "stage-eight-casual:1",
+        "revision": 13,
+        "actionId": "stage-eight-casual:1:a:13:null:DRAW"
+      },
+      {
+        "type": "DISCARD",
+        "tileId": "t03-1",
+        "label": "出 四条",
+        "seat": 0,
+        "roundId": "stage-eight-casual:1",
+        "revision": 14,
+        "actionId": "stage-eight-casual:1:a:14:0:DISCARD"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "stage-eight-casual:1:discard:3",
+        "targetId": "t03-1",
+        "automatic": true,
+        "seat": 2,
+        "roundId": "stage-eight-casual:1",
+        "revision": 15,
+        "actionId": "stage-eight-casual:1:a:15:2:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "stage-eight-casual:1:discard:3",
+        "targetId": "t03-1",
+        "automatic": true,
+        "seat": 3,
+        "roundId": "stage-eight-casual:1",
+        "revision": 16,
+        "actionId": "stage-eight-casual:1:a:16:3:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "stage-eight-casual:1:discard:3",
+        "targetId": "t03-1",
+        "seat": 1,
+        "roundId": "stage-eight-casual:1",
+        "revision": 17,
+        "actionId": "stage-eight-casual:1:a:17:1:RESPOND"
+      },
+      {
+        "type": "DRAW",
+        "seat": null,
+        "roundId": "stage-eight-casual:1",
+        "revision": 18,
+        "actionId": "stage-eight-casual:1:a:18:null:DRAW"
+      },
+      {
+        "type": "DISCARD",
+        "tileId": "t32-1",
+        "label": "出 发",
+        "seat": 1,
+        "roundId": "stage-eight-casual:1",
+        "revision": 19,
+        "actionId": "stage-eight-casual:1:a:19:1:DISCARD"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "stage-eight-casual:1:discard:4",
+        "targetId": "t32-1",
+        "automatic": true,
+        "seat": 2,
+        "roundId": "stage-eight-casual:1",
+        "revision": 20,
+        "actionId": "stage-eight-casual:1:a:20:2:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "stage-eight-casual:1:discard:4",
+        "targetId": "t32-1",
+        "automatic": true,
+        "seat": 3,
+        "roundId": "stage-eight-casual:1",
+        "revision": 21,
+        "actionId": "stage-eight-casual:1:a:21:3:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "stage-eight-casual:1:discard:4",
+        "targetId": "t32-1",
+        "automatic": true,
+        "seat": 0,
+        "roundId": "stage-eight-casual:1",
+        "revision": 22,
+        "actionId": "stage-eight-casual:1:a:22:0:RESPOND"
+      },
+      {
+        "type": "DRAW",
+        "seat": null,
+        "roundId": "stage-eight-casual:1",
+        "revision": 23,
+        "actionId": "stage-eight-casual:1:a:23:null:DRAW"
+      },
+      {
+        "type": "DISCARD",
+        "tileId": "t32-2",
+        "label": "出 发",
+        "seat": 2,
+        "roundId": "stage-eight-casual:1",
+        "revision": 24,
+        "actionId": "stage-eight-casual:1:a:24:2:DISCARD"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "stage-eight-casual:1:discard:5",
+        "targetId": "t32-2",
+        "automatic": true,
+        "seat": 3,
+        "roundId": "stage-eight-casual:1",
+        "revision": 25,
+        "actionId": "stage-eight-casual:1:a:25:3:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "stage-eight-casual:1:discard:5",
+        "targetId": "t32-2",
+        "automatic": true,
+        "seat": 0,
+        "roundId": "stage-eight-casual:1",
+        "revision": 26,
+        "actionId": "stage-eight-casual:1:a:26:0:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "stage-eight-casual:1:discard:5",
+        "targetId": "t32-2",
+        "automatic": true,
+        "seat": 1,
+        "roundId": "stage-eight-casual:1",
+        "revision": 27,
+        "actionId": "stage-eight-casual:1:a:27:1:RESPOND"
+      },
+      {
+        "type": "DRAW",
+        "seat": null,
+        "roundId": "stage-eight-casual:1",
+        "revision": 28,
+        "actionId": "stage-eight-casual:1:a:28:null:DRAW"
+      },
+      {
+        "type": "DISCARD",
+        "tileId": "t28-2",
+        "label": "出 南",
+        "seat": 3,
+        "roundId": "stage-eight-casual:1",
+        "revision": 29,
+        "actionId": "stage-eight-casual:1:a:29:3:DISCARD"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "stage-eight-casual:1:discard:6",
+        "targetId": "t28-2",
+        "automatic": true,
+        "seat": 0,
+        "roundId": "stage-eight-casual:1",
+        "revision": 30,
+        "actionId": "stage-eight-casual:1:a:30:0:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "stage-eight-casual:1:discard:6",
+        "targetId": "t28-2",
+        "automatic": true,
+        "seat": 1,
+        "roundId": "stage-eight-casual:1",
+        "revision": 31,
+        "actionId": "stage-eight-casual:1:a:31:1:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "stage-eight-casual:1:discard:6",
+        "targetId": "t28-2",
+        "automatic": true,
+        "seat": 2,
+        "roundId": "stage-eight-casual:1",
+        "revision": 32,
+        "actionId": "stage-eight-casual:1:a:32:2:RESPOND"
+      },
+      {
+        "type": "DRAW",
+        "seat": null,
+        "roundId": "stage-eight-casual:1",
+        "revision": 33,
+        "actionId": "stage-eight-casual:1:a:33:null:DRAW"
+      },
+      {
+        "type": "DISCARD",
+        "tileId": "t29-0",
+        "label": "出 西",
+        "seat": 0,
+        "roundId": "stage-eight-casual:1",
+        "revision": 34,
+        "actionId": "stage-eight-casual:1:a:34:0:DISCARD"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "stage-eight-casual:1:discard:7",
+        "targetId": "t29-0",
+        "automatic": true,
+        "seat": 1,
+        "roundId": "stage-eight-casual:1",
+        "revision": 35,
+        "actionId": "stage-eight-casual:1:a:35:1:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "stage-eight-casual:1:discard:7",
+        "targetId": "t29-0",
+        "automatic": true,
+        "seat": 2,
+        "roundId": "stage-eight-casual:1",
+        "revision": 36,
+        "actionId": "stage-eight-casual:1:a:36:2:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "stage-eight-casual:1:discard:7",
+        "targetId": "t29-0",
+        "automatic": true,
+        "seat": 3,
+        "roundId": "stage-eight-casual:1",
+        "revision": 37,
+        "actionId": "stage-eight-casual:1:a:37:3:RESPOND"
+      },
+      {
+        "type": "DRAW",
+        "seat": null,
+        "roundId": "stage-eight-casual:1",
+        "revision": 38,
+        "actionId": "stage-eight-casual:1:a:38:null:DRAW"
+      },
+      {
+        "type": "DISCARD",
+        "tileId": "t27-2",
+        "label": "出 东",
+        "seat": 1,
+        "roundId": "stage-eight-casual:1",
+        "revision": 39,
+        "actionId": "stage-eight-casual:1:a:39:1:DISCARD"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "stage-eight-casual:1:discard:8",
+        "targetId": "t27-2",
+        "automatic": true,
+        "seat": 2,
+        "roundId": "stage-eight-casual:1",
+        "revision": 40,
+        "actionId": "stage-eight-casual:1:a:40:2:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "stage-eight-casual:1:discard:8",
+        "targetId": "t27-2",
+        "automatic": true,
+        "seat": 3,
+        "roundId": "stage-eight-casual:1",
+        "revision": 41,
+        "actionId": "stage-eight-casual:1:a:41:3:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "stage-eight-casual:1:discard:8",
+        "targetId": "t27-2",
+        "automatic": true,
+        "seat": 0,
+        "roundId": "stage-eight-casual:1",
+        "revision": 42,
+        "actionId": "stage-eight-casual:1:a:42:0:RESPOND"
+      },
+      {
+        "type": "DRAW",
+        "seat": null,
+        "roundId": "stage-eight-casual:1",
+        "revision": 43,
+        "actionId": "stage-eight-casual:1:a:43:null:DRAW"
+      },
+      {
+        "type": "DISCARD",
+        "tileId": "t01-3",
+        "label": "出 二条",
+        "seat": 2,
+        "roundId": "stage-eight-casual:1",
+        "revision": 44,
+        "actionId": "stage-eight-casual:1:a:44:2:DISCARD"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "stage-eight-casual:1:discard:9",
+        "targetId": "t01-3",
+        "automatic": true,
+        "seat": 0,
+        "roundId": "stage-eight-casual:1",
+        "revision": 45,
+        "actionId": "stage-eight-casual:1:a:45:0:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "stage-eight-casual:1:discard:9",
+        "targetId": "t01-3",
+        "automatic": true,
+        "seat": 1,
+        "roundId": "stage-eight-casual:1",
+        "revision": 46,
+        "actionId": "stage-eight-casual:1:a:46:1:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "CHOW",
+        "label": "吃",
+        "tileIds": [
+          "t02-3",
+          "t03-0"
+        ],
+        "eventId": "stage-eight-casual:1:discard:9",
+        "targetId": "t01-3",
+        "seat": 3,
+        "roundId": "stage-eight-casual:1",
+        "revision": 47,
+        "actionId": "stage-eight-casual:1:a:47:3:RESPOND"
+      },
+      {
+        "type": "DISCARD",
+        "tileId": "t11-0",
+        "label": "出 三万",
+        "seat": 3,
+        "roundId": "stage-eight-casual:1",
+        "revision": 48,
+        "actionId": "stage-eight-casual:1:a:48:3:DISCARD"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "stage-eight-casual:1:discard:10",
+        "targetId": "t11-0",
+        "automatic": true,
+        "seat": 1,
+        "roundId": "stage-eight-casual:1",
+        "revision": 49,
+        "actionId": "stage-eight-casual:1:a:49:1:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "stage-eight-casual:1:discard:10",
+        "targetId": "t11-0",
+        "automatic": true,
+        "seat": 2,
+        "roundId": "stage-eight-casual:1",
+        "revision": 50,
+        "actionId": "stage-eight-casual:1:a:50:2:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "stage-eight-casual:1:discard:10",
+        "targetId": "t11-0",
+        "seat": 0,
+        "roundId": "stage-eight-casual:1",
+        "revision": 51,
+        "actionId": "stage-eight-casual:1:a:51:0:RESPOND"
+      },
+      {
+        "type": "DRAW",
+        "seat": null,
+        "roundId": "stage-eight-casual:1",
+        "revision": 52,
+        "actionId": "stage-eight-casual:1:a:52:null:DRAW"
+      },
+      {
+        "type": "DISCARD",
+        "tileId": "t21-2",
+        "label": "出 四筒",
+        "seat": 0,
+        "roundId": "stage-eight-casual:1",
+        "revision": 53,
+        "actionId": "stage-eight-casual:1:a:53:0:DISCARD"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "stage-eight-casual:1:discard:11",
+        "targetId": "t21-2",
+        "automatic": true,
+        "seat": 1,
+        "roundId": "stage-eight-casual:1",
+        "revision": 54,
+        "actionId": "stage-eight-casual:1:a:54:1:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "stage-eight-casual:1:discard:11",
+        "targetId": "t21-2",
+        "automatic": true,
+        "seat": 2,
+        "roundId": "stage-eight-casual:1",
+        "revision": 55,
+        "actionId": "stage-eight-casual:1:a:55:2:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "stage-eight-casual:1:discard:11",
+        "targetId": "t21-2",
+        "automatic": true,
+        "seat": 3,
+        "roundId": "stage-eight-casual:1",
+        "revision": 56,
+        "actionId": "stage-eight-casual:1:a:56:3:RESPOND"
+      },
+      {
+        "type": "DRAW",
+        "seat": null,
+        "roundId": "stage-eight-casual:1",
+        "revision": 57,
+        "actionId": "stage-eight-casual:1:a:57:null:DRAW"
+      },
+      {
+        "type": "DISCARD",
+        "tileId": "t02-0",
+        "label": "出 三条",
+        "seat": 1,
+        "roundId": "stage-eight-casual:1",
+        "revision": 58,
+        "actionId": "stage-eight-casual:1:a:58:1:DISCARD"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "stage-eight-casual:1:discard:12",
+        "targetId": "t02-0",
+        "automatic": true,
+        "seat": 3,
+        "roundId": "stage-eight-casual:1",
+        "revision": 59,
+        "actionId": "stage-eight-casual:1:a:59:3:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "stage-eight-casual:1:discard:12",
+        "targetId": "t02-0",
+        "automatic": true,
+        "seat": 0,
+        "roundId": "stage-eight-casual:1",
+        "revision": 60,
+        "actionId": "stage-eight-casual:1:a:60:0:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "stage-eight-casual:1:discard:12",
+        "targetId": "t02-0",
+        "seat": 2,
+        "roundId": "stage-eight-casual:1",
+        "revision": 61,
+        "actionId": "stage-eight-casual:1:a:61:2:RESPOND"
+      },
+      {
+        "type": "DRAW",
+        "seat": null,
+        "roundId": "stage-eight-casual:1",
+        "revision": 62,
+        "actionId": "stage-eight-casual:1:a:62:null:DRAW"
+      },
+      {
+        "type": "DISCARD",
+        "tileId": "t30-0",
+        "label": "出 北",
+        "seat": 2,
+        "roundId": "stage-eight-casual:1",
+        "revision": 63,
+        "actionId": "stage-eight-casual:1:a:63:2:DISCARD"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "stage-eight-casual:1:discard:13",
+        "targetId": "t30-0",
+        "automatic": true,
+        "seat": 3,
+        "roundId": "stage-eight-casual:1",
+        "revision": 64,
+        "actionId": "stage-eight-casual:1:a:64:3:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "stage-eight-casual:1:discard:13",
+        "targetId": "t30-0",
+        "automatic": true,
+        "seat": 0,
+        "roundId": "stage-eight-casual:1",
+        "revision": 65,
+        "actionId": "stage-eight-casual:1:a:65:0:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "stage-eight-casual:1:discard:13",
+        "targetId": "t30-0",
+        "automatic": true,
+        "seat": 1,
+        "roundId": "stage-eight-casual:1",
+        "revision": 66,
+        "actionId": "stage-eight-casual:1:a:66:1:RESPOND"
+      },
+      {
+        "type": "DRAW",
+        "seat": null,
+        "roundId": "stage-eight-casual:1",
+        "revision": 67,
+        "actionId": "stage-eight-casual:1:a:67:null:DRAW"
+      },
+      {
+        "type": "DISCARD",
+        "tileId": "t27-1",
+        "label": "出 东",
+        "seat": 3,
+        "roundId": "stage-eight-casual:1",
+        "revision": 68,
+        "actionId": "stage-eight-casual:1:a:68:3:DISCARD"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "stage-eight-casual:1:discard:14",
+        "targetId": "t27-1",
+        "automatic": true,
+        "seat": 0,
+        "roundId": "stage-eight-casual:1",
+        "revision": 69,
+        "actionId": "stage-eight-casual:1:a:69:0:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "stage-eight-casual:1:discard:14",
+        "targetId": "t27-1",
+        "automatic": true,
+        "seat": 1,
+        "roundId": "stage-eight-casual:1",
+        "revision": 70,
+        "actionId": "stage-eight-casual:1:a:70:1:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "stage-eight-casual:1:discard:14",
+        "targetId": "t27-1",
+        "automatic": true,
+        "seat": 2,
+        "roundId": "stage-eight-casual:1",
+        "revision": 71,
+        "actionId": "stage-eight-casual:1:a:71:2:RESPOND"
+      },
+      {
+        "type": "DRAW",
+        "seat": null,
+        "roundId": "stage-eight-casual:1",
+        "revision": 72,
+        "actionId": "stage-eight-casual:1:a:72:null:DRAW"
+      },
+      {
+        "type": "DISCARD",
+        "tileId": "t05-1",
+        "label": "出 六条",
+        "seat": 0,
+        "roundId": "stage-eight-casual:1",
+        "revision": 73,
+        "actionId": "stage-eight-casual:1:a:73:0:DISCARD"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "stage-eight-casual:1:discard:15",
+        "targetId": "t05-1",
+        "automatic": true,
+        "seat": 1,
+        "roundId": "stage-eight-casual:1",
+        "revision": 74,
+        "actionId": "stage-eight-casual:1:a:74:1:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "stage-eight-casual:1:discard:15",
+        "targetId": "t05-1",
+        "automatic": true,
+        "seat": 2,
+        "roundId": "stage-eight-casual:1",
+        "revision": 75,
+        "actionId": "stage-eight-casual:1:a:75:2:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "stage-eight-casual:1:discard:15",
+        "targetId": "t05-1",
+        "automatic": true,
+        "seat": 3,
+        "roundId": "stage-eight-casual:1",
+        "revision": 76,
+        "actionId": "stage-eight-casual:1:a:76:3:RESPOND"
+      },
+      {
+        "type": "DRAW",
+        "seat": null,
+        "roundId": "stage-eight-casual:1",
+        "revision": 77,
+        "actionId": "stage-eight-casual:1:a:77:null:DRAW"
+      },
+      {
+        "type": "DISCARD",
+        "tileId": "t32-3",
+        "label": "出 发",
+        "seat": 1,
+        "roundId": "stage-eight-casual:1",
+        "revision": 78,
+        "actionId": "stage-eight-casual:1:a:78:1:DISCARD"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "stage-eight-casual:1:discard:16",
+        "targetId": "t32-3",
+        "automatic": true,
+        "seat": 2,
+        "roundId": "stage-eight-casual:1",
+        "revision": 79,
+        "actionId": "stage-eight-casual:1:a:79:2:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "stage-eight-casual:1:discard:16",
+        "targetId": "t32-3",
+        "automatic": true,
+        "seat": 3,
+        "roundId": "stage-eight-casual:1",
+        "revision": 80,
+        "actionId": "stage-eight-casual:1:a:80:3:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "stage-eight-casual:1:discard:16",
+        "targetId": "t32-3",
+        "automatic": true,
+        "seat": 0,
+        "roundId": "stage-eight-casual:1",
+        "revision": 81,
+        "actionId": "stage-eight-casual:1:a:81:0:RESPOND"
+      },
+      {
+        "type": "DRAW",
+        "seat": null,
+        "roundId": "stage-eight-casual:1",
+        "revision": 82,
+        "actionId": "stage-eight-casual:1:a:82:null:DRAW"
+      },
+      {
+        "type": "DISCARD",
+        "tileId": "t31-0",
+        "label": "出 中",
+        "seat": 2,
+        "roundId": "stage-eight-casual:1",
+        "revision": 83,
+        "actionId": "stage-eight-casual:1:a:83:2:DISCARD"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "stage-eight-casual:1:discard:17",
+        "targetId": "t31-0",
+        "automatic": true,
+        "seat": 3,
+        "roundId": "stage-eight-casual:1",
+        "revision": 84,
+        "actionId": "stage-eight-casual:1:a:84:3:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "stage-eight-casual:1:discard:17",
+        "targetId": "t31-0",
+        "automatic": true,
+        "seat": 0,
+        "roundId": "stage-eight-casual:1",
+        "revision": 85,
+        "actionId": "stage-eight-casual:1:a:85:0:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "stage-eight-casual:1:discard:17",
+        "targetId": "t31-0",
+        "automatic": true,
+        "seat": 1,
+        "roundId": "stage-eight-casual:1",
+        "revision": 86,
+        "actionId": "stage-eight-casual:1:a:86:1:RESPOND"
+      },
+      {
+        "type": "DRAW",
+        "seat": null,
+        "roundId": "stage-eight-casual:1",
+        "revision": 87,
+        "actionId": "stage-eight-casual:1:a:87:null:DRAW"
+      },
+      {
+        "type": "DISCARD",
+        "tileId": "t08-1",
+        "label": "出 九条",
+        "seat": 3,
+        "roundId": "stage-eight-casual:1",
+        "revision": 88,
+        "actionId": "stage-eight-casual:1:a:88:3:DISCARD"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "stage-eight-casual:1:discard:18",
+        "targetId": "t08-1",
+        "automatic": true,
+        "seat": 0,
+        "roundId": "stage-eight-casual:1",
+        "revision": 89,
+        "actionId": "stage-eight-casual:1:a:89:0:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "stage-eight-casual:1:discard:18",
+        "targetId": "t08-1",
+        "automatic": true,
+        "seat": 1,
+        "roundId": "stage-eight-casual:1",
+        "revision": 90,
+        "actionId": "stage-eight-casual:1:a:90:1:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "stage-eight-casual:1:discard:18",
+        "targetId": "t08-1",
+        "automatic": true,
+        "seat": 2,
+        "roundId": "stage-eight-casual:1",
+        "revision": 91,
+        "actionId": "stage-eight-casual:1:a:91:2:RESPOND"
+      },
+      {
+        "type": "DRAW",
+        "seat": null,
+        "roundId": "stage-eight-casual:1",
+        "revision": 92,
+        "actionId": "stage-eight-casual:1:a:92:null:DRAW"
+      },
+      {
+        "type": "DISCARD",
+        "tileId": "t01-0",
+        "label": "出 二条",
+        "seat": 0,
+        "roundId": "stage-eight-casual:1",
+        "revision": 93,
+        "actionId": "stage-eight-casual:1:a:93:0:DISCARD"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "stage-eight-casual:1:discard:19",
+        "targetId": "t01-0",
+        "automatic": true,
+        "seat": 1,
+        "roundId": "stage-eight-casual:1",
+        "revision": 94,
+        "actionId": "stage-eight-casual:1:a:94:1:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "stage-eight-casual:1:discard:19",
+        "targetId": "t01-0",
+        "automatic": true,
+        "seat": 2,
+        "roundId": "stage-eight-casual:1",
+        "revision": 95,
+        "actionId": "stage-eight-casual:1:a:95:2:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "stage-eight-casual:1:discard:19",
+        "targetId": "t01-0",
+        "automatic": true,
+        "seat": 3,
+        "roundId": "stage-eight-casual:1",
+        "revision": 96,
+        "actionId": "stage-eight-casual:1:a:96:3:RESPOND"
+      },
+      {
+        "type": "DRAW",
+        "seat": null,
+        "roundId": "stage-eight-casual:1",
+        "revision": 97,
+        "actionId": "stage-eight-casual:1:a:97:null:DRAW"
+      },
+      {
+        "type": "DISCARD",
+        "tileId": "t26-1",
+        "label": "出 九筒",
+        "seat": 1,
+        "roundId": "stage-eight-casual:1",
+        "revision": 98,
+        "actionId": "stage-eight-casual:1:a:98:1:DISCARD"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "stage-eight-casual:1:discard:20",
+        "targetId": "t26-1",
+        "automatic": true,
+        "seat": 2,
+        "roundId": "stage-eight-casual:1",
+        "revision": 99,
+        "actionId": "stage-eight-casual:1:a:99:2:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "stage-eight-casual:1:discard:20",
+        "targetId": "t26-1",
+        "automatic": true,
+        "seat": 3,
+        "roundId": "stage-eight-casual:1",
+        "revision": 100,
+        "actionId": "stage-eight-casual:1:a:100:3:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "stage-eight-casual:1:discard:20",
+        "targetId": "t26-1",
+        "automatic": true,
+        "seat": 0,
+        "roundId": "stage-eight-casual:1",
+        "revision": 101,
+        "actionId": "stage-eight-casual:1:a:101:0:RESPOND"
+      },
+      {
+        "type": "DRAW",
+        "seat": null,
+        "roundId": "stage-eight-casual:1",
+        "revision": 102,
+        "actionId": "stage-eight-casual:1:a:102:null:DRAW"
+      },
+      {
+        "type": "DISCARD",
+        "tileId": "t10-1",
+        "label": "出 二万",
+        "seat": 2,
+        "roundId": "stage-eight-casual:1",
+        "revision": 103,
+        "actionId": "stage-eight-casual:1:a:103:2:DISCARD"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "stage-eight-casual:1:discard:21",
+        "targetId": "t10-1",
+        "automatic": true,
+        "seat": 0,
+        "roundId": "stage-eight-casual:1",
+        "revision": 104,
+        "actionId": "stage-eight-casual:1:a:104:0:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "stage-eight-casual:1:discard:21",
+        "targetId": "t10-1",
+        "automatic": true,
+        "seat": 1,
+        "roundId": "stage-eight-casual:1",
+        "revision": 105,
+        "actionId": "stage-eight-casual:1:a:105:1:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "stage-eight-casual:1:discard:21",
+        "targetId": "t10-1",
+        "seat": 3,
+        "roundId": "stage-eight-casual:1",
+        "revision": 106,
+        "actionId": "stage-eight-casual:1:a:106:3:RESPOND"
+      },
+      {
+        "type": "DRAW",
+        "seat": null,
+        "roundId": "stage-eight-casual:1",
+        "revision": 107,
+        "actionId": "stage-eight-casual:1:a:107:null:DRAW"
+      },
+      {
+        "type": "DISCARD",
+        "tileId": "t17-1",
+        "label": "出 九万",
+        "seat": 3,
+        "roundId": "stage-eight-casual:1",
+        "revision": 108,
+        "actionId": "stage-eight-casual:1:a:108:3:DISCARD"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "stage-eight-casual:1:discard:22",
+        "targetId": "t17-1",
+        "automatic": true,
+        "seat": 0,
+        "roundId": "stage-eight-casual:1",
+        "revision": 109,
+        "actionId": "stage-eight-casual:1:a:109:0:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "stage-eight-casual:1:discard:22",
+        "targetId": "t17-1",
+        "automatic": true,
+        "seat": 1,
+        "roundId": "stage-eight-casual:1",
+        "revision": 110,
+        "actionId": "stage-eight-casual:1:a:110:1:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PONG",
+        "label": "碰",
+        "tileIds": [
+          "t17-2",
+          "t17-0"
+        ],
+        "eventId": "stage-eight-casual:1:discard:22",
+        "targetId": "t17-1",
+        "seat": 2,
+        "roundId": "stage-eight-casual:1",
+        "revision": 111,
+        "actionId": "stage-eight-casual:1:a:111:2:RESPOND"
+      },
+      {
+        "type": "DISCARD",
+        "tileId": "t05-3",
+        "label": "出 六条",
+        "seat": 2,
+        "roundId": "stage-eight-casual:1",
+        "revision": 112,
+        "actionId": "stage-eight-casual:1:a:112:2:DISCARD"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "stage-eight-casual:1:discard:23",
+        "targetId": "t05-3",
+        "automatic": true,
+        "seat": 3,
+        "roundId": "stage-eight-casual:1",
+        "revision": 113,
+        "actionId": "stage-eight-casual:1:a:113:3:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "stage-eight-casual:1:discard:23",
+        "targetId": "t05-3",
+        "automatic": true,
+        "seat": 0,
+        "roundId": "stage-eight-casual:1",
+        "revision": 114,
+        "actionId": "stage-eight-casual:1:a:114:0:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "stage-eight-casual:1:discard:23",
+        "targetId": "t05-3",
+        "automatic": true,
+        "seat": 1,
+        "roundId": "stage-eight-casual:1",
+        "revision": 115,
+        "actionId": "stage-eight-casual:1:a:115:1:RESPOND"
+      },
+      {
+        "type": "DRAW",
+        "seat": null,
+        "roundId": "stage-eight-casual:1",
+        "revision": 116,
+        "actionId": "stage-eight-casual:1:a:116:null:DRAW"
+      },
+      {
+        "type": "DISCARD",
+        "tileId": "t22-0",
+        "label": "出 五筒",
+        "seat": 3,
+        "roundId": "stage-eight-casual:1",
+        "revision": 117,
+        "actionId": "stage-eight-casual:1:a:117:3:DISCARD"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "stage-eight-casual:1:discard:24",
+        "targetId": "t22-0",
+        "automatic": true,
+        "seat": 1,
+        "roundId": "stage-eight-casual:1",
+        "revision": 118,
+        "actionId": "stage-eight-casual:1:a:118:1:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "stage-eight-casual:1:discard:24",
+        "targetId": "t22-0",
+        "automatic": true,
+        "seat": 2,
+        "roundId": "stage-eight-casual:1",
+        "revision": 119,
+        "actionId": "stage-eight-casual:1:a:119:2:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "stage-eight-casual:1:discard:24",
+        "targetId": "t22-0",
+        "seat": 0,
+        "roundId": "stage-eight-casual:1",
+        "revision": 120,
+        "actionId": "stage-eight-casual:1:a:120:0:RESPOND"
+      },
+      {
+        "type": "DRAW",
+        "seat": null,
+        "roundId": "stage-eight-casual:1",
+        "revision": 121,
+        "actionId": "stage-eight-casual:1:a:121:null:DRAW"
+      },
+      {
+        "type": "DISCARD",
+        "tileId": "t09-1",
+        "label": "出 一万",
+        "seat": 0,
+        "roundId": "stage-eight-casual:1",
+        "revision": 122,
+        "actionId": "stage-eight-casual:1:a:122:0:DISCARD"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "stage-eight-casual:1:discard:25",
+        "targetId": "t09-1",
+        "automatic": true,
+        "seat": 1,
+        "roundId": "stage-eight-casual:1",
+        "revision": 123,
+        "actionId": "stage-eight-casual:1:a:123:1:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "stage-eight-casual:1:discard:25",
+        "targetId": "t09-1",
+        "automatic": true,
+        "seat": 2,
+        "roundId": "stage-eight-casual:1",
+        "revision": 124,
+        "actionId": "stage-eight-casual:1:a:124:2:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "stage-eight-casual:1:discard:25",
+        "targetId": "t09-1",
+        "automatic": true,
+        "seat": 3,
+        "roundId": "stage-eight-casual:1",
+        "revision": 125,
+        "actionId": "stage-eight-casual:1:a:125:3:RESPOND"
+      },
+      {
+        "type": "DRAW",
+        "seat": null,
+        "roundId": "stage-eight-casual:1",
+        "revision": 126,
+        "actionId": "stage-eight-casual:1:a:126:null:DRAW"
+      },
+      {
+        "type": "DISCARD",
+        "tileId": "t30-3",
+        "label": "出 北",
+        "seat": 1,
+        "roundId": "stage-eight-casual:1",
+        "revision": 127,
+        "actionId": "stage-eight-casual:1:a:127:1:DISCARD"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "stage-eight-casual:1:discard:26",
+        "targetId": "t30-3",
+        "automatic": true,
+        "seat": 2,
+        "roundId": "stage-eight-casual:1",
+        "revision": 128,
+        "actionId": "stage-eight-casual:1:a:128:2:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "stage-eight-casual:1:discard:26",
+        "targetId": "t30-3",
+        "automatic": true,
+        "seat": 3,
+        "roundId": "stage-eight-casual:1",
+        "revision": 129,
+        "actionId": "stage-eight-casual:1:a:129:3:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "stage-eight-casual:1:discard:26",
+        "targetId": "t30-3",
+        "automatic": true,
+        "seat": 0,
+        "roundId": "stage-eight-casual:1",
+        "revision": 130,
+        "actionId": "stage-eight-casual:1:a:130:0:RESPOND"
+      },
+      {
+        "type": "DRAW",
+        "seat": null,
+        "roundId": "stage-eight-casual:1",
+        "revision": 131,
+        "actionId": "stage-eight-casual:1:a:131:null:DRAW"
+      },
+      {
+        "type": "DISCARD",
+        "tileId": "t19-1",
+        "label": "出 二筒",
+        "seat": 2,
+        "roundId": "stage-eight-casual:1",
+        "revision": 132,
+        "actionId": "stage-eight-casual:1:a:132:2:DISCARD"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "stage-eight-casual:1:discard:27",
+        "targetId": "t19-1",
+        "automatic": true,
+        "seat": 3,
+        "roundId": "stage-eight-casual:1",
+        "revision": 133,
+        "actionId": "stage-eight-casual:1:a:133:3:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "stage-eight-casual:1:discard:27",
+        "targetId": "t19-1",
+        "automatic": true,
+        "seat": 0,
+        "roundId": "stage-eight-casual:1",
+        "revision": 134,
+        "actionId": "stage-eight-casual:1:a:134:0:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "stage-eight-casual:1:discard:27",
+        "targetId": "t19-1",
+        "automatic": true,
+        "seat": 1,
+        "roundId": "stage-eight-casual:1",
+        "revision": 135,
+        "actionId": "stage-eight-casual:1:a:135:1:RESPOND"
+      },
+      {
+        "type": "DRAW",
+        "seat": null,
+        "roundId": "stage-eight-casual:1",
+        "revision": 136,
+        "actionId": "stage-eight-casual:1:a:136:null:DRAW"
+      },
+      {
+        "type": "DISCARD",
+        "tileId": "t25-3",
+        "label": "出 八筒",
+        "seat": 3,
+        "roundId": "stage-eight-casual:1",
+        "revision": 137,
+        "actionId": "stage-eight-casual:1:a:137:3:DISCARD"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "stage-eight-casual:1:discard:28",
+        "targetId": "t25-3",
+        "automatic": true,
+        "seat": 0,
+        "roundId": "stage-eight-casual:1",
+        "revision": 138,
+        "actionId": "stage-eight-casual:1:a:138:0:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "stage-eight-casual:1:discard:28",
+        "targetId": "t25-3",
+        "automatic": true,
+        "seat": 1,
+        "roundId": "stage-eight-casual:1",
+        "revision": 139,
+        "actionId": "stage-eight-casual:1:a:139:1:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "stage-eight-casual:1:discard:28",
+        "targetId": "t25-3",
+        "automatic": true,
+        "seat": 2,
+        "roundId": "stage-eight-casual:1",
+        "revision": 140,
+        "actionId": "stage-eight-casual:1:a:140:2:RESPOND"
+      },
+      {
+        "type": "DRAW",
+        "seat": null,
+        "roundId": "stage-eight-casual:1",
+        "revision": 141,
+        "actionId": "stage-eight-casual:1:a:141:null:DRAW"
+      },
+      {
+        "type": "DISCARD",
+        "tileId": "t10-2",
+        "label": "出 二万",
+        "seat": 0,
+        "roundId": "stage-eight-casual:1",
+        "revision": 142,
+        "actionId": "stage-eight-casual:1:a:142:0:DISCARD"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "stage-eight-casual:1:discard:29",
+        "targetId": "t10-2",
+        "automatic": true,
+        "seat": 1,
+        "roundId": "stage-eight-casual:1",
+        "revision": 143,
+        "actionId": "stage-eight-casual:1:a:143:1:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "stage-eight-casual:1:discard:29",
+        "targetId": "t10-2",
+        "automatic": true,
+        "seat": 2,
+        "roundId": "stage-eight-casual:1",
+        "revision": 144,
+        "actionId": "stage-eight-casual:1:a:144:2:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "stage-eight-casual:1:discard:29",
+        "targetId": "t10-2",
+        "automatic": true,
+        "seat": 3,
+        "roundId": "stage-eight-casual:1",
+        "revision": 145,
+        "actionId": "stage-eight-casual:1:a:145:3:RESPOND"
+      },
+      {
+        "type": "DRAW",
+        "seat": null,
+        "roundId": "stage-eight-casual:1",
+        "revision": 146,
+        "actionId": "stage-eight-casual:1:a:146:null:DRAW"
+      },
+      {
+        "type": "DISCARD",
+        "tileId": "t19-2",
+        "label": "出 二筒",
+        "seat": 1,
+        "roundId": "stage-eight-casual:1",
+        "revision": 147,
+        "actionId": "stage-eight-casual:1:a:147:1:DISCARD"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "stage-eight-casual:1:discard:30",
+        "targetId": "t19-2",
+        "automatic": true,
+        "seat": 2,
+        "roundId": "stage-eight-casual:1",
+        "revision": 148,
+        "actionId": "stage-eight-casual:1:a:148:2:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "stage-eight-casual:1:discard:30",
+        "targetId": "t19-2",
+        "automatic": true,
+        "seat": 3,
+        "roundId": "stage-eight-casual:1",
+        "revision": 149,
+        "actionId": "stage-eight-casual:1:a:149:3:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "stage-eight-casual:1:discard:30",
+        "targetId": "t19-2",
+        "automatic": true,
+        "seat": 0,
+        "roundId": "stage-eight-casual:1",
+        "revision": 150,
+        "actionId": "stage-eight-casual:1:a:150:0:RESPOND"
+      },
+      {
+        "type": "DRAW",
+        "seat": null,
+        "roundId": "stage-eight-casual:1",
+        "revision": 151,
+        "actionId": "stage-eight-casual:1:a:151:null:DRAW"
+      },
+      {
+        "type": "DISCARD",
+        "tileId": "t20-0",
+        "label": "出 三筒",
+        "seat": 2,
+        "roundId": "stage-eight-casual:1",
+        "revision": 152,
+        "actionId": "stage-eight-casual:1:a:152:2:DISCARD"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "stage-eight-casual:1:discard:31",
+        "targetId": "t20-0",
+        "automatic": true,
+        "seat": 1,
+        "roundId": "stage-eight-casual:1",
+        "revision": 153,
+        "actionId": "stage-eight-casual:1:a:153:1:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "HU",
+        "label": "胡",
+        "candidates": [
+          {
+            "type": "normal",
+            "label": "普通胡",
+            "base": 1,
+            "openMelds": [
+              {
+                "id": "stage-eight-casual:1:discard:9:meld",
+                "kind": "CHOW",
+                "tiles": [
+                  "t02-3",
+                  "t03-0",
+                  "t01-3"
+                ],
+                "fromSeat": 2,
+                "claimedId": "t01-3"
+              }
+            ],
+            "groups": [
+              {
+                "kind": "sequence",
+                "cards": [
+                  {
+                    "asType": 9,
+                    "id": "t09-0",
+                    "type": 9,
+                    "wild": false
+                  },
+                  {
+                    "asType": 10,
+                    "id": "t10-0",
+                    "type": 10,
+                    "wild": false
+                  },
+                  {
+                    "asType": 11,
+                    "id": "t11-3",
+                    "type": 11,
+                    "wild": false
+                  }
+                ]
+              },
+              {
+                "kind": "triplet",
+                "cards": [
+                  {
+                    "asType": 13,
+                    "id": "t13-0",
+                    "type": 13,
+                    "wild": false
+                  },
+                  {
+                    "asType": 13,
+                    "id": "t29-2",
+                    "type": 29,
+                    "wild": true
+                  },
+                  {
+                    "asType": 13,
+                    "id": "t29-1",
+                    "type": 29,
+                    "wild": true
+                  }
+                ]
+              },
+              {
+                "kind": "sequence",
+                "cards": [
+                  {
+                    "asType": 19,
+                    "id": "t19-3",
+                    "type": 19,
+                    "wild": false
+                  },
+                  {
+                    "asType": 20,
+                    "id": "t20-0",
+                    "type": 20,
+                    "wild": false
+                  },
+                  {
+                    "asType": 21,
+                    "id": "t21-0",
+                    "type": 21,
+                    "wild": false
+                  }
+                ]
+              },
+              {
+                "kind": "pair",
+                "cards": [
+                  {
+                    "asType": 4,
+                    "id": "t04-1",
+                    "type": 4,
+                    "wild": false
+                  },
+                  {
+                    "asType": 4,
+                    "id": "t04-3",
+                    "type": 4,
+                    "wild": false
+                  }
+                ]
+              }
+            ],
+            "substitutions": [
+              {
+                "tileId": "t29-2",
+                "fromType": 29,
+                "toType": 13,
+                "group": 1,
+                "position": 1
+              },
+              {
+                "tileId": "t29-1",
+                "fromType": 29,
+                "toType": 13,
+                "group": 1,
+                "position": 2
+              }
+            ],
+            "usesWild": true
+          }
+        ],
+        "eventId": "stage-eight-casual:1:discard:31",
+        "targetId": "t20-0",
+        "seat": 3,
+        "roundId": "stage-eight-casual:1",
+        "revision": 154,
+        "actionId": "stage-eight-casual:1:a:154:3:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "stage-eight-casual:1:discard:31",
+        "targetId": "t20-0",
+        "seat": 0,
+        "roundId": "stage-eight-casual:1",
+        "revision": 155,
+        "actionId": "stage-eight-casual:1:a:155:0:RESPOND"
+      }
+    ]
+  },
+  "final": "{\"format\":1,\"checksum\":2918850028,\"payload\":\"{\\\"version\\\":1,\\\"seed\\\":\\\"stage-eight-casual\\\",\\\"sessionId\\\":\\\"stage-eight-casual\\\",\\\"rng\\\":1437212984,\\\"rules\\\":{\\\"wallOrder\\\":\\\"right-to-left-clockwise\\\",\\\"normalDraw\\\":\\\"head\\\",\\\"supplementDraw\\\":\\\"tail\\\",\\\"reservedTiles\\\":0,\\\"remainingAfterDeal\\\":82,\\\"dealerPolicy\\\":\\\"dealer-win-or-draw-stays-else-clockwise\\\",\\\"robAddedKong\\\":false,\\\"immediateRewardsSurviveDraw\\\":true,\\\"fixedHeavenEarth\\\":true,\\\"highestPayout\\\":true,\\\"naturalFirstPerPattern\\\":true,\\\"fourBaoSource\\\":\\\"dealt-or-self-drawn-and-still-concealed\\\",\\\"concealedBaoKongAutoReward\\\":false,\\\"claimOrder\\\":\\\"hu-pong-kong-chow\\\",\\\"nonHuTie\\\":\\\"nearest-clockwise\\\",\\\"twoHuTie\\\":\\\"nearest-counterclockwise\\\",\\\"restrictPassedHu\\\":false,\\\"revealFourChangesTurn\\\":false,\\\"heavenPayment\\\":20,\\\"earthDealerPayment\\\":20,\\\"earthOtherPayment\\\":10,\\\"tripleHuBonus\\\":20,\\\"fourBaoPerPayer\\\":20,\\\"baoKongLiability\\\":40,\\\"exposedKongPerPayer\\\":1,\\\"concealedKongPerPayer\\\":2,\\\"flyRewards\\\":[0,15,45,135,405],\\\"bases\\\":{\\\"normalNatural\\\":2,\\\"normalWild\\\":1,\\\"tripletsNatural\\\":8,\\\"tripletsWild\\\":2,\\\"scattered\\\":4,\\\"sevenStars\\\":8}},\\\"round\\\":1,\\\"revision\\\":156,\\\"paused\\\":false,\\\"players\\\":[{\\\"seat\\\":0,\\\"nickname\\\":\\\"我\\\",\\\"score\\\":-1,\\\"hand\\\":[\\\"t11-2\\\",\\\"t09-2\\\",\\\"t21-1\\\",\\\"t25-1\\\",\\\"t30-2\\\",\\\"t27-3\\\",\\\"t11-1\\\",\\\"t18-2\\\",\\\"t20-1\\\",\\\"t09-3\\\",\\\"t06-3\\\",\\\"t16-3\\\",\\\"t20-2\\\"],\\\"melds\\\":[],\\\"selfDrawn\\\":[\\\"t11-2\\\",\\\"t09-2\\\",\\\"t21-1\\\",\\\"t25-1\\\",\\\"t30-2\\\",\\\"t27-3\\\",\\\"t11-1\\\",\\\"t18-2\\\",\\\"t20-1\\\",\\\"t09-3\\\",\\\"t06-3\\\",\\\"t16-3\\\",\\\"t20-2\\\",\\\"t03-1\\\",\\\"t29-0\\\",\\\"t21-2\\\",\\\"t05-1\\\",\\\"t01-0\\\",\\\"t09-1\\\",\\\"t10-2\\\"],\\\"flyRecords\\\":[{\\\"id\\\":\\\"stage-eight-casual:1:discard:7:fly\\\",\\\"kind\\\":\\\"discard\\\",\\\"tileIds\\\":[\\\"t29-0\\\"],\\\"count\\\":1}],\\\"fourBaoRevealed\\\":false},{\\\"seat\\\":1,\\\"nickname\\\":\\\"小竹\\\",\\\"score\\\":-1,\\\"hand\\\":[\\\"t13-2\\\",\\\"t12-2\\\",\\\"t14-0\\\",\\\"t15-3\\\",\\\"t04-0\\\",\\\"t12-0\\\",\\\"t00-0\\\",\\\"t04-2\\\",\\\"t07-2\\\",\\\"t00-3\\\",\\\"t23-2\\\",\\\"t29-3\\\",\\\"t00-1\\\"],\\\"melds\\\":[],\\\"selfDrawn\\\":[\\\"t13-2\\\",\\\"t12-2\\\",\\\"t02-0\\\",\\\"t27-2\\\",\\\"t14-0\\\",\\\"t15-3\\\",\\\"t04-0\\\",\\\"t12-0\\\",\\\"t00-0\\\",\\\"t32-1\\\",\\\"t04-2\\\",\\\"t19-2\\\",\\\"t07-2\\\",\\\"t00-3\\\",\\\"t32-3\\\",\\\"t23-2\\\",\\\"t30-3\\\",\\\"t26-1\\\",\\\"t29-3\\\",\\\"t00-1\\\"],\\\"flyRecords\\\":[],\\\"fourBaoRevealed\\\":false},{\\\"seat\\\":2,\\\"nickname\\\":\\\"阿万\\\",\\\"score\\\":-4,\\\"hand\\\":[\\\"t15-0\\\",\\\"t03-2\\\",\\\"t01-1\\\",\\\"t13-3\\\",\\\"t02-2\\\",\\\"t14-1\\\",\\\"t15-1\\\",\\\"t23-0\\\",\\\"t23-3\\\",\\\"t16-1\\\"],\\\"melds\\\":[{\\\"id\\\":\\\"stage-eight-casual:1:discard:22:meld\\\",\\\"kind\\\":\\\"PONG\\\",\\\"tiles\\\":[\\\"t17-2\\\",\\\"t17-0\\\",\\\"t17-1\\\"],\\\"fromSeat\\\":3,\\\"claimedId\\\":\\\"t17-1\\\"}],\\\"selfDrawn\\\":[\\\"t30-0\\\",\\\"t05-3\\\",\\\"t17-2\\\",\\\"t32-2\\\",\\\"t15-0\\\",\\\"t03-2\\\",\\\"t01-3\\\",\\\"t01-1\\\",\\\"t13-3\\\",\\\"t02-2\\\",\\\"t17-0\\\",\\\"t14-1\\\",\\\"t28-0\\\",\\\"t15-1\\\",\\\"t31-0\\\",\\\"t23-0\\\",\\\"t23-3\\\",\\\"t16-1\\\",\\\"t10-1\\\",\\\"t19-1\\\",\\\"t20-0\\\"],\\\"flyRecords\\\":[],\\\"fourBaoRevealed\\\":false},{\\\"seat\\\":3,\\\"nickname\\\":\\\"圆圆\\\",\\\"score\\\":6,\\\"hand\\\":[\\\"t09-0\\\",\\\"t04-1\\\",\\\"t04-3\\\",\\\"t29-2\\\",\\\"t11-3\\\",\\\"t10-0\\\",\\\"t21-0\\\",\\\"t19-3\\\",\\\"t29-1\\\",\\\"t13-0\\\"],\\\"melds\\\":[{\\\"id\\\":\\\"stage-eight-casual:1:discard:9:meld\\\",\\\"kind\\\":\\\"CHOW\\\",\\\"tiles\\\":[\\\"t02-3\\\",\\\"t03-0\\\",\\\"t01-3\\\"],\\\"fromSeat\\\":2,\\\"claimedId\\\":\\\"t01-3\\\"}],\\\"selfDrawn\\\":[\\\"t22-0\\\",\\\"t09-0\\\",\\\"t27-1\\\",\\\"t28-2\\\",\\\"t11-0\\\",\\\"t04-1\\\",\\\"t08-1\\\",\\\"t04-3\\\",\\\"t29-2\\\",\\\"t02-3\\\",\\\"t33-1\\\",\\\"t11-3\\\",\\\"t03-0\\\",\\\"t10-0\\\",\\\"t21-0\\\",\\\"t19-3\\\",\\\"t29-1\\\",\\\"t17-1\\\",\\\"t13-0\\\",\\\"t25-3\\\"],\\\"flyRecords\\\":[],\\\"fourBaoRevealed\\\":false}],\\\"ledger\\\":[{\\\"from\\\":0,\\\"to\\\":3,\\\"amount\\\":1,\\\"reason\\\":\\\"胡牌分\\\",\\\"factors\\\":{\\\"base\\\":1,\\\"win\\\":1,\\\"dealer\\\":1,\\\"kong\\\":1,\\\"single\\\":1},\\\"id\\\":\\\"stage-eight-casual:tx:0\\\",\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"reference\\\":\\\"win-stage-eight-casual:1\\\"},{\\\"from\\\":1,\\\"to\\\":3,\\\"amount\\\":1,\\\"reason\\\":\\\"胡牌分\\\",\\\"factors\\\":{\\\"base\\\":1,\\\"win\\\":1,\\\"dealer\\\":1,\\\"kong\\\":1,\\\"single\\\":1},\\\"id\\\":\\\"stage-eight-casual:tx:1\\\",\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"reference\\\":\\\"win-stage-eight-casual:1\\\"},{\\\"from\\\":2,\\\"to\\\":3,\\\"amount\\\":4,\\\"reason\\\":\\\"胡牌分\\\",\\\"factors\\\":{\\\"base\\\":1,\\\"win\\\":2,\\\"dealer\\\":2,\\\"kong\\\":1,\\\"single\\\":1},\\\"id\\\":\\\"stage-eight-casual:tx:2\\\",\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"reference\\\":\\\"win-stage-eight-casual:1\\\"}],\\\"actionLog\\\":[{\\\"type\\\":\\\"ROLL_DEALER\\\",\\\"seat\\\":null,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":0,\\\"actionId\\\":\\\"stage-eight-casual:1:a:0:null:ROLL_DEALER\\\"},{\\\"type\\\":\\\"ROLL_OPEN\\\",\\\"seat\\\":null,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":1,\\\"actionId\\\":\\\"stage-eight-casual:1:a:1:null:ROLL_OPEN\\\"},{\\\"type\\\":\\\"DEAL\\\",\\\"seat\\\":null,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":2,\\\"actionId\\\":\\\"stage-eight-casual:1:a:2:null:DEAL\\\"},{\\\"type\\\":\\\"BEGIN\\\",\\\"seat\\\":null,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":3,\\\"actionId\\\":\\\"stage-eight-casual:1:a:3:null:BEGIN\\\"},{\\\"type\\\":\\\"DISCARD\\\",\\\"tileId\\\":\\\"t28-0\\\",\\\"label\\\":\\\"出 南\\\",\\\"seat\\\":2,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":4,\\\"actionId\\\":\\\"stage-eight-casual:1:a:4:2:DISCARD\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"stage-eight-casual:1:discard:1\\\",\\\"targetId\\\":\\\"t28-0\\\",\\\"automatic\\\":true,\\\"seat\\\":3,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":5,\\\"actionId\\\":\\\"stage-eight-casual:1:a:5:3:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"stage-eight-casual:1:discard:1\\\",\\\"targetId\\\":\\\"t28-0\\\",\\\"automatic\\\":true,\\\"seat\\\":0,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":6,\\\"actionId\\\":\\\"stage-eight-casual:1:a:6:0:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"stage-eight-casual:1:discard:1\\\",\\\"targetId\\\":\\\"t28-0\\\",\\\"automatic\\\":true,\\\"seat\\\":1,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":7,\\\"actionId\\\":\\\"stage-eight-casual:1:a:7:1:RESPOND\\\"},{\\\"type\\\":\\\"DRAW\\\",\\\"seat\\\":null,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":8,\\\"actionId\\\":\\\"stage-eight-casual:1:a:8:null:DRAW\\\"},{\\\"type\\\":\\\"DISCARD\\\",\\\"tileId\\\":\\\"t33-1\\\",\\\"label\\\":\\\"出 白\\\",\\\"seat\\\":3,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":9,\\\"actionId\\\":\\\"stage-eight-casual:1:a:9:3:DISCARD\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"stage-eight-casual:1:discard:2\\\",\\\"targetId\\\":\\\"t33-1\\\",\\\"automatic\\\":true,\\\"seat\\\":0,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":10,\\\"actionId\\\":\\\"stage-eight-casual:1:a:10:0:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"stage-eight-casual:1:discard:2\\\",\\\"targetId\\\":\\\"t33-1\\\",\\\"automatic\\\":true,\\\"seat\\\":1,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":11,\\\"actionId\\\":\\\"stage-eight-casual:1:a:11:1:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"stage-eight-casual:1:discard:2\\\",\\\"targetId\\\":\\\"t33-1\\\",\\\"automatic\\\":true,\\\"seat\\\":2,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":12,\\\"actionId\\\":\\\"stage-eight-casual:1:a:12:2:RESPOND\\\"},{\\\"type\\\":\\\"DRAW\\\",\\\"seat\\\":null,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":13,\\\"actionId\\\":\\\"stage-eight-casual:1:a:13:null:DRAW\\\"},{\\\"type\\\":\\\"DISCARD\\\",\\\"tileId\\\":\\\"t03-1\\\",\\\"label\\\":\\\"出 四条\\\",\\\"seat\\\":0,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":14,\\\"actionId\\\":\\\"stage-eight-casual:1:a:14:0:DISCARD\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"stage-eight-casual:1:discard:3\\\",\\\"targetId\\\":\\\"t03-1\\\",\\\"automatic\\\":true,\\\"seat\\\":2,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":15,\\\"actionId\\\":\\\"stage-eight-casual:1:a:15:2:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"stage-eight-casual:1:discard:3\\\",\\\"targetId\\\":\\\"t03-1\\\",\\\"automatic\\\":true,\\\"seat\\\":3,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":16,\\\"actionId\\\":\\\"stage-eight-casual:1:a:16:3:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"stage-eight-casual:1:discard:3\\\",\\\"targetId\\\":\\\"t03-1\\\",\\\"seat\\\":1,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":17,\\\"actionId\\\":\\\"stage-eight-casual:1:a:17:1:RESPOND\\\"},{\\\"type\\\":\\\"DRAW\\\",\\\"seat\\\":null,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":18,\\\"actionId\\\":\\\"stage-eight-casual:1:a:18:null:DRAW\\\"},{\\\"type\\\":\\\"DISCARD\\\",\\\"tileId\\\":\\\"t32-1\\\",\\\"label\\\":\\\"出 发\\\",\\\"seat\\\":1,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":19,\\\"actionId\\\":\\\"stage-eight-casual:1:a:19:1:DISCARD\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"stage-eight-casual:1:discard:4\\\",\\\"targetId\\\":\\\"t32-1\\\",\\\"automatic\\\":true,\\\"seat\\\":2,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":20,\\\"actionId\\\":\\\"stage-eight-casual:1:a:20:2:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"stage-eight-casual:1:discard:4\\\",\\\"targetId\\\":\\\"t32-1\\\",\\\"automatic\\\":true,\\\"seat\\\":3,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":21,\\\"actionId\\\":\\\"stage-eight-casual:1:a:21:3:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"stage-eight-casual:1:discard:4\\\",\\\"targetId\\\":\\\"t32-1\\\",\\\"automatic\\\":true,\\\"seat\\\":0,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":22,\\\"actionId\\\":\\\"stage-eight-casual:1:a:22:0:RESPOND\\\"},{\\\"type\\\":\\\"DRAW\\\",\\\"seat\\\":null,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":23,\\\"actionId\\\":\\\"stage-eight-casual:1:a:23:null:DRAW\\\"},{\\\"type\\\":\\\"DISCARD\\\",\\\"tileId\\\":\\\"t32-2\\\",\\\"label\\\":\\\"出 发\\\",\\\"seat\\\":2,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":24,\\\"actionId\\\":\\\"stage-eight-casual:1:a:24:2:DISCARD\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"stage-eight-casual:1:discard:5\\\",\\\"targetId\\\":\\\"t32-2\\\",\\\"automatic\\\":true,\\\"seat\\\":3,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":25,\\\"actionId\\\":\\\"stage-eight-casual:1:a:25:3:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"stage-eight-casual:1:discard:5\\\",\\\"targetId\\\":\\\"t32-2\\\",\\\"automatic\\\":true,\\\"seat\\\":0,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":26,\\\"actionId\\\":\\\"stage-eight-casual:1:a:26:0:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"stage-eight-casual:1:discard:5\\\",\\\"targetId\\\":\\\"t32-2\\\",\\\"automatic\\\":true,\\\"seat\\\":1,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":27,\\\"actionId\\\":\\\"stage-eight-casual:1:a:27:1:RESPOND\\\"},{\\\"type\\\":\\\"DRAW\\\",\\\"seat\\\":null,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":28,\\\"actionId\\\":\\\"stage-eight-casual:1:a:28:null:DRAW\\\"},{\\\"type\\\":\\\"DISCARD\\\",\\\"tileId\\\":\\\"t28-2\\\",\\\"label\\\":\\\"出 南\\\",\\\"seat\\\":3,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":29,\\\"actionId\\\":\\\"stage-eight-casual:1:a:29:3:DISCARD\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"stage-eight-casual:1:discard:6\\\",\\\"targetId\\\":\\\"t28-2\\\",\\\"automatic\\\":true,\\\"seat\\\":0,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":30,\\\"actionId\\\":\\\"stage-eight-casual:1:a:30:0:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"stage-eight-casual:1:discard:6\\\",\\\"targetId\\\":\\\"t28-2\\\",\\\"automatic\\\":true,\\\"seat\\\":1,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":31,\\\"actionId\\\":\\\"stage-eight-casual:1:a:31:1:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"stage-eight-casual:1:discard:6\\\",\\\"targetId\\\":\\\"t28-2\\\",\\\"automatic\\\":true,\\\"seat\\\":2,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":32,\\\"actionId\\\":\\\"stage-eight-casual:1:a:32:2:RESPOND\\\"},{\\\"type\\\":\\\"DRAW\\\",\\\"seat\\\":null,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":33,\\\"actionId\\\":\\\"stage-eight-casual:1:a:33:null:DRAW\\\"},{\\\"type\\\":\\\"DISCARD\\\",\\\"tileId\\\":\\\"t29-0\\\",\\\"label\\\":\\\"出 西\\\",\\\"seat\\\":0,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":34,\\\"actionId\\\":\\\"stage-eight-casual:1:a:34:0:DISCARD\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"stage-eight-casual:1:discard:7\\\",\\\"targetId\\\":\\\"t29-0\\\",\\\"automatic\\\":true,\\\"seat\\\":1,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":35,\\\"actionId\\\":\\\"stage-eight-casual:1:a:35:1:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"stage-eight-casual:1:discard:7\\\",\\\"targetId\\\":\\\"t29-0\\\",\\\"automatic\\\":true,\\\"seat\\\":2,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":36,\\\"actionId\\\":\\\"stage-eight-casual:1:a:36:2:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"stage-eight-casual:1:discard:7\\\",\\\"targetId\\\":\\\"t29-0\\\",\\\"automatic\\\":true,\\\"seat\\\":3,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":37,\\\"actionId\\\":\\\"stage-eight-casual:1:a:37:3:RESPOND\\\"},{\\\"type\\\":\\\"DRAW\\\",\\\"seat\\\":null,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":38,\\\"actionId\\\":\\\"stage-eight-casual:1:a:38:null:DRAW\\\"},{\\\"type\\\":\\\"DISCARD\\\",\\\"tileId\\\":\\\"t27-2\\\",\\\"label\\\":\\\"出 东\\\",\\\"seat\\\":1,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":39,\\\"actionId\\\":\\\"stage-eight-casual:1:a:39:1:DISCARD\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"stage-eight-casual:1:discard:8\\\",\\\"targetId\\\":\\\"t27-2\\\",\\\"automatic\\\":true,\\\"seat\\\":2,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":40,\\\"actionId\\\":\\\"stage-eight-casual:1:a:40:2:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"stage-eight-casual:1:discard:8\\\",\\\"targetId\\\":\\\"t27-2\\\",\\\"automatic\\\":true,\\\"seat\\\":3,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":41,\\\"actionId\\\":\\\"stage-eight-casual:1:a:41:3:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"stage-eight-casual:1:discard:8\\\",\\\"targetId\\\":\\\"t27-2\\\",\\\"automatic\\\":true,\\\"seat\\\":0,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":42,\\\"actionId\\\":\\\"stage-eight-casual:1:a:42:0:RESPOND\\\"},{\\\"type\\\":\\\"DRAW\\\",\\\"seat\\\":null,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":43,\\\"actionId\\\":\\\"stage-eight-casual:1:a:43:null:DRAW\\\"},{\\\"type\\\":\\\"DISCARD\\\",\\\"tileId\\\":\\\"t01-3\\\",\\\"label\\\":\\\"出 二条\\\",\\\"seat\\\":2,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":44,\\\"actionId\\\":\\\"stage-eight-casual:1:a:44:2:DISCARD\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"stage-eight-casual:1:discard:9\\\",\\\"targetId\\\":\\\"t01-3\\\",\\\"automatic\\\":true,\\\"seat\\\":0,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":45,\\\"actionId\\\":\\\"stage-eight-casual:1:a:45:0:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"stage-eight-casual:1:discard:9\\\",\\\"targetId\\\":\\\"t01-3\\\",\\\"automatic\\\":true,\\\"seat\\\":1,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":46,\\\"actionId\\\":\\\"stage-eight-casual:1:a:46:1:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"CHOW\\\",\\\"label\\\":\\\"吃\\\",\\\"tileIds\\\":[\\\"t02-3\\\",\\\"t03-0\\\"],\\\"eventId\\\":\\\"stage-eight-casual:1:discard:9\\\",\\\"targetId\\\":\\\"t01-3\\\",\\\"seat\\\":3,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":47,\\\"actionId\\\":\\\"stage-eight-casual:1:a:47:3:RESPOND\\\"},{\\\"type\\\":\\\"DISCARD\\\",\\\"tileId\\\":\\\"t11-0\\\",\\\"label\\\":\\\"出 三万\\\",\\\"seat\\\":3,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":48,\\\"actionId\\\":\\\"stage-eight-casual:1:a:48:3:DISCARD\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"stage-eight-casual:1:discard:10\\\",\\\"targetId\\\":\\\"t11-0\\\",\\\"automatic\\\":true,\\\"seat\\\":1,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":49,\\\"actionId\\\":\\\"stage-eight-casual:1:a:49:1:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"stage-eight-casual:1:discard:10\\\",\\\"targetId\\\":\\\"t11-0\\\",\\\"automatic\\\":true,\\\"seat\\\":2,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":50,\\\"actionId\\\":\\\"stage-eight-casual:1:a:50:2:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"stage-eight-casual:1:discard:10\\\",\\\"targetId\\\":\\\"t11-0\\\",\\\"seat\\\":0,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":51,\\\"actionId\\\":\\\"stage-eight-casual:1:a:51:0:RESPOND\\\"},{\\\"type\\\":\\\"DRAW\\\",\\\"seat\\\":null,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":52,\\\"actionId\\\":\\\"stage-eight-casual:1:a:52:null:DRAW\\\"},{\\\"type\\\":\\\"DISCARD\\\",\\\"tileId\\\":\\\"t21-2\\\",\\\"label\\\":\\\"出 四筒\\\",\\\"seat\\\":0,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":53,\\\"actionId\\\":\\\"stage-eight-casual:1:a:53:0:DISCARD\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"stage-eight-casual:1:discard:11\\\",\\\"targetId\\\":\\\"t21-2\\\",\\\"automatic\\\":true,\\\"seat\\\":1,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":54,\\\"actionId\\\":\\\"stage-eight-casual:1:a:54:1:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"stage-eight-casual:1:discard:11\\\",\\\"targetId\\\":\\\"t21-2\\\",\\\"automatic\\\":true,\\\"seat\\\":2,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":55,\\\"actionId\\\":\\\"stage-eight-casual:1:a:55:2:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"stage-eight-casual:1:discard:11\\\",\\\"targetId\\\":\\\"t21-2\\\",\\\"automatic\\\":true,\\\"seat\\\":3,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":56,\\\"actionId\\\":\\\"stage-eight-casual:1:a:56:3:RESPOND\\\"},{\\\"type\\\":\\\"DRAW\\\",\\\"seat\\\":null,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":57,\\\"actionId\\\":\\\"stage-eight-casual:1:a:57:null:DRAW\\\"},{\\\"type\\\":\\\"DISCARD\\\",\\\"tileId\\\":\\\"t02-0\\\",\\\"label\\\":\\\"出 三条\\\",\\\"seat\\\":1,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":58,\\\"actionId\\\":\\\"stage-eight-casual:1:a:58:1:DISCARD\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"stage-eight-casual:1:discard:12\\\",\\\"targetId\\\":\\\"t02-0\\\",\\\"automatic\\\":true,\\\"seat\\\":3,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":59,\\\"actionId\\\":\\\"stage-eight-casual:1:a:59:3:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"stage-eight-casual:1:discard:12\\\",\\\"targetId\\\":\\\"t02-0\\\",\\\"automatic\\\":true,\\\"seat\\\":0,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":60,\\\"actionId\\\":\\\"stage-eight-casual:1:a:60:0:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"stage-eight-casual:1:discard:12\\\",\\\"targetId\\\":\\\"t02-0\\\",\\\"seat\\\":2,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":61,\\\"actionId\\\":\\\"stage-eight-casual:1:a:61:2:RESPOND\\\"},{\\\"type\\\":\\\"DRAW\\\",\\\"seat\\\":null,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":62,\\\"actionId\\\":\\\"stage-eight-casual:1:a:62:null:DRAW\\\"},{\\\"type\\\":\\\"DISCARD\\\",\\\"tileId\\\":\\\"t30-0\\\",\\\"label\\\":\\\"出 北\\\",\\\"seat\\\":2,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":63,\\\"actionId\\\":\\\"stage-eight-casual:1:a:63:2:DISCARD\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"stage-eight-casual:1:discard:13\\\",\\\"targetId\\\":\\\"t30-0\\\",\\\"automatic\\\":true,\\\"seat\\\":3,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":64,\\\"actionId\\\":\\\"stage-eight-casual:1:a:64:3:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"stage-eight-casual:1:discard:13\\\",\\\"targetId\\\":\\\"t30-0\\\",\\\"automatic\\\":true,\\\"seat\\\":0,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":65,\\\"actionId\\\":\\\"stage-eight-casual:1:a:65:0:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"stage-eight-casual:1:discard:13\\\",\\\"targetId\\\":\\\"t30-0\\\",\\\"automatic\\\":true,\\\"seat\\\":1,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":66,\\\"actionId\\\":\\\"stage-eight-casual:1:a:66:1:RESPOND\\\"},{\\\"type\\\":\\\"DRAW\\\",\\\"seat\\\":null,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":67,\\\"actionId\\\":\\\"stage-eight-casual:1:a:67:null:DRAW\\\"},{\\\"type\\\":\\\"DISCARD\\\",\\\"tileId\\\":\\\"t27-1\\\",\\\"label\\\":\\\"出 东\\\",\\\"seat\\\":3,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":68,\\\"actionId\\\":\\\"stage-eight-casual:1:a:68:3:DISCARD\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"stage-eight-casual:1:discard:14\\\",\\\"targetId\\\":\\\"t27-1\\\",\\\"automatic\\\":true,\\\"seat\\\":0,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":69,\\\"actionId\\\":\\\"stage-eight-casual:1:a:69:0:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"stage-eight-casual:1:discard:14\\\",\\\"targetId\\\":\\\"t27-1\\\",\\\"automatic\\\":true,\\\"seat\\\":1,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":70,\\\"actionId\\\":\\\"stage-eight-casual:1:a:70:1:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"stage-eight-casual:1:discard:14\\\",\\\"targetId\\\":\\\"t27-1\\\",\\\"automatic\\\":true,\\\"seat\\\":2,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":71,\\\"actionId\\\":\\\"stage-eight-casual:1:a:71:2:RESPOND\\\"},{\\\"type\\\":\\\"DRAW\\\",\\\"seat\\\":null,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":72,\\\"actionId\\\":\\\"stage-eight-casual:1:a:72:null:DRAW\\\"},{\\\"type\\\":\\\"DISCARD\\\",\\\"tileId\\\":\\\"t05-1\\\",\\\"label\\\":\\\"出 六条\\\",\\\"seat\\\":0,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":73,\\\"actionId\\\":\\\"stage-eight-casual:1:a:73:0:DISCARD\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"stage-eight-casual:1:discard:15\\\",\\\"targetId\\\":\\\"t05-1\\\",\\\"automatic\\\":true,\\\"seat\\\":1,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":74,\\\"actionId\\\":\\\"stage-eight-casual:1:a:74:1:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"stage-eight-casual:1:discard:15\\\",\\\"targetId\\\":\\\"t05-1\\\",\\\"automatic\\\":true,\\\"seat\\\":2,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":75,\\\"actionId\\\":\\\"stage-eight-casual:1:a:75:2:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"stage-eight-casual:1:discard:15\\\",\\\"targetId\\\":\\\"t05-1\\\",\\\"automatic\\\":true,\\\"seat\\\":3,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":76,\\\"actionId\\\":\\\"stage-eight-casual:1:a:76:3:RESPOND\\\"},{\\\"type\\\":\\\"DRAW\\\",\\\"seat\\\":null,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":77,\\\"actionId\\\":\\\"stage-eight-casual:1:a:77:null:DRAW\\\"},{\\\"type\\\":\\\"DISCARD\\\",\\\"tileId\\\":\\\"t32-3\\\",\\\"label\\\":\\\"出 发\\\",\\\"seat\\\":1,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":78,\\\"actionId\\\":\\\"stage-eight-casual:1:a:78:1:DISCARD\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"stage-eight-casual:1:discard:16\\\",\\\"targetId\\\":\\\"t32-3\\\",\\\"automatic\\\":true,\\\"seat\\\":2,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":79,\\\"actionId\\\":\\\"stage-eight-casual:1:a:79:2:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"stage-eight-casual:1:discard:16\\\",\\\"targetId\\\":\\\"t32-3\\\",\\\"automatic\\\":true,\\\"seat\\\":3,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":80,\\\"actionId\\\":\\\"stage-eight-casual:1:a:80:3:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"stage-eight-casual:1:discard:16\\\",\\\"targetId\\\":\\\"t32-3\\\",\\\"automatic\\\":true,\\\"seat\\\":0,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":81,\\\"actionId\\\":\\\"stage-eight-casual:1:a:81:0:RESPOND\\\"},{\\\"type\\\":\\\"DRAW\\\",\\\"seat\\\":null,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":82,\\\"actionId\\\":\\\"stage-eight-casual:1:a:82:null:DRAW\\\"},{\\\"type\\\":\\\"DISCARD\\\",\\\"tileId\\\":\\\"t31-0\\\",\\\"label\\\":\\\"出 中\\\",\\\"seat\\\":2,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":83,\\\"actionId\\\":\\\"stage-eight-casual:1:a:83:2:DISCARD\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"stage-eight-casual:1:discard:17\\\",\\\"targetId\\\":\\\"t31-0\\\",\\\"automatic\\\":true,\\\"seat\\\":3,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":84,\\\"actionId\\\":\\\"stage-eight-casual:1:a:84:3:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"stage-eight-casual:1:discard:17\\\",\\\"targetId\\\":\\\"t31-0\\\",\\\"automatic\\\":true,\\\"seat\\\":0,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":85,\\\"actionId\\\":\\\"stage-eight-casual:1:a:85:0:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"stage-eight-casual:1:discard:17\\\",\\\"targetId\\\":\\\"t31-0\\\",\\\"automatic\\\":true,\\\"seat\\\":1,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":86,\\\"actionId\\\":\\\"stage-eight-casual:1:a:86:1:RESPOND\\\"},{\\\"type\\\":\\\"DRAW\\\",\\\"seat\\\":null,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":87,\\\"actionId\\\":\\\"stage-eight-casual:1:a:87:null:DRAW\\\"},{\\\"type\\\":\\\"DISCARD\\\",\\\"tileId\\\":\\\"t08-1\\\",\\\"label\\\":\\\"出 九条\\\",\\\"seat\\\":3,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":88,\\\"actionId\\\":\\\"stage-eight-casual:1:a:88:3:DISCARD\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"stage-eight-casual:1:discard:18\\\",\\\"targetId\\\":\\\"t08-1\\\",\\\"automatic\\\":true,\\\"seat\\\":0,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":89,\\\"actionId\\\":\\\"stage-eight-casual:1:a:89:0:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"stage-eight-casual:1:discard:18\\\",\\\"targetId\\\":\\\"t08-1\\\",\\\"automatic\\\":true,\\\"seat\\\":1,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":90,\\\"actionId\\\":\\\"stage-eight-casual:1:a:90:1:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"stage-eight-casual:1:discard:18\\\",\\\"targetId\\\":\\\"t08-1\\\",\\\"automatic\\\":true,\\\"seat\\\":2,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":91,\\\"actionId\\\":\\\"stage-eight-casual:1:a:91:2:RESPOND\\\"},{\\\"type\\\":\\\"DRAW\\\",\\\"seat\\\":null,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":92,\\\"actionId\\\":\\\"stage-eight-casual:1:a:92:null:DRAW\\\"},{\\\"type\\\":\\\"DISCARD\\\",\\\"tileId\\\":\\\"t01-0\\\",\\\"label\\\":\\\"出 二条\\\",\\\"seat\\\":0,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":93,\\\"actionId\\\":\\\"stage-eight-casual:1:a:93:0:DISCARD\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"stage-eight-casual:1:discard:19\\\",\\\"targetId\\\":\\\"t01-0\\\",\\\"automatic\\\":true,\\\"seat\\\":1,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":94,\\\"actionId\\\":\\\"stage-eight-casual:1:a:94:1:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"stage-eight-casual:1:discard:19\\\",\\\"targetId\\\":\\\"t01-0\\\",\\\"automatic\\\":true,\\\"seat\\\":2,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":95,\\\"actionId\\\":\\\"stage-eight-casual:1:a:95:2:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"stage-eight-casual:1:discard:19\\\",\\\"targetId\\\":\\\"t01-0\\\",\\\"automatic\\\":true,\\\"seat\\\":3,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":96,\\\"actionId\\\":\\\"stage-eight-casual:1:a:96:3:RESPOND\\\"},{\\\"type\\\":\\\"DRAW\\\",\\\"seat\\\":null,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":97,\\\"actionId\\\":\\\"stage-eight-casual:1:a:97:null:DRAW\\\"},{\\\"type\\\":\\\"DISCARD\\\",\\\"tileId\\\":\\\"t26-1\\\",\\\"label\\\":\\\"出 九筒\\\",\\\"seat\\\":1,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":98,\\\"actionId\\\":\\\"stage-eight-casual:1:a:98:1:DISCARD\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"stage-eight-casual:1:discard:20\\\",\\\"targetId\\\":\\\"t26-1\\\",\\\"automatic\\\":true,\\\"seat\\\":2,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":99,\\\"actionId\\\":\\\"stage-eight-casual:1:a:99:2:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"stage-eight-casual:1:discard:20\\\",\\\"targetId\\\":\\\"t26-1\\\",\\\"automatic\\\":true,\\\"seat\\\":3,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":100,\\\"actionId\\\":\\\"stage-eight-casual:1:a:100:3:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"stage-eight-casual:1:discard:20\\\",\\\"targetId\\\":\\\"t26-1\\\",\\\"automatic\\\":true,\\\"seat\\\":0,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":101,\\\"actionId\\\":\\\"stage-eight-casual:1:a:101:0:RESPOND\\\"},{\\\"type\\\":\\\"DRAW\\\",\\\"seat\\\":null,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":102,\\\"actionId\\\":\\\"stage-eight-casual:1:a:102:null:DRAW\\\"},{\\\"type\\\":\\\"DISCARD\\\",\\\"tileId\\\":\\\"t10-1\\\",\\\"label\\\":\\\"出 二万\\\",\\\"seat\\\":2,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":103,\\\"actionId\\\":\\\"stage-eight-casual:1:a:103:2:DISCARD\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"stage-eight-casual:1:discard:21\\\",\\\"targetId\\\":\\\"t10-1\\\",\\\"automatic\\\":true,\\\"seat\\\":0,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":104,\\\"actionId\\\":\\\"stage-eight-casual:1:a:104:0:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"stage-eight-casual:1:discard:21\\\",\\\"targetId\\\":\\\"t10-1\\\",\\\"automatic\\\":true,\\\"seat\\\":1,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":105,\\\"actionId\\\":\\\"stage-eight-casual:1:a:105:1:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"stage-eight-casual:1:discard:21\\\",\\\"targetId\\\":\\\"t10-1\\\",\\\"seat\\\":3,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":106,\\\"actionId\\\":\\\"stage-eight-casual:1:a:106:3:RESPOND\\\"},{\\\"type\\\":\\\"DRAW\\\",\\\"seat\\\":null,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":107,\\\"actionId\\\":\\\"stage-eight-casual:1:a:107:null:DRAW\\\"},{\\\"type\\\":\\\"DISCARD\\\",\\\"tileId\\\":\\\"t17-1\\\",\\\"label\\\":\\\"出 九万\\\",\\\"seat\\\":3,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":108,\\\"actionId\\\":\\\"stage-eight-casual:1:a:108:3:DISCARD\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"stage-eight-casual:1:discard:22\\\",\\\"targetId\\\":\\\"t17-1\\\",\\\"automatic\\\":true,\\\"seat\\\":0,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":109,\\\"actionId\\\":\\\"stage-eight-casual:1:a:109:0:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"stage-eight-casual:1:discard:22\\\",\\\"targetId\\\":\\\"t17-1\\\",\\\"automatic\\\":true,\\\"seat\\\":1,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":110,\\\"actionId\\\":\\\"stage-eight-casual:1:a:110:1:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PONG\\\",\\\"label\\\":\\\"碰\\\",\\\"tileIds\\\":[\\\"t17-2\\\",\\\"t17-0\\\"],\\\"eventId\\\":\\\"stage-eight-casual:1:discard:22\\\",\\\"targetId\\\":\\\"t17-1\\\",\\\"seat\\\":2,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":111,\\\"actionId\\\":\\\"stage-eight-casual:1:a:111:2:RESPOND\\\"},{\\\"type\\\":\\\"DISCARD\\\",\\\"tileId\\\":\\\"t05-3\\\",\\\"label\\\":\\\"出 六条\\\",\\\"seat\\\":2,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":112,\\\"actionId\\\":\\\"stage-eight-casual:1:a:112:2:DISCARD\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"stage-eight-casual:1:discard:23\\\",\\\"targetId\\\":\\\"t05-3\\\",\\\"automatic\\\":true,\\\"seat\\\":3,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":113,\\\"actionId\\\":\\\"stage-eight-casual:1:a:113:3:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"stage-eight-casual:1:discard:23\\\",\\\"targetId\\\":\\\"t05-3\\\",\\\"automatic\\\":true,\\\"seat\\\":0,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":114,\\\"actionId\\\":\\\"stage-eight-casual:1:a:114:0:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"stage-eight-casual:1:discard:23\\\",\\\"targetId\\\":\\\"t05-3\\\",\\\"automatic\\\":true,\\\"seat\\\":1,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":115,\\\"actionId\\\":\\\"stage-eight-casual:1:a:115:1:RESPOND\\\"},{\\\"type\\\":\\\"DRAW\\\",\\\"seat\\\":null,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":116,\\\"actionId\\\":\\\"stage-eight-casual:1:a:116:null:DRAW\\\"},{\\\"type\\\":\\\"DISCARD\\\",\\\"tileId\\\":\\\"t22-0\\\",\\\"label\\\":\\\"出 五筒\\\",\\\"seat\\\":3,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":117,\\\"actionId\\\":\\\"stage-eight-casual:1:a:117:3:DISCARD\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"stage-eight-casual:1:discard:24\\\",\\\"targetId\\\":\\\"t22-0\\\",\\\"automatic\\\":true,\\\"seat\\\":1,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":118,\\\"actionId\\\":\\\"stage-eight-casual:1:a:118:1:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"stage-eight-casual:1:discard:24\\\",\\\"targetId\\\":\\\"t22-0\\\",\\\"automatic\\\":true,\\\"seat\\\":2,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":119,\\\"actionId\\\":\\\"stage-eight-casual:1:a:119:2:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"stage-eight-casual:1:discard:24\\\",\\\"targetId\\\":\\\"t22-0\\\",\\\"seat\\\":0,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":120,\\\"actionId\\\":\\\"stage-eight-casual:1:a:120:0:RESPOND\\\"},{\\\"type\\\":\\\"DRAW\\\",\\\"seat\\\":null,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":121,\\\"actionId\\\":\\\"stage-eight-casual:1:a:121:null:DRAW\\\"},{\\\"type\\\":\\\"DISCARD\\\",\\\"tileId\\\":\\\"t09-1\\\",\\\"label\\\":\\\"出 一万\\\",\\\"seat\\\":0,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":122,\\\"actionId\\\":\\\"stage-eight-casual:1:a:122:0:DISCARD\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"stage-eight-casual:1:discard:25\\\",\\\"targetId\\\":\\\"t09-1\\\",\\\"automatic\\\":true,\\\"seat\\\":1,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":123,\\\"actionId\\\":\\\"stage-eight-casual:1:a:123:1:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"stage-eight-casual:1:discard:25\\\",\\\"targetId\\\":\\\"t09-1\\\",\\\"automatic\\\":true,\\\"seat\\\":2,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":124,\\\"actionId\\\":\\\"stage-eight-casual:1:a:124:2:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"stage-eight-casual:1:discard:25\\\",\\\"targetId\\\":\\\"t09-1\\\",\\\"automatic\\\":true,\\\"seat\\\":3,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":125,\\\"actionId\\\":\\\"stage-eight-casual:1:a:125:3:RESPOND\\\"},{\\\"type\\\":\\\"DRAW\\\",\\\"seat\\\":null,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":126,\\\"actionId\\\":\\\"stage-eight-casual:1:a:126:null:DRAW\\\"},{\\\"type\\\":\\\"DISCARD\\\",\\\"tileId\\\":\\\"t30-3\\\",\\\"label\\\":\\\"出 北\\\",\\\"seat\\\":1,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":127,\\\"actionId\\\":\\\"stage-eight-casual:1:a:127:1:DISCARD\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"stage-eight-casual:1:discard:26\\\",\\\"targetId\\\":\\\"t30-3\\\",\\\"automatic\\\":true,\\\"seat\\\":2,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":128,\\\"actionId\\\":\\\"stage-eight-casual:1:a:128:2:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"stage-eight-casual:1:discard:26\\\",\\\"targetId\\\":\\\"t30-3\\\",\\\"automatic\\\":true,\\\"seat\\\":3,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":129,\\\"actionId\\\":\\\"stage-eight-casual:1:a:129:3:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"stage-eight-casual:1:discard:26\\\",\\\"targetId\\\":\\\"t30-3\\\",\\\"automatic\\\":true,\\\"seat\\\":0,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":130,\\\"actionId\\\":\\\"stage-eight-casual:1:a:130:0:RESPOND\\\"},{\\\"type\\\":\\\"DRAW\\\",\\\"seat\\\":null,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":131,\\\"actionId\\\":\\\"stage-eight-casual:1:a:131:null:DRAW\\\"},{\\\"type\\\":\\\"DISCARD\\\",\\\"tileId\\\":\\\"t19-1\\\",\\\"label\\\":\\\"出 二筒\\\",\\\"seat\\\":2,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":132,\\\"actionId\\\":\\\"stage-eight-casual:1:a:132:2:DISCARD\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"stage-eight-casual:1:discard:27\\\",\\\"targetId\\\":\\\"t19-1\\\",\\\"automatic\\\":true,\\\"seat\\\":3,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":133,\\\"actionId\\\":\\\"stage-eight-casual:1:a:133:3:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"stage-eight-casual:1:discard:27\\\",\\\"targetId\\\":\\\"t19-1\\\",\\\"automatic\\\":true,\\\"seat\\\":0,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":134,\\\"actionId\\\":\\\"stage-eight-casual:1:a:134:0:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"stage-eight-casual:1:discard:27\\\",\\\"targetId\\\":\\\"t19-1\\\",\\\"automatic\\\":true,\\\"seat\\\":1,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":135,\\\"actionId\\\":\\\"stage-eight-casual:1:a:135:1:RESPOND\\\"},{\\\"type\\\":\\\"DRAW\\\",\\\"seat\\\":null,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":136,\\\"actionId\\\":\\\"stage-eight-casual:1:a:136:null:DRAW\\\"},{\\\"type\\\":\\\"DISCARD\\\",\\\"tileId\\\":\\\"t25-3\\\",\\\"label\\\":\\\"出 八筒\\\",\\\"seat\\\":3,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":137,\\\"actionId\\\":\\\"stage-eight-casual:1:a:137:3:DISCARD\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"stage-eight-casual:1:discard:28\\\",\\\"targetId\\\":\\\"t25-3\\\",\\\"automatic\\\":true,\\\"seat\\\":0,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":138,\\\"actionId\\\":\\\"stage-eight-casual:1:a:138:0:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"stage-eight-casual:1:discard:28\\\",\\\"targetId\\\":\\\"t25-3\\\",\\\"automatic\\\":true,\\\"seat\\\":1,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":139,\\\"actionId\\\":\\\"stage-eight-casual:1:a:139:1:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"stage-eight-casual:1:discard:28\\\",\\\"targetId\\\":\\\"t25-3\\\",\\\"automatic\\\":true,\\\"seat\\\":2,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":140,\\\"actionId\\\":\\\"stage-eight-casual:1:a:140:2:RESPOND\\\"},{\\\"type\\\":\\\"DRAW\\\",\\\"seat\\\":null,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":141,\\\"actionId\\\":\\\"stage-eight-casual:1:a:141:null:DRAW\\\"},{\\\"type\\\":\\\"DISCARD\\\",\\\"tileId\\\":\\\"t10-2\\\",\\\"label\\\":\\\"出 二万\\\",\\\"seat\\\":0,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":142,\\\"actionId\\\":\\\"stage-eight-casual:1:a:142:0:DISCARD\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"stage-eight-casual:1:discard:29\\\",\\\"targetId\\\":\\\"t10-2\\\",\\\"automatic\\\":true,\\\"seat\\\":1,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":143,\\\"actionId\\\":\\\"stage-eight-casual:1:a:143:1:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"stage-eight-casual:1:discard:29\\\",\\\"targetId\\\":\\\"t10-2\\\",\\\"automatic\\\":true,\\\"seat\\\":2,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":144,\\\"actionId\\\":\\\"stage-eight-casual:1:a:144:2:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"stage-eight-casual:1:discard:29\\\",\\\"targetId\\\":\\\"t10-2\\\",\\\"automatic\\\":true,\\\"seat\\\":3,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":145,\\\"actionId\\\":\\\"stage-eight-casual:1:a:145:3:RESPOND\\\"},{\\\"type\\\":\\\"DRAW\\\",\\\"seat\\\":null,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":146,\\\"actionId\\\":\\\"stage-eight-casual:1:a:146:null:DRAW\\\"},{\\\"type\\\":\\\"DISCARD\\\",\\\"tileId\\\":\\\"t19-2\\\",\\\"label\\\":\\\"出 二筒\\\",\\\"seat\\\":1,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":147,\\\"actionId\\\":\\\"stage-eight-casual:1:a:147:1:DISCARD\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"stage-eight-casual:1:discard:30\\\",\\\"targetId\\\":\\\"t19-2\\\",\\\"automatic\\\":true,\\\"seat\\\":2,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":148,\\\"actionId\\\":\\\"stage-eight-casual:1:a:148:2:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"stage-eight-casual:1:discard:30\\\",\\\"targetId\\\":\\\"t19-2\\\",\\\"automatic\\\":true,\\\"seat\\\":3,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":149,\\\"actionId\\\":\\\"stage-eight-casual:1:a:149:3:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"stage-eight-casual:1:discard:30\\\",\\\"targetId\\\":\\\"t19-2\\\",\\\"automatic\\\":true,\\\"seat\\\":0,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":150,\\\"actionId\\\":\\\"stage-eight-casual:1:a:150:0:RESPOND\\\"},{\\\"type\\\":\\\"DRAW\\\",\\\"seat\\\":null,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":151,\\\"actionId\\\":\\\"stage-eight-casual:1:a:151:null:DRAW\\\"},{\\\"type\\\":\\\"DISCARD\\\",\\\"tileId\\\":\\\"t20-0\\\",\\\"label\\\":\\\"出 三筒\\\",\\\"seat\\\":2,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":152,\\\"actionId\\\":\\\"stage-eight-casual:1:a:152:2:DISCARD\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"stage-eight-casual:1:discard:31\\\",\\\"targetId\\\":\\\"t20-0\\\",\\\"automatic\\\":true,\\\"seat\\\":1,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":153,\\\"actionId\\\":\\\"stage-eight-casual:1:a:153:1:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"HU\\\",\\\"label\\\":\\\"胡\\\",\\\"candidates\\\":[{\\\"type\\\":\\\"normal\\\",\\\"label\\\":\\\"普通胡\\\",\\\"base\\\":1,\\\"openMelds\\\":[{\\\"id\\\":\\\"stage-eight-casual:1:discard:9:meld\\\",\\\"kind\\\":\\\"CHOW\\\",\\\"tiles\\\":[\\\"t02-3\\\",\\\"t03-0\\\",\\\"t01-3\\\"],\\\"fromSeat\\\":2,\\\"claimedId\\\":\\\"t01-3\\\"}],\\\"groups\\\":[{\\\"kind\\\":\\\"sequence\\\",\\\"cards\\\":[{\\\"asType\\\":9,\\\"id\\\":\\\"t09-0\\\",\\\"type\\\":9,\\\"wild\\\":false},{\\\"asType\\\":10,\\\"id\\\":\\\"t10-0\\\",\\\"type\\\":10,\\\"wild\\\":false},{\\\"asType\\\":11,\\\"id\\\":\\\"t11-3\\\",\\\"type\\\":11,\\\"wild\\\":false}]},{\\\"kind\\\":\\\"triplet\\\",\\\"cards\\\":[{\\\"asType\\\":13,\\\"id\\\":\\\"t13-0\\\",\\\"type\\\":13,\\\"wild\\\":false},{\\\"asType\\\":13,\\\"id\\\":\\\"t29-2\\\",\\\"type\\\":29,\\\"wild\\\":true},{\\\"asType\\\":13,\\\"id\\\":\\\"t29-1\\\",\\\"type\\\":29,\\\"wild\\\":true}]},{\\\"kind\\\":\\\"sequence\\\",\\\"cards\\\":[{\\\"asType\\\":19,\\\"id\\\":\\\"t19-3\\\",\\\"type\\\":19,\\\"wild\\\":false},{\\\"asType\\\":20,\\\"id\\\":\\\"t20-0\\\",\\\"type\\\":20,\\\"wild\\\":false},{\\\"asType\\\":21,\\\"id\\\":\\\"t21-0\\\",\\\"type\\\":21,\\\"wild\\\":false}]},{\\\"kind\\\":\\\"pair\\\",\\\"cards\\\":[{\\\"asType\\\":4,\\\"id\\\":\\\"t04-1\\\",\\\"type\\\":4,\\\"wild\\\":false},{\\\"asType\\\":4,\\\"id\\\":\\\"t04-3\\\",\\\"type\\\":4,\\\"wild\\\":false}]}],\\\"substitutions\\\":[{\\\"tileId\\\":\\\"t29-2\\\",\\\"fromType\\\":29,\\\"toType\\\":13,\\\"group\\\":1,\\\"position\\\":1},{\\\"tileId\\\":\\\"t29-1\\\",\\\"fromType\\\":29,\\\"toType\\\":13,\\\"group\\\":1,\\\"position\\\":2}],\\\"usesWild\\\":true}],\\\"eventId\\\":\\\"stage-eight-casual:1:discard:31\\\",\\\"targetId\\\":\\\"t20-0\\\",\\\"seat\\\":3,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":154,\\\"actionId\\\":\\\"stage-eight-casual:1:a:154:3:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"stage-eight-casual:1:discard:31\\\",\\\"targetId\\\":\\\"t20-0\\\",\\\"seat\\\":0,\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"revision\\\":155,\\\"actionId\\\":\\\"stage-eight-casual:1:a:155:0:RESPOND\\\"}],\\\"initialNames\\\":[\\\"我\\\",\\\"小竹\\\",\\\"阿万\\\",\\\"圆圆\\\"],\\\"roundId\\\":\\\"stage-eight-casual:1\\\",\\\"roundStartScores\\\":[0,0,0,0],\\\"dealer\\\":2,\\\"phase\\\":\\\"SETTLED\\\",\\\"currentSeat\\\":2,\\\"dealerRoll\\\":{\\\"rollerSeat\\\":3,\\\"dice\\\":[4,4],\\\"targetSeat\\\":2},\\\"openRoll\\\":{\\\"rollerSeat\\\":2,\\\"dice\\\":[6,4],\\\"targetSeat\\\":3,\\\"skippedStacks\\\":4},\\\"wall\\\":[\\\"t07-0\\\",\\\"t18-0\\\",\\\"t24-1\\\",\\\"t31-1\\\",\\\"t22-2\\\",\\\"t22-3\\\",\\\"t17-3\\\",\\\"t06-2\\\",\\\"t33-0\\\",\\\"t18-1\\\",\\\"t31-2\\\",\\\"t14-3\\\",\\\"t21-3\\\",\\\"t16-0\\\",\\\"t33-2\\\",\\\"t26-0\\\",\\\"t24-0\\\",\\\"t03-3\\\",\\\"t24-2\\\",\\\"t28-3\\\",\\\"t26-2\\\",\\\"t31-3\\\",\\\"t20-3\\\",\\\"t10-3\\\",\\\"t22-1\\\",\\\"t07-1\\\",\\\"t12-3\\\",\\\"t08-2\\\",\\\"t12-1\\\",\\\"t19-0\\\",\\\"t02-1\\\",\\\"t30-1\\\",\\\"t06-0\\\",\\\"t00-2\\\",\\\"t13-1\\\",\\\"t27-0\\\",\\\"t25-0\\\",\\\"t08-3\\\",\\\"t24-3\\\",\\\"t25-2\\\",\\\"t23-1\\\",\\\"t15-2\\\",\\\"t26-3\\\",\\\"t07-3\\\",\\\"t16-2\\\",\\\"t18-3\\\",\\\"t32-0\\\",\\\"t06-1\\\",\\\"t01-2\\\",\\\"t08-0\\\",\\\"t33-3\\\",\\\"t05-0\\\",\\\"t14-2\\\",\\\"t05-2\\\"],\\\"wallCoordinates\\\":[{\\\"id\\\":\\\"t11-1\\\",\\\"side\\\":0,\\\"stackFromRight\\\":0,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t18-2\\\",\\\"side\\\":0,\\\"stackFromRight\\\":0,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t14-0\\\",\\\"side\\\":0,\\\"stackFromRight\\\":1,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t15-3\\\",\\\"side\\\":0,\\\"stackFromRight\\\":1,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t04-0\\\",\\\"side\\\":0,\\\"stackFromRight\\\":2,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t12-0\\\",\\\"side\\\":0,\\\"stackFromRight\\\":2,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t13-3\\\",\\\"side\\\":0,\\\"stackFromRight\\\":3,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t02-2\\\",\\\"side\\\":0,\\\"stackFromRight\\\":3,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t17-0\\\",\\\"side\\\":0,\\\"stackFromRight\\\":4,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t14-1\\\",\\\"side\\\":0,\\\"stackFromRight\\\":4,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t29-2\\\",\\\"side\\\":0,\\\"stackFromRight\\\":5,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t02-3\\\",\\\"side\\\":0,\\\"stackFromRight\\\":5,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t33-1\\\",\\\"side\\\":0,\\\"stackFromRight\\\":6,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t11-3\\\",\\\"side\\\":0,\\\"stackFromRight\\\":6,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t20-1\\\",\\\"side\\\":0,\\\"stackFromRight\\\":7,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t09-3\\\",\\\"side\\\":0,\\\"stackFromRight\\\":7,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t06-3\\\",\\\"side\\\":0,\\\"stackFromRight\\\":8,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t16-3\\\",\\\"side\\\":0,\\\"stackFromRight\\\":8,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t00-0\\\",\\\"side\\\":0,\\\"stackFromRight\\\":9,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t32-1\\\",\\\"side\\\":0,\\\"stackFromRight\\\":9,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t04-2\\\",\\\"side\\\":0,\\\"stackFromRight\\\":10,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t19-2\\\",\\\"side\\\":0,\\\"stackFromRight\\\":10,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t28-0\\\",\\\"side\\\":0,\\\"stackFromRight\\\":11,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t03-0\\\",\\\"side\\\":0,\\\"stackFromRight\\\":11,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t20-2\\\",\\\"side\\\":0,\\\"stackFromRight\\\":12,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t07-2\\\",\\\"side\\\":0,\\\"stackFromRight\\\":12,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t15-1\\\",\\\"side\\\":0,\\\"stackFromRight\\\":13,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t28-1\\\",\\\"side\\\":0,\\\"stackFromRight\\\":13,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t10-0\\\",\\\"side\\\":0,\\\"stackFromRight\\\":14,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t03-1\\\",\\\"side\\\":0,\\\"stackFromRight\\\":14,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t00-3\\\",\\\"side\\\":0,\\\"stackFromRight\\\":15,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t31-0\\\",\\\"side\\\":0,\\\"stackFromRight\\\":15,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t21-0\\\",\\\"side\\\":0,\\\"stackFromRight\\\":16,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t29-0\\\",\\\"side\\\":0,\\\"stackFromRight\\\":16,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t32-3\\\",\\\"side\\\":1,\\\"stackFromRight\\\":0,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t23-0\\\",\\\"side\\\":1,\\\"stackFromRight\\\":0,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t21-2\\\",\\\"side\\\":1,\\\"stackFromRight\\\":1,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t23-2\\\",\\\"side\\\":1,\\\"stackFromRight\\\":1,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t23-3\\\",\\\"side\\\":1,\\\"stackFromRight\\\":2,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t19-3\\\",\\\"side\\\":1,\\\"stackFromRight\\\":2,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t05-1\\\",\\\"side\\\":1,\\\"stackFromRight\\\":3,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t30-3\\\",\\\"side\\\":1,\\\"stackFromRight\\\":3,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t16-1\\\",\\\"side\\\":1,\\\"stackFromRight\\\":4,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t29-1\\\",\\\"side\\\":1,\\\"stackFromRight\\\":4,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t01-0\\\",\\\"side\\\":1,\\\"stackFromRight\\\":5,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t26-1\\\",\\\"side\\\":1,\\\"stackFromRight\\\":5,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t10-1\\\",\\\"side\\\":1,\\\"stackFromRight\\\":6,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t17-1\\\",\\\"side\\\":1,\\\"stackFromRight\\\":6,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t13-0\\\",\\\"side\\\":1,\\\"stackFromRight\\\":7,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t09-1\\\",\\\"side\\\":1,\\\"stackFromRight\\\":7,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t29-3\\\",\\\"side\\\":1,\\\"stackFromRight\\\":8,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t19-1\\\",\\\"side\\\":1,\\\"stackFromRight\\\":8,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t25-3\\\",\\\"side\\\":1,\\\"stackFromRight\\\":9,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t10-2\\\",\\\"side\\\":1,\\\"stackFromRight\\\":9,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t00-1\\\",\\\"side\\\":1,\\\"stackFromRight\\\":10,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t20-0\\\",\\\"side\\\":1,\\\"stackFromRight\\\":10,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t07-0\\\",\\\"side\\\":1,\\\"stackFromRight\\\":11,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t18-0\\\",\\\"side\\\":1,\\\"stackFromRight\\\":11,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t24-1\\\",\\\"side\\\":1,\\\"stackFromRight\\\":12,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t31-1\\\",\\\"side\\\":1,\\\"stackFromRight\\\":12,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t22-2\\\",\\\"side\\\":1,\\\"stackFromRight\\\":13,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t22-3\\\",\\\"side\\\":1,\\\"stackFromRight\\\":13,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t17-3\\\",\\\"side\\\":1,\\\"stackFromRight\\\":14,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t06-2\\\",\\\"side\\\":1,\\\"stackFromRight\\\":14,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t33-0\\\",\\\"side\\\":1,\\\"stackFromRight\\\":15,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t18-1\\\",\\\"side\\\":1,\\\"stackFromRight\\\":15,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t31-2\\\",\\\"side\\\":1,\\\"stackFromRight\\\":16,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t14-3\\\",\\\"side\\\":1,\\\"stackFromRight\\\":16,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t21-3\\\",\\\"side\\\":2,\\\"stackFromRight\\\":0,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t16-0\\\",\\\"side\\\":2,\\\"stackFromRight\\\":0,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t33-2\\\",\\\"side\\\":2,\\\"stackFromRight\\\":1,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t26-0\\\",\\\"side\\\":2,\\\"stackFromRight\\\":1,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t24-0\\\",\\\"side\\\":2,\\\"stackFromRight\\\":2,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t03-3\\\",\\\"side\\\":2,\\\"stackFromRight\\\":2,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t24-2\\\",\\\"side\\\":2,\\\"stackFromRight\\\":3,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t28-3\\\",\\\"side\\\":2,\\\"stackFromRight\\\":3,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t26-2\\\",\\\"side\\\":2,\\\"stackFromRight\\\":4,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t31-3\\\",\\\"side\\\":2,\\\"stackFromRight\\\":4,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t20-3\\\",\\\"side\\\":2,\\\"stackFromRight\\\":5,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t10-3\\\",\\\"side\\\":2,\\\"stackFromRight\\\":5,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t22-1\\\",\\\"side\\\":2,\\\"stackFromRight\\\":6,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t07-1\\\",\\\"side\\\":2,\\\"stackFromRight\\\":6,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t12-3\\\",\\\"side\\\":2,\\\"stackFromRight\\\":7,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t08-2\\\",\\\"side\\\":2,\\\"stackFromRight\\\":7,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t12-1\\\",\\\"side\\\":2,\\\"stackFromRight\\\":8,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t19-0\\\",\\\"side\\\":2,\\\"stackFromRight\\\":8,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t02-1\\\",\\\"side\\\":2,\\\"stackFromRight\\\":9,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t30-1\\\",\\\"side\\\":2,\\\"stackFromRight\\\":9,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t06-0\\\",\\\"side\\\":2,\\\"stackFromRight\\\":10,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t00-2\\\",\\\"side\\\":2,\\\"stackFromRight\\\":10,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t13-1\\\",\\\"side\\\":2,\\\"stackFromRight\\\":11,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t27-0\\\",\\\"side\\\":2,\\\"stackFromRight\\\":11,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t25-0\\\",\\\"side\\\":2,\\\"stackFromRight\\\":12,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t08-3\\\",\\\"side\\\":2,\\\"stackFromRight\\\":12,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t24-3\\\",\\\"side\\\":2,\\\"stackFromRight\\\":13,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t25-2\\\",\\\"side\\\":2,\\\"stackFromRight\\\":13,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t23-1\\\",\\\"side\\\":2,\\\"stackFromRight\\\":14,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t15-2\\\",\\\"side\\\":2,\\\"stackFromRight\\\":14,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t26-3\\\",\\\"side\\\":2,\\\"stackFromRight\\\":15,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t07-3\\\",\\\"side\\\":2,\\\"stackFromRight\\\":15,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t16-2\\\",\\\"side\\\":2,\\\"stackFromRight\\\":16,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t18-3\\\",\\\"side\\\":2,\\\"stackFromRight\\\":16,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t32-0\\\",\\\"side\\\":3,\\\"stackFromRight\\\":0,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t06-1\\\",\\\"side\\\":3,\\\"stackFromRight\\\":0,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t01-2\\\",\\\"side\\\":3,\\\"stackFromRight\\\":1,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t08-0\\\",\\\"side\\\":3,\\\"stackFromRight\\\":1,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t33-3\\\",\\\"side\\\":3,\\\"stackFromRight\\\":2,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t05-0\\\",\\\"side\\\":3,\\\"stackFromRight\\\":2,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t14-2\\\",\\\"side\\\":3,\\\"stackFromRight\\\":3,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t05-2\\\",\\\"side\\\":3,\\\"stackFromRight\\\":3,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t30-0\\\",\\\"side\\\":3,\\\"stackFromRight\\\":4,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t05-3\\\",\\\"side\\\":3,\\\"stackFromRight\\\":4,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t17-2\\\",\\\"side\\\":3,\\\"stackFromRight\\\":5,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t32-2\\\",\\\"side\\\":3,\\\"stackFromRight\\\":5,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t22-0\\\",\\\"side\\\":3,\\\"stackFromRight\\\":6,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t09-0\\\",\\\"side\\\":3,\\\"stackFromRight\\\":6,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t27-1\\\",\\\"side\\\":3,\\\"stackFromRight\\\":7,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t28-2\\\",\\\"side\\\":3,\\\"stackFromRight\\\":7,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t11-2\\\",\\\"side\\\":3,\\\"stackFromRight\\\":8,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t09-2\\\",\\\"side\\\":3,\\\"stackFromRight\\\":8,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t21-1\\\",\\\"side\\\":3,\\\"stackFromRight\\\":9,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t25-1\\\",\\\"side\\\":3,\\\"stackFromRight\\\":9,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t13-2\\\",\\\"side\\\":3,\\\"stackFromRight\\\":10,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t12-2\\\",\\\"side\\\":3,\\\"stackFromRight\\\":10,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t02-0\\\",\\\"side\\\":3,\\\"stackFromRight\\\":11,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t27-2\\\",\\\"side\\\":3,\\\"stackFromRight\\\":11,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t15-0\\\",\\\"side\\\":3,\\\"stackFromRight\\\":12,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t03-2\\\",\\\"side\\\":3,\\\"stackFromRight\\\":12,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t01-3\\\",\\\"side\\\":3,\\\"stackFromRight\\\":13,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t01-1\\\",\\\"side\\\":3,\\\"stackFromRight\\\":13,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t11-0\\\",\\\"side\\\":3,\\\"stackFromRight\\\":14,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t04-1\\\",\\\"side\\\":3,\\\"stackFromRight\\\":14,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t08-1\\\",\\\"side\\\":3,\\\"stackFromRight\\\":15,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t04-3\\\",\\\"side\\\":3,\\\"stackFromRight\\\":15,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t30-2\\\",\\\"side\\\":3,\\\"stackFromRight\\\":16,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t27-3\\\",\\\"side\\\":3,\\\"stackFromRight\\\":16,\\\"layer\\\":\\\"lower\\\"}],\\\"dealTrace\\\":[{\\\"id\\\":\\\"t30-0\\\",\\\"seat\\\":2,\\\"stage\\\":\\\"four-0\\\"},{\\\"id\\\":\\\"t05-3\\\",\\\"seat\\\":2,\\\"stage\\\":\\\"four-0\\\"},{\\\"id\\\":\\\"t17-2\\\",\\\"seat\\\":2,\\\"stage\\\":\\\"four-0\\\"},{\\\"id\\\":\\\"t32-2\\\",\\\"seat\\\":2,\\\"stage\\\":\\\"four-0\\\"},{\\\"id\\\":\\\"t22-0\\\",\\\"seat\\\":3,\\\"stage\\\":\\\"four-0\\\"},{\\\"id\\\":\\\"t09-0\\\",\\\"seat\\\":3,\\\"stage\\\":\\\"four-0\\\"},{\\\"id\\\":\\\"t27-1\\\",\\\"seat\\\":3,\\\"stage\\\":\\\"four-0\\\"},{\\\"id\\\":\\\"t28-2\\\",\\\"seat\\\":3,\\\"stage\\\":\\\"four-0\\\"},{\\\"id\\\":\\\"t11-2\\\",\\\"seat\\\":0,\\\"stage\\\":\\\"four-0\\\"},{\\\"id\\\":\\\"t09-2\\\",\\\"seat\\\":0,\\\"stage\\\":\\\"four-0\\\"},{\\\"id\\\":\\\"t21-1\\\",\\\"seat\\\":0,\\\"stage\\\":\\\"four-0\\\"},{\\\"id\\\":\\\"t25-1\\\",\\\"seat\\\":0,\\\"stage\\\":\\\"four-0\\\"},{\\\"id\\\":\\\"t13-2\\\",\\\"seat\\\":1,\\\"stage\\\":\\\"four-0\\\"},{\\\"id\\\":\\\"t12-2\\\",\\\"seat\\\":1,\\\"stage\\\":\\\"four-0\\\"},{\\\"id\\\":\\\"t02-0\\\",\\\"seat\\\":1,\\\"stage\\\":\\\"four-0\\\"},{\\\"id\\\":\\\"t27-2\\\",\\\"seat\\\":1,\\\"stage\\\":\\\"four-0\\\"},{\\\"id\\\":\\\"t15-0\\\",\\\"seat\\\":2,\\\"stage\\\":\\\"four-1\\\"},{\\\"id\\\":\\\"t03-2\\\",\\\"seat\\\":2,\\\"stage\\\":\\\"four-1\\\"},{\\\"id\\\":\\\"t01-3\\\",\\\"seat\\\":2,\\\"stage\\\":\\\"four-1\\\"},{\\\"id\\\":\\\"t01-1\\\",\\\"seat\\\":2,\\\"stage\\\":\\\"four-1\\\"},{\\\"id\\\":\\\"t11-0\\\",\\\"seat\\\":3,\\\"stage\\\":\\\"four-1\\\"},{\\\"id\\\":\\\"t04-1\\\",\\\"seat\\\":3,\\\"stage\\\":\\\"four-1\\\"},{\\\"id\\\":\\\"t08-1\\\",\\\"seat\\\":3,\\\"stage\\\":\\\"four-1\\\"},{\\\"id\\\":\\\"t04-3\\\",\\\"seat\\\":3,\\\"stage\\\":\\\"four-1\\\"},{\\\"id\\\":\\\"t30-2\\\",\\\"seat\\\":0,\\\"stage\\\":\\\"four-1\\\"},{\\\"id\\\":\\\"t27-3\\\",\\\"seat\\\":0,\\\"stage\\\":\\\"four-1\\\"},{\\\"id\\\":\\\"t11-1\\\",\\\"seat\\\":0,\\\"stage\\\":\\\"four-1\\\"},{\\\"id\\\":\\\"t18-2\\\",\\\"seat\\\":0,\\\"stage\\\":\\\"four-1\\\"},{\\\"id\\\":\\\"t14-0\\\",\\\"seat\\\":1,\\\"stage\\\":\\\"four-1\\\"},{\\\"id\\\":\\\"t15-3\\\",\\\"seat\\\":1,\\\"stage\\\":\\\"four-1\\\"},{\\\"id\\\":\\\"t04-0\\\",\\\"seat\\\":1,\\\"stage\\\":\\\"four-1\\\"},{\\\"id\\\":\\\"t12-0\\\",\\\"seat\\\":1,\\\"stage\\\":\\\"four-1\\\"},{\\\"id\\\":\\\"t13-3\\\",\\\"seat\\\":2,\\\"stage\\\":\\\"four-2\\\"},{\\\"id\\\":\\\"t02-2\\\",\\\"seat\\\":2,\\\"stage\\\":\\\"four-2\\\"},{\\\"id\\\":\\\"t17-0\\\",\\\"seat\\\":2,\\\"stage\\\":\\\"four-2\\\"},{\\\"id\\\":\\\"t14-1\\\",\\\"seat\\\":2,\\\"stage\\\":\\\"four-2\\\"},{\\\"id\\\":\\\"t29-2\\\",\\\"seat\\\":3,\\\"stage\\\":\\\"four-2\\\"},{\\\"id\\\":\\\"t02-3\\\",\\\"seat\\\":3,\\\"stage\\\":\\\"four-2\\\"},{\\\"id\\\":\\\"t33-1\\\",\\\"seat\\\":3,\\\"stage\\\":\\\"four-2\\\"},{\\\"id\\\":\\\"t11-3\\\",\\\"seat\\\":3,\\\"stage\\\":\\\"four-2\\\"},{\\\"id\\\":\\\"t20-1\\\",\\\"seat\\\":0,\\\"stage\\\":\\\"four-2\\\"},{\\\"id\\\":\\\"t09-3\\\",\\\"seat\\\":0,\\\"stage\\\":\\\"four-2\\\"},{\\\"id\\\":\\\"t06-3\\\",\\\"seat\\\":0,\\\"stage\\\":\\\"four-2\\\"},{\\\"id\\\":\\\"t16-3\\\",\\\"seat\\\":0,\\\"stage\\\":\\\"four-2\\\"},{\\\"id\\\":\\\"t00-0\\\",\\\"seat\\\":1,\\\"stage\\\":\\\"four-2\\\"},{\\\"id\\\":\\\"t32-1\\\",\\\"seat\\\":1,\\\"stage\\\":\\\"four-2\\\"},{\\\"id\\\":\\\"t04-2\\\",\\\"seat\\\":1,\\\"stage\\\":\\\"four-2\\\"},{\\\"id\\\":\\\"t19-2\\\",\\\"seat\\\":1,\\\"stage\\\":\\\"four-2\\\"},{\\\"id\\\":\\\"t28-0\\\",\\\"seat\\\":2,\\\"stage\\\":\\\"jump-0\\\"},{\\\"id\\\":\\\"t03-0\\\",\\\"seat\\\":3,\\\"stage\\\":\\\"jump-1\\\"},{\\\"id\\\":\\\"t20-2\\\",\\\"seat\\\":0,\\\"stage\\\":\\\"jump-2\\\"},{\\\"id\\\":\\\"t07-2\\\",\\\"seat\\\":1,\\\"stage\\\":\\\"jump-3\\\"},{\\\"id\\\":\\\"t15-1\\\",\\\"seat\\\":2,\\\"stage\\\":\\\"jump-4\\\"},{\\\"id\\\":\\\"t28-1\\\",\\\"seat\\\":null,\\\"stage\\\":\\\"indicator\\\"}],\\\"indicator\\\":\\\"t28-1\\\",\\\"baoType\\\":29,\\\"dealt\\\":true,\\\"discards\\\":[{\\\"id\\\":\\\"t28-0\\\",\\\"seat\\\":2,\\\"eventId\\\":\\\"stage-eight-casual:1:discard:1\\\",\\\"active\\\":true,\\\"claimedBy\\\":null,\\\"winBy\\\":[]},{\\\"id\\\":\\\"t33-1\\\",\\\"seat\\\":3,\\\"eventId\\\":\\\"stage-eight-casual:1:discard:2\\\",\\\"active\\\":true,\\\"claimedBy\\\":null,\\\"winBy\\\":[]},{\\\"id\\\":\\\"t03-1\\\",\\\"seat\\\":0,\\\"eventId\\\":\\\"stage-eight-casual:1:discard:3\\\",\\\"active\\\":true,\\\"claimedBy\\\":null,\\\"winBy\\\":[]},{\\\"id\\\":\\\"t32-1\\\",\\\"seat\\\":1,\\\"eventId\\\":\\\"stage-eight-casual:1:discard:4\\\",\\\"active\\\":true,\\\"claimedBy\\\":null,\\\"winBy\\\":[]},{\\\"id\\\":\\\"t32-2\\\",\\\"seat\\\":2,\\\"eventId\\\":\\\"stage-eight-casual:1:discard:5\\\",\\\"active\\\":true,\\\"claimedBy\\\":null,\\\"winBy\\\":[]},{\\\"id\\\":\\\"t28-2\\\",\\\"seat\\\":3,\\\"eventId\\\":\\\"stage-eight-casual:1:discard:6\\\",\\\"active\\\":true,\\\"claimedBy\\\":null,\\\"winBy\\\":[]},{\\\"id\\\":\\\"t29-0\\\",\\\"seat\\\":0,\\\"eventId\\\":\\\"stage-eight-casual:1:discard:7\\\",\\\"active\\\":true,\\\"claimedBy\\\":null,\\\"winBy\\\":[]},{\\\"id\\\":\\\"t27-2\\\",\\\"seat\\\":1,\\\"eventId\\\":\\\"stage-eight-casual:1:discard:8\\\",\\\"active\\\":true,\\\"claimedBy\\\":null,\\\"winBy\\\":[]},{\\\"id\\\":\\\"t01-3\\\",\\\"seat\\\":2,\\\"eventId\\\":\\\"stage-eight-casual:1:discard:9\\\",\\\"active\\\":false,\\\"claimedBy\\\":{\\\"seat\\\":3,\\\"meldId\\\":\\\"stage-eight-casual:1:discard:9:meld\\\"},\\\"winBy\\\":[]},{\\\"id\\\":\\\"t11-0\\\",\\\"seat\\\":3,\\\"eventId\\\":\\\"stage-eight-casual:1:discard:10\\\",\\\"active\\\":true,\\\"claimedBy\\\":null,\\\"winBy\\\":[]},{\\\"id\\\":\\\"t21-2\\\",\\\"seat\\\":0,\\\"eventId\\\":\\\"stage-eight-casual:1:discard:11\\\",\\\"active\\\":true,\\\"claimedBy\\\":null,\\\"winBy\\\":[]},{\\\"id\\\":\\\"t02-0\\\",\\\"seat\\\":1,\\\"eventId\\\":\\\"stage-eight-casual:1:discard:12\\\",\\\"active\\\":true,\\\"claimedBy\\\":null,\\\"winBy\\\":[]},{\\\"id\\\":\\\"t30-0\\\",\\\"seat\\\":2,\\\"eventId\\\":\\\"stage-eight-casual:1:discard:13\\\",\\\"active\\\":true,\\\"claimedBy\\\":null,\\\"winBy\\\":[]},{\\\"id\\\":\\\"t27-1\\\",\\\"seat\\\":3,\\\"eventId\\\":\\\"stage-eight-casual:1:discard:14\\\",\\\"active\\\":true,\\\"claimedBy\\\":null,\\\"winBy\\\":[]},{\\\"id\\\":\\\"t05-1\\\",\\\"seat\\\":0,\\\"eventId\\\":\\\"stage-eight-casual:1:discard:15\\\",\\\"active\\\":true,\\\"claimedBy\\\":null,\\\"winBy\\\":[]},{\\\"id\\\":\\\"t32-3\\\",\\\"seat\\\":1,\\\"eventId\\\":\\\"stage-eight-casual:1:discard:16\\\",\\\"active\\\":true,\\\"claimedBy\\\":null,\\\"winBy\\\":[]},{\\\"id\\\":\\\"t31-0\\\",\\\"seat\\\":2,\\\"eventId\\\":\\\"stage-eight-casual:1:discard:17\\\",\\\"active\\\":true,\\\"claimedBy\\\":null,\\\"winBy\\\":[]},{\\\"id\\\":\\\"t08-1\\\",\\\"seat\\\":3,\\\"eventId\\\":\\\"stage-eight-casual:1:discard:18\\\",\\\"active\\\":true,\\\"claimedBy\\\":null,\\\"winBy\\\":[]},{\\\"id\\\":\\\"t01-0\\\",\\\"seat\\\":0,\\\"eventId\\\":\\\"stage-eight-casual:1:discard:19\\\",\\\"active\\\":true,\\\"claimedBy\\\":null,\\\"winBy\\\":[]},{\\\"id\\\":\\\"t26-1\\\",\\\"seat\\\":1,\\\"eventId\\\":\\\"stage-eight-casual:1:discard:20\\\",\\\"active\\\":true,\\\"claimedBy\\\":null,\\\"winBy\\\":[]},{\\\"id\\\":\\\"t10-1\\\",\\\"seat\\\":2,\\\"eventId\\\":\\\"stage-eight-casual:1:discard:21\\\",\\\"active\\\":true,\\\"claimedBy\\\":null,\\\"winBy\\\":[]},{\\\"id\\\":\\\"t17-1\\\",\\\"seat\\\":3,\\\"eventId\\\":\\\"stage-eight-casual:1:discard:22\\\",\\\"active\\\":false,\\\"claimedBy\\\":{\\\"seat\\\":2,\\\"meldId\\\":\\\"stage-eight-casual:1:discard:22:meld\\\"},\\\"winBy\\\":[]},{\\\"id\\\":\\\"t05-3\\\",\\\"seat\\\":2,\\\"eventId\\\":\\\"stage-eight-casual:1:discard:23\\\",\\\"active\\\":true,\\\"claimedBy\\\":null,\\\"winBy\\\":[]},{\\\"id\\\":\\\"t22-0\\\",\\\"seat\\\":3,\\\"eventId\\\":\\\"stage-eight-casual:1:discard:24\\\",\\\"active\\\":true,\\\"claimedBy\\\":null,\\\"winBy\\\":[]},{\\\"id\\\":\\\"t09-1\\\",\\\"seat\\\":0,\\\"eventId\\\":\\\"stage-eight-casual:1:discard:25\\\",\\\"active\\\":true,\\\"claimedBy\\\":null,\\\"winBy\\\":[]},{\\\"id\\\":\\\"t30-3\\\",\\\"seat\\\":1,\\\"eventId\\\":\\\"stage-eight-casual:1:discard:26\\\",\\\"active\\\":true,\\\"claimedBy\\\":null,\\\"winBy\\\":[]},{\\\"id\\\":\\\"t19-1\\\",\\\"seat\\\":2,\\\"eventId\\\":\\\"stage-eight-casual:1:discard:27\\\",\\\"active\\\":true,\\\"claimedBy\\\":null,\\\"winBy\\\":[]},{\\\"id\\\":\\\"t25-3\\\",\\\"seat\\\":3,\\\"eventId\\\":\\\"stage-eight-casual:1:discard:28\\\",\\\"active\\\":true,\\\"claimedBy\\\":null,\\\"winBy\\\":[]},{\\\"id\\\":\\\"t10-2\\\",\\\"seat\\\":0,\\\"eventId\\\":\\\"stage-eight-casual:1:discard:29\\\",\\\"active\\\":true,\\\"claimedBy\\\":null,\\\"winBy\\\":[]},{\\\"id\\\":\\\"t19-2\\\",\\\"seat\\\":1,\\\"eventId\\\":\\\"stage-eight-casual:1:discard:30\\\",\\\"active\\\":true,\\\"claimedBy\\\":null,\\\"winBy\\\":[]},{\\\"id\\\":\\\"t20-0\\\",\\\"seat\\\":2,\\\"eventId\\\":\\\"stage-eight-casual:1:discard:31\\\",\\\"active\\\":true,\\\"claimedBy\\\":null,\\\"winBy\\\":[3]}],\\\"response\\\":null,\\\"lastDraw\\\":null,\\\"discardCount\\\":31,\\\"eventSequence\\\":31,\\\"skyEligible\\\":false,\\\"settlement\\\":{\\\"kind\\\":\\\"win\\\",\\\"winners\\\":[3],\\\"details\\\":[{\\\"seat\\\":3,\\\"candidate\\\":{\\\"type\\\":\\\"normal\\\",\\\"label\\\":\\\"普通胡\\\",\\\"base\\\":1,\\\"openMelds\\\":[{\\\"id\\\":\\\"stage-eight-casual:1:discard:9:meld\\\",\\\"kind\\\":\\\"CHOW\\\",\\\"tiles\\\":[\\\"t02-3\\\",\\\"t03-0\\\",\\\"t01-3\\\"],\\\"fromSeat\\\":2,\\\"claimedId\\\":\\\"t01-3\\\"}],\\\"groups\\\":[{\\\"kind\\\":\\\"sequence\\\",\\\"cards\\\":[{\\\"asType\\\":9,\\\"id\\\":\\\"t09-0\\\",\\\"type\\\":9,\\\"wild\\\":false},{\\\"asType\\\":10,\\\"id\\\":\\\"t10-0\\\",\\\"type\\\":10,\\\"wild\\\":false},{\\\"asType\\\":11,\\\"id\\\":\\\"t11-3\\\",\\\"type\\\":11,\\\"wild\\\":false}]},{\\\"kind\\\":\\\"triplet\\\",\\\"cards\\\":[{\\\"asType\\\":13,\\\"id\\\":\\\"t13-0\\\",\\\"type\\\":13,\\\"wild\\\":false},{\\\"asType\\\":13,\\\"id\\\":\\\"t29-2\\\",\\\"type\\\":29,\\\"wild\\\":true},{\\\"asType\\\":13,\\\"id\\\":\\\"t29-1\\\",\\\"type\\\":29,\\\"wild\\\":true}]},{\\\"kind\\\":\\\"sequence\\\",\\\"cards\\\":[{\\\"asType\\\":19,\\\"id\\\":\\\"t19-3\\\",\\\"type\\\":19,\\\"wild\\\":false},{\\\"asType\\\":20,\\\"id\\\":\\\"t20-0\\\",\\\"type\\\":20,\\\"wild\\\":false},{\\\"asType\\\":21,\\\"id\\\":\\\"t21-0\\\",\\\"type\\\":21,\\\"wild\\\":false}]},{\\\"kind\\\":\\\"pair\\\",\\\"cards\\\":[{\\\"asType\\\":4,\\\"id\\\":\\\"t04-1\\\",\\\"type\\\":4,\\\"wild\\\":false},{\\\"asType\\\":4,\\\"id\\\":\\\"t04-3\\\",\\\"type\\\":4,\\\"wild\\\":false}]}],\\\"substitutions\\\":[{\\\"tileId\\\":\\\"t29-2\\\",\\\"fromType\\\":29,\\\"toType\\\":13,\\\"group\\\":1,\\\"position\\\":1},{\\\"tileId\\\":\\\"t29-1\\\",\\\"fromType\\\":29,\\\"toType\\\":13,\\\"group\\\":1,\\\"position\\\":2}],\\\"usesWild\\\":true},\\\"singleWait\\\":false,\\\"selfDraw\\\":false,\\\"kongWin\\\":false,\\\"special\\\":null,\\\"flyCount\\\":0,\\\"payments\\\":[{\\\"from\\\":0,\\\"amount\\\":1,\\\"factors\\\":{\\\"base\\\":1,\\\"win\\\":1,\\\"dealer\\\":1,\\\"kong\\\":1,\\\"single\\\":1}},{\\\"from\\\":1,\\\"amount\\\":1,\\\"factors\\\":{\\\"base\\\":1,\\\"win\\\":1,\\\"dealer\\\":1,\\\"kong\\\":1,\\\"single\\\":1}},{\\\"from\\\":2,\\\"amount\\\":4,\\\"factors\\\":{\\\"base\\\":1,\\\"win\\\":2,\\\"dealer\\\":2,\\\"kong\\\":1,\\\"single\\\":1}}]}],\\\"alternatives\\\":[{\\\"seat\\\":3,\\\"choices\\\":[{\\\"label\\\":\\\"普通胡\\\",\\\"base\\\":1,\\\"usesWild\\\":true}]}],\\\"selfDraw\\\":false,\\\"winningId\\\":\\\"t20-0\\\",\\\"discarder\\\":2,\\\"special\\\":null,\\\"triple\\\":false,\\\"nextDealer\\\":3,\\\"delta\\\":[-1,-1,-4,6]}}\"}",
+  "decisions": [
+    {
+      "roundId": "stage-eight-casual:1",
+      "revision": 4,
+      "actionId": "stage-eight-casual:1:a:4:2:DISCARD",
+      "seat": 2,
+      "difficulty": "casual",
+      "algorithmMs": 0.9630999999999972
+    },
+    {
+      "roundId": "stage-eight-casual:1",
+      "revision": 9,
+      "actionId": "stage-eight-casual:1:a:9:3:DISCARD",
+      "seat": 3,
+      "difficulty": "casual",
+      "algorithmMs": 1.1911999999999807
+    },
+    {
+      "roundId": "stage-eight-casual:1",
+      "revision": 17,
+      "actionId": "stage-eight-casual:1:a:17:1:RESPOND",
+      "seat": 1,
+      "difficulty": "casual",
+      "algorithmMs": 1.6938000000000102
+    },
+    {
+      "roundId": "stage-eight-casual:1",
+      "revision": 19,
+      "actionId": "stage-eight-casual:1:a:19:1:DISCARD",
+      "seat": 1,
+      "difficulty": "casual",
+      "algorithmMs": 1.7128000000000156
+    },
+    {
+      "roundId": "stage-eight-casual:1",
+      "revision": 24,
+      "actionId": "stage-eight-casual:1:a:24:2:DISCARD",
+      "seat": 2,
+      "difficulty": "casual",
+      "algorithmMs": 0.8845000000000027
+    },
+    {
+      "roundId": "stage-eight-casual:1",
+      "revision": 29,
+      "actionId": "stage-eight-casual:1:a:29:3:DISCARD",
+      "seat": 3,
+      "difficulty": "casual",
+      "algorithmMs": 0.9826000000000477
+    },
+    {
+      "roundId": "stage-eight-casual:1",
+      "revision": 39,
+      "actionId": "stage-eight-casual:1:a:39:1:DISCARD",
+      "seat": 1,
+      "difficulty": "casual",
+      "algorithmMs": 0.7730000000000246
+    },
+    {
+      "roundId": "stage-eight-casual:1",
+      "revision": 44,
+      "actionId": "stage-eight-casual:1:a:44:2:DISCARD",
+      "seat": 2,
+      "difficulty": "casual",
+      "algorithmMs": 0.6459999999999582
+    },
+    {
+      "roundId": "stage-eight-casual:1",
+      "revision": 47,
+      "actionId": "stage-eight-casual:1:a:47:3:RESPOND",
+      "seat": 3,
+      "difficulty": "casual",
+      "algorithmMs": 0.5989999999999327
+    },
+    {
+      "roundId": "stage-eight-casual:1",
+      "revision": 48,
+      "actionId": "stage-eight-casual:1:a:48:3:DISCARD",
+      "seat": 3,
+      "difficulty": "casual",
+      "algorithmMs": 1.4832999999999856
+    },
+    {
+      "roundId": "stage-eight-casual:1",
+      "revision": 58,
+      "actionId": "stage-eight-casual:1:a:58:1:DISCARD",
+      "seat": 1,
+      "difficulty": "casual",
+      "algorithmMs": 0.9844000000000506
+    },
+    {
+      "roundId": "stage-eight-casual:1",
+      "revision": 61,
+      "actionId": "stage-eight-casual:1:a:61:2:RESPOND",
+      "seat": 2,
+      "difficulty": "casual",
+      "algorithmMs": 1.5480999999999767
+    },
+    {
+      "roundId": "stage-eight-casual:1",
+      "revision": 63,
+      "actionId": "stage-eight-casual:1:a:63:2:DISCARD",
+      "seat": 2,
+      "difficulty": "casual",
+      "algorithmMs": 1.6277000000000044
+    },
+    {
+      "roundId": "stage-eight-casual:1",
+      "revision": 68,
+      "actionId": "stage-eight-casual:1:a:68:3:DISCARD",
+      "seat": 3,
+      "difficulty": "casual",
+      "algorithmMs": 0.9198999999998705
+    },
+    {
+      "roundId": "stage-eight-casual:1",
+      "revision": 78,
+      "actionId": "stage-eight-casual:1:a:78:1:DISCARD",
+      "seat": 1,
+      "difficulty": "casual",
+      "algorithmMs": 1.4666999999999462
+    },
+    {
+      "roundId": "stage-eight-casual:1",
+      "revision": 83,
+      "actionId": "stage-eight-casual:1:a:83:2:DISCARD",
+      "seat": 2,
+      "difficulty": "casual",
+      "algorithmMs": 0.7268999999998869
+    },
+    {
+      "roundId": "stage-eight-casual:1",
+      "revision": 88,
+      "actionId": "stage-eight-casual:1:a:88:3:DISCARD",
+      "seat": 3,
+      "difficulty": "casual",
+      "algorithmMs": 2.906500000000051
+    },
+    {
+      "roundId": "stage-eight-casual:1",
+      "revision": 98,
+      "actionId": "stage-eight-casual:1:a:98:1:DISCARD",
+      "seat": 1,
+      "difficulty": "casual",
+      "algorithmMs": 0.8585000000000491
+    },
+    {
+      "roundId": "stage-eight-casual:1",
+      "revision": 103,
+      "actionId": "stage-eight-casual:1:a:103:2:DISCARD",
+      "seat": 2,
+      "difficulty": "casual",
+      "algorithmMs": 0.892699999999877
+    },
+    {
+      "roundId": "stage-eight-casual:1",
+      "revision": 106,
+      "actionId": "stage-eight-casual:1:a:106:3:RESPOND",
+      "seat": 3,
+      "difficulty": "casual",
+      "algorithmMs": 6.013999999999896
+    },
+    {
+      "roundId": "stage-eight-casual:1",
+      "revision": 108,
+      "actionId": "stage-eight-casual:1:a:108:3:DISCARD",
+      "seat": 3,
+      "difficulty": "casual",
+      "algorithmMs": 3.5096000000000913
+    },
+    {
+      "roundId": "stage-eight-casual:1",
+      "revision": 111,
+      "actionId": "stage-eight-casual:1:a:111:2:RESPOND",
+      "seat": 2,
+      "difficulty": "casual",
+      "algorithmMs": 1.2839999999998781
+    },
+    {
+      "roundId": "stage-eight-casual:1",
+      "revision": 112,
+      "actionId": "stage-eight-casual:1:a:112:2:DISCARD",
+      "seat": 2,
+      "difficulty": "casual",
+      "algorithmMs": 1.013800000000174
+    },
+    {
+      "roundId": "stage-eight-casual:1",
+      "revision": 117,
+      "actionId": "stage-eight-casual:1:a:117:3:DISCARD",
+      "seat": 3,
+      "difficulty": "casual",
+      "algorithmMs": 3.2409999999999854
+    },
+    {
+      "roundId": "stage-eight-casual:1",
+      "revision": 127,
+      "actionId": "stage-eight-casual:1:a:127:1:DISCARD",
+      "seat": 1,
+      "difficulty": "casual",
+      "algorithmMs": 0.6807999999996355
+    },
+    {
+      "roundId": "stage-eight-casual:1",
+      "revision": 132,
+      "actionId": "stage-eight-casual:1:a:132:2:DISCARD",
+      "seat": 2,
+      "difficulty": "casual",
+      "algorithmMs": 1.0168000000003303
+    },
+    {
+      "roundId": "stage-eight-casual:1",
+      "revision": 137,
+      "actionId": "stage-eight-casual:1:a:137:3:DISCARD",
+      "seat": 3,
+      "difficulty": "casual",
+      "algorithmMs": 1.73050000000012
+    },
+    {
+      "roundId": "stage-eight-casual:1",
+      "revision": 147,
+      "actionId": "stage-eight-casual:1:a:147:1:DISCARD",
+      "seat": 1,
+      "difficulty": "casual",
+      "algorithmMs": 0.7179999999998472
+    },
+    {
+      "roundId": "stage-eight-casual:1",
+      "revision": 152,
+      "actionId": "stage-eight-casual:1:a:152:2:DISCARD",
+      "seat": 2,
+      "difficulty": "casual",
+      "algorithmMs": 1.2604000000001179
+    },
+    {
+      "roundId": "stage-eight-casual:1",
+      "revision": 154,
+      "actionId": "stage-eight-casual:1:a:154:3:RESPOND",
+      "seat": 3,
+      "difficulty": "casual",
+      "algorithmMs": 0.0024000000003070454
+    }
+  ],
+  "result": {
+    "roundId": "stage-eight-casual:1",
+    "round": 1,
+    "title": "点炮胡牌",
+    "subtitle": "圆圆胡牌，阿万点炮。",
+    "kind": "win",
+    "winners": [
+      3
+    ],
+    "selfDraw": false,
+    "discarder": 2,
+    "nextDealer": 3,
+    "winningCard": {
+      "id": "t20-0",
+      "face": "Pin3"
+    },
+    "players": [
+      {
+        "seat": 0,
+        "nickname": "我",
+        "score": -1,
+        "delta": -1
+      },
+      {
+        "seat": 1,
+        "nickname": "小竹",
+        "score": -1,
+        "delta": -1
+      },
+      {
+        "seat": 2,
+        "nickname": "阿万",
+        "score": -4,
+        "delta": -4
+      },
+      {
+        "seat": 3,
+        "nickname": "圆圆",
+        "score": 6,
+        "delta": 6
+      }
+    ],
+    "groups": [
+      {
+        "seat": 3,
+        "label": "普通胡",
+        "base": 1,
+        "flyCount": 0,
+        "special": null,
+        "groups": [
+          {
+            "kind": "sequence",
+            "cards": [
+              {
+                "id": "t09-0",
+                "face": "Man1",
+                "asFace": "Man1",
+                "wild": false
+              },
+              {
+                "id": "t10-0",
+                "face": "Man2",
+                "asFace": "Man2",
+                "wild": false
+              },
+              {
+                "id": "t11-3",
+                "face": "Man3",
+                "asFace": "Man3",
+                "wild": false
+              }
+            ]
+          },
+          {
+            "kind": "triplet",
+            "cards": [
+              {
+                "id": "t13-0",
+                "face": "Man5",
+                "asFace": "Man5",
+                "wild": false
+              },
+              {
+                "id": "t29-2",
+                "face": "Shaa",
+                "asFace": "Man5",
+                "wild": true
+              },
+              {
+                "id": "t29-1",
+                "face": "Shaa",
+                "asFace": "Man5",
+                "wild": true
+              }
+            ]
+          },
+          {
+            "kind": "sequence",
+            "cards": [
+              {
+                "id": "t19-3",
+                "face": "Pin2",
+                "asFace": "Pin2",
+                "wild": false
+              },
+              {
+                "id": "t20-0",
+                "face": "Pin3",
+                "asFace": "Pin3",
+                "wild": false
+              },
+              {
+                "id": "t21-0",
+                "face": "Pin4",
+                "asFace": "Pin4",
+                "wild": false
+              }
+            ]
+          },
+          {
+            "kind": "pair",
+            "cards": [
+              {
+                "id": "t04-1",
+                "face": "Sou5",
+                "asFace": "Sou5",
+                "wild": false
+              },
+              {
+                "id": "t04-3",
+                "face": "Sou5",
+                "asFace": "Sou5",
+                "wild": false
+              }
+            ]
+          }
+        ],
+        "open": [
+          {
+            "label": "吃",
+            "cards": [
+              {
+                "id": "t01-3",
+                "face": "Sou2"
+              },
+              {
+                "id": "t02-3",
+                "face": "Sou3"
+              },
+              {
+                "id": "t03-0",
+                "face": "Sou4"
+              }
+            ]
+          }
+        ],
+        "substitutions": [
+          {
+            "tileId": "t29-2",
+            "from": "Shaa",
+            "to": "Man5",
+            "group": 1
+          },
+          {
+            "tileId": "t29-1",
+            "from": "Shaa",
+            "to": "Man5",
+            "group": 1
+          }
+        ]
+      }
+    ],
+    "entries": [
+      {
+        "id": "stage-eight-casual:tx:0",
+        "from": 0,
+        "to": 3,
+        "amount": 1,
+        "reason": "胡牌分",
+        "factors": {
+          "base": 1,
+          "win": 1,
+          "dealer": 1,
+          "kong": 1,
+          "single": 1
+        }
+      },
+      {
+        "id": "stage-eight-casual:tx:1",
+        "from": 1,
+        "to": 3,
+        "amount": 1,
+        "reason": "胡牌分",
+        "factors": {
+          "base": 1,
+          "win": 1,
+          "dealer": 1,
+          "kong": 1,
+          "single": 1
+        }
+      },
+      {
+        "id": "stage-eight-casual:tx:2",
+        "from": 2,
+        "to": 3,
+        "amount": 4,
+        "reason": "胡牌分",
+        "factors": {
+          "base": 1,
+          "win": 2,
+          "dealer": 2,
+          "kong": 1,
+          "single": 1
+        }
+      }
+    ]
+  }
+}

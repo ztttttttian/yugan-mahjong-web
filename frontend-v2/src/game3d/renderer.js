@@ -32,11 +32,20 @@ export function createStage(host, { frame, resize, error, context, transparent =
   const info = gl.getExtension('WEBGL_debug_renderer_info');
   const graphics = info ? gl.getParameter(info.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER);
   const software = /swiftshader|llvmpipe|software/i.test(graphics);
+  if (software) key.shadow.mapSize.set(512, 512);
   const stats = { frames: 0, draws: 0, triangles: 0, textures: 0, geometries: 0, renderMs: 0 };
+  const frameTimes = [];
+  let lastFrame = 0;
   function invalidate() {
     if (raf || disposed || lost) return;
-    raf = requestAnimationFrame(() => {
+    raf = requestAnimationFrame(at => {
       raf = 0;
+      const interval = at - lastFrame;
+      if (animationQuality && lastFrame && interval > 0 && interval < 1000) {
+        frameTimes.push(interval);
+        if (frameTimes.length > 240) frameTimes.shift();
+      }
+      lastFrame = animationQuality ? at : 0;
       if (frame?.()) invalidate();
       const start = performance.now();
       renderer.render(scene, camera);
@@ -44,6 +53,16 @@ export function createStage(host, { frame, resize, error, context, transparent =
       Object.assign(stats, { frames: stats.frames + 1, draws: render.calls, triangles: render.triangles,
         textures: memory.textures, geometries: memory.geometries, renderMs: performance.now() - start });
     });
+  }
+  function profile() {
+    const sorted = frameTimes.slice().sort((a,b) => a - b);
+    return {
+      ...stats, framesSampled: sorted.length,
+      medianFrameMs: sorted.length ? sorted[Math.floor(sorted.length / 2)] : null,
+      pixelRatio: renderer.getPixelRatio(),
+      averageFrameMs: sorted.length ? sorted.reduce((sum, time) => sum + time,0) / sorted.length : null,
+      p95FrameMs: sorted.length ? sorted[Math.ceil(sorted.length * 0.95) - 1] : null,
+    };
   }
   const observer = new ResizeObserver(([entry]) => {
     ({ width, height } = entry.contentRect);
@@ -57,7 +76,7 @@ export function createStage(host, { frame, resize, error, context, transparent =
   observer.observe(host);
 
   function sizeRenderer() {
-    const budget = animationQuality && software ? 960 / width : Infinity;
+    const budget = animationQuality && software ? 760 / width : Infinity;
     renderer.setPixelRatio(Math.min(devicePixelRatio, width < 800 ? 1.4 : 1.65, budget));
     renderer.setSize(width, height, false);
   }
@@ -97,6 +116,6 @@ export function createStage(host, { frame, resize, error, context, transparent =
     scene.clear();
     canvas.remove();
   }
-  return { scene, camera, renderer, canvas, invalidate, dispose, stats, setAnimationQuality, graphics, lights: { hemi, key, fill },
+  return { scene, camera, renderer, canvas, invalidate, dispose, stats, profile, setAnimationQuality, graphics, lights: { hemi, key, fill },
     get size() { return { width, height }; } };
 }

@@ -1,0 +1,44 @@
+[
+  {
+    "difficulty": "casual",
+    "ownDiscards": 9,
+    "hints": 3,
+    "expectedOpening": "local-1796885573187-1:1",
+    "terminal": "点炮胡牌",
+    "terminalPhoto": true,
+    "revision": 179,
+    "remaining": 51,
+    "bao": "Pin7",
+    "result": "点炮胡牌",
+    "scores": [
+      -2,
+      -8,
+      -2,
+      12
+    ],
+    "seed": "random-f06c8989f174b7df19c5081f4cfde526",
+    "replayActions": 179,
+    "decisions": 34
+  },
+  {
+    "difficulty": "challenge",
+    "ownDiscards": 8,
+    "hints": 3,
+    "expectedOpening": "local-1796885637432-2:1",
+    "terminal": "点炮胡牌",
+    "terminalPhoto": true,
+    "revision": 165,
+    "remaining": 53,
+    "bao": "Pin8",
+    "result": "点炮胡牌",
+    "scores": [
+      -4,
+      -4,
+      24,
+      -16
+    ],
+    "seed": "random-b7aad972d9900023948a0967070c0447",
+    "replayActions": 165,
+    "decisions": 31
+  }
+]

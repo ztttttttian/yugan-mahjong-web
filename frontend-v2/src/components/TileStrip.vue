@@ -21,7 +21,7 @@ defineEmits(['tile']);
 <style scoped>
 .tile-strip { display:flex; flex-wrap:wrap; gap:5px; align-items:start; }
 .strip-tile { display:grid; justify-items:center; gap:3px; width:var(--strip-tile, 37px); margin:0; padding:0; border:0; color:inherit; background:transparent; }
-.strip-tile img { display:block; width:100%; padding:3px; aspect-ratio:5 / 7; border-radius:4px; background:#fcf4e0; border:1px solid #dfd3b7; box-shadow:0 2px #769283; }
+.strip-tile img { display:block; width:100%; padding:2px; aspect-ratio:5 / 7; border-radius:4px; background:#fffdf6; border:1px solid #d9d3c6; box-shadow:0 2px #608570; }
 .strip-tile small { font-size:11px; white-space:nowrap; }
 button.strip-tile { cursor:pointer; }
 .is-wild img { border-color:#cda44d; background:#ffe9a9; }

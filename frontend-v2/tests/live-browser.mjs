@@ -14,6 +14,7 @@ export async function verifyGame(browser) {
     tableReady, escape, encodeRecording, output, base } = browser;
   const log = { viewports: [], fixtures: [], rounds: [] };
   const stageFive = Boolean(process.env.STAGE_FIVE);
+  const stageNine = Boolean(process.env.STAGE_NINE_LIVE);
   const pref = 'lintable.v2.preferences';
   const find = (text, selector = 'button') => evaluate(`[...document.querySelectorAll(${JSON.stringify(selector)})].some(el => el.textContent.includes(${JSON.stringify(text)}))`);
   async function click(text, selector = 'button') {
@@ -81,17 +82,33 @@ export async function verifyGame(browser) {
     await until(tableReady);
   }
   async function playRound(difficulty) {
+    if (stageNine) await evaluate(`(() => {
+      window.terminalWasVisible = false;
+      const observer = new MutationObserver(() => {
+        if (!document.querySelector('[data-terminal-reveal]') || document.querySelector('dialog[open] [data-live-result]')) return;
+        window.terminalWasVisible = true;
+        observer.disconnect();
+      });
+      observer.observe(document.body,{childList:true,subtree:true});
+    })()`);
     await start(difficulty, 'fast');
     await until(tableReady);
     const opened = await inspect();
     const tally = { difficulty, ownDiscards: 0, hints: 0, expectedOpening: opened.snapshot.roundId };
     await until(async () => {
+      if (stageNine && !tally.terminal) {
+        tally.terminal = await evaluate("document.querySelector('[data-terminal-reveal] h2')?.textContent");
+      }
+      if (stageNine && tally.terminal && !tally.terminalPhoto && !(await dialog())) {
+        tally.terminalPhoto = true;
+        await shot('natural-terminal-' + difficulty);
+      }
       const result = await present('dialog[open] [data-live-result]');
       if (result) return true;
       if (await present(actionSelector('HU'))) await select(actionSelector('HU'));
       else if (await present(actionSelector('PASS'))) await select(actionSelector('PASS'));
       else if (await present('.commit-button') && !(await inspect()).busy) {
-        if (stageFive && tally.hints < 3 && await present('.hint-button:enabled')) {
+        if ((stageFive || stageNine) && tally.hints < 3 && await present('.hint-button:enabled')) {
           await requestAdvice();
           assert.equal((await inspect()).hand.filter(tile => tile.recommended).length, 1);
           tally.hints++;
@@ -106,8 +123,9 @@ export async function verifyGame(browser) {
         }
       }
       return false;
-    }, 100000);
+    }, stageNine ? 180000 : 100000);
     assert.ok(tally.ownDiscards > 0);
+    if (stageNine) assert.equal(await evaluate("window.terminalWasVisible"), true);
     if (stageFive) assert.ok(tally.hints >= 2);
     assert.ok(!(await present('.advice-quick')));
     const info = await inspect();
@@ -127,6 +145,52 @@ export async function verifyGame(browser) {
     assert.equal(authoritative.revision, tally.revision);
     assert.equal(JSON.parse(raw).options.difficulty, difficulty);
     log.rounds.push(tally);
+    if (process.env.STAGE_EIGHT || process.env.STAGE_EIGHT_LIVE || stageNine) {
+      const archive = await until(() => evaluate(`import('/src/replay/history-store.js')
+        .then(({history}) => history.get(${JSON.stringify('local:' + info.snapshot.roundId)}))`));
+      assert.ok(archive.decisions.length > 0);
+      assert.equal(archive.final, game.serialize(authoritative));
+      tally.replayActions = archive.replay.actions.length;
+      tally.decisions = archive.decisions.length;
+      await writeFile(join(output, difficulty + '-browser-round.json'), JSON.stringify(archive));
+      await move('/history');
+      await until(() => present('.history-row[data-source="local"]'));
+      await shot('natural-history-' + difficulty);
+      await evaluate(`[...document.querySelectorAll('.history-row[data-source="local"] a')].find(link =>
+        new URLSearchParams(link.hash.split('?')[1]).get('id') === ${JSON.stringify(archive.id)}).click()`);
+      await until(() => present('[data-replay-canvas] canvas'), 30000);
+      const change = (selector, value, event = 'change') => evaluate(`(() => {
+        const element = document.querySelector(${JSON.stringify(selector)});
+        element.value = ${JSON.stringify(value)};
+        element.dispatchEvent(new Event(${JSON.stringify(event)}, {bubbles:true}));
+      })()`);
+      const replayStep = () => evaluate("document.querySelector('[data-replay-canvas]')?.inspect?.().snapshot.engineRevision");
+      await change('.review-timeline input[type=range]', Math.floor(tally.replayActions / 2), 'input');
+      await until(async () => await replayStep() === Math.floor(tally.replayActions / 2));
+      await select('.review-markers button:nth-child(2)');
+      const choice = archive.decisions.find(trace => archive.replay.actions[trace.revision].type === 'DISCARD');
+      await change('.review-timeline input[type=range]', choice.revision + 1, 'input');
+      await until(() => find('原始实际决策计时', '.review-decision p'));
+      await shot('natural-original-ai-' + difficulty);
+      await change('.review-analysis select', 'actions');
+      await delay(350);
+      const point = await until(() => evaluate(`(() => {
+        const chart = document.querySelector('.review-analysis .lab-chart');
+        if (!chart?.chartPoint) return;
+        chart.scrollIntoView({block:'center'});
+        return chart.chartPoint(0);
+      })()`));
+      await chooseTile(point);
+      await until(async () => await replayStep() !== choice.revision + 1);
+      await call('Browser.setDownloadBehavior', { behavior:'allow', downloadPath:output });
+      await click('棋谱 JSON', '[aria-label="赛后棋谱导出"] button');
+      await select('[aria-label="跳到终局"]');
+      await until(async () => await evaluate("document.querySelector('[data-replay-canvas]')?.inspect?.().snapshot.settled"));
+      assert.deepEqual(await evaluate("document.querySelector('[data-replay-canvas]').inspect().snapshot.players.map(player=>player.score)"), tally.scores);
+      await shot('natural-replay-' + difficulty);
+      await move('/game');
+      await until(() => present('dialog[open] [data-live-result]'));
+    }
     await evaluate("document.querySelectorAll('dialog[open] details').forEach(el => el.open = true)");
     await shot('natural-' + difficulty + '-result');
     await click('下一局', 'dialog[open] button');
@@ -137,6 +201,25 @@ export async function verifyGame(browser) {
   }
 
   await homeReady();
+  if (process.env.STAGE_EIGHT_LIVE || stageNine) {
+    await evaluate(`localStorage.setItem(${JSON.stringify(pref)}, JSON.stringify({ animations: ${stageNine}, music:${stageNine}, sound:${stageNine} }))`);
+    await reload();
+    await homeReady();
+    await evaluate(`(() => {
+      const native = window.setTimeout.bind(window);
+      window.setTimeout = (handler, ms, ...args) => native(handler, ms >= 85 && ms < 2100 ? 12 : ms, ...args);
+    })()`);
+    if (process.env.RECORD) await call('Page.startScreencast', { format:'jpeg', quality:83, maxWidth:1280, maxHeight:720, everyNthFrame:1 });
+    if (stageNine) {
+      await call('Input.dispatchKeyEvent', { type:'keyDown', key:'Shift', code:'ShiftLeft' });
+      await call('Input.dispatchKeyEvent', { type:'keyUp', key:'Shift', code:'ShiftLeft' });
+    }
+    for (const difficulty of ['casual', 'challenge']) await playRound(difficulty);
+    if (stageNine) await writeFile(join(output,'audio-playback.json'), JSON.stringify(await evaluate("document.querySelector('#app').inspectAudio()"), null,2));
+    if (process.env.RECORD) await encodeRecording('natural-rounds-and-replay.mp4');
+    await writeFile(join(output, 'natural-rounds-summary.json'), JSON.stringify(log.rounds, null, 2));
+    return;
+  }
   if (process.env.STATIC) {
     await start('casual', 'fast');
     await until(() => present('.live-game canvas'));

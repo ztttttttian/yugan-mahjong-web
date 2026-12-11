@@ -80,6 +80,8 @@ a { color: inherit; text-decoration: none; }
 .live-choice-list .ui-button { justify-content: space-between; white-space: normal; }
 .live-card-row { display: flex; gap: 4px; align-items: center; flex-wrap: wrap; }
 .live-card-row img { width: clamp(21px, 6vw, 30px); height: auto; border-radius: 4px; background: #f7eedc; }
+img[src*="/tiles/"][src$=".png"] { object-fit: contain; }
+.live-card-row img[src$=".png"] { aspect-ratio: 5 / 7; }
 .live-result table { border-collapse: collapse; width: 100%; margin: 0 0 12px; }
 .live-result :is(th,td) { padding: 7px 4px; text-align: left; border-bottom: 1px solid #43636b; }
 .live-result th span { color: #f1c77c; }

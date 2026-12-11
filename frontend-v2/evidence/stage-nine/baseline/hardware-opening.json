@@ -1,0 +1,19 @@
+{
+  "graphics": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000468B) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "renderMs": 5.0999999940395355,
+  "frames": 139,
+  "elapsedMs": 2640.6159000000043,
+  "fps": 52.639234657338754,
+  "readyMs": 5109.370999999999,
+  "visibleDuringDeal": [
+    104,
+    97,
+    93,
+    88,
+    87,
+    85,
+    84,
+    83,
+    82
+  ]
+}

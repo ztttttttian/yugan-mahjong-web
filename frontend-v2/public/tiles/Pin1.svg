@@ -1,7 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 140" width="320" height="448" shape-rendering="geometricPrecision">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 140" width="320" height="448">
 <title>一筒</title>
-<g data-pip="" transform="translate(50 70)" fill="none" stroke="#136347">
-    <circle r="32" stroke-width="3.4"/><circle r="26" stroke-width="1.8"/><circle r="21" stroke-width="2.4"/>
-    <circle r="15" stroke-width="1.5"/><circle r="9" fill="#a82332" stroke="none"/>
-    <circle r="4" fill="none" stroke="#f3d7ba" stroke-width="1.1"/></g>
+<defs><linearGradient id="ink" x1="0" x2=".56" y1="0" y2="1"><stop stop-color="#50504a"/><stop offset=".33" stop-color="#1d1d19"/><stop offset="1" stop-color="#0e100f"/></linearGradient><linearGradient id="green" x1="0" x2=".56" y1="0" y2="1"><stop stop-color="#34654a"/><stop offset=".33" stop-color="#205233"/><stop offset="1" stop-color="#0d3521"/></linearGradient><linearGradient id="red" x1="0" x2=".56" y1="0" y2="1"><stop stop-color="#c65452"/><stop offset=".33" stop-color="#a53034"/><stop offset="1" stop-color="#761f26"/></linearGradient></defs>
+<g data-pip="" transform="translate(0 5)">
+  <path d="M50 42C70 42 86 58 86 78C86 98 70 114 50 114C30 114 14 98 14 78C14 58 30 42 50 42ZM50 46A32 32 0 1 0 50 110A32 32 0 1 0 50 46Z" fill="url(#green)" fill-rule="evenodd" />
+  <path d="M50 49A29 29 0 1 1 50 107A29 29 0 1 1 50 49ZM50 55A23 23 0 1 0 50 101A23 23 0 1 0 50 55Z" fill="url(#green)" fill-rule="evenodd" />
+  <path d="M50 55.6Q53.97 47.86 55.80 56.36Q61.63 49.91 61.20 58.60Q68.51 53.88 65.84 62.16Q74.12 59.49 69.40 66.80Q78.09 66.37 71.64 72.20Q80.14 74.03 72.40 78.00Q80.14 81.97 71.64 83.80Q78.09 89.63 69.40 89.20Q74.12 96.51 65.84 93.84Q68.51 102.12 61.20 97.40Q61.63 106.09 55.80 99.64Q53.97 108.14 50.00 100.40Q46.03 108.14 44.20 99.64Q38.37 106.09 38.80 97.40Q31.49 102.12 34.16 93.84Q25.88 96.51 30.60 89.20Q21.91 89.63 28.36 83.80Q19.86 81.97 27.60 78.00Q19.86 74.03 28.36 72.20Q21.91 66.37 30.60 66.80Q25.88 59.49 34.16 62.16Q31.49 53.88 38.80 58.60Q38.37 49.91 44.20 56.36Q46.03 47.86 50.00 55.60Z" fill="none" stroke="url(#green)" stroke-width="3.2"/>
+  <circle cx="50" cy="78" r="15.7" fill="none" stroke="url(#red)" stroke-width="3.6"/>
+  <circle cx="50" cy="78" r="11" fill="url(#red)"/>
+  <path d="M43 76A8 8 0 0 1 53 70" fill="none" stroke="#fce9df" stroke-width="1" opacity=".45"/>
+</g>
 </svg>

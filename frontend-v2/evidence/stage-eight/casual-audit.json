@@ -1,0 +1,14 @@
+{
+  "checkpoints": 11,
+  "buildMs": 363.68039999999974,
+  "steps": 156,
+  "originalCheckpoints": 73,
+  "traces": 30,
+  "ending": "点炮胡牌",
+  "scores": [
+    -1,
+    -1,
+    -4,
+    6
+  ]
+}

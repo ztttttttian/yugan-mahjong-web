@@ -65,6 +65,7 @@ export function createTable(host, handlers, { live = false } = {}) {
     tile.root.visible = true;
     tile.pivot.children.forEach(mesh => { mesh.visible = true; });
     tile.face = face;
+    tile.markBao(false);
     tile.recommend(false);
     return tile;
   }
@@ -109,11 +110,15 @@ export function createTable(host, handlers, { live = false } = {}) {
     if (previewed && next.get(previewed)?.area !== 'hand') previewed = null;
     for (const entry of next.values()) {
       const tile = get(entry);
-      const position = entry.point.clone();
-      if (entry.id === selected) position.y += lift();
+      const raised = entry.id === selected;
+      const position = raised ? entry.point.clone().addScaledVector(THREE.Object3D.DEFAULT_UP, lift()) : entry.point;
       tile.root.visible = true;
-      place(tile, position, entry.yaw, entry.pitch, entry.scale);
-      tile.recommend(entry.id === suggested, entry.id === previewed, live);
+      if (!tile.root.position.equals(position) || tile.root.rotation.y !== entry.yaw ||
+          tile.pivot.rotation.x !== entry.pitch || tile.root.scale.x !== entry.scale) {
+        place(tile, position, entry.yaw, entry.pitch, entry.scale);
+      }
+      tile.markBao(entry.area !== 'bao' && Boolean(snapshot.bao && entry.face === snapshot.bao));
+      tile.recommend(entry.id === suggested || entry.id === snapshot.winningId, entry.id === previewed, live);
     }
     rendered = next;
     if (live) placeControls();
@@ -284,7 +289,7 @@ export function createTable(host, handlers, { live = false } = {}) {
     const { width, height } = stage.size;
     const point = new THREE.Vector3();
     return {
-      ...stage.stats, width, height, portrait, graphics: stage.graphics, texturesReady: tiles.texturesReady,
+      ...stage.profile(), width, height, portrait, graphics: stage.graphics, texturesReady: tiles.texturesReady,
       snapshot: queue.current, goalRevision: queue.desired.revision, busy: queue.busy,
       visibleModels: [...entries.values(), ...effects].filter(tile => tile.root.visible).length,
       unknownRackFaces: [...entries].filter(([id, tile]) => /^@(rack|wall|kong)-/.test(id) && tile.face !== null).length,
@@ -295,6 +300,7 @@ export function createTable(host, handlers, { live = false } = {}) {
       feedback: [...history],
       opposingRacks: rackEntries().map(entry => bounds(entries.get(entry.id))),
       failedTextures: scene.userData.failedTextures || 0,
+      winningTileRendered: [...rendered.values()].filter(entry => entry.id === queue.current.winningId).length,
       hand: queue.current.own.map(({ id }) => {
         const tile = entries.get(id);
         let left = Infinity, right = -Infinity, bottom = -Infinity;

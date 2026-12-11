@@ -1,0 +1,44 @@
+[
+  {
+    "difficulty": "casual",
+    "ownDiscards": 7,
+    "hints": 3,
+    "expectedOpening": "local-1796905124172-1:1",
+    "terminal": "自摸胡牌",
+    "terminalPhoto": true,
+    "revision": 157,
+    "remaining": 54,
+    "bao": "Nan",
+    "result": "自摸胡牌",
+    "scores": [
+      -2,
+      -4,
+      8,
+      -2
+    ],
+    "seed": "random-b155d5aead8f24f9e85d55d326715e0d",
+    "replayActions": 157,
+    "decisions": 33
+  },
+  {
+    "difficulty": "challenge",
+    "ownDiscards": 6,
+    "hints": 3,
+    "expectedOpening": "local-1796905185001-2:1",
+    "terminal": "点炮胡牌",
+    "terminalPhoto": true,
+    "revision": 111,
+    "remaining": 63,
+    "bao": "Man9",
+    "result": "点炮胡牌",
+    "scores": [
+      -8,
+      -4,
+      -4,
+      16
+    ],
+    "seed": "random-f51d537686a04a316d37ad8b94d60a6c",
+    "replayActions": 111,
+    "decisions": 21
+  }
+]

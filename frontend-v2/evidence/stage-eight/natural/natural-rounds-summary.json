@@ -1,0 +1,40 @@
+[
+  {
+    "difficulty": "casual",
+    "ownDiscards": 3,
+    "hints": 0,
+    "expectedOpening": "local-1796879696119-1:1",
+    "revision": 75,
+    "remaining": 71,
+    "bao": "Sou5",
+    "result": "点炮胡牌",
+    "scores": [
+      -2,
+      -4,
+      -4,
+      10
+    ],
+    "seed": "random-ed1a43a6b2e8c98e3c841655e9b82b4a",
+    "replayActions": 75,
+    "decisions": 18
+  },
+  {
+    "difficulty": "challenge",
+    "ownDiscards": 8,
+    "hints": 0,
+    "expectedOpening": "local-1796879705167-2:1",
+    "revision": 161,
+    "remaining": 53,
+    "bao": "Shaa",
+    "result": "点炮胡牌",
+    "scores": [
+      -9,
+      19,
+      -5,
+      -5
+    ],
+    "seed": "random-1039fa019fb97a1872fd4895a948b1e2",
+    "replayActions": 161,
+    "decisions": 28
+  }
+]

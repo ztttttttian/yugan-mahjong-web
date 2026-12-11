@@ -108,6 +108,57 @@ export function arrangement(snapshot, { camera, portrait, inset, height, baoDock
     });
     });
   });
+  if (snapshot.winningGroups?.length) {
+    const shared = entries.get(snapshot.winningId);
+    for (const [winnerIndex, proof] of snapshot.winningGroups.entries()) {
+      const { seat, groups } = proof;
+      const original = seat === 0 ? snapshot.own : snapshot.revealed[seat];
+      const hand = new Map(original.map(card => [card.id, card]));
+      // A discard can be shared by multiple proofs. The physical tile moves
+      // once. Every winner's proof still refers to that tile in the result.
+      if (winnerIndex === 0 && shared?.area === 'river') {
+        hand.set(shared.id, { id: shared.id, face: shared.face });
+      }
+      const rows = groups.map(group => group.flatMap(id => {
+        const card = hand.get(id);
+        hand.delete(id);
+        return card ? [card] : [];
+      })).filter(group => group.length);
+      if (hand.size) rows.push([...hand.values()]);
+      const count = rows.reduce((sum, group) => sum + group.length, 0);
+      if (!count) continue;
+      if (seat === 0 && portrait) {
+        const cards = rows.flat();
+        const starts = new Set(rows.map(group => group[0]?.id));
+        for (const [line, subset] of [cards.slice(0,7),cards.slice(7)].entries()) {
+          const gaps = subset.slice(1).filter(card => starts.has(card.id)).length;
+          const step = 0.231;
+          const space = 0.026;
+          const y = (line ? -0.848 : -0.647) + inset;
+          let x = -((subset.length - 1) * step + gaps * space) / 2;
+          for (const [index,{id,face}] of subset.entries()) {
+            if (index && starts.has(id)) x += space;
+            const point = onGround(camera,x,y);
+            const adjacent = onGround(camera,x+step,y);
+            if (point && adjacent) add(id,face,'hand',seat,point,0,flatAngle,point.distanceTo(adjacent) / 1.09);
+            x += step;
+          }
+        }
+        continue;
+      }
+      const gap = 0.17;
+      const scale = Math.min(0.82, (8.35 - gap * (rows.length - 1)) / (count * 0.99));
+      const radius = seat === 0 ? 7.28 : seat % 2 ? 8.12 : 7.91;
+      let x = -(count * scale * 0.99 + gap * (rows.length - 1)) / 2 + scale * 0.495;
+      for (const group of rows) {
+        for (const {id,face} of group) {
+          add(id, face, seat === 0 ? 'hand' : 'reveal', seat, seatPoint(seat,x,radius), seatAngle(seat), flatAngle, scale);
+          x += scale * 0.99;
+        }
+        x += gap;
+      }
+    }
+  }
   if (snapshot.bao) add('@bao', snapshot.bao, 'bao', null, baoDock, 0, flatAngle, 0.82);
   return entries;
 }

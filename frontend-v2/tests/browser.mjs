@@ -47,7 +47,10 @@ try {
       if (message.error) rej?.(Error(message.error.message));
       else res?.(message.result);
     }
-    if (message.method === 'Runtime.exceptionThrown') issues.push(message.params.exceptionDetails.text);
+    if (message.method === 'Runtime.exceptionThrown') {
+      const details = message.params.exceptionDetails;
+      issues.push(details.exception?.description ?? details.text);
+    }
     if (message.method === 'Page.screencastFrame') {
       recording.push({ data: message.params.data, time: message.params.metadata.timestamp });
       void call('Page.screencastFrameAck', { sessionId: message.params.sessionId });
@@ -128,9 +131,34 @@ try {
   await call('Network.enable');
   await dimensions(1440, 900);
   const started = performance.now();
-  const formal = process.env.STAGE_FOUR || process.env.STAGE_FIVE;
-  await call('Page.navigate', { url: process.env.STAGE_TWO || formal || process.env.STAGE_SIX || process.env.STAGE_SEVEN ? base : base + '#/prototype' });
-  if (process.env.STAGE_SEVEN) {
+  const formal = process.env.STAGE_FOUR || process.env.STAGE_FIVE || process.env.STAGE_EIGHT_LIVE || process.env.STAGE_NINE_LIVE;
+  await call('Page.navigate', { url: process.env.WIDE_LAYOUT || process.env.TILE_ART || process.env.STAGE_TWO || formal || process.env.STAGE_SIX || process.env.STAGE_SEVEN || process.env.STAGE_EIGHT || process.env.STAGE_NINE || process.env.STAGE_NINE_AUDIO ? base : base + '#/prototype' });
+  if (process.env.WIDE_LAYOUT) {
+    const { verifyWideLayout } = await import('./wide-layout-browser.mjs');
+    await verifyWideLayout({ call, evaluate, select, until, shot, dimensions, delay, output });
+    assert.deepEqual(issues, []);
+    assert.deepEqual([...externals], []);
+  } else if (process.env.TILE_ART) {
+    const { verifyTileArt } = await import('./tile-art-browser.mjs');
+    await verifyTileArt({ call, evaluate, until, shot, dimensions, delay, output });
+    assert.deepEqual(issues, []);
+    assert.deepEqual([...externals], []);
+  } else if (process.env.STAGE_NINE_AUDIO) {
+    const { verifyVoiceReplacement } = await import('./stage-nine-browser.mjs');
+    await verifyVoiceReplacement({ call, evaluate, inspect, select, until, dimensions, delay, shot, output });
+    assert.deepEqual(issues, []);
+    assert.deepEqual([...externals], []);
+  } else if (process.env.STAGE_NINE) {
+    const { verifyStageNine } = await import('./stage-nine-browser.mjs');
+    await verifyStageNine({ call, evaluate, inspect, select, until, dimensions, delay, shot, output, encodeRecording });
+    assert.deepEqual(issues, []);
+    assert.deepEqual([...externals], []);
+  } else if (process.env.STAGE_EIGHT && !formal) {
+    const { verifyStageEight } = await import('./stage-eight-browser.mjs');
+    await verifyStageEight({ call, evaluate, select, until, dimensions, delay, shot, output, encodeRecording });
+    assert.deepEqual(issues, []);
+    assert.deepEqual([...externals], []);
+  } else if (process.env.STAGE_SEVEN) {
     const { verifyStageSeven } = await import('./stage-seven-browser.mjs');
     await verifyStageSeven({ call, evaluate, select, until, dimensions, delay, shot, output, encodeRecording });
     assert.deepEqual(issues, []);

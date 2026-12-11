@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 140" width="320" height="448" shape-rendering="geometricPrecision">
-<title>白</title>
-<g fill="none">
-  <rect x="20" y="23" width="60" height="94" rx="5" stroke="#27556e" stroke-width="3.6"/>
-  <rect x="26" y="29" width="48" height="82" rx="2.5" stroke="#577c87" stroke-width="1.25"/></g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 140" width="320" height="448">
+<title>白板</title>
+<defs><linearGradient id="ink" x1="0" x2=".56" y1="0" y2="1"><stop stop-color="#50504a"/><stop offset=".33" stop-color="#1d1d19"/><stop offset="1" stop-color="#0e100f"/></linearGradient><linearGradient id="green" x1="0" x2=".56" y1="0" y2="1"><stop stop-color="#34654a"/><stop offset=".33" stop-color="#205233"/><stop offset="1" stop-color="#0d3521"/></linearGradient><linearGradient id="red" x1="0" x2=".56" y1="0" y2="1"><stop stop-color="#c65452"/><stop offset=".33" stop-color="#a53034"/><stop offset="1" stop-color="#761f26"/></linearGradient></defs>
+<path d="M19 23H81Q88 23 88 30V121Q88 128 81 128H19Q12 128 12 121V30Q12 23 19 23ZM19 27Q16 27 16 30V121Q16 124 19 124H81Q84 124 84 121V30Q84 27 81 27Z" fill="url(#ink)" fill-rule="evenodd" />
+<path d="M20 31H80V120H20ZM33 35L24 44V107L33 116H67L76 107V44L67 35Z" fill="url(#ink)" fill-rule="evenodd" />
 </svg>

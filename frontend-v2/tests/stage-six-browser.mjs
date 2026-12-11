@@ -79,9 +79,12 @@ export async function verifyStageSix(browser) {
   const sampleMs = performance.now() - sampleStarted;
   const opening = { graphics: lastFrame.graphics, renderMs: lastFrame.renderMs, frames: lastFrame.frames - firstFrame.frames,
     elapsedMs: sampleMs, fps: (lastFrame.frames - firstFrame.frames) * 1000 / sampleMs,
-    readyMs: performance.now() - startedAt, visibleDuringDeal: [...new Set(dealSamples)] };
+    readyMs: performance.now() - startedAt, visibleDuringDeal: [...new Set(dealSamples)],
+    ...Object.fromEntries(['draws','triangles','textures','geometries','visibleModels','framesSampled','averageFrameMs','medianFrameMs','p95FrameMs','pixelRatio'].map(key => [key,lastFrame[key]])),
+    jsHeapBytes: await evaluate('performance.memory?.usedJSHeapSize') };
   checkWall(lastFrame);
   await writeFile(join(output, 'wall-performance.json'), JSON.stringify(opening, null, 2));
+  if (process.env.STAGE_NINE_PROFILE) return;
   if (process.env.RECORD) await call('Page.startScreencast', { format: 'jpeg', quality: 82, maxWidth: 1280, maxHeight: 720, everyNthFrame: 1 });
   await mount(fixture({ phase: 'DRAW', currentSeat: 0 }), true);
   await select('[aria-label="继续游戏"]');

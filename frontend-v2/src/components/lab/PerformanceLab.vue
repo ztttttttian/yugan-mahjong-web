@@ -27,17 +27,21 @@ function run() { pending.value = true; start('benchmark'); }
     <p v-if="error" role="alert">{{ error }}</p>
     <section v-if="results" class="lab-results">
       <h2>浏览器实测</h2>
-      <LabChart title="算法初次与重复运行" subtitle="独立 Worker · 每项 25 次重复" unit="ms" :labels="names"
+      <LabChart presentation title="算法初次与重复运行" subtitle="独立 Worker · 每项 25 次重复" unit="ms" :labels="names"
         :series="[{name:'首次',type:'bar',data:results.map(row=>row.initialMs)}, {name:'重复中位数',type:'bar',data:results.map(row=>row.median)}]" />
-      <div v-for="row in results" :key="row.label" class="lab-score-line">
-        <h3>{{ row.label }}</h3><p>首次 {{ row.initialMs.toFixed(3) }} ms · 重复均值 {{ row.mean.toFixed(3) }} ms · 中位数 {{ row.median.toFixed(3) }} ms · P95 {{ row.p95.toFixed(3) }} ms。</p>
+      <div class="lab-result-columns">
+        <div v-for="row in results" :key="row.label" class="lab-score-line">
+          <h3>{{ row.label }}</h3><p>首次 {{ row.initialMs.toFixed(3) }} ms · 重复均值 {{ row.mean.toFixed(3) }} ms · 中位数 {{ row.median.toFixed(3) }} ms · P95 {{ row.p95.toFixed(3) }} ms。</p>
+        </div>
       </div>
-      <button class="lab-action" type="button" @click="download('mahjong-performance.json', JSON.stringify({ browser:navigator.userAgent, results }, null, 2))">导出性能 JSON</button>
+      <div class="lab-inline"><button class="lab-action" type="button" @click="download('mahjong-performance.json', JSON.stringify({ browser:navigator.userAgent, results }, null, 2))">导出性能 JSON</button></div>
     </section>
     <section class="lab-results">
       <h2>实际搜索空间</h2>
       <p>正式规则的牌种、张数和组数上限固定。以下按牌种数、候选规模与有效搜索状态参数化。</p>
-      <details v-for="[label,text] in formulas" :key="label" class="lab-complexity" open><summary>{{ label }}</summary><p>{{ text }}</p></details>
+      <div class="lab-result-columns">
+        <details v-for="[label,text] in formulas" :key="label" class="lab-complexity" open><summary>{{ label }}</summary><p>{{ text }}</p></details>
+      </div>
       <p>首次与重复包含 JS 热身和算法缓存的共同影响。引擎未提供命中计数、清空或关闭缓存接口。测量不包括前端渲染、动画和出牌延迟。</p>
     </section>
   </section>

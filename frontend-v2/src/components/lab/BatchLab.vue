@@ -153,12 +153,14 @@ function exportData(kind) {
           <option v-for="item in saved.filter(row => row.id !== record.id)" :key="item.id" :value="item.id">{{ item.config.name }} · {{ strategyNames[item.config.mode] }} · {{ item.summary.natural }}局</option>
         </select></label>
       </div>
-      <LabChart v-if="plotted" :title="plotLabels[plot]" :subtitle="'真实对局 · ' + stats.natural + ' 局 · ' + strategyNames[record.config.mode]"
+      <LabChart v-if="plotted" presentation :title="plotLabels[plot]" :subtitle="'真实对局 · ' + stats.natural + ' 局 · ' + strategyNames[record.config.mode]"
         :unit="plotted.unit" :labels="plotted.labels" :series="plotted.series" />
-      <div v-for="mode in visibleModes" :key="mode" class="lab-score-line">
-        <h3>{{ strategyNames[mode] }}</h3><p>{{ stats.strategies[mode].wins }} / {{ stats.strategies[mode].players }} 人次胡牌，个人胜率 {{ percent(stats.strategies[mode].winRate) }}。策略胜局 {{ stats.strategies[mode].wonGames }} / {{ stats.strategies[mode].games }} 局（{{ percent(stats.strategies[mode].gameRate) }}）。</p>
-        <p>净积分 {{ stats.strategies[mode].score }} · 人次均值 {{ decimal(stats.strategies[mode].meanScore) }} 分 · {{ stats.strategies[mode].timing.n }} 次计时 · P95 {{ decimal(stats.strategies[mode].timing.p95, 3) }} ms。</p>
-        <p v-if="plot === 'seats'">{{ stats.strategies[mode].seats.map((seat, i) => windNames[i] + ' ' + seat.wins + '/' + seat.n).join(' · ') }}</p>
+      <div class="lab-result-columns">
+        <div v-for="mode in visibleModes" :key="mode" class="lab-score-line">
+          <h3>{{ strategyNames[mode] }}</h3><p>{{ stats.strategies[mode].wins }} / {{ stats.strategies[mode].players }} 人次胡牌，个人胜率 {{ percent(stats.strategies[mode].winRate) }}。策略胜局 {{ stats.strategies[mode].wonGames }} / {{ stats.strategies[mode].games }} 局（{{ percent(stats.strategies[mode].gameRate) }}）。</p>
+          <p>净积分 {{ stats.strategies[mode].score }} · 人次均值 {{ decimal(stats.strategies[mode].meanScore) }} 分 · {{ stats.strategies[mode].timing.n }} 次计时 · P95 {{ decimal(stats.strategies[mode].timing.p95, 3) }} ms。</p>
+          <p v-if="plot === 'seats'">{{ stats.strategies[mode].seats.map((seat, i) => windNames[i] + ' ' + seat.wins + '/' + seat.n).join(' · ') }}</p>
+        </div>
       </div>
       <p>一炮三响可以产生多个获胜人次。异常不计入自然终局。纯策略对照中的四家积分总和为零，可用混合场次比较策略人均变化。决策耗时仅测 chooseAction，自动过牌不计。</p>
       <div class="lab-inline">

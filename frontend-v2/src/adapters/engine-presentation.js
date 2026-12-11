@@ -15,6 +15,10 @@ export function project(state, view) {
     dealer: state.dealer,
     players: view.players.map(({ seat, nickname, score, dealer, active }) => ({ seat, nickname, score, dealer, active })),
     dice: state.dealt ? null : view.dice,
+    winningId: view.review?.winningCard?.id ?? null,
+    winningGroups: state.settlement?.details.map(({ seat, candidate }) => ({
+      seat, groups: candidate.groups.map(group => group.cards.map(card => card.id)),
+    })) ?? [],
     wallHead: state.dealt ? wallSize - view.wallRemaining -
       state.actionLog.filter(action => action.roundId === state.roundId && action.type === 'SUPPLEMENT').length : 0,
   };

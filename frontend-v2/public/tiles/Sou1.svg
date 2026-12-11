@@ -1,15 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 140" width="320" height="448" shape-rendering="geometricPrecision">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 140" width="320" height="448">
 <title>一条</title>
-<g data-pip="" stroke-linejoin="round">
-  <path d="M46 94C32 98 22 115 18 121c15 0 35-7 48-16 14-11 21-28 21-44C77 68 66 78 56 86Z" fill="#164f3e"/>
-  <path d="M49 85C58 88 75 80 84 64 90 51 86 35 75 29 77 41 65 52 57 59 48 65 44 73 49 85Z" fill="#2e7654"/>
-  <path d="M52 86C61 75 78 66 80 48 M49 95C57 93 72 81 78 74 M37 108C47 105 55 99 62 95" fill="none" stroke="#b2c891" stroke-width="2.1" stroke-linecap="round"/>
-  <path d="M31 58C24 52 22 46 25 39 30 30 40 32 45 38 49 44 43 50 46 55 49 59 57 61 64 60 68 75 59 86 46 88 32 91 26 79 29 69Z" fill="#176347"/>
-  <path d="M38 43c-5 1-7 7-3 12 3 4 7 5 9 10 6 9 0 15-7 15 12 5 23-5 24-14-10-2-17-6-20-11-2-4 0-7-3-12Z" fill="#cedbab"/>
-  <path d="M26 42 15 47l11 3Z" fill="#a82332"/>
-  <circle cx="32.1" cy="42.4" r="2.1" fill="#edf2d5"/><circle cx="32.1" cy="42.4" r="1" fill="#26312a"/>
-  <path d="M34 34q-2-9-7-12m12 11q1-7 7-11" fill="none" stroke="#176347" stroke-width="2.1" stroke-linecap="round"/>
-  <path d="M37 86l-4 11-10 4m25-14-3 12-9 4" fill="none" stroke="#a82332" stroke-width="2.3" stroke-linecap="round"/>
-  <path d="M17 115q15-3 24-1" fill="none" stroke="#a82332" stroke-width="2.1" stroke-linecap="round"/>
+<defs><linearGradient id="ink" x1="0" x2=".56" y1="0" y2="1"><stop stop-color="#50504a"/><stop offset=".33" stop-color="#1d1d19"/><stop offset="1" stop-color="#0e100f"/></linearGradient><linearGradient id="green" x1="0" x2=".56" y1="0" y2="1"><stop stop-color="#34654a"/><stop offset=".33" stop-color="#205233"/><stop offset="1" stop-color="#0d3521"/></linearGradient><linearGradient id="red" x1="0" x2=".56" y1="0" y2="1"><stop stop-color="#c65452"/><stop offset=".33" stop-color="#a53034"/><stop offset="1" stop-color="#761f26"/></linearGradient></defs>
+<g data-pip="">
+  <path d="M39 43C32 41 30 35 35 31C40 28 43 35 50 35C60 35 70 31 77 29L79 30C76 34 64 38 57 40C75 45 76 63 67 71C71 72 75 73 76 78C77 72 83 69 88 72C94 75 92 81 86 82L69 83C67 96 62 113 69 132C67 132 65 129 63 126C58 115 54 103 53 89L49 90C49 101 51 115 61 133C58 134 54 127 52 125C44 115 42 101 41 92C38 96 37 104 38 114C34 111 31 100 33 94L27 96C22 102 18 105 12 105C12 103 17 102 23 97C20 96 16 95 16 94C10 96 7 93 7 88C7 83 13 81 16 84C18 86 18 88 18 90L25 92L32 84C29 81 28 78 28 75C25 78 21 79 18 77C28 74 26 66 24 61C24 57 29 56 33 56L26 53C24 53 23 51 24 50C27 48 30 49 34 49ZM37 35C36 38 39 39 41 37C42 35 39 33 37 35ZM49 40C38 40 33 46 34 55C34 65 42 69 51 68C63 68 69 61 68 53C67 45 59 40 49 40ZM32 61C29 61 29 67 31 71L37 66ZM40 70C35 73 35 78 37 82C43 83 48 82 55 79C58 78 61 77 63 79L63 72L55 73L52 78L49 74L46 78L43 73ZM39 87L35 93L42 91L42 86ZM58 86L57 93L59 99L62 86ZM83 78C85 80 88 78 88 76C88 73 83 75 83 78ZM10 88C10 91 13 91 14 89C14 86 11 85 10 88Z" fill="url(#green)" fill-rule="evenodd" />
+  <path d="M43 55C43 47 57 46 59 53C62 61 48 65 44 59Z M47 54C46 58 52 60 55 56C57 52 49 51 47 54Z" fill="url(#green)" fill-rule="evenodd"/>
+  <path d="M35 58Q37 66 46 68M74 31Q66 35 62 35M54 93Q55 106 60 114" fill="none" stroke="#c9d5ba" stroke-width="1.1" stroke-linecap="round" opacity=".58"/>
 </g>
 </svg>

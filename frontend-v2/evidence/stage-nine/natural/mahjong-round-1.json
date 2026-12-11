@@ -1,0 +1,2302 @@
+{
+  "format": "lintable-mahjong-history",
+  "version": 1,
+  "engineVersion": "519bf0e",
+  "id": "local:local-1796885637432-2:1",
+  "source": "local",
+  "roundId": "local-1796885637432-2:1",
+  "sessionId": "local-1796885637432-2",
+  "difficulty": "challenge",
+  "startedAt": 1796885637567,
+  "endedAt": 1796885692882,
+  "replay": {
+    "version": 1,
+    "seed": "random-b7aad972d9900023948a0967070c0447",
+    "sessionId": "local-1796885637432-2",
+    "names": [
+      "我",
+      "圆圆",
+      "阿万",
+      "小竹"
+    ],
+    "actions": [
+      {
+        "type": "ROLL_DEALER",
+        "seat": null,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 0,
+        "actionId": "local-1796885637432-2:1:a:0:null:ROLL_DEALER"
+      },
+      {
+        "type": "ROLL_OPEN",
+        "seat": null,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 1,
+        "actionId": "local-1796885637432-2:1:a:1:null:ROLL_OPEN"
+      },
+      {
+        "type": "DEAL",
+        "seat": null,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 2,
+        "actionId": "local-1796885637432-2:1:a:2:null:DEAL"
+      },
+      {
+        "type": "BEGIN",
+        "seat": null,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 3,
+        "actionId": "local-1796885637432-2:1:a:3:null:BEGIN"
+      },
+      {
+        "type": "DISCARD",
+        "tileId": "t26-3",
+        "label": "出 九筒",
+        "seat": 3,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 4,
+        "actionId": "local-1796885637432-2:1:a:4:3:DISCARD"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "local-1796885637432-2:1:discard:1",
+        "targetId": "t26-3",
+        "automatic": true,
+        "seat": 0,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 5,
+        "actionId": "local-1796885637432-2:1:a:5:0:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "local-1796885637432-2:1:discard:1",
+        "targetId": "t26-3",
+        "automatic": true,
+        "seat": 1,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 6,
+        "actionId": "local-1796885637432-2:1:a:6:1:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "local-1796885637432-2:1:discard:1",
+        "targetId": "t26-3",
+        "automatic": true,
+        "seat": 2,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 7,
+        "actionId": "local-1796885637432-2:1:a:7:2:RESPOND"
+      },
+      {
+        "type": "DRAW",
+        "seat": null,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 8,
+        "actionId": "local-1796885637432-2:1:a:8:null:DRAW"
+      },
+      {
+        "type": "DISCARD",
+        "tileId": "t03-2",
+        "label": "出 四条",
+        "seat": 0,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 9,
+        "actionId": "local-1796885637432-2:1:a:9:0:DISCARD"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "local-1796885637432-2:1:discard:2",
+        "targetId": "t03-2",
+        "automatic": true,
+        "seat": 2,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 10,
+        "actionId": "local-1796885637432-2:1:a:10:2:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "local-1796885637432-2:1:discard:2",
+        "targetId": "t03-2",
+        "automatic": true,
+        "seat": 3,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 11,
+        "actionId": "local-1796885637432-2:1:a:11:3:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "local-1796885637432-2:1:discard:2",
+        "targetId": "t03-2",
+        "seat": 1,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 12,
+        "actionId": "local-1796885637432-2:1:a:12:1:RESPOND"
+      },
+      {
+        "type": "DRAW",
+        "seat": null,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 13,
+        "actionId": "local-1796885637432-2:1:a:13:null:DRAW"
+      },
+      {
+        "type": "DISCARD",
+        "tileId": "t17-3",
+        "label": "出 九万",
+        "seat": 1,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 14,
+        "actionId": "local-1796885637432-2:1:a:14:1:DISCARD"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "local-1796885637432-2:1:discard:3",
+        "targetId": "t17-3",
+        "automatic": true,
+        "seat": 2,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 15,
+        "actionId": "local-1796885637432-2:1:a:15:2:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "local-1796885637432-2:1:discard:3",
+        "targetId": "t17-3",
+        "automatic": true,
+        "seat": 3,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 16,
+        "actionId": "local-1796885637432-2:1:a:16:3:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "local-1796885637432-2:1:discard:3",
+        "targetId": "t17-3",
+        "automatic": true,
+        "seat": 0,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 17,
+        "actionId": "local-1796885637432-2:1:a:17:0:RESPOND"
+      },
+      {
+        "type": "DRAW",
+        "seat": null,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 18,
+        "actionId": "local-1796885637432-2:1:a:18:null:DRAW"
+      },
+      {
+        "type": "DISCARD",
+        "tileId": "t09-3",
+        "label": "出 一万",
+        "seat": 2,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 19,
+        "actionId": "local-1796885637432-2:1:a:19:2:DISCARD"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "local-1796885637432-2:1:discard:4",
+        "targetId": "t09-3",
+        "automatic": true,
+        "seat": 0,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 20,
+        "actionId": "local-1796885637432-2:1:a:20:0:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "local-1796885637432-2:1:discard:4",
+        "targetId": "t09-3",
+        "automatic": true,
+        "seat": 1,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 21,
+        "actionId": "local-1796885637432-2:1:a:21:1:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "CHOW",
+        "label": "吃",
+        "tileIds": [
+          "t11-2",
+          "t10-1"
+        ],
+        "eventId": "local-1796885637432-2:1:discard:4",
+        "targetId": "t09-3",
+        "seat": 3,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 22,
+        "actionId": "local-1796885637432-2:1:a:22:3:RESPOND"
+      },
+      {
+        "type": "DISCARD",
+        "tileId": "t28-3",
+        "label": "出 南",
+        "seat": 3,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 23,
+        "actionId": "local-1796885637432-2:1:a:23:3:DISCARD"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "local-1796885637432-2:1:discard:5",
+        "targetId": "t28-3",
+        "automatic": true,
+        "seat": 0,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 24,
+        "actionId": "local-1796885637432-2:1:a:24:0:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "local-1796885637432-2:1:discard:5",
+        "targetId": "t28-3",
+        "automatic": true,
+        "seat": 1,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 25,
+        "actionId": "local-1796885637432-2:1:a:25:1:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "local-1796885637432-2:1:discard:5",
+        "targetId": "t28-3",
+        "automatic": true,
+        "seat": 2,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 26,
+        "actionId": "local-1796885637432-2:1:a:26:2:RESPOND"
+      },
+      {
+        "type": "DRAW",
+        "seat": null,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 27,
+        "actionId": "local-1796885637432-2:1:a:27:null:DRAW"
+      },
+      {
+        "type": "DISCARD",
+        "tileId": "t06-3",
+        "label": "出 七条",
+        "seat": 0,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 28,
+        "actionId": "local-1796885637432-2:1:a:28:0:DISCARD"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "local-1796885637432-2:1:discard:6",
+        "targetId": "t06-3",
+        "automatic": true,
+        "seat": 2,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 29,
+        "actionId": "local-1796885637432-2:1:a:29:2:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "local-1796885637432-2:1:discard:6",
+        "targetId": "t06-3",
+        "automatic": true,
+        "seat": 3,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 30,
+        "actionId": "local-1796885637432-2:1:a:30:3:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "local-1796885637432-2:1:discard:6",
+        "targetId": "t06-3",
+        "seat": 1,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 31,
+        "actionId": "local-1796885637432-2:1:a:31:1:RESPOND"
+      },
+      {
+        "type": "DRAW",
+        "seat": null,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 32,
+        "actionId": "local-1796885637432-2:1:a:32:null:DRAW"
+      },
+      {
+        "type": "DISCARD",
+        "tileId": "t28-2",
+        "label": "出 南",
+        "seat": 1,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 33,
+        "actionId": "local-1796885637432-2:1:a:33:1:DISCARD"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "local-1796885637432-2:1:discard:7",
+        "targetId": "t28-2",
+        "automatic": true,
+        "seat": 2,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 34,
+        "actionId": "local-1796885637432-2:1:a:34:2:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "local-1796885637432-2:1:discard:7",
+        "targetId": "t28-2",
+        "automatic": true,
+        "seat": 3,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 35,
+        "actionId": "local-1796885637432-2:1:a:35:3:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "local-1796885637432-2:1:discard:7",
+        "targetId": "t28-2",
+        "automatic": true,
+        "seat": 0,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 36,
+        "actionId": "local-1796885637432-2:1:a:36:0:RESPOND"
+      },
+      {
+        "type": "DRAW",
+        "seat": null,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 37,
+        "actionId": "local-1796885637432-2:1:a:37:null:DRAW"
+      },
+      {
+        "type": "DISCARD",
+        "tileId": "t11-3",
+        "label": "出 三万",
+        "seat": 2,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 38,
+        "actionId": "local-1796885637432-2:1:a:38:2:DISCARD"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "local-1796885637432-2:1:discard:8",
+        "targetId": "t11-3",
+        "automatic": true,
+        "seat": 3,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 39,
+        "actionId": "local-1796885637432-2:1:a:39:3:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "local-1796885637432-2:1:discard:8",
+        "targetId": "t11-3",
+        "automatic": true,
+        "seat": 0,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 40,
+        "actionId": "local-1796885637432-2:1:a:40:0:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "local-1796885637432-2:1:discard:8",
+        "targetId": "t11-3",
+        "automatic": true,
+        "seat": 1,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 41,
+        "actionId": "local-1796885637432-2:1:a:41:1:RESPOND"
+      },
+      {
+        "type": "DRAW",
+        "seat": null,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 42,
+        "actionId": "local-1796885637432-2:1:a:42:null:DRAW"
+      },
+      {
+        "type": "DISCARD",
+        "tileId": "t10-0",
+        "label": "出 二万",
+        "seat": 3,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 43,
+        "actionId": "local-1796885637432-2:1:a:43:3:DISCARD"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "local-1796885637432-2:1:discard:9",
+        "targetId": "t10-0",
+        "automatic": true,
+        "seat": 0,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 44,
+        "actionId": "local-1796885637432-2:1:a:44:0:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "local-1796885637432-2:1:discard:9",
+        "targetId": "t10-0",
+        "automatic": true,
+        "seat": 1,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 45,
+        "actionId": "local-1796885637432-2:1:a:45:1:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "local-1796885637432-2:1:discard:9",
+        "targetId": "t10-0",
+        "automatic": true,
+        "seat": 2,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 46,
+        "actionId": "local-1796885637432-2:1:a:46:2:RESPOND"
+      },
+      {
+        "type": "DRAW",
+        "seat": null,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 47,
+        "actionId": "local-1796885637432-2:1:a:47:null:DRAW"
+      },
+      {
+        "type": "DISCARD",
+        "tileId": "t08-2",
+        "label": "出 九条",
+        "seat": 0,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 48,
+        "actionId": "local-1796885637432-2:1:a:48:0:DISCARD"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "local-1796885637432-2:1:discard:10",
+        "targetId": "t08-2",
+        "automatic": true,
+        "seat": 1,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 49,
+        "actionId": "local-1796885637432-2:1:a:49:1:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "local-1796885637432-2:1:discard:10",
+        "targetId": "t08-2",
+        "automatic": true,
+        "seat": 2,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 50,
+        "actionId": "local-1796885637432-2:1:a:50:2:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "local-1796885637432-2:1:discard:10",
+        "targetId": "t08-2",
+        "automatic": true,
+        "seat": 3,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 51,
+        "actionId": "local-1796885637432-2:1:a:51:3:RESPOND"
+      },
+      {
+        "type": "DRAW",
+        "seat": null,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 52,
+        "actionId": "local-1796885637432-2:1:a:52:null:DRAW"
+      },
+      {
+        "type": "DISCARD",
+        "tileId": "t32-1",
+        "label": "出 发",
+        "seat": 1,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 53,
+        "actionId": "local-1796885637432-2:1:a:53:1:DISCARD"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "local-1796885637432-2:1:discard:11",
+        "targetId": "t32-1",
+        "automatic": true,
+        "seat": 2,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 54,
+        "actionId": "local-1796885637432-2:1:a:54:2:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "local-1796885637432-2:1:discard:11",
+        "targetId": "t32-1",
+        "automatic": true,
+        "seat": 3,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 55,
+        "actionId": "local-1796885637432-2:1:a:55:3:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "local-1796885637432-2:1:discard:11",
+        "targetId": "t32-1",
+        "automatic": true,
+        "seat": 0,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 56,
+        "actionId": "local-1796885637432-2:1:a:56:0:RESPOND"
+      },
+      {
+        "type": "DRAW",
+        "seat": null,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 57,
+        "actionId": "local-1796885637432-2:1:a:57:null:DRAW"
+      },
+      {
+        "type": "DISCARD",
+        "tileId": "t11-1",
+        "label": "出 三万",
+        "seat": 2,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 58,
+        "actionId": "local-1796885637432-2:1:a:58:2:DISCARD"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "local-1796885637432-2:1:discard:12",
+        "targetId": "t11-1",
+        "automatic": true,
+        "seat": 3,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 59,
+        "actionId": "local-1796885637432-2:1:a:59:3:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "local-1796885637432-2:1:discard:12",
+        "targetId": "t11-1",
+        "automatic": true,
+        "seat": 0,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 60,
+        "actionId": "local-1796885637432-2:1:a:60:0:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "local-1796885637432-2:1:discard:12",
+        "targetId": "t11-1",
+        "automatic": true,
+        "seat": 1,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 61,
+        "actionId": "local-1796885637432-2:1:a:61:1:RESPOND"
+      },
+      {
+        "type": "DRAW",
+        "seat": null,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 62,
+        "actionId": "local-1796885637432-2:1:a:62:null:DRAW"
+      },
+      {
+        "type": "DISCARD",
+        "tileId": "t29-2",
+        "label": "出 西",
+        "seat": 3,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 63,
+        "actionId": "local-1796885637432-2:1:a:63:3:DISCARD"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "local-1796885637432-2:1:discard:13",
+        "targetId": "t29-2",
+        "automatic": true,
+        "seat": 0,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 64,
+        "actionId": "local-1796885637432-2:1:a:64:0:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "local-1796885637432-2:1:discard:13",
+        "targetId": "t29-2",
+        "automatic": true,
+        "seat": 1,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 65,
+        "actionId": "local-1796885637432-2:1:a:65:1:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "local-1796885637432-2:1:discard:13",
+        "targetId": "t29-2",
+        "automatic": true,
+        "seat": 2,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 66,
+        "actionId": "local-1796885637432-2:1:a:66:2:RESPOND"
+      },
+      {
+        "type": "DRAW",
+        "seat": null,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 67,
+        "actionId": "local-1796885637432-2:1:a:67:null:DRAW"
+      },
+      {
+        "type": "DISCARD",
+        "tileId": "t03-3",
+        "label": "出 四条",
+        "seat": 0,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 68,
+        "actionId": "local-1796885637432-2:1:a:68:0:DISCARD"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "local-1796885637432-2:1:discard:14",
+        "targetId": "t03-3",
+        "automatic": true,
+        "seat": 2,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 69,
+        "actionId": "local-1796885637432-2:1:a:69:2:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "local-1796885637432-2:1:discard:14",
+        "targetId": "t03-3",
+        "automatic": true,
+        "seat": 3,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 70,
+        "actionId": "local-1796885637432-2:1:a:70:3:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PONG",
+        "label": "碰",
+        "tileIds": [
+          "t03-0",
+          "t03-1"
+        ],
+        "eventId": "local-1796885637432-2:1:discard:14",
+        "targetId": "t03-3",
+        "seat": 1,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 71,
+        "actionId": "local-1796885637432-2:1:a:71:1:RESPOND"
+      },
+      {
+        "type": "DISCARD",
+        "tileId": "t04-3",
+        "label": "出 五条",
+        "seat": 1,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 72,
+        "actionId": "local-1796885637432-2:1:a:72:1:DISCARD"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "local-1796885637432-2:1:discard:15",
+        "targetId": "t04-3",
+        "automatic": true,
+        "seat": 2,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 73,
+        "actionId": "local-1796885637432-2:1:a:73:2:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "local-1796885637432-2:1:discard:15",
+        "targetId": "t04-3",
+        "automatic": true,
+        "seat": 3,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 74,
+        "actionId": "local-1796885637432-2:1:a:74:3:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "local-1796885637432-2:1:discard:15",
+        "targetId": "t04-3",
+        "automatic": true,
+        "seat": 0,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 75,
+        "actionId": "local-1796885637432-2:1:a:75:0:RESPOND"
+      },
+      {
+        "type": "DRAW",
+        "seat": null,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 76,
+        "actionId": "local-1796885637432-2:1:a:76:null:DRAW"
+      },
+      {
+        "type": "DISCARD",
+        "tileId": "t22-0",
+        "label": "出 五筒",
+        "seat": 2,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 77,
+        "actionId": "local-1796885637432-2:1:a:77:2:DISCARD"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "local-1796885637432-2:1:discard:16",
+        "targetId": "t22-0",
+        "automatic": true,
+        "seat": 0,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 78,
+        "actionId": "local-1796885637432-2:1:a:78:0:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "local-1796885637432-2:1:discard:16",
+        "targetId": "t22-0",
+        "automatic": true,
+        "seat": 1,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 79,
+        "actionId": "local-1796885637432-2:1:a:79:1:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "CHOW",
+        "label": "吃",
+        "tileIds": [
+          "t21-2",
+          "t23-0"
+        ],
+        "eventId": "local-1796885637432-2:1:discard:16",
+        "targetId": "t22-0",
+        "seat": 3,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 80,
+        "actionId": "local-1796885637432-2:1:a:80:3:RESPOND"
+      },
+      {
+        "type": "DISCARD",
+        "tileId": "t32-0",
+        "label": "出 发",
+        "seat": 3,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 81,
+        "actionId": "local-1796885637432-2:1:a:81:3:DISCARD"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "local-1796885637432-2:1:discard:17",
+        "targetId": "t32-0",
+        "automatic": true,
+        "seat": 0,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 82,
+        "actionId": "local-1796885637432-2:1:a:82:0:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "local-1796885637432-2:1:discard:17",
+        "targetId": "t32-0",
+        "automatic": true,
+        "seat": 1,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 83,
+        "actionId": "local-1796885637432-2:1:a:83:1:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "local-1796885637432-2:1:discard:17",
+        "targetId": "t32-0",
+        "automatic": true,
+        "seat": 2,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 84,
+        "actionId": "local-1796885637432-2:1:a:84:2:RESPOND"
+      },
+      {
+        "type": "DRAW",
+        "seat": null,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 85,
+        "actionId": "local-1796885637432-2:1:a:85:null:DRAW"
+      },
+      {
+        "type": "DISCARD",
+        "tileId": "t12-3",
+        "label": "出 四万",
+        "seat": 0,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 86,
+        "actionId": "local-1796885637432-2:1:a:86:0:DISCARD"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "local-1796885637432-2:1:discard:18",
+        "targetId": "t12-3",
+        "automatic": true,
+        "seat": 1,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 87,
+        "actionId": "local-1796885637432-2:1:a:87:1:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "local-1796885637432-2:1:discard:18",
+        "targetId": "t12-3",
+        "automatic": true,
+        "seat": 2,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 88,
+        "actionId": "local-1796885637432-2:1:a:88:2:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "local-1796885637432-2:1:discard:18",
+        "targetId": "t12-3",
+        "automatic": true,
+        "seat": 3,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 89,
+        "actionId": "local-1796885637432-2:1:a:89:3:RESPOND"
+      },
+      {
+        "type": "DRAW",
+        "seat": null,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 90,
+        "actionId": "local-1796885637432-2:1:a:90:null:DRAW"
+      },
+      {
+        "type": "DISCARD",
+        "tileId": "t07-0",
+        "label": "出 八条",
+        "seat": 1,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 91,
+        "actionId": "local-1796885637432-2:1:a:91:1:DISCARD"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "local-1796885637432-2:1:discard:19",
+        "targetId": "t07-0",
+        "automatic": true,
+        "seat": 2,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 92,
+        "actionId": "local-1796885637432-2:1:a:92:2:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "local-1796885637432-2:1:discard:19",
+        "targetId": "t07-0",
+        "automatic": true,
+        "seat": 3,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 93,
+        "actionId": "local-1796885637432-2:1:a:93:3:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "local-1796885637432-2:1:discard:19",
+        "targetId": "t07-0",
+        "automatic": true,
+        "seat": 0,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 94,
+        "actionId": "local-1796885637432-2:1:a:94:0:RESPOND"
+      },
+      {
+        "type": "DRAW",
+        "seat": null,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 95,
+        "actionId": "local-1796885637432-2:1:a:95:null:DRAW"
+      },
+      {
+        "type": "DISCARD",
+        "tileId": "t09-0",
+        "label": "出 一万",
+        "seat": 2,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 96,
+        "actionId": "local-1796885637432-2:1:a:96:2:DISCARD"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "local-1796885637432-2:1:discard:20",
+        "targetId": "t09-0",
+        "automatic": true,
+        "seat": 3,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 97,
+        "actionId": "local-1796885637432-2:1:a:97:3:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "local-1796885637432-2:1:discard:20",
+        "targetId": "t09-0",
+        "automatic": true,
+        "seat": 0,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 98,
+        "actionId": "local-1796885637432-2:1:a:98:0:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "local-1796885637432-2:1:discard:20",
+        "targetId": "t09-0",
+        "automatic": true,
+        "seat": 1,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 99,
+        "actionId": "local-1796885637432-2:1:a:99:1:RESPOND"
+      },
+      {
+        "type": "DRAW",
+        "seat": null,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 100,
+        "actionId": "local-1796885637432-2:1:a:100:null:DRAW"
+      },
+      {
+        "type": "DISCARD",
+        "tileId": "t11-0",
+        "label": "出 三万",
+        "seat": 3,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 101,
+        "actionId": "local-1796885637432-2:1:a:101:3:DISCARD"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "local-1796885637432-2:1:discard:21",
+        "targetId": "t11-0",
+        "automatic": true,
+        "seat": 0,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 102,
+        "actionId": "local-1796885637432-2:1:a:102:0:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "local-1796885637432-2:1:discard:21",
+        "targetId": "t11-0",
+        "automatic": true,
+        "seat": 1,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 103,
+        "actionId": "local-1796885637432-2:1:a:103:1:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "local-1796885637432-2:1:discard:21",
+        "targetId": "t11-0",
+        "automatic": true,
+        "seat": 2,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 104,
+        "actionId": "local-1796885637432-2:1:a:104:2:RESPOND"
+      },
+      {
+        "type": "DRAW",
+        "seat": null,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 105,
+        "actionId": "local-1796885637432-2:1:a:105:null:DRAW"
+      },
+      {
+        "type": "DISCARD",
+        "tileId": "t13-2",
+        "label": "出 五万",
+        "seat": 0,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 106,
+        "actionId": "local-1796885637432-2:1:a:106:0:DISCARD"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "local-1796885637432-2:1:discard:22",
+        "targetId": "t13-2",
+        "automatic": true,
+        "seat": 1,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 107,
+        "actionId": "local-1796885637432-2:1:a:107:1:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "local-1796885637432-2:1:discard:22",
+        "targetId": "t13-2",
+        "automatic": true,
+        "seat": 2,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 108,
+        "actionId": "local-1796885637432-2:1:a:108:2:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "local-1796885637432-2:1:discard:22",
+        "targetId": "t13-2",
+        "automatic": true,
+        "seat": 3,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 109,
+        "actionId": "local-1796885637432-2:1:a:109:3:RESPOND"
+      },
+      {
+        "type": "DRAW",
+        "seat": null,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 110,
+        "actionId": "local-1796885637432-2:1:a:110:null:DRAW"
+      },
+      {
+        "type": "DISCARD",
+        "tileId": "t19-3",
+        "label": "出 二筒",
+        "seat": 1,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 111,
+        "actionId": "local-1796885637432-2:1:a:111:1:DISCARD"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "local-1796885637432-2:1:discard:23",
+        "targetId": "t19-3",
+        "automatic": true,
+        "seat": 2,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 112,
+        "actionId": "local-1796885637432-2:1:a:112:2:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "local-1796885637432-2:1:discard:23",
+        "targetId": "t19-3",
+        "automatic": true,
+        "seat": 3,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 113,
+        "actionId": "local-1796885637432-2:1:a:113:3:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "local-1796885637432-2:1:discard:23",
+        "targetId": "t19-3",
+        "seat": 0,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 114,
+        "actionId": "local-1796885637432-2:1:a:114:0:RESPOND"
+      },
+      {
+        "type": "DRAW",
+        "seat": null,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 115,
+        "actionId": "local-1796885637432-2:1:a:115:null:DRAW"
+      },
+      {
+        "type": "DISCARD",
+        "tileId": "t06-1",
+        "label": "出 七条",
+        "seat": 2,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 116,
+        "actionId": "local-1796885637432-2:1:a:116:2:DISCARD"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "local-1796885637432-2:1:discard:24",
+        "targetId": "t06-1",
+        "automatic": true,
+        "seat": 3,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 117,
+        "actionId": "local-1796885637432-2:1:a:117:3:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "local-1796885637432-2:1:discard:24",
+        "targetId": "t06-1",
+        "automatic": true,
+        "seat": 0,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 118,
+        "actionId": "local-1796885637432-2:1:a:118:0:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "local-1796885637432-2:1:discard:24",
+        "targetId": "t06-1",
+        "automatic": true,
+        "seat": 1,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 119,
+        "actionId": "local-1796885637432-2:1:a:119:1:RESPOND"
+      },
+      {
+        "type": "DRAW",
+        "seat": null,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 120,
+        "actionId": "local-1796885637432-2:1:a:120:null:DRAW"
+      },
+      {
+        "type": "DISCARD",
+        "tileId": "t26-0",
+        "label": "出 九筒",
+        "seat": 3,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 121,
+        "actionId": "local-1796885637432-2:1:a:121:3:DISCARD"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "local-1796885637432-2:1:discard:25",
+        "targetId": "t26-0",
+        "automatic": true,
+        "seat": 0,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 122,
+        "actionId": "local-1796885637432-2:1:a:122:0:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "local-1796885637432-2:1:discard:25",
+        "targetId": "t26-0",
+        "automatic": true,
+        "seat": 1,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 123,
+        "actionId": "local-1796885637432-2:1:a:123:1:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "local-1796885637432-2:1:discard:25",
+        "targetId": "t26-0",
+        "automatic": true,
+        "seat": 2,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 124,
+        "actionId": "local-1796885637432-2:1:a:124:2:RESPOND"
+      },
+      {
+        "type": "DRAW",
+        "seat": null,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 125,
+        "actionId": "local-1796885637432-2:1:a:125:null:DRAW"
+      },
+      {
+        "type": "DISCARD",
+        "tileId": "t14-2",
+        "label": "出 六万",
+        "seat": 0,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 126,
+        "actionId": "local-1796885637432-2:1:a:126:0:DISCARD"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "local-1796885637432-2:1:discard:26",
+        "targetId": "t14-2",
+        "automatic": true,
+        "seat": 1,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 127,
+        "actionId": "local-1796885637432-2:1:a:127:1:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "local-1796885637432-2:1:discard:26",
+        "targetId": "t14-2",
+        "automatic": true,
+        "seat": 2,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 128,
+        "actionId": "local-1796885637432-2:1:a:128:2:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "local-1796885637432-2:1:discard:26",
+        "targetId": "t14-2",
+        "automatic": true,
+        "seat": 3,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 129,
+        "actionId": "local-1796885637432-2:1:a:129:3:RESPOND"
+      },
+      {
+        "type": "DRAW",
+        "seat": null,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 130,
+        "actionId": "local-1796885637432-2:1:a:130:null:DRAW"
+      },
+      {
+        "type": "DISCARD",
+        "tileId": "t33-2",
+        "label": "出 白",
+        "seat": 1,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 131,
+        "actionId": "local-1796885637432-2:1:a:131:1:DISCARD"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "local-1796885637432-2:1:discard:27",
+        "targetId": "t33-2",
+        "automatic": true,
+        "seat": 2,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 132,
+        "actionId": "local-1796885637432-2:1:a:132:2:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "local-1796885637432-2:1:discard:27",
+        "targetId": "t33-2",
+        "automatic": true,
+        "seat": 3,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 133,
+        "actionId": "local-1796885637432-2:1:a:133:3:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "local-1796885637432-2:1:discard:27",
+        "targetId": "t33-2",
+        "automatic": true,
+        "seat": 0,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 134,
+        "actionId": "local-1796885637432-2:1:a:134:0:RESPOND"
+      },
+      {
+        "type": "DRAW",
+        "seat": null,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 135,
+        "actionId": "local-1796885637432-2:1:a:135:null:DRAW"
+      },
+      {
+        "type": "DISCARD",
+        "tileId": "t14-0",
+        "label": "出 六万",
+        "seat": 2,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 136,
+        "actionId": "local-1796885637432-2:1:a:136:2:DISCARD"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "local-1796885637432-2:1:discard:28",
+        "targetId": "t14-0",
+        "automatic": true,
+        "seat": 3,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 137,
+        "actionId": "local-1796885637432-2:1:a:137:3:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "local-1796885637432-2:1:discard:28",
+        "targetId": "t14-0",
+        "automatic": true,
+        "seat": 0,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 138,
+        "actionId": "local-1796885637432-2:1:a:138:0:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "local-1796885637432-2:1:discard:28",
+        "targetId": "t14-0",
+        "automatic": true,
+        "seat": 1,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 139,
+        "actionId": "local-1796885637432-2:1:a:139:1:RESPOND"
+      },
+      {
+        "type": "DRAW",
+        "seat": null,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 140,
+        "actionId": "local-1796885637432-2:1:a:140:null:DRAW"
+      },
+      {
+        "type": "DISCARD",
+        "tileId": "t04-2",
+        "label": "出 五条",
+        "seat": 3,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 141,
+        "actionId": "local-1796885637432-2:1:a:141:3:DISCARD"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "local-1796885637432-2:1:discard:29",
+        "targetId": "t04-2",
+        "automatic": true,
+        "seat": 0,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 142,
+        "actionId": "local-1796885637432-2:1:a:142:0:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "local-1796885637432-2:1:discard:29",
+        "targetId": "t04-2",
+        "automatic": true,
+        "seat": 1,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 143,
+        "actionId": "local-1796885637432-2:1:a:143:1:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "local-1796885637432-2:1:discard:29",
+        "targetId": "t04-2",
+        "automatic": true,
+        "seat": 2,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 144,
+        "actionId": "local-1796885637432-2:1:a:144:2:RESPOND"
+      },
+      {
+        "type": "DRAW",
+        "seat": null,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 145,
+        "actionId": "local-1796885637432-2:1:a:145:null:DRAW"
+      },
+      {
+        "type": "DISCARD",
+        "tileId": "t14-1",
+        "label": "出 六万",
+        "seat": 0,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 146,
+        "actionId": "local-1796885637432-2:1:a:146:0:DISCARD"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "local-1796885637432-2:1:discard:30",
+        "targetId": "t14-1",
+        "automatic": true,
+        "seat": 1,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 147,
+        "actionId": "local-1796885637432-2:1:a:147:1:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "local-1796885637432-2:1:discard:30",
+        "targetId": "t14-1",
+        "automatic": true,
+        "seat": 2,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 148,
+        "actionId": "local-1796885637432-2:1:a:148:2:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "local-1796885637432-2:1:discard:30",
+        "targetId": "t14-1",
+        "automatic": true,
+        "seat": 3,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 149,
+        "actionId": "local-1796885637432-2:1:a:149:3:RESPOND"
+      },
+      {
+        "type": "DRAW",
+        "seat": null,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 150,
+        "actionId": "local-1796885637432-2:1:a:150:null:DRAW"
+      },
+      {
+        "type": "DISCARD",
+        "tileId": "t33-1",
+        "label": "出 白",
+        "seat": 1,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 151,
+        "actionId": "local-1796885637432-2:1:a:151:1:DISCARD"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "local-1796885637432-2:1:discard:31",
+        "targetId": "t33-1",
+        "automatic": true,
+        "seat": 2,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 152,
+        "actionId": "local-1796885637432-2:1:a:152:2:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "local-1796885637432-2:1:discard:31",
+        "targetId": "t33-1",
+        "automatic": true,
+        "seat": 3,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 153,
+        "actionId": "local-1796885637432-2:1:a:153:3:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "local-1796885637432-2:1:discard:31",
+        "targetId": "t33-1",
+        "automatic": true,
+        "seat": 0,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 154,
+        "actionId": "local-1796885637432-2:1:a:154:0:RESPOND"
+      },
+      {
+        "type": "DRAW",
+        "seat": null,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 155,
+        "actionId": "local-1796885637432-2:1:a:155:null:DRAW"
+      },
+      {
+        "type": "DISCARD",
+        "tileId": "t24-3",
+        "label": "出 七筒",
+        "seat": 2,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 156,
+        "actionId": "local-1796885637432-2:1:a:156:2:DISCARD"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "local-1796885637432-2:1:discard:32",
+        "targetId": "t24-3",
+        "automatic": true,
+        "seat": 3,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 157,
+        "actionId": "local-1796885637432-2:1:a:157:3:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "local-1796885637432-2:1:discard:32",
+        "targetId": "t24-3",
+        "automatic": true,
+        "seat": 0,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 158,
+        "actionId": "local-1796885637432-2:1:a:158:0:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "local-1796885637432-2:1:discard:32",
+        "targetId": "t24-3",
+        "automatic": true,
+        "seat": 1,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 159,
+        "actionId": "local-1796885637432-2:1:a:159:1:RESPOND"
+      },
+      {
+        "type": "DRAW",
+        "seat": null,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 160,
+        "actionId": "local-1796885637432-2:1:a:160:null:DRAW"
+      },
+      {
+        "type": "DISCARD",
+        "tileId": "t29-1",
+        "label": "出 西",
+        "seat": 3,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 161,
+        "actionId": "local-1796885637432-2:1:a:161:3:DISCARD"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "local-1796885637432-2:1:discard:33",
+        "targetId": "t29-1",
+        "automatic": true,
+        "seat": 0,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 162,
+        "actionId": "local-1796885637432-2:1:a:162:0:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "PASS",
+        "label": "过",
+        "eventId": "local-1796885637432-2:1:discard:33",
+        "targetId": "t29-1",
+        "automatic": true,
+        "seat": 1,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 163,
+        "actionId": "local-1796885637432-2:1:a:163:1:RESPOND"
+      },
+      {
+        "type": "RESPOND",
+        "choice": "HU",
+        "label": "胡",
+        "candidates": [
+          {
+            "type": "scattered",
+            "label": "十三烂",
+            "base": 4,
+            "openMelds": [],
+            "groups": [
+              {
+                "kind": "scattered",
+                "cards": [
+                  {
+                    "asType": 1,
+                    "id": "t01-2",
+                    "type": 1,
+                    "wild": false
+                  },
+                  {
+                    "asType": 4,
+                    "id": "t04-0",
+                    "type": 4,
+                    "wild": false
+                  },
+                  {
+                    "asType": 8,
+                    "id": "t08-0",
+                    "type": 8,
+                    "wild": false
+                  },
+                  {
+                    "asType": 9,
+                    "id": "t09-1",
+                    "type": 9,
+                    "wild": false
+                  },
+                  {
+                    "asType": 12,
+                    "id": "t25-0",
+                    "type": 25,
+                    "wild": true
+                  },
+                  {
+                    "asType": 15,
+                    "id": "t15-2",
+                    "type": 15,
+                    "wild": false
+                  },
+                  {
+                    "asType": 18,
+                    "id": "t18-1",
+                    "type": 18,
+                    "wild": false
+                  },
+                  {
+                    "asType": 21,
+                    "id": "t21-3",
+                    "type": 21,
+                    "wild": false
+                  },
+                  {
+                    "asType": 26,
+                    "id": "t26-1",
+                    "type": 26,
+                    "wild": false
+                  },
+                  {
+                    "asType": 27,
+                    "id": "t27-0",
+                    "type": 27,
+                    "wild": false
+                  },
+                  {
+                    "asType": 29,
+                    "id": "t29-1",
+                    "type": 29,
+                    "wild": false
+                  },
+                  {
+                    "asType": 30,
+                    "id": "t30-1",
+                    "type": 30,
+                    "wild": false
+                  },
+                  {
+                    "asType": 32,
+                    "id": "t32-2",
+                    "type": 32,
+                    "wild": false
+                  },
+                  {
+                    "asType": 33,
+                    "id": "t33-3",
+                    "type": 33,
+                    "wild": false
+                  }
+                ]
+              }
+            ],
+            "substitutions": [
+              {
+                "tileId": "t25-0",
+                "fromType": 25,
+                "toType": 12,
+                "group": 0,
+                "position": 4
+              }
+            ],
+            "usesWild": true
+          }
+        ],
+        "eventId": "local-1796885637432-2:1:discard:33",
+        "targetId": "t29-1",
+        "seat": 2,
+        "roundId": "local-1796885637432-2:1",
+        "revision": 164,
+        "actionId": "local-1796885637432-2:1:a:164:2:RESPOND"
+      }
+    ]
+  },
+  "final": "{\"format\":1,\"checksum\":1311341205,\"payload\":\"{\\\"version\\\":1,\\\"seed\\\":\\\"random-b7aad972d9900023948a0967070c0447\\\",\\\"sessionId\\\":\\\"local-1796885637432-2\\\",\\\"rng\\\":2665521452,\\\"rules\\\":{\\\"wallOrder\\\":\\\"right-to-left-clockwise\\\",\\\"normalDraw\\\":\\\"head\\\",\\\"supplementDraw\\\":\\\"tail\\\",\\\"reservedTiles\\\":0,\\\"remainingAfterDeal\\\":82,\\\"dealerPolicy\\\":\\\"dealer-win-or-draw-stays-else-clockwise\\\",\\\"robAddedKong\\\":false,\\\"immediateRewardsSurviveDraw\\\":true,\\\"fixedHeavenEarth\\\":true,\\\"highestPayout\\\":true,\\\"naturalFirstPerPattern\\\":true,\\\"fourBaoSource\\\":\\\"dealt-or-self-drawn-and-still-concealed\\\",\\\"concealedBaoKongAutoReward\\\":false,\\\"claimOrder\\\":\\\"hu-pong-kong-chow\\\",\\\"nonHuTie\\\":\\\"nearest-clockwise\\\",\\\"twoHuTie\\\":\\\"nearest-counterclockwise\\\",\\\"restrictPassedHu\\\":false,\\\"revealFourChangesTurn\\\":false,\\\"heavenPayment\\\":20,\\\"earthDealerPayment\\\":20,\\\"earthOtherPayment\\\":10,\\\"tripleHuBonus\\\":20,\\\"fourBaoPerPayer\\\":20,\\\"baoKongLiability\\\":40,\\\"exposedKongPerPayer\\\":1,\\\"concealedKongPerPayer\\\":2,\\\"flyRewards\\\":[0,15,45,135,405],\\\"bases\\\":{\\\"normalNatural\\\":2,\\\"normalWild\\\":1,\\\"tripletsNatural\\\":8,\\\"tripletsWild\\\":2,\\\"scattered\\\":4,\\\"sevenStars\\\":8}},\\\"round\\\":1,\\\"revision\\\":165,\\\"paused\\\":false,\\\"players\\\":[{\\\"seat\\\":0,\\\"nickname\\\":\\\"我\\\",\\\"score\\\":-4,\\\"hand\\\":[\\\"t19-0\\\",\\\"t31-3\\\",\\\"t30-2\\\",\\\"t17-1\\\",\\\"t18-2\\\",\\\"t16-2\\\",\\\"t29-3\\\",\\\"t20-1\\\",\\\"t27-2\\\",\\\"t19-2\\\",\\\"t24-1\\\",\\\"t27-3\\\",\\\"t13-3\\\"],\\\"melds\\\":[],\\\"selfDrawn\\\":[\\\"t19-0\\\",\\\"t31-3\\\",\\\"t30-2\\\",\\\"t03-2\\\",\\\"t17-1\\\",\\\"t14-2\\\",\\\"t18-2\\\",\\\"t16-2\\\",\\\"t12-3\\\",\\\"t29-3\\\",\\\"t20-1\\\",\\\"t27-2\\\",\\\"t06-3\\\",\\\"t19-2\\\",\\\"t08-2\\\",\\\"t03-3\\\",\\\"t13-2\\\",\\\"t24-1\\\",\\\"t27-3\\\",\\\"t14-1\\\",\\\"t13-3\\\"],\\\"flyRecords\\\":[],\\\"fourBaoRevealed\\\":false},{\\\"seat\\\":1,\\\"nickname\\\":\\\"圆圆\\\",\\\"score\\\":-4,\\\"hand\\\":[\\\"t22-3\\\",\\\"t00-3\\\",\\\"t12-1\\\",\\\"t00-2\\\",\\\"t05-1\\\",\\\"t21-1\\\",\\\"t05-2\\\",\\\"t10-3\\\",\\\"t05-0\\\",\\\"t20-2\\\"],\\\"melds\\\":[{\\\"id\\\":\\\"local-1796885637432-2:1:discard:14:meld\\\",\\\"kind\\\":\\\"PONG\\\",\\\"tiles\\\":[\\\"t03-0\\\",\\\"t03-1\\\",\\\"t03-3\\\"],\\\"fromSeat\\\":0,\\\"claimedId\\\":\\\"t03-3\\\"}],\\\"selfDrawn\\\":[\\\"t17-3\\\",\\\"t22-3\\\",\\\"t00-3\\\",\\\"t12-1\\\",\\\"t00-2\\\",\\\"t33-2\\\",\\\"t05-1\\\",\\\"t21-1\\\",\\\"t05-2\\\",\\\"t04-3\\\",\\\"t10-3\\\",\\\"t03-0\\\",\\\"t05-0\\\",\\\"t28-2\\\",\\\"t03-1\\\",\\\"t32-1\\\",\\\"t07-0\\\",\\\"t19-3\\\",\\\"t20-2\\\",\\\"t33-1\\\"],\\\"flyRecords\\\":[],\\\"fourBaoRevealed\\\":false},{\\\"seat\\\":2,\\\"nickname\\\":\\\"阿万\\\",\\\"score\\\":24,\\\"hand\\\":[\\\"t08-0\\\",\\\"t27-0\\\",\\\"t21-3\\\",\\\"t32-2\\\",\\\"t04-0\\\",\\\"t30-1\\\",\\\"t33-3\\\",\\\"t15-2\\\",\\\"t18-1\\\",\\\"t01-2\\\",\\\"t09-1\\\",\\\"t25-0\\\",\\\"t26-1\\\"],\\\"melds\\\":[],\\\"selfDrawn\\\":[\\\"t08-0\\\",\\\"t27-0\\\",\\\"t14-0\\\",\\\"t11-3\\\",\\\"t21-3\\\",\\\"t32-2\\\",\\\"t24-3\\\",\\\"t04-0\\\",\\\"t30-1\\\",\\\"t33-3\\\",\\\"t09-3\\\",\\\"t11-1\\\",\\\"t15-2\\\",\\\"t09-0\\\",\\\"t18-1\\\",\\\"t01-2\\\",\\\"t22-0\\\",\\\"t09-1\\\",\\\"t06-1\\\",\\\"t25-0\\\",\\\"t26-1\\\"],\\\"flyRecords\\\":[],\\\"fourBaoRevealed\\\":false},{\\\"seat\\\":3,\\\"nickname\\\":\\\"小竹\\\",\\\"score\\\":-16,\\\"hand\\\":[\\\"t02-1\\\",\\\"t16-3\\\",\\\"t16-1\\\",\\\"t06-0\\\",\\\"t07-3\\\",\\\"t25-3\\\",\\\"t01-3\\\"],\\\"melds\\\":[{\\\"id\\\":\\\"local-1796885637432-2:1:discard:4:meld\\\",\\\"kind\\\":\\\"CHOW\\\",\\\"tiles\\\":[\\\"t11-2\\\",\\\"t10-1\\\",\\\"t09-3\\\"],\\\"fromSeat\\\":2,\\\"claimedId\\\":\\\"t09-3\\\"},{\\\"id\\\":\\\"local-1796885637432-2:1:discard:16:meld\\\",\\\"kind\\\":\\\"CHOW\\\",\\\"tiles\\\":[\\\"t21-2\\\",\\\"t23-0\\\",\\\"t22-0\\\"],\\\"fromSeat\\\":2,\\\"claimedId\\\":\\\"t22-0\\\"}],\\\"selfDrawn\\\":[\\\"t02-1\\\",\\\"t32-0\\\",\\\"t21-2\\\",\\\"t28-3\\\",\\\"t26-3\\\",\\\"t16-3\\\",\\\"t29-2\\\",\\\"t16-1\\\",\\\"t23-0\\\",\\\"t04-2\\\",\\\"t06-0\\\",\\\"t11-2\\\",\\\"t07-3\\\",\\\"t10-1\\\",\\\"t10-0\\\",\\\"t25-3\\\",\\\"t11-0\\\",\\\"t26-0\\\",\\\"t01-3\\\",\\\"t29-1\\\"],\\\"flyRecords\\\":[],\\\"fourBaoRevealed\\\":false}],\\\"ledger\\\":[{\\\"from\\\":0,\\\"to\\\":2,\\\"amount\\\":4,\\\"reason\\\":\\\"胡牌分\\\",\\\"factors\\\":{\\\"base\\\":4,\\\"win\\\":1,\\\"dealer\\\":1,\\\"kong\\\":1,\\\"single\\\":1},\\\"id\\\":\\\"local-1796885637432-2:tx:0\\\",\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"reference\\\":\\\"win-local-1796885637432-2:1\\\"},{\\\"from\\\":1,\\\"to\\\":2,\\\"amount\\\":4,\\\"reason\\\":\\\"胡牌分\\\",\\\"factors\\\":{\\\"base\\\":4,\\\"win\\\":1,\\\"dealer\\\":1,\\\"kong\\\":1,\\\"single\\\":1},\\\"id\\\":\\\"local-1796885637432-2:tx:1\\\",\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"reference\\\":\\\"win-local-1796885637432-2:1\\\"},{\\\"from\\\":3,\\\"to\\\":2,\\\"amount\\\":16,\\\"reason\\\":\\\"胡牌分\\\",\\\"factors\\\":{\\\"base\\\":4,\\\"win\\\":2,\\\"dealer\\\":2,\\\"kong\\\":1,\\\"single\\\":1},\\\"id\\\":\\\"local-1796885637432-2:tx:2\\\",\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"reference\\\":\\\"win-local-1796885637432-2:1\\\"}],\\\"actionLog\\\":[{\\\"type\\\":\\\"ROLL_DEALER\\\",\\\"seat\\\":null,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":0,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:0:null:ROLL_DEALER\\\"},{\\\"type\\\":\\\"ROLL_OPEN\\\",\\\"seat\\\":null,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":1,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:1:null:ROLL_OPEN\\\"},{\\\"type\\\":\\\"DEAL\\\",\\\"seat\\\":null,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":2,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:2:null:DEAL\\\"},{\\\"type\\\":\\\"BEGIN\\\",\\\"seat\\\":null,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":3,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:3:null:BEGIN\\\"},{\\\"type\\\":\\\"DISCARD\\\",\\\"tileId\\\":\\\"t26-3\\\",\\\"label\\\":\\\"出 九筒\\\",\\\"seat\\\":3,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":4,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:4:3:DISCARD\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:1\\\",\\\"targetId\\\":\\\"t26-3\\\",\\\"automatic\\\":true,\\\"seat\\\":0,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":5,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:5:0:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:1\\\",\\\"targetId\\\":\\\"t26-3\\\",\\\"automatic\\\":true,\\\"seat\\\":1,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":6,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:6:1:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:1\\\",\\\"targetId\\\":\\\"t26-3\\\",\\\"automatic\\\":true,\\\"seat\\\":2,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":7,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:7:2:RESPOND\\\"},{\\\"type\\\":\\\"DRAW\\\",\\\"seat\\\":null,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":8,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:8:null:DRAW\\\"},{\\\"type\\\":\\\"DISCARD\\\",\\\"tileId\\\":\\\"t03-2\\\",\\\"label\\\":\\\"出 四条\\\",\\\"seat\\\":0,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":9,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:9:0:DISCARD\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:2\\\",\\\"targetId\\\":\\\"t03-2\\\",\\\"automatic\\\":true,\\\"seat\\\":2,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":10,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:10:2:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:2\\\",\\\"targetId\\\":\\\"t03-2\\\",\\\"automatic\\\":true,\\\"seat\\\":3,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":11,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:11:3:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:2\\\",\\\"targetId\\\":\\\"t03-2\\\",\\\"seat\\\":1,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":12,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:12:1:RESPOND\\\"},{\\\"type\\\":\\\"DRAW\\\",\\\"seat\\\":null,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":13,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:13:null:DRAW\\\"},{\\\"type\\\":\\\"DISCARD\\\",\\\"tileId\\\":\\\"t17-3\\\",\\\"label\\\":\\\"出 九万\\\",\\\"seat\\\":1,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":14,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:14:1:DISCARD\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:3\\\",\\\"targetId\\\":\\\"t17-3\\\",\\\"automatic\\\":true,\\\"seat\\\":2,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":15,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:15:2:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:3\\\",\\\"targetId\\\":\\\"t17-3\\\",\\\"automatic\\\":true,\\\"seat\\\":3,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":16,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:16:3:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:3\\\",\\\"targetId\\\":\\\"t17-3\\\",\\\"automatic\\\":true,\\\"seat\\\":0,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":17,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:17:0:RESPOND\\\"},{\\\"type\\\":\\\"DRAW\\\",\\\"seat\\\":null,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":18,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:18:null:DRAW\\\"},{\\\"type\\\":\\\"DISCARD\\\",\\\"tileId\\\":\\\"t09-3\\\",\\\"label\\\":\\\"出 一万\\\",\\\"seat\\\":2,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":19,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:19:2:DISCARD\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:4\\\",\\\"targetId\\\":\\\"t09-3\\\",\\\"automatic\\\":true,\\\"seat\\\":0,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":20,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:20:0:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:4\\\",\\\"targetId\\\":\\\"t09-3\\\",\\\"automatic\\\":true,\\\"seat\\\":1,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":21,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:21:1:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"CHOW\\\",\\\"label\\\":\\\"吃\\\",\\\"tileIds\\\":[\\\"t11-2\\\",\\\"t10-1\\\"],\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:4\\\",\\\"targetId\\\":\\\"t09-3\\\",\\\"seat\\\":3,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":22,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:22:3:RESPOND\\\"},{\\\"type\\\":\\\"DISCARD\\\",\\\"tileId\\\":\\\"t28-3\\\",\\\"label\\\":\\\"出 南\\\",\\\"seat\\\":3,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":23,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:23:3:DISCARD\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:5\\\",\\\"targetId\\\":\\\"t28-3\\\",\\\"automatic\\\":true,\\\"seat\\\":0,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":24,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:24:0:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:5\\\",\\\"targetId\\\":\\\"t28-3\\\",\\\"automatic\\\":true,\\\"seat\\\":1,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":25,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:25:1:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:5\\\",\\\"targetId\\\":\\\"t28-3\\\",\\\"automatic\\\":true,\\\"seat\\\":2,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":26,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:26:2:RESPOND\\\"},{\\\"type\\\":\\\"DRAW\\\",\\\"seat\\\":null,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":27,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:27:null:DRAW\\\"},{\\\"type\\\":\\\"DISCARD\\\",\\\"tileId\\\":\\\"t06-3\\\",\\\"label\\\":\\\"出 七条\\\",\\\"seat\\\":0,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":28,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:28:0:DISCARD\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:6\\\",\\\"targetId\\\":\\\"t06-3\\\",\\\"automatic\\\":true,\\\"seat\\\":2,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":29,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:29:2:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:6\\\",\\\"targetId\\\":\\\"t06-3\\\",\\\"automatic\\\":true,\\\"seat\\\":3,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":30,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:30:3:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:6\\\",\\\"targetId\\\":\\\"t06-3\\\",\\\"seat\\\":1,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":31,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:31:1:RESPOND\\\"},{\\\"type\\\":\\\"DRAW\\\",\\\"seat\\\":null,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":32,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:32:null:DRAW\\\"},{\\\"type\\\":\\\"DISCARD\\\",\\\"tileId\\\":\\\"t28-2\\\",\\\"label\\\":\\\"出 南\\\",\\\"seat\\\":1,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":33,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:33:1:DISCARD\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:7\\\",\\\"targetId\\\":\\\"t28-2\\\",\\\"automatic\\\":true,\\\"seat\\\":2,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":34,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:34:2:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:7\\\",\\\"targetId\\\":\\\"t28-2\\\",\\\"automatic\\\":true,\\\"seat\\\":3,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":35,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:35:3:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:7\\\",\\\"targetId\\\":\\\"t28-2\\\",\\\"automatic\\\":true,\\\"seat\\\":0,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":36,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:36:0:RESPOND\\\"},{\\\"type\\\":\\\"DRAW\\\",\\\"seat\\\":null,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":37,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:37:null:DRAW\\\"},{\\\"type\\\":\\\"DISCARD\\\",\\\"tileId\\\":\\\"t11-3\\\",\\\"label\\\":\\\"出 三万\\\",\\\"seat\\\":2,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":38,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:38:2:DISCARD\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:8\\\",\\\"targetId\\\":\\\"t11-3\\\",\\\"automatic\\\":true,\\\"seat\\\":3,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":39,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:39:3:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:8\\\",\\\"targetId\\\":\\\"t11-3\\\",\\\"automatic\\\":true,\\\"seat\\\":0,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":40,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:40:0:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:8\\\",\\\"targetId\\\":\\\"t11-3\\\",\\\"automatic\\\":true,\\\"seat\\\":1,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":41,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:41:1:RESPOND\\\"},{\\\"type\\\":\\\"DRAW\\\",\\\"seat\\\":null,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":42,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:42:null:DRAW\\\"},{\\\"type\\\":\\\"DISCARD\\\",\\\"tileId\\\":\\\"t10-0\\\",\\\"label\\\":\\\"出 二万\\\",\\\"seat\\\":3,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":43,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:43:3:DISCARD\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:9\\\",\\\"targetId\\\":\\\"t10-0\\\",\\\"automatic\\\":true,\\\"seat\\\":0,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":44,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:44:0:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:9\\\",\\\"targetId\\\":\\\"t10-0\\\",\\\"automatic\\\":true,\\\"seat\\\":1,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":45,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:45:1:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:9\\\",\\\"targetId\\\":\\\"t10-0\\\",\\\"automatic\\\":true,\\\"seat\\\":2,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":46,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:46:2:RESPOND\\\"},{\\\"type\\\":\\\"DRAW\\\",\\\"seat\\\":null,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":47,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:47:null:DRAW\\\"},{\\\"type\\\":\\\"DISCARD\\\",\\\"tileId\\\":\\\"t08-2\\\",\\\"label\\\":\\\"出 九条\\\",\\\"seat\\\":0,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":48,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:48:0:DISCARD\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:10\\\",\\\"targetId\\\":\\\"t08-2\\\",\\\"automatic\\\":true,\\\"seat\\\":1,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":49,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:49:1:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:10\\\",\\\"targetId\\\":\\\"t08-2\\\",\\\"automatic\\\":true,\\\"seat\\\":2,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":50,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:50:2:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:10\\\",\\\"targetId\\\":\\\"t08-2\\\",\\\"automatic\\\":true,\\\"seat\\\":3,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":51,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:51:3:RESPOND\\\"},{\\\"type\\\":\\\"DRAW\\\",\\\"seat\\\":null,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":52,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:52:null:DRAW\\\"},{\\\"type\\\":\\\"DISCARD\\\",\\\"tileId\\\":\\\"t32-1\\\",\\\"label\\\":\\\"出 发\\\",\\\"seat\\\":1,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":53,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:53:1:DISCARD\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:11\\\",\\\"targetId\\\":\\\"t32-1\\\",\\\"automatic\\\":true,\\\"seat\\\":2,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":54,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:54:2:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:11\\\",\\\"targetId\\\":\\\"t32-1\\\",\\\"automatic\\\":true,\\\"seat\\\":3,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":55,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:55:3:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:11\\\",\\\"targetId\\\":\\\"t32-1\\\",\\\"automatic\\\":true,\\\"seat\\\":0,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":56,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:56:0:RESPOND\\\"},{\\\"type\\\":\\\"DRAW\\\",\\\"seat\\\":null,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":57,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:57:null:DRAW\\\"},{\\\"type\\\":\\\"DISCARD\\\",\\\"tileId\\\":\\\"t11-1\\\",\\\"label\\\":\\\"出 三万\\\",\\\"seat\\\":2,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":58,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:58:2:DISCARD\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:12\\\",\\\"targetId\\\":\\\"t11-1\\\",\\\"automatic\\\":true,\\\"seat\\\":3,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":59,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:59:3:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:12\\\",\\\"targetId\\\":\\\"t11-1\\\",\\\"automatic\\\":true,\\\"seat\\\":0,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":60,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:60:0:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:12\\\",\\\"targetId\\\":\\\"t11-1\\\",\\\"automatic\\\":true,\\\"seat\\\":1,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":61,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:61:1:RESPOND\\\"},{\\\"type\\\":\\\"DRAW\\\",\\\"seat\\\":null,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":62,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:62:null:DRAW\\\"},{\\\"type\\\":\\\"DISCARD\\\",\\\"tileId\\\":\\\"t29-2\\\",\\\"label\\\":\\\"出 西\\\",\\\"seat\\\":3,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":63,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:63:3:DISCARD\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:13\\\",\\\"targetId\\\":\\\"t29-2\\\",\\\"automatic\\\":true,\\\"seat\\\":0,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":64,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:64:0:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:13\\\",\\\"targetId\\\":\\\"t29-2\\\",\\\"automatic\\\":true,\\\"seat\\\":1,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":65,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:65:1:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:13\\\",\\\"targetId\\\":\\\"t29-2\\\",\\\"automatic\\\":true,\\\"seat\\\":2,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":66,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:66:2:RESPOND\\\"},{\\\"type\\\":\\\"DRAW\\\",\\\"seat\\\":null,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":67,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:67:null:DRAW\\\"},{\\\"type\\\":\\\"DISCARD\\\",\\\"tileId\\\":\\\"t03-3\\\",\\\"label\\\":\\\"出 四条\\\",\\\"seat\\\":0,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":68,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:68:0:DISCARD\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:14\\\",\\\"targetId\\\":\\\"t03-3\\\",\\\"automatic\\\":true,\\\"seat\\\":2,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":69,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:69:2:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:14\\\",\\\"targetId\\\":\\\"t03-3\\\",\\\"automatic\\\":true,\\\"seat\\\":3,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":70,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:70:3:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PONG\\\",\\\"label\\\":\\\"碰\\\",\\\"tileIds\\\":[\\\"t03-0\\\",\\\"t03-1\\\"],\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:14\\\",\\\"targetId\\\":\\\"t03-3\\\",\\\"seat\\\":1,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":71,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:71:1:RESPOND\\\"},{\\\"type\\\":\\\"DISCARD\\\",\\\"tileId\\\":\\\"t04-3\\\",\\\"label\\\":\\\"出 五条\\\",\\\"seat\\\":1,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":72,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:72:1:DISCARD\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:15\\\",\\\"targetId\\\":\\\"t04-3\\\",\\\"automatic\\\":true,\\\"seat\\\":2,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":73,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:73:2:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:15\\\",\\\"targetId\\\":\\\"t04-3\\\",\\\"automatic\\\":true,\\\"seat\\\":3,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":74,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:74:3:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:15\\\",\\\"targetId\\\":\\\"t04-3\\\",\\\"automatic\\\":true,\\\"seat\\\":0,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":75,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:75:0:RESPOND\\\"},{\\\"type\\\":\\\"DRAW\\\",\\\"seat\\\":null,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":76,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:76:null:DRAW\\\"},{\\\"type\\\":\\\"DISCARD\\\",\\\"tileId\\\":\\\"t22-0\\\",\\\"label\\\":\\\"出 五筒\\\",\\\"seat\\\":2,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":77,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:77:2:DISCARD\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:16\\\",\\\"targetId\\\":\\\"t22-0\\\",\\\"automatic\\\":true,\\\"seat\\\":0,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":78,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:78:0:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:16\\\",\\\"targetId\\\":\\\"t22-0\\\",\\\"automatic\\\":true,\\\"seat\\\":1,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":79,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:79:1:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"CHOW\\\",\\\"label\\\":\\\"吃\\\",\\\"tileIds\\\":[\\\"t21-2\\\",\\\"t23-0\\\"],\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:16\\\",\\\"targetId\\\":\\\"t22-0\\\",\\\"seat\\\":3,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":80,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:80:3:RESPOND\\\"},{\\\"type\\\":\\\"DISCARD\\\",\\\"tileId\\\":\\\"t32-0\\\",\\\"label\\\":\\\"出 发\\\",\\\"seat\\\":3,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":81,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:81:3:DISCARD\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:17\\\",\\\"targetId\\\":\\\"t32-0\\\",\\\"automatic\\\":true,\\\"seat\\\":0,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":82,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:82:0:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:17\\\",\\\"targetId\\\":\\\"t32-0\\\",\\\"automatic\\\":true,\\\"seat\\\":1,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":83,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:83:1:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:17\\\",\\\"targetId\\\":\\\"t32-0\\\",\\\"automatic\\\":true,\\\"seat\\\":2,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":84,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:84:2:RESPOND\\\"},{\\\"type\\\":\\\"DRAW\\\",\\\"seat\\\":null,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":85,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:85:null:DRAW\\\"},{\\\"type\\\":\\\"DISCARD\\\",\\\"tileId\\\":\\\"t12-3\\\",\\\"label\\\":\\\"出 四万\\\",\\\"seat\\\":0,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":86,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:86:0:DISCARD\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:18\\\",\\\"targetId\\\":\\\"t12-3\\\",\\\"automatic\\\":true,\\\"seat\\\":1,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":87,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:87:1:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:18\\\",\\\"targetId\\\":\\\"t12-3\\\",\\\"automatic\\\":true,\\\"seat\\\":2,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":88,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:88:2:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:18\\\",\\\"targetId\\\":\\\"t12-3\\\",\\\"automatic\\\":true,\\\"seat\\\":3,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":89,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:89:3:RESPOND\\\"},{\\\"type\\\":\\\"DRAW\\\",\\\"seat\\\":null,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":90,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:90:null:DRAW\\\"},{\\\"type\\\":\\\"DISCARD\\\",\\\"tileId\\\":\\\"t07-0\\\",\\\"label\\\":\\\"出 八条\\\",\\\"seat\\\":1,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":91,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:91:1:DISCARD\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:19\\\",\\\"targetId\\\":\\\"t07-0\\\",\\\"automatic\\\":true,\\\"seat\\\":2,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":92,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:92:2:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:19\\\",\\\"targetId\\\":\\\"t07-0\\\",\\\"automatic\\\":true,\\\"seat\\\":3,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":93,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:93:3:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:19\\\",\\\"targetId\\\":\\\"t07-0\\\",\\\"automatic\\\":true,\\\"seat\\\":0,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":94,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:94:0:RESPOND\\\"},{\\\"type\\\":\\\"DRAW\\\",\\\"seat\\\":null,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":95,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:95:null:DRAW\\\"},{\\\"type\\\":\\\"DISCARD\\\",\\\"tileId\\\":\\\"t09-0\\\",\\\"label\\\":\\\"出 一万\\\",\\\"seat\\\":2,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":96,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:96:2:DISCARD\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:20\\\",\\\"targetId\\\":\\\"t09-0\\\",\\\"automatic\\\":true,\\\"seat\\\":3,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":97,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:97:3:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:20\\\",\\\"targetId\\\":\\\"t09-0\\\",\\\"automatic\\\":true,\\\"seat\\\":0,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":98,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:98:0:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:20\\\",\\\"targetId\\\":\\\"t09-0\\\",\\\"automatic\\\":true,\\\"seat\\\":1,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":99,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:99:1:RESPOND\\\"},{\\\"type\\\":\\\"DRAW\\\",\\\"seat\\\":null,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":100,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:100:null:DRAW\\\"},{\\\"type\\\":\\\"DISCARD\\\",\\\"tileId\\\":\\\"t11-0\\\",\\\"label\\\":\\\"出 三万\\\",\\\"seat\\\":3,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":101,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:101:3:DISCARD\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:21\\\",\\\"targetId\\\":\\\"t11-0\\\",\\\"automatic\\\":true,\\\"seat\\\":0,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":102,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:102:0:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:21\\\",\\\"targetId\\\":\\\"t11-0\\\",\\\"automatic\\\":true,\\\"seat\\\":1,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":103,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:103:1:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:21\\\",\\\"targetId\\\":\\\"t11-0\\\",\\\"automatic\\\":true,\\\"seat\\\":2,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":104,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:104:2:RESPOND\\\"},{\\\"type\\\":\\\"DRAW\\\",\\\"seat\\\":null,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":105,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:105:null:DRAW\\\"},{\\\"type\\\":\\\"DISCARD\\\",\\\"tileId\\\":\\\"t13-2\\\",\\\"label\\\":\\\"出 五万\\\",\\\"seat\\\":0,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":106,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:106:0:DISCARD\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:22\\\",\\\"targetId\\\":\\\"t13-2\\\",\\\"automatic\\\":true,\\\"seat\\\":1,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":107,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:107:1:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:22\\\",\\\"targetId\\\":\\\"t13-2\\\",\\\"automatic\\\":true,\\\"seat\\\":2,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":108,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:108:2:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:22\\\",\\\"targetId\\\":\\\"t13-2\\\",\\\"automatic\\\":true,\\\"seat\\\":3,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":109,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:109:3:RESPOND\\\"},{\\\"type\\\":\\\"DRAW\\\",\\\"seat\\\":null,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":110,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:110:null:DRAW\\\"},{\\\"type\\\":\\\"DISCARD\\\",\\\"tileId\\\":\\\"t19-3\\\",\\\"label\\\":\\\"出 二筒\\\",\\\"seat\\\":1,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":111,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:111:1:DISCARD\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:23\\\",\\\"targetId\\\":\\\"t19-3\\\",\\\"automatic\\\":true,\\\"seat\\\":2,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":112,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:112:2:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:23\\\",\\\"targetId\\\":\\\"t19-3\\\",\\\"automatic\\\":true,\\\"seat\\\":3,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":113,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:113:3:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:23\\\",\\\"targetId\\\":\\\"t19-3\\\",\\\"seat\\\":0,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":114,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:114:0:RESPOND\\\"},{\\\"type\\\":\\\"DRAW\\\",\\\"seat\\\":null,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":115,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:115:null:DRAW\\\"},{\\\"type\\\":\\\"DISCARD\\\",\\\"tileId\\\":\\\"t06-1\\\",\\\"label\\\":\\\"出 七条\\\",\\\"seat\\\":2,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":116,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:116:2:DISCARD\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:24\\\",\\\"targetId\\\":\\\"t06-1\\\",\\\"automatic\\\":true,\\\"seat\\\":3,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":117,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:117:3:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:24\\\",\\\"targetId\\\":\\\"t06-1\\\",\\\"automatic\\\":true,\\\"seat\\\":0,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":118,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:118:0:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:24\\\",\\\"targetId\\\":\\\"t06-1\\\",\\\"automatic\\\":true,\\\"seat\\\":1,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":119,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:119:1:RESPOND\\\"},{\\\"type\\\":\\\"DRAW\\\",\\\"seat\\\":null,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":120,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:120:null:DRAW\\\"},{\\\"type\\\":\\\"DISCARD\\\",\\\"tileId\\\":\\\"t26-0\\\",\\\"label\\\":\\\"出 九筒\\\",\\\"seat\\\":3,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":121,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:121:3:DISCARD\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:25\\\",\\\"targetId\\\":\\\"t26-0\\\",\\\"automatic\\\":true,\\\"seat\\\":0,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":122,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:122:0:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:25\\\",\\\"targetId\\\":\\\"t26-0\\\",\\\"automatic\\\":true,\\\"seat\\\":1,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":123,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:123:1:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:25\\\",\\\"targetId\\\":\\\"t26-0\\\",\\\"automatic\\\":true,\\\"seat\\\":2,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":124,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:124:2:RESPOND\\\"},{\\\"type\\\":\\\"DRAW\\\",\\\"seat\\\":null,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":125,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:125:null:DRAW\\\"},{\\\"type\\\":\\\"DISCARD\\\",\\\"tileId\\\":\\\"t14-2\\\",\\\"label\\\":\\\"出 六万\\\",\\\"seat\\\":0,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":126,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:126:0:DISCARD\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:26\\\",\\\"targetId\\\":\\\"t14-2\\\",\\\"automatic\\\":true,\\\"seat\\\":1,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":127,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:127:1:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:26\\\",\\\"targetId\\\":\\\"t14-2\\\",\\\"automatic\\\":true,\\\"seat\\\":2,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":128,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:128:2:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:26\\\",\\\"targetId\\\":\\\"t14-2\\\",\\\"automatic\\\":true,\\\"seat\\\":3,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":129,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:129:3:RESPOND\\\"},{\\\"type\\\":\\\"DRAW\\\",\\\"seat\\\":null,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":130,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:130:null:DRAW\\\"},{\\\"type\\\":\\\"DISCARD\\\",\\\"tileId\\\":\\\"t33-2\\\",\\\"label\\\":\\\"出 白\\\",\\\"seat\\\":1,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":131,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:131:1:DISCARD\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:27\\\",\\\"targetId\\\":\\\"t33-2\\\",\\\"automatic\\\":true,\\\"seat\\\":2,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":132,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:132:2:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:27\\\",\\\"targetId\\\":\\\"t33-2\\\",\\\"automatic\\\":true,\\\"seat\\\":3,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":133,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:133:3:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:27\\\",\\\"targetId\\\":\\\"t33-2\\\",\\\"automatic\\\":true,\\\"seat\\\":0,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":134,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:134:0:RESPOND\\\"},{\\\"type\\\":\\\"DRAW\\\",\\\"seat\\\":null,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":135,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:135:null:DRAW\\\"},{\\\"type\\\":\\\"DISCARD\\\",\\\"tileId\\\":\\\"t14-0\\\",\\\"label\\\":\\\"出 六万\\\",\\\"seat\\\":2,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":136,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:136:2:DISCARD\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:28\\\",\\\"targetId\\\":\\\"t14-0\\\",\\\"automatic\\\":true,\\\"seat\\\":3,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":137,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:137:3:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:28\\\",\\\"targetId\\\":\\\"t14-0\\\",\\\"automatic\\\":true,\\\"seat\\\":0,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":138,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:138:0:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:28\\\",\\\"targetId\\\":\\\"t14-0\\\",\\\"automatic\\\":true,\\\"seat\\\":1,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":139,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:139:1:RESPOND\\\"},{\\\"type\\\":\\\"DRAW\\\",\\\"seat\\\":null,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":140,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:140:null:DRAW\\\"},{\\\"type\\\":\\\"DISCARD\\\",\\\"tileId\\\":\\\"t04-2\\\",\\\"label\\\":\\\"出 五条\\\",\\\"seat\\\":3,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":141,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:141:3:DISCARD\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:29\\\",\\\"targetId\\\":\\\"t04-2\\\",\\\"automatic\\\":true,\\\"seat\\\":0,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":142,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:142:0:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:29\\\",\\\"targetId\\\":\\\"t04-2\\\",\\\"automatic\\\":true,\\\"seat\\\":1,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":143,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:143:1:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:29\\\",\\\"targetId\\\":\\\"t04-2\\\",\\\"automatic\\\":true,\\\"seat\\\":2,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":144,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:144:2:RESPOND\\\"},{\\\"type\\\":\\\"DRAW\\\",\\\"seat\\\":null,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":145,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:145:null:DRAW\\\"},{\\\"type\\\":\\\"DISCARD\\\",\\\"tileId\\\":\\\"t14-1\\\",\\\"label\\\":\\\"出 六万\\\",\\\"seat\\\":0,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":146,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:146:0:DISCARD\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:30\\\",\\\"targetId\\\":\\\"t14-1\\\",\\\"automatic\\\":true,\\\"seat\\\":1,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":147,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:147:1:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:30\\\",\\\"targetId\\\":\\\"t14-1\\\",\\\"automatic\\\":true,\\\"seat\\\":2,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":148,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:148:2:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:30\\\",\\\"targetId\\\":\\\"t14-1\\\",\\\"automatic\\\":true,\\\"seat\\\":3,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":149,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:149:3:RESPOND\\\"},{\\\"type\\\":\\\"DRAW\\\",\\\"seat\\\":null,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":150,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:150:null:DRAW\\\"},{\\\"type\\\":\\\"DISCARD\\\",\\\"tileId\\\":\\\"t33-1\\\",\\\"label\\\":\\\"出 白\\\",\\\"seat\\\":1,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":151,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:151:1:DISCARD\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:31\\\",\\\"targetId\\\":\\\"t33-1\\\",\\\"automatic\\\":true,\\\"seat\\\":2,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":152,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:152:2:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:31\\\",\\\"targetId\\\":\\\"t33-1\\\",\\\"automatic\\\":true,\\\"seat\\\":3,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":153,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:153:3:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:31\\\",\\\"targetId\\\":\\\"t33-1\\\",\\\"automatic\\\":true,\\\"seat\\\":0,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":154,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:154:0:RESPOND\\\"},{\\\"type\\\":\\\"DRAW\\\",\\\"seat\\\":null,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":155,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:155:null:DRAW\\\"},{\\\"type\\\":\\\"DISCARD\\\",\\\"tileId\\\":\\\"t24-3\\\",\\\"label\\\":\\\"出 七筒\\\",\\\"seat\\\":2,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":156,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:156:2:DISCARD\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:32\\\",\\\"targetId\\\":\\\"t24-3\\\",\\\"automatic\\\":true,\\\"seat\\\":3,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":157,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:157:3:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:32\\\",\\\"targetId\\\":\\\"t24-3\\\",\\\"automatic\\\":true,\\\"seat\\\":0,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":158,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:158:0:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:32\\\",\\\"targetId\\\":\\\"t24-3\\\",\\\"automatic\\\":true,\\\"seat\\\":1,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":159,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:159:1:RESPOND\\\"},{\\\"type\\\":\\\"DRAW\\\",\\\"seat\\\":null,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":160,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:160:null:DRAW\\\"},{\\\"type\\\":\\\"DISCARD\\\",\\\"tileId\\\":\\\"t29-1\\\",\\\"label\\\":\\\"出 西\\\",\\\"seat\\\":3,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":161,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:161:3:DISCARD\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:33\\\",\\\"targetId\\\":\\\"t29-1\\\",\\\"automatic\\\":true,\\\"seat\\\":0,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":162,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:162:0:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"PASS\\\",\\\"label\\\":\\\"过\\\",\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:33\\\",\\\"targetId\\\":\\\"t29-1\\\",\\\"automatic\\\":true,\\\"seat\\\":1,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":163,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:163:1:RESPOND\\\"},{\\\"type\\\":\\\"RESPOND\\\",\\\"choice\\\":\\\"HU\\\",\\\"label\\\":\\\"胡\\\",\\\"candidates\\\":[{\\\"type\\\":\\\"scattered\\\",\\\"label\\\":\\\"十三烂\\\",\\\"base\\\":4,\\\"openMelds\\\":[],\\\"groups\\\":[{\\\"kind\\\":\\\"scattered\\\",\\\"cards\\\":[{\\\"asType\\\":1,\\\"id\\\":\\\"t01-2\\\",\\\"type\\\":1,\\\"wild\\\":false},{\\\"asType\\\":4,\\\"id\\\":\\\"t04-0\\\",\\\"type\\\":4,\\\"wild\\\":false},{\\\"asType\\\":8,\\\"id\\\":\\\"t08-0\\\",\\\"type\\\":8,\\\"wild\\\":false},{\\\"asType\\\":9,\\\"id\\\":\\\"t09-1\\\",\\\"type\\\":9,\\\"wild\\\":false},{\\\"asType\\\":12,\\\"id\\\":\\\"t25-0\\\",\\\"type\\\":25,\\\"wild\\\":true},{\\\"asType\\\":15,\\\"id\\\":\\\"t15-2\\\",\\\"type\\\":15,\\\"wild\\\":false},{\\\"asType\\\":18,\\\"id\\\":\\\"t18-1\\\",\\\"type\\\":18,\\\"wild\\\":false},{\\\"asType\\\":21,\\\"id\\\":\\\"t21-3\\\",\\\"type\\\":21,\\\"wild\\\":false},{\\\"asType\\\":26,\\\"id\\\":\\\"t26-1\\\",\\\"type\\\":26,\\\"wild\\\":false},{\\\"asType\\\":27,\\\"id\\\":\\\"t27-0\\\",\\\"type\\\":27,\\\"wild\\\":false},{\\\"asType\\\":29,\\\"id\\\":\\\"t29-1\\\",\\\"type\\\":29,\\\"wild\\\":false},{\\\"asType\\\":30,\\\"id\\\":\\\"t30-1\\\",\\\"type\\\":30,\\\"wild\\\":false},{\\\"asType\\\":32,\\\"id\\\":\\\"t32-2\\\",\\\"type\\\":32,\\\"wild\\\":false},{\\\"asType\\\":33,\\\"id\\\":\\\"t33-3\\\",\\\"type\\\":33,\\\"wild\\\":false}]}],\\\"substitutions\\\":[{\\\"tileId\\\":\\\"t25-0\\\",\\\"fromType\\\":25,\\\"toType\\\":12,\\\"group\\\":0,\\\"position\\\":4}],\\\"usesWild\\\":true}],\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:33\\\",\\\"targetId\\\":\\\"t29-1\\\",\\\"seat\\\":2,\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"revision\\\":164,\\\"actionId\\\":\\\"local-1796885637432-2:1:a:164:2:RESPOND\\\"}],\\\"initialNames\\\":[\\\"我\\\",\\\"圆圆\\\",\\\"阿万\\\",\\\"小竹\\\"],\\\"roundId\\\":\\\"local-1796885637432-2:1\\\",\\\"roundStartScores\\\":[0,0,0,0],\\\"dealer\\\":3,\\\"phase\\\":\\\"SETTLED\\\",\\\"currentSeat\\\":3,\\\"dealerRoll\\\":{\\\"rollerSeat\\\":0,\\\"dice\\\":[6,2],\\\"targetSeat\\\":3},\\\"openRoll\\\":{\\\"rollerSeat\\\":3,\\\"dice\\\":[4,1],\\\"targetSeat\\\":3,\\\"skippedStacks\\\":1},\\\"wall\\\":[\\\"t07-2\\\",\\\"t29-0\\\",\\\"t20-0\\\",\\\"t09-2\\\",\\\"t02-2\\\",\\\"t14-3\\\",\\\"t10-2\\\",\\\"t31-1\\\",\\\"t33-0\\\",\\\"t05-3\\\",\\\"t30-0\\\",\\\"t19-1\\\",\\\"t13-1\\\",\\\"t23-2\\\",\\\"t01-1\\\",\\\"t23-1\\\",\\\"t28-0\\\",\\\"t00-0\\\",\\\"t08-3\\\",\\\"t02-0\\\",\\\"t22-2\\\",\\\"t12-0\\\",\\\"t27-1\\\",\\\"t15-3\\\",\\\"t31-2\\\",\\\"t02-3\\\",\\\"t20-3\\\",\\\"t15-1\\\",\\\"t24-2\\\",\\\"t31-0\\\",\\\"t25-1\\\",\\\"t18-0\\\",\\\"t21-0\\\",\\\"t23-3\\\",\\\"t32-3\\\",\\\"t22-1\\\",\\\"t17-2\\\",\\\"t04-1\\\",\\\"t12-2\\\",\\\"t18-3\\\",\\\"t06-2\\\",\\\"t17-0\\\",\\\"t26-2\\\",\\\"t13-0\\\",\\\"t01-0\\\",\\\"t16-0\\\",\\\"t28-1\\\",\\\"t08-1\\\",\\\"t25-2\\\",\\\"t00-1\\\",\\\"t30-3\\\",\\\"t07-1\\\",\\\"t15-0\\\"],\\\"wallCoordinates\\\":[{\\\"id\\\":\\\"t23-0\\\",\\\"side\\\":0,\\\"stackFromRight\\\":0,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t04-2\\\",\\\"side\\\":0,\\\"stackFromRight\\\":0,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t06-0\\\",\\\"side\\\":0,\\\"stackFromRight\\\":1,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t11-2\\\",\\\"side\\\":0,\\\"stackFromRight\\\":1,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t12-3\\\",\\\"side\\\":0,\\\"stackFromRight\\\":2,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t29-3\\\",\\\"side\\\":0,\\\"stackFromRight\\\":2,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t20-1\\\",\\\"side\\\":0,\\\"stackFromRight\\\":3,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t27-2\\\",\\\"side\\\":0,\\\"stackFromRight\\\":3,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t05-2\\\",\\\"side\\\":0,\\\"stackFromRight\\\":4,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t04-3\\\",\\\"side\\\":0,\\\"stackFromRight\\\":4,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t10-3\\\",\\\"side\\\":0,\\\"stackFromRight\\\":5,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t03-0\\\",\\\"side\\\":0,\\\"stackFromRight\\\":5,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t30-1\\\",\\\"side\\\":0,\\\"stackFromRight\\\":6,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t33-3\\\",\\\"side\\\":0,\\\"stackFromRight\\\":6,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t09-3\\\",\\\"side\\\":0,\\\"stackFromRight\\\":7,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t11-1\\\",\\\"side\\\":0,\\\"stackFromRight\\\":7,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t07-3\\\",\\\"side\\\":0,\\\"stackFromRight\\\":8,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t06-3\\\",\\\"side\\\":0,\\\"stackFromRight\\\":8,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t05-0\\\",\\\"side\\\":0,\\\"stackFromRight\\\":9,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t15-2\\\",\\\"side\\\":0,\\\"stackFromRight\\\":9,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t10-1\\\",\\\"side\\\":0,\\\"stackFromRight\\\":10,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t24-0\\\",\\\"side\\\":0,\\\"stackFromRight\\\":10,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t19-2\\\",\\\"side\\\":0,\\\"stackFromRight\\\":11,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t28-2\\\",\\\"side\\\":0,\\\"stackFromRight\\\":11,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t09-0\\\",\\\"side\\\":0,\\\"stackFromRight\\\":12,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t08-2\\\",\\\"side\\\":0,\\\"stackFromRight\\\":12,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t03-1\\\",\\\"side\\\":0,\\\"stackFromRight\\\":13,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t18-1\\\",\\\"side\\\":0,\\\"stackFromRight\\\":13,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t10-0\\\",\\\"side\\\":0,\\\"stackFromRight\\\":14,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t03-3\\\",\\\"side\\\":0,\\\"stackFromRight\\\":14,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t32-1\\\",\\\"side\\\":0,\\\"stackFromRight\\\":15,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t01-2\\\",\\\"side\\\":0,\\\"stackFromRight\\\":15,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t25-3\\\",\\\"side\\\":0,\\\"stackFromRight\\\":16,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t13-2\\\",\\\"side\\\":0,\\\"stackFromRight\\\":16,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t22-0\\\",\\\"side\\\":1,\\\"stackFromRight\\\":0,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t24-1\\\",\\\"side\\\":1,\\\"stackFromRight\\\":0,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t07-0\\\",\\\"side\\\":1,\\\"stackFromRight\\\":1,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t09-1\\\",\\\"side\\\":1,\\\"stackFromRight\\\":1,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t11-0\\\",\\\"side\\\":1,\\\"stackFromRight\\\":2,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t27-3\\\",\\\"side\\\":1,\\\"stackFromRight\\\":2,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t19-3\\\",\\\"side\\\":1,\\\"stackFromRight\\\":3,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t06-1\\\",\\\"side\\\":1,\\\"stackFromRight\\\":3,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t26-0\\\",\\\"side\\\":1,\\\"stackFromRight\\\":4,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t14-1\\\",\\\"side\\\":1,\\\"stackFromRight\\\":4,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t20-2\\\",\\\"side\\\":1,\\\"stackFromRight\\\":5,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t25-0\\\",\\\"side\\\":1,\\\"stackFromRight\\\":5,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t01-3\\\",\\\"side\\\":1,\\\"stackFromRight\\\":6,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t13-3\\\",\\\"side\\\":1,\\\"stackFromRight\\\":6,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t33-1\\\",\\\"side\\\":1,\\\"stackFromRight\\\":7,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t26-1\\\",\\\"side\\\":1,\\\"stackFromRight\\\":7,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t29-1\\\",\\\"side\\\":1,\\\"stackFromRight\\\":8,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t07-2\\\",\\\"side\\\":1,\\\"stackFromRight\\\":8,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t29-0\\\",\\\"side\\\":1,\\\"stackFromRight\\\":9,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t20-0\\\",\\\"side\\\":1,\\\"stackFromRight\\\":9,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t09-2\\\",\\\"side\\\":1,\\\"stackFromRight\\\":10,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t02-2\\\",\\\"side\\\":1,\\\"stackFromRight\\\":10,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t14-3\\\",\\\"side\\\":1,\\\"stackFromRight\\\":11,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t10-2\\\",\\\"side\\\":1,\\\"stackFromRight\\\":11,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t31-1\\\",\\\"side\\\":1,\\\"stackFromRight\\\":12,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t33-0\\\",\\\"side\\\":1,\\\"stackFromRight\\\":12,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t05-3\\\",\\\"side\\\":1,\\\"stackFromRight\\\":13,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t30-0\\\",\\\"side\\\":1,\\\"stackFromRight\\\":13,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t19-1\\\",\\\"side\\\":1,\\\"stackFromRight\\\":14,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t13-1\\\",\\\"side\\\":1,\\\"stackFromRight\\\":14,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t23-2\\\",\\\"side\\\":1,\\\"stackFromRight\\\":15,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t01-1\\\",\\\"side\\\":1,\\\"stackFromRight\\\":15,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t23-1\\\",\\\"side\\\":1,\\\"stackFromRight\\\":16,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t28-0\\\",\\\"side\\\":1,\\\"stackFromRight\\\":16,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t00-0\\\",\\\"side\\\":2,\\\"stackFromRight\\\":0,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t08-3\\\",\\\"side\\\":2,\\\"stackFromRight\\\":0,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t02-0\\\",\\\"side\\\":2,\\\"stackFromRight\\\":1,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t22-2\\\",\\\"side\\\":2,\\\"stackFromRight\\\":1,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t12-0\\\",\\\"side\\\":2,\\\"stackFromRight\\\":2,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t27-1\\\",\\\"side\\\":2,\\\"stackFromRight\\\":2,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t15-3\\\",\\\"side\\\":2,\\\"stackFromRight\\\":3,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t31-2\\\",\\\"side\\\":2,\\\"stackFromRight\\\":3,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t02-3\\\",\\\"side\\\":2,\\\"stackFromRight\\\":4,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t20-3\\\",\\\"side\\\":2,\\\"stackFromRight\\\":4,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t15-1\\\",\\\"side\\\":2,\\\"stackFromRight\\\":5,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t24-2\\\",\\\"side\\\":2,\\\"stackFromRight\\\":5,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t31-0\\\",\\\"side\\\":2,\\\"stackFromRight\\\":6,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t25-1\\\",\\\"side\\\":2,\\\"stackFromRight\\\":6,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t18-0\\\",\\\"side\\\":2,\\\"stackFromRight\\\":7,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t21-0\\\",\\\"side\\\":2,\\\"stackFromRight\\\":7,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t23-3\\\",\\\"side\\\":2,\\\"stackFromRight\\\":8,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t32-3\\\",\\\"side\\\":2,\\\"stackFromRight\\\":8,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t22-1\\\",\\\"side\\\":2,\\\"stackFromRight\\\":9,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t17-2\\\",\\\"side\\\":2,\\\"stackFromRight\\\":9,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t04-1\\\",\\\"side\\\":2,\\\"stackFromRight\\\":10,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t12-2\\\",\\\"side\\\":2,\\\"stackFromRight\\\":10,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t18-3\\\",\\\"side\\\":2,\\\"stackFromRight\\\":11,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t06-2\\\",\\\"side\\\":2,\\\"stackFromRight\\\":11,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t17-0\\\",\\\"side\\\":2,\\\"stackFromRight\\\":12,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t26-2\\\",\\\"side\\\":2,\\\"stackFromRight\\\":12,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t13-0\\\",\\\"side\\\":2,\\\"stackFromRight\\\":13,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t01-0\\\",\\\"side\\\":2,\\\"stackFromRight\\\":13,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t16-0\\\",\\\"side\\\":2,\\\"stackFromRight\\\":14,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t28-1\\\",\\\"side\\\":2,\\\"stackFromRight\\\":14,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t08-1\\\",\\\"side\\\":2,\\\"stackFromRight\\\":15,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t25-2\\\",\\\"side\\\":2,\\\"stackFromRight\\\":15,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t00-1\\\",\\\"side\\\":2,\\\"stackFromRight\\\":16,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t30-3\\\",\\\"side\\\":2,\\\"stackFromRight\\\":16,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t07-1\\\",\\\"side\\\":3,\\\"stackFromRight\\\":0,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t15-0\\\",\\\"side\\\":3,\\\"stackFromRight\\\":0,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t02-1\\\",\\\"side\\\":3,\\\"stackFromRight\\\":1,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t32-0\\\",\\\"side\\\":3,\\\"stackFromRight\\\":1,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t21-2\\\",\\\"side\\\":3,\\\"stackFromRight\\\":2,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t28-3\\\",\\\"side\\\":3,\\\"stackFromRight\\\":2,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t19-0\\\",\\\"side\\\":3,\\\"stackFromRight\\\":3,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t31-3\\\",\\\"side\\\":3,\\\"stackFromRight\\\":3,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t30-2\\\",\\\"side\\\":3,\\\"stackFromRight\\\":4,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t03-2\\\",\\\"side\\\":3,\\\"stackFromRight\\\":4,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t17-3\\\",\\\"side\\\":3,\\\"stackFromRight\\\":5,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t22-3\\\",\\\"side\\\":3,\\\"stackFromRight\\\":5,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t00-3\\\",\\\"side\\\":3,\\\"stackFromRight\\\":6,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t12-1\\\",\\\"side\\\":3,\\\"stackFromRight\\\":6,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t08-0\\\",\\\"side\\\":3,\\\"stackFromRight\\\":7,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t27-0\\\",\\\"side\\\":3,\\\"stackFromRight\\\":7,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t14-0\\\",\\\"side\\\":3,\\\"stackFromRight\\\":8,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t11-3\\\",\\\"side\\\":3,\\\"stackFromRight\\\":8,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t26-3\\\",\\\"side\\\":3,\\\"stackFromRight\\\":9,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t16-3\\\",\\\"side\\\":3,\\\"stackFromRight\\\":9,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t29-2\\\",\\\"side\\\":3,\\\"stackFromRight\\\":10,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t16-1\\\",\\\"side\\\":3,\\\"stackFromRight\\\":10,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t17-1\\\",\\\"side\\\":3,\\\"stackFromRight\\\":11,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t14-2\\\",\\\"side\\\":3,\\\"stackFromRight\\\":11,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t18-2\\\",\\\"side\\\":3,\\\"stackFromRight\\\":12,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t16-2\\\",\\\"side\\\":3,\\\"stackFromRight\\\":12,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t00-2\\\",\\\"side\\\":3,\\\"stackFromRight\\\":13,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t33-2\\\",\\\"side\\\":3,\\\"stackFromRight\\\":13,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t05-1\\\",\\\"side\\\":3,\\\"stackFromRight\\\":14,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t21-1\\\",\\\"side\\\":3,\\\"stackFromRight\\\":14,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t21-3\\\",\\\"side\\\":3,\\\"stackFromRight\\\":15,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t32-2\\\",\\\"side\\\":3,\\\"stackFromRight\\\":15,\\\"layer\\\":\\\"lower\\\"},{\\\"id\\\":\\\"t24-3\\\",\\\"side\\\":3,\\\"stackFromRight\\\":16,\\\"layer\\\":\\\"upper\\\"},{\\\"id\\\":\\\"t04-0\\\",\\\"side\\\":3,\\\"stackFromRight\\\":16,\\\"layer\\\":\\\"lower\\\"}],\\\"dealTrace\\\":[{\\\"id\\\":\\\"t02-1\\\",\\\"seat\\\":3,\\\"stage\\\":\\\"four-0\\\"},{\\\"id\\\":\\\"t32-0\\\",\\\"seat\\\":3,\\\"stage\\\":\\\"four-0\\\"},{\\\"id\\\":\\\"t21-2\\\",\\\"seat\\\":3,\\\"stage\\\":\\\"four-0\\\"},{\\\"id\\\":\\\"t28-3\\\",\\\"seat\\\":3,\\\"stage\\\":\\\"four-0\\\"},{\\\"id\\\":\\\"t19-0\\\",\\\"seat\\\":0,\\\"stage\\\":\\\"four-0\\\"},{\\\"id\\\":\\\"t31-3\\\",\\\"seat\\\":0,\\\"stage\\\":\\\"four-0\\\"},{\\\"id\\\":\\\"t30-2\\\",\\\"seat\\\":0,\\\"stage\\\":\\\"four-0\\\"},{\\\"id\\\":\\\"t03-2\\\",\\\"seat\\\":0,\\\"stage\\\":\\\"four-0\\\"},{\\\"id\\\":\\\"t17-3\\\",\\\"seat\\\":1,\\\"stage\\\":\\\"four-0\\\"},{\\\"id\\\":\\\"t22-3\\\",\\\"seat\\\":1,\\\"stage\\\":\\\"four-0\\\"},{\\\"id\\\":\\\"t00-3\\\",\\\"seat\\\":1,\\\"stage\\\":\\\"four-0\\\"},{\\\"id\\\":\\\"t12-1\\\",\\\"seat\\\":1,\\\"stage\\\":\\\"four-0\\\"},{\\\"id\\\":\\\"t08-0\\\",\\\"seat\\\":2,\\\"stage\\\":\\\"four-0\\\"},{\\\"id\\\":\\\"t27-0\\\",\\\"seat\\\":2,\\\"stage\\\":\\\"four-0\\\"},{\\\"id\\\":\\\"t14-0\\\",\\\"seat\\\":2,\\\"stage\\\":\\\"four-0\\\"},{\\\"id\\\":\\\"t11-3\\\",\\\"seat\\\":2,\\\"stage\\\":\\\"four-0\\\"},{\\\"id\\\":\\\"t26-3\\\",\\\"seat\\\":3,\\\"stage\\\":\\\"four-1\\\"},{\\\"id\\\":\\\"t16-3\\\",\\\"seat\\\":3,\\\"stage\\\":\\\"four-1\\\"},{\\\"id\\\":\\\"t29-2\\\",\\\"seat\\\":3,\\\"stage\\\":\\\"four-1\\\"},{\\\"id\\\":\\\"t16-1\\\",\\\"seat\\\":3,\\\"stage\\\":\\\"four-1\\\"},{\\\"id\\\":\\\"t17-1\\\",\\\"seat\\\":0,\\\"stage\\\":\\\"four-1\\\"},{\\\"id\\\":\\\"t14-2\\\",\\\"seat\\\":0,\\\"stage\\\":\\\"four-1\\\"},{\\\"id\\\":\\\"t18-2\\\",\\\"seat\\\":0,\\\"stage\\\":\\\"four-1\\\"},{\\\"id\\\":\\\"t16-2\\\",\\\"seat\\\":0,\\\"stage\\\":\\\"four-1\\\"},{\\\"id\\\":\\\"t00-2\\\",\\\"seat\\\":1,\\\"stage\\\":\\\"four-1\\\"},{\\\"id\\\":\\\"t33-2\\\",\\\"seat\\\":1,\\\"stage\\\":\\\"four-1\\\"},{\\\"id\\\":\\\"t05-1\\\",\\\"seat\\\":1,\\\"stage\\\":\\\"four-1\\\"},{\\\"id\\\":\\\"t21-1\\\",\\\"seat\\\":1,\\\"stage\\\":\\\"four-1\\\"},{\\\"id\\\":\\\"t21-3\\\",\\\"seat\\\":2,\\\"stage\\\":\\\"four-1\\\"},{\\\"id\\\":\\\"t32-2\\\",\\\"seat\\\":2,\\\"stage\\\":\\\"four-1\\\"},{\\\"id\\\":\\\"t24-3\\\",\\\"seat\\\":2,\\\"stage\\\":\\\"four-1\\\"},{\\\"id\\\":\\\"t04-0\\\",\\\"seat\\\":2,\\\"stage\\\":\\\"four-1\\\"},{\\\"id\\\":\\\"t23-0\\\",\\\"seat\\\":3,\\\"stage\\\":\\\"four-2\\\"},{\\\"id\\\":\\\"t04-2\\\",\\\"seat\\\":3,\\\"stage\\\":\\\"four-2\\\"},{\\\"id\\\":\\\"t06-0\\\",\\\"seat\\\":3,\\\"stage\\\":\\\"four-2\\\"},{\\\"id\\\":\\\"t11-2\\\",\\\"seat\\\":3,\\\"stage\\\":\\\"four-2\\\"},{\\\"id\\\":\\\"t12-3\\\",\\\"seat\\\":0,\\\"stage\\\":\\\"four-2\\\"},{\\\"id\\\":\\\"t29-3\\\",\\\"seat\\\":0,\\\"stage\\\":\\\"four-2\\\"},{\\\"id\\\":\\\"t20-1\\\",\\\"seat\\\":0,\\\"stage\\\":\\\"four-2\\\"},{\\\"id\\\":\\\"t27-2\\\",\\\"seat\\\":0,\\\"stage\\\":\\\"four-2\\\"},{\\\"id\\\":\\\"t05-2\\\",\\\"seat\\\":1,\\\"stage\\\":\\\"four-2\\\"},{\\\"id\\\":\\\"t04-3\\\",\\\"seat\\\":1,\\\"stage\\\":\\\"four-2\\\"},{\\\"id\\\":\\\"t10-3\\\",\\\"seat\\\":1,\\\"stage\\\":\\\"four-2\\\"},{\\\"id\\\":\\\"t03-0\\\",\\\"seat\\\":1,\\\"stage\\\":\\\"four-2\\\"},{\\\"id\\\":\\\"t30-1\\\",\\\"seat\\\":2,\\\"stage\\\":\\\"four-2\\\"},{\\\"id\\\":\\\"t33-3\\\",\\\"seat\\\":2,\\\"stage\\\":\\\"four-2\\\"},{\\\"id\\\":\\\"t09-3\\\",\\\"seat\\\":2,\\\"stage\\\":\\\"four-2\\\"},{\\\"id\\\":\\\"t11-1\\\",\\\"seat\\\":2,\\\"stage\\\":\\\"four-2\\\"},{\\\"id\\\":\\\"t07-3\\\",\\\"seat\\\":3,\\\"stage\\\":\\\"jump-0\\\"},{\\\"id\\\":\\\"t06-3\\\",\\\"seat\\\":0,\\\"stage\\\":\\\"jump-1\\\"},{\\\"id\\\":\\\"t05-0\\\",\\\"seat\\\":1,\\\"stage\\\":\\\"jump-2\\\"},{\\\"id\\\":\\\"t15-2\\\",\\\"seat\\\":2,\\\"stage\\\":\\\"jump-3\\\"},{\\\"id\\\":\\\"t10-1\\\",\\\"seat\\\":3,\\\"stage\\\":\\\"jump-4\\\"},{\\\"id\\\":\\\"t24-0\\\",\\\"seat\\\":null,\\\"stage\\\":\\\"indicator\\\"}],\\\"indicator\\\":\\\"t24-0\\\",\\\"baoType\\\":25,\\\"dealt\\\":true,\\\"discards\\\":[{\\\"id\\\":\\\"t26-3\\\",\\\"seat\\\":3,\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:1\\\",\\\"active\\\":true,\\\"claimedBy\\\":null,\\\"winBy\\\":[]},{\\\"id\\\":\\\"t03-2\\\",\\\"seat\\\":0,\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:2\\\",\\\"active\\\":true,\\\"claimedBy\\\":null,\\\"winBy\\\":[]},{\\\"id\\\":\\\"t17-3\\\",\\\"seat\\\":1,\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:3\\\",\\\"active\\\":true,\\\"claimedBy\\\":null,\\\"winBy\\\":[]},{\\\"id\\\":\\\"t09-3\\\",\\\"seat\\\":2,\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:4\\\",\\\"active\\\":false,\\\"claimedBy\\\":{\\\"seat\\\":3,\\\"meldId\\\":\\\"local-1796885637432-2:1:discard:4:meld\\\"},\\\"winBy\\\":[]},{\\\"id\\\":\\\"t28-3\\\",\\\"seat\\\":3,\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:5\\\",\\\"active\\\":true,\\\"claimedBy\\\":null,\\\"winBy\\\":[]},{\\\"id\\\":\\\"t06-3\\\",\\\"seat\\\":0,\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:6\\\",\\\"active\\\":true,\\\"claimedBy\\\":null,\\\"winBy\\\":[]},{\\\"id\\\":\\\"t28-2\\\",\\\"seat\\\":1,\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:7\\\",\\\"active\\\":true,\\\"claimedBy\\\":null,\\\"winBy\\\":[]},{\\\"id\\\":\\\"t11-3\\\",\\\"seat\\\":2,\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:8\\\",\\\"active\\\":true,\\\"claimedBy\\\":null,\\\"winBy\\\":[]},{\\\"id\\\":\\\"t10-0\\\",\\\"seat\\\":3,\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:9\\\",\\\"active\\\":true,\\\"claimedBy\\\":null,\\\"winBy\\\":[]},{\\\"id\\\":\\\"t08-2\\\",\\\"seat\\\":0,\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:10\\\",\\\"active\\\":true,\\\"claimedBy\\\":null,\\\"winBy\\\":[]},{\\\"id\\\":\\\"t32-1\\\",\\\"seat\\\":1,\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:11\\\",\\\"active\\\":true,\\\"claimedBy\\\":null,\\\"winBy\\\":[]},{\\\"id\\\":\\\"t11-1\\\",\\\"seat\\\":2,\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:12\\\",\\\"active\\\":true,\\\"claimedBy\\\":null,\\\"winBy\\\":[]},{\\\"id\\\":\\\"t29-2\\\",\\\"seat\\\":3,\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:13\\\",\\\"active\\\":true,\\\"claimedBy\\\":null,\\\"winBy\\\":[]},{\\\"id\\\":\\\"t03-3\\\",\\\"seat\\\":0,\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:14\\\",\\\"active\\\":false,\\\"claimedBy\\\":{\\\"seat\\\":1,\\\"meldId\\\":\\\"local-1796885637432-2:1:discard:14:meld\\\"},\\\"winBy\\\":[]},{\\\"id\\\":\\\"t04-3\\\",\\\"seat\\\":1,\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:15\\\",\\\"active\\\":true,\\\"claimedBy\\\":null,\\\"winBy\\\":[]},{\\\"id\\\":\\\"t22-0\\\",\\\"seat\\\":2,\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:16\\\",\\\"active\\\":false,\\\"claimedBy\\\":{\\\"seat\\\":3,\\\"meldId\\\":\\\"local-1796885637432-2:1:discard:16:meld\\\"},\\\"winBy\\\":[]},{\\\"id\\\":\\\"t32-0\\\",\\\"seat\\\":3,\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:17\\\",\\\"active\\\":true,\\\"claimedBy\\\":null,\\\"winBy\\\":[]},{\\\"id\\\":\\\"t12-3\\\",\\\"seat\\\":0,\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:18\\\",\\\"active\\\":true,\\\"claimedBy\\\":null,\\\"winBy\\\":[]},{\\\"id\\\":\\\"t07-0\\\",\\\"seat\\\":1,\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:19\\\",\\\"active\\\":true,\\\"claimedBy\\\":null,\\\"winBy\\\":[]},{\\\"id\\\":\\\"t09-0\\\",\\\"seat\\\":2,\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:20\\\",\\\"active\\\":true,\\\"claimedBy\\\":null,\\\"winBy\\\":[]},{\\\"id\\\":\\\"t11-0\\\",\\\"seat\\\":3,\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:21\\\",\\\"active\\\":true,\\\"claimedBy\\\":null,\\\"winBy\\\":[]},{\\\"id\\\":\\\"t13-2\\\",\\\"seat\\\":0,\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:22\\\",\\\"active\\\":true,\\\"claimedBy\\\":null,\\\"winBy\\\":[]},{\\\"id\\\":\\\"t19-3\\\",\\\"seat\\\":1,\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:23\\\",\\\"active\\\":true,\\\"claimedBy\\\":null,\\\"winBy\\\":[]},{\\\"id\\\":\\\"t06-1\\\",\\\"seat\\\":2,\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:24\\\",\\\"active\\\":true,\\\"claimedBy\\\":null,\\\"winBy\\\":[]},{\\\"id\\\":\\\"t26-0\\\",\\\"seat\\\":3,\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:25\\\",\\\"active\\\":true,\\\"claimedBy\\\":null,\\\"winBy\\\":[]},{\\\"id\\\":\\\"t14-2\\\",\\\"seat\\\":0,\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:26\\\",\\\"active\\\":true,\\\"claimedBy\\\":null,\\\"winBy\\\":[]},{\\\"id\\\":\\\"t33-2\\\",\\\"seat\\\":1,\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:27\\\",\\\"active\\\":true,\\\"claimedBy\\\":null,\\\"winBy\\\":[]},{\\\"id\\\":\\\"t14-0\\\",\\\"seat\\\":2,\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:28\\\",\\\"active\\\":true,\\\"claimedBy\\\":null,\\\"winBy\\\":[]},{\\\"id\\\":\\\"t04-2\\\",\\\"seat\\\":3,\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:29\\\",\\\"active\\\":true,\\\"claimedBy\\\":null,\\\"winBy\\\":[]},{\\\"id\\\":\\\"t14-1\\\",\\\"seat\\\":0,\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:30\\\",\\\"active\\\":true,\\\"claimedBy\\\":null,\\\"winBy\\\":[]},{\\\"id\\\":\\\"t33-1\\\",\\\"seat\\\":1,\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:31\\\",\\\"active\\\":true,\\\"claimedBy\\\":null,\\\"winBy\\\":[]},{\\\"id\\\":\\\"t24-3\\\",\\\"seat\\\":2,\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:32\\\",\\\"active\\\":true,\\\"claimedBy\\\":null,\\\"winBy\\\":[]},{\\\"id\\\":\\\"t29-1\\\",\\\"seat\\\":3,\\\"eventId\\\":\\\"local-1796885637432-2:1:discard:33\\\",\\\"active\\\":true,\\\"claimedBy\\\":null,\\\"winBy\\\":[2]}],\\\"response\\\":null,\\\"lastDraw\\\":null,\\\"discardCount\\\":33,\\\"eventSequence\\\":33,\\\"skyEligible\\\":false,\\\"settlement\\\":{\\\"kind\\\":\\\"win\\\",\\\"winners\\\":[2],\\\"details\\\":[{\\\"seat\\\":2,\\\"candidate\\\":{\\\"type\\\":\\\"scattered\\\",\\\"label\\\":\\\"十三烂\\\",\\\"base\\\":4,\\\"openMelds\\\":[],\\\"groups\\\":[{\\\"kind\\\":\\\"scattered\\\",\\\"cards\\\":[{\\\"asType\\\":1,\\\"id\\\":\\\"t01-2\\\",\\\"type\\\":1,\\\"wild\\\":false},{\\\"asType\\\":4,\\\"id\\\":\\\"t04-0\\\",\\\"type\\\":4,\\\"wild\\\":false},{\\\"asType\\\":8,\\\"id\\\":\\\"t08-0\\\",\\\"type\\\":8,\\\"wild\\\":false},{\\\"asType\\\":9,\\\"id\\\":\\\"t09-1\\\",\\\"type\\\":9,\\\"wild\\\":false},{\\\"asType\\\":12,\\\"id\\\":\\\"t25-0\\\",\\\"type\\\":25,\\\"wild\\\":true},{\\\"asType\\\":15,\\\"id\\\":\\\"t15-2\\\",\\\"type\\\":15,\\\"wild\\\":false},{\\\"asType\\\":18,\\\"id\\\":\\\"t18-1\\\",\\\"type\\\":18,\\\"wild\\\":false},{\\\"asType\\\":21,\\\"id\\\":\\\"t21-3\\\",\\\"type\\\":21,\\\"wild\\\":false},{\\\"asType\\\":26,\\\"id\\\":\\\"t26-1\\\",\\\"type\\\":26,\\\"wild\\\":false},{\\\"asType\\\":27,\\\"id\\\":\\\"t27-0\\\",\\\"type\\\":27,\\\"wild\\\":false},{\\\"asType\\\":29,\\\"id\\\":\\\"t29-1\\\",\\\"type\\\":29,\\\"wild\\\":false},{\\\"asType\\\":30,\\\"id\\\":\\\"t30-1\\\",\\\"type\\\":30,\\\"wild\\\":false},{\\\"asType\\\":32,\\\"id\\\":\\\"t32-2\\\",\\\"type\\\":32,\\\"wild\\\":false},{\\\"asType\\\":33,\\\"id\\\":\\\"t33-3\\\",\\\"type\\\":33,\\\"wild\\\":false}]}],\\\"substitutions\\\":[{\\\"tileId\\\":\\\"t25-0\\\",\\\"fromType\\\":25,\\\"toType\\\":12,\\\"group\\\":0,\\\"position\\\":4}],\\\"usesWild\\\":true},\\\"singleWait\\\":false,\\\"selfDraw\\\":false,\\\"kongWin\\\":false,\\\"special\\\":null,\\\"flyCount\\\":0,\\\"payments\\\":[{\\\"from\\\":0,\\\"amount\\\":4,\\\"factors\\\":{\\\"base\\\":4,\\\"win\\\":1,\\\"dealer\\\":1,\\\"kong\\\":1,\\\"single\\\":1}},{\\\"from\\\":1,\\\"amount\\\":4,\\\"factors\\\":{\\\"base\\\":4,\\\"win\\\":1,\\\"dealer\\\":1,\\\"kong\\\":1,\\\"single\\\":1}},{\\\"from\\\":3,\\\"amount\\\":16,\\\"factors\\\":{\\\"base\\\":4,\\\"win\\\":2,\\\"dealer\\\":2,\\\"kong\\\":1,\\\"single\\\":1}}]}],\\\"alternatives\\\":[{\\\"seat\\\":2,\\\"choices\\\":[{\\\"label\\\":\\\"十三烂\\\",\\\"base\\\":4,\\\"usesWild\\\":true}]}],\\\"selfDraw\\\":false,\\\"winningId\\\":\\\"t29-1\\\",\\\"discarder\\\":3,\\\"special\\\":null,\\\"triple\\\":false,\\\"nextDealer\\\":0,\\\"delta\\\":[-4,-4,24,-16]}}\"}",
+  "result": {
+    "roundId": "local-1796885637432-2:1",
+    "round": 1,
+    "title": "点炮胡牌",
+    "subtitle": "阿万胡牌，小竹点炮。",
+    "kind": "win",
+    "winners": [
+      2
+    ],
+    "selfDraw": false,
+    "discarder": 3,
+    "nextDealer": 0,
+    "winningCard": {
+      "id": "t29-1",
+      "face": "Shaa"
+    },
+    "players": [
+      {
+        "seat": 0,
+        "nickname": "我",
+        "score": -4,
+        "delta": -4
+      },
+      {
+        "seat": 1,
+        "nickname": "圆圆",
+        "score": -4,
+        "delta": -4
+      },
+      {
+        "seat": 2,
+        "nickname": "阿万",
+        "score": 24,
+        "delta": 24
+      },
+      {
+        "seat": 3,
+        "nickname": "小竹",
+        "score": -16,
+        "delta": -16
+      }
+    ],
+    "groups": [
+      {
+        "seat": 2,
+        "label": "十三烂",
+        "base": 4,
+        "flyCount": 0,
+        "special": null,
+        "groups": [
+          {
+            "kind": "scattered",
+            "cards": [
+              {
+                "id": "t01-2",
+                "face": "Sou2",
+                "asFace": "Sou2",
+                "wild": false
+              },
+              {
+                "id": "t04-0",
+                "face": "Sou5",
+                "asFace": "Sou5",
+                "wild": false
+              },
+              {
+                "id": "t08-0",
+                "face": "Sou9",
+                "asFace": "Sou9",
+                "wild": false
+              },
+              {
+                "id": "t09-1",
+                "face": "Man1",
+                "asFace": "Man1",
+                "wild": false
+              },
+              {
+                "id": "t25-0",
+                "face": "Pin8",
+                "asFace": "Man4",
+                "wild": true
+              },
+              {
+                "id": "t15-2",
+                "face": "Man7",
+                "asFace": "Man7",
+                "wild": false
+              },
+              {
+                "id": "t18-1",
+                "face": "Pin1",
+                "asFace": "Pin1",
+                "wild": false
+              },
+              {
+                "id": "t21-3",
+                "face": "Pin4",
+                "asFace": "Pin4",
+                "wild": false
+              },
+              {
+                "id": "t26-1",
+                "face": "Pin9",
+                "asFace": "Pin9",
+                "wild": false
+              },
+              {
+                "id": "t27-0",
+                "face": "Ton",
+                "asFace": "Ton",
+                "wild": false
+              },
+              {
+                "id": "t29-1",
+                "face": "Shaa",
+                "asFace": "Shaa",
+                "wild": false
+              },
+              {
+                "id": "t30-1",
+                "face": "Pei",
+                "asFace": "Pei",
+                "wild": false
+              },
+              {
+                "id": "t32-2",
+                "face": "Hatsu",
+                "asFace": "Hatsu",
+                "wild": false
+              },
+              {
+                "id": "t33-3",
+                "face": "Haku",
+                "asFace": "Haku",
+                "wild": false
+              }
+            ]
+          }
+        ],
+        "open": [],
+        "substitutions": [
+          {
+            "tileId": "t25-0",
+            "from": "Pin8",
+            "to": "Man4",
+            "group": 0
+          }
+        ]
+      }
+    ],
+    "entries": [
+      {
+        "id": "local-1796885637432-2:tx:0",
+        "from": 0,
+        "to": 2,
+        "amount": 4,
+        "reason": "胡牌分",
+        "factors": {
+          "base": 4,
+          "win": 1,
+          "dealer": 1,
+          "kong": 1,
+          "single": 1
+        }
+      },
+      {
+        "id": "local-1796885637432-2:tx:1",
+        "from": 1,
+        "to": 2,
+        "amount": 4,
+        "reason": "胡牌分",
+        "factors": {
+          "base": 4,
+          "win": 1,
+          "dealer": 1,
+          "kong": 1,
+          "single": 1
+        }
+      },
+      {
+        "id": "local-1796885637432-2:tx:2",
+        "from": 3,
+        "to": 2,
+        "amount": 16,
+        "reason": "胡牌分",
+        "factors": {
+          "base": 4,
+          "win": 2,
+          "dealer": 2,
+          "kong": 1,
+          "single": 1
+        }
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "roundId": "local-1796885637432-2:1",
+      "revision": 4,
+      "actionId": "local-1796885637432-2:1:a:4:3:DISCARD",
+      "seat": 3,
+      "difficulty": "challenge",
+      "algorithmMs": 123.09999999403954
+    },
+    {
+      "roundId": "local-1796885637432-2:1",
+      "revision": 12,
+      "actionId": "local-1796885637432-2:1:a:12:1:RESPOND",
+      "seat": 1,
+      "difficulty": "challenge",
+      "algorithmMs": 16
+    },
+    {
+      "roundId": "local-1796885637432-2:1",
+      "revision": 14,
+      "actionId": "local-1796885637432-2:1:a:14:1:DISCARD",
+      "seat": 1,
+      "difficulty": "challenge",
+      "algorithmMs": 87.20000000298023
+    },
+    {
+      "roundId": "local-1796885637432-2:1",
+      "revision": 19,
+      "actionId": "local-1796885637432-2:1:a:19:2:DISCARD",
+      "seat": 2,
+      "difficulty": "challenge",
+      "algorithmMs": 86.5
+    },
+    {
+      "roundId": "local-1796885637432-2:1",
+      "revision": 22,
+      "actionId": "local-1796885637432-2:1:a:22:3:RESPOND",
+      "seat": 3,
+      "difficulty": "challenge",
+      "algorithmMs": 6.800000011920929
+    },
+    {
+      "roundId": "local-1796885637432-2:1",
+      "revision": 23,
+      "actionId": "local-1796885637432-2:1:a:23:3:DISCARD",
+      "seat": 3,
+      "difficulty": "challenge",
+      "algorithmMs": 0.5999999940395355
+    },
+    {
+      "roundId": "local-1796885637432-2:1",
+      "revision": 31,
+      "actionId": "local-1796885637432-2:1:a:31:1:RESPOND",
+      "seat": 1,
+      "difficulty": "challenge",
+      "algorithmMs": 5.100000008940697
+    },
+    {
+      "roundId": "local-1796885637432-2:1",
+      "revision": 33,
+      "actionId": "local-1796885637432-2:1:a:33:1:DISCARD",
+      "seat": 1,
+      "difficulty": "challenge",
+      "algorithmMs": 73.79999999701977
+    },
+    {
+      "roundId": "local-1796885637432-2:1",
+      "revision": 38,
+      "actionId": "local-1796885637432-2:1:a:38:2:DISCARD",
+      "seat": 2,
+      "difficulty": "challenge",
+      "algorithmMs": 79.1000000089407
+    },
+    {
+      "roundId": "local-1796885637432-2:1",
+      "revision": 43,
+      "actionId": "local-1796885637432-2:1:a:43:3:DISCARD",
+      "seat": 3,
+      "difficulty": "challenge",
+      "algorithmMs": 6.399999991059303
+    },
+    {
+      "roundId": "local-1796885637432-2:1",
+      "revision": 53,
+      "actionId": "local-1796885637432-2:1:a:53:1:DISCARD",
+      "seat": 1,
+      "difficulty": "challenge",
+      "algorithmMs": 60.29999999701977
+    },
+    {
+      "roundId": "local-1796885637432-2:1",
+      "revision": 58,
+      "actionId": "local-1796885637432-2:1:a:58:2:DISCARD",
+      "seat": 2,
+      "difficulty": "challenge",
+      "algorithmMs": 69.5
+    },
+    {
+      "roundId": "local-1796885637432-2:1",
+      "revision": 63,
+      "actionId": "local-1796885637432-2:1:a:63:3:DISCARD",
+      "seat": 3,
+      "difficulty": "challenge",
+      "algorithmMs": 4.700000002980232
+    },
+    {
+      "roundId": "local-1796885637432-2:1",
+      "revision": 71,
+      "actionId": "local-1796885637432-2:1:a:71:1:RESPOND",
+      "seat": 1,
+      "difficulty": "challenge",
+      "algorithmMs": 52
+    },
+    {
+      "roundId": "local-1796885637432-2:1",
+      "revision": 72,
+      "actionId": "local-1796885637432-2:1:a:72:1:DISCARD",
+      "seat": 1,
+      "difficulty": "challenge",
+      "algorithmMs": 0.7999999970197678
+    },
+    {
+      "roundId": "local-1796885637432-2:1",
+      "revision": 77,
+      "actionId": "local-1796885637432-2:1:a:77:2:DISCARD",
+      "seat": 2,
+      "difficulty": "challenge",
+      "algorithmMs": 64.09999999403954
+    },
+    {
+      "roundId": "local-1796885637432-2:1",
+      "revision": 80,
+      "actionId": "local-1796885637432-2:1:a:80:3:RESPOND",
+      "seat": 3,
+      "difficulty": "challenge",
+      "algorithmMs": 6.4000000059604645
+    },
+    {
+      "roundId": "local-1796885637432-2:1",
+      "revision": 81,
+      "actionId": "local-1796885637432-2:1:a:81:3:DISCARD",
+      "seat": 3,
+      "difficulty": "challenge",
+      "algorithmMs": 2.699999988079071
+    },
+    {
+      "roundId": "local-1796885637432-2:1",
+      "revision": 91,
+      "actionId": "local-1796885637432-2:1:a:91:1:DISCARD",
+      "seat": 1,
+      "difficulty": "challenge",
+      "algorithmMs": 30.600000008940697
+    },
+    {
+      "roundId": "local-1796885637432-2:1",
+      "revision": 96,
+      "actionId": "local-1796885637432-2:1:a:96:2:DISCARD",
+      "seat": 2,
+      "difficulty": "challenge",
+      "algorithmMs": 93.5
+    },
+    {
+      "roundId": "local-1796885637432-2:1",
+      "revision": 101,
+      "actionId": "local-1796885637432-2:1:a:101:3:DISCARD",
+      "seat": 3,
+      "difficulty": "challenge",
+      "algorithmMs": 2.7000000029802322
+    },
+    {
+      "roundId": "local-1796885637432-2:1",
+      "revision": 111,
+      "actionId": "local-1796885637432-2:1:a:111:1:DISCARD",
+      "seat": 1,
+      "difficulty": "challenge",
+      "algorithmMs": 29.900000005960464
+    },
+    {
+      "roundId": "local-1796885637432-2:1",
+      "revision": 116,
+      "actionId": "local-1796885637432-2:1:a:116:2:DISCARD",
+      "seat": 2,
+      "difficulty": "challenge",
+      "algorithmMs": 65.09999999403954
+    },
+    {
+      "roundId": "local-1796885637432-2:1",
+      "revision": 121,
+      "actionId": "local-1796885637432-2:1:a:121:3:DISCARD",
+      "seat": 3,
+      "difficulty": "challenge",
+      "algorithmMs": 3.5
+    },
+    {
+      "roundId": "local-1796885637432-2:1",
+      "revision": 131,
+      "actionId": "local-1796885637432-2:1:a:131:1:DISCARD",
+      "seat": 1,
+      "difficulty": "challenge",
+      "algorithmMs": 24.700000002980232
+    },
+    {
+      "roundId": "local-1796885637432-2:1",
+      "revision": 136,
+      "actionId": "local-1796885637432-2:1:a:136:2:DISCARD",
+      "seat": 2,
+      "difficulty": "challenge",
+      "algorithmMs": 67.3999999910593
+    },
+    {
+      "roundId": "local-1796885637432-2:1",
+      "revision": 141,
+      "actionId": "local-1796885637432-2:1:a:141:3:DISCARD",
+      "seat": 3,
+      "difficulty": "challenge",
+      "algorithmMs": 11.099999994039536
+    },
+    {
+      "roundId": "local-1796885637432-2:1",
+      "revision": 151,
+      "actionId": "local-1796885637432-2:1:a:151:1:DISCARD",
+      "seat": 1,
+      "difficulty": "challenge",
+      "algorithmMs": 3.1000000089406967
+    },
+    {
+      "roundId": "local-1796885637432-2:1",
+      "revision": 156,
+      "actionId": "local-1796885637432-2:1:a:156:2:DISCARD",
+      "seat": 2,
+      "difficulty": "challenge",
+      "algorithmMs": 106.5
+    },
+    {
+      "roundId": "local-1796885637432-2:1",
+      "revision": 161,
+      "actionId": "local-1796885637432-2:1:a:161:3:DISCARD",
+      "seat": 3,
+      "difficulty": "challenge",
+      "algorithmMs": 4.299999997019768
+    },
+    {
+      "roundId": "local-1796885637432-2:1",
+      "revision": 164,
+      "actionId": "local-1796885637432-2:1:a:164:2:RESPOND",
+      "seat": 2,
+      "difficulty": "challenge",
+      "algorithmMs": 0
+    }
+  ]
+}

@@ -1,0 +1,635 @@
+{
+  "unlocked": true,
+  "context": "running",
+  "music": "hall",
+  "error": "",
+  "seen": 0,
+  "tracks": [
+    {
+      "name": "hall",
+      "paused": false,
+      "time": 6.3924,
+      "volume": 0.21330555556135045
+    },
+    {
+      "name": "table",
+      "paused": false,
+      "time": 1.712383,
+      "volume": 0.13669444443864953
+    }
+  ],
+  "active": {
+    "effects": 0,
+    "voice": 0
+  },
+  "cached": [
+    "effects/draw.wav",
+    "effects/discard.wav",
+    "effects/ui.wav",
+    "effects/chow.wav",
+    "effects/pong.wav",
+    "effects/hu.wav",
+    "effects/loss.wav",
+    "effects/dice.wav",
+    "effects/shuffle.wav",
+    "effects/open.wav",
+    "effects/deal.wav"
+  ],
+  "samples": [
+    {
+      "lane": "effects",
+      "name": "draw",
+      "duration": 0.13002083333333334
+    },
+    {
+      "lane": "effects",
+      "name": "discard",
+      "duration": 0.17002083333333334
+    },
+    {
+      "lane": "effects",
+      "name": "draw",
+      "duration": 0.13002083333333334
+    },
+    {
+      "lane": "effects",
+      "name": "discard",
+      "duration": 0.17002083333333334
+    },
+    {
+      "lane": "effects",
+      "name": "draw",
+      "duration": 0.13002083333333334
+    },
+    {
+      "lane": "effects",
+      "name": "discard",
+      "duration": 0.17002083333333334
+    },
+    {
+      "lane": "effects",
+      "name": "draw",
+      "duration": 0.13002083333333334
+    },
+    {
+      "lane": "effects",
+      "name": "discard",
+      "duration": 0.17002083333333334
+    },
+    {
+      "lane": "effects",
+      "name": "ui",
+      "duration": 0.08
+    },
+    {
+      "lane": "effects",
+      "name": "chow",
+      "duration": 0.24
+    },
+    {
+      "lane": "effects",
+      "name": "discard",
+      "duration": 0.17002083333333334
+    },
+    {
+      "lane": "effects",
+      "name": "draw",
+      "duration": 0.13002083333333334
+    },
+    {
+      "lane": "effects",
+      "name": "discard",
+      "duration": 0.17002083333333334
+    },
+    {
+      "lane": "effects",
+      "name": "draw",
+      "duration": 0.13002083333333334
+    },
+    {
+      "lane": "effects",
+      "name": "discard",
+      "duration": 0.17002083333333334
+    },
+    {
+      "lane": "effects",
+      "name": "draw",
+      "duration": 0.13002083333333334
+    },
+    {
+      "lane": "effects",
+      "name": "ui",
+      "duration": 0.08
+    },
+    {
+      "lane": "effects",
+      "name": "discard",
+      "duration": 0.17002083333333334
+    },
+    {
+      "lane": "effects",
+      "name": "draw",
+      "duration": 0.13002083333333334
+    },
+    {
+      "lane": "effects",
+      "name": "discard",
+      "duration": 0.17002083333333334
+    },
+    {
+      "lane": "effects",
+      "name": "draw",
+      "duration": 0.13002083333333334
+    },
+    {
+      "lane": "effects",
+      "name": "discard",
+      "duration": 0.17002083333333334
+    },
+    {
+      "lane": "effects",
+      "name": "draw",
+      "duration": 0.13002083333333334
+    },
+    {
+      "lane": "effects",
+      "name": "discard",
+      "duration": 0.17002083333333334
+    },
+    {
+      "lane": "effects",
+      "name": "pong",
+      "duration": 0.2700208333333333
+    },
+    {
+      "lane": "effects",
+      "name": "discard",
+      "duration": 0.17002083333333334
+    },
+    {
+      "lane": "effects",
+      "name": "draw",
+      "duration": 0.13002083333333334
+    },
+    {
+      "lane": "effects",
+      "name": "discard",
+      "duration": 0.17002083333333334
+    },
+    {
+      "lane": "effects",
+      "name": "draw",
+      "duration": 0.13002083333333334
+    },
+    {
+      "lane": "effects",
+      "name": "ui",
+      "duration": 0.08
+    },
+    {
+      "lane": "effects",
+      "name": "discard",
+      "duration": 0.17002083333333334
+    },
+    {
+      "lane": "effects",
+      "name": "draw",
+      "duration": 0.13002083333333334
+    },
+    {
+      "lane": "effects",
+      "name": "discard",
+      "duration": 0.17002083333333334
+    },
+    {
+      "lane": "effects",
+      "name": "draw",
+      "duration": 0.13002083333333334
+    },
+    {
+      "lane": "effects",
+      "name": "discard",
+      "duration": 0.17002083333333334
+    },
+    {
+      "lane": "effects",
+      "name": "draw",
+      "duration": 0.13002083333333334
+    },
+    {
+      "lane": "effects",
+      "name": "discard",
+      "duration": 0.17002083333333334
+    },
+    {
+      "lane": "effects",
+      "name": "draw",
+      "duration": 0.13002083333333334
+    },
+    {
+      "lane": "effects",
+      "name": "ui",
+      "duration": 0.08
+    },
+    {
+      "lane": "effects",
+      "name": "discard",
+      "duration": 0.17002083333333334
+    },
+    {
+      "lane": "effects",
+      "name": "chow",
+      "duration": 0.24
+    },
+    {
+      "lane": "effects",
+      "name": "discard",
+      "duration": 0.17002083333333334
+    },
+    {
+      "lane": "effects",
+      "name": "draw",
+      "duration": 0.13002083333333334
+    },
+    {
+      "lane": "effects",
+      "name": "discard",
+      "duration": 0.17002083333333334
+    },
+    {
+      "lane": "effects",
+      "name": "draw",
+      "duration": 0.13002083333333334
+    },
+    {
+      "lane": "effects",
+      "name": "discard",
+      "duration": 0.17002083333333334
+    },
+    {
+      "lane": "effects",
+      "name": "draw",
+      "duration": 0.13002083333333334
+    },
+    {
+      "lane": "effects",
+      "name": "ui",
+      "duration": 0.08
+    },
+    {
+      "lane": "effects",
+      "name": "discard",
+      "duration": 0.17002083333333334
+    },
+    {
+      "lane": "effects",
+      "name": "draw",
+      "duration": 0.13002083333333334
+    },
+    {
+      "lane": "effects",
+      "name": "discard",
+      "duration": 0.17002083333333334
+    },
+    {
+      "lane": "effects",
+      "name": "draw",
+      "duration": 0.13002083333333334
+    },
+    {
+      "lane": "effects",
+      "name": "discard",
+      "duration": 0.17002083333333334
+    },
+    {
+      "lane": "effects",
+      "name": "draw",
+      "duration": 0.13002083333333334
+    },
+    {
+      "lane": "effects",
+      "name": "discard",
+      "duration": 0.17002083333333334
+    },
+    {
+      "lane": "effects",
+      "name": "draw",
+      "duration": 0.13002083333333334
+    },
+    {
+      "lane": "effects",
+      "name": "ui",
+      "duration": 0.08
+    },
+    {
+      "lane": "effects",
+      "name": "discard",
+      "duration": 0.17002083333333334
+    },
+    {
+      "lane": "effects",
+      "name": "draw",
+      "duration": 0.13002083333333334
+    },
+    {
+      "lane": "effects",
+      "name": "discard",
+      "duration": 0.17002083333333334
+    },
+    {
+      "lane": "effects",
+      "name": "draw",
+      "duration": 0.13002083333333334
+    },
+    {
+      "lane": "effects",
+      "name": "hu",
+      "duration": 0.7
+    },
+    {
+      "lane": "effects",
+      "name": "loss",
+      "duration": 0.49002083333333335
+    },
+    {
+      "lane": "effects",
+      "name": "dice",
+      "duration": 0.34
+    },
+    {
+      "lane": "effects",
+      "name": "dice",
+      "duration": 0.34
+    },
+    {
+      "lane": "effects",
+      "name": "shuffle",
+      "duration": 0.4
+    },
+    {
+      "lane": "effects",
+      "name": "open",
+      "duration": 0.5500208333333333
+    },
+    {
+      "lane": "effects",
+      "name": "deal",
+      "duration": 0.36
+    },
+    {
+      "lane": "effects",
+      "name": "discard",
+      "duration": 0.17002083333333334
+    },
+    {
+      "lane": "effects",
+      "name": "draw",
+      "duration": 0.13002083333333334
+    },
+    {
+      "lane": "effects",
+      "name": "ui",
+      "duration": 0.08
+    },
+    {
+      "lane": "effects",
+      "name": "discard",
+      "duration": 0.17002083333333334
+    },
+    {
+      "lane": "effects",
+      "name": "draw",
+      "duration": 0.13002083333333334
+    },
+    {
+      "lane": "effects",
+      "name": "discard",
+      "duration": 0.17002083333333334
+    },
+    {
+      "lane": "effects",
+      "name": "draw",
+      "duration": 0.13002083333333334
+    },
+    {
+      "lane": "effects",
+      "name": "discard",
+      "duration": 0.17002083333333334
+    },
+    {
+      "lane": "effects",
+      "name": "draw",
+      "duration": 0.13002083333333334
+    },
+    {
+      "lane": "effects",
+      "name": "discard",
+      "duration": 0.17002083333333334
+    },
+    {
+      "lane": "effects",
+      "name": "draw",
+      "duration": 0.13002083333333334
+    },
+    {
+      "lane": "effects",
+      "name": "ui",
+      "duration": 0.08
+    },
+    {
+      "lane": "effects",
+      "name": "discard",
+      "duration": 0.17002083333333334
+    },
+    {
+      "lane": "effects",
+      "name": "draw",
+      "duration": 0.13002083333333334
+    },
+    {
+      "lane": "effects",
+      "name": "discard",
+      "duration": 0.17002083333333334
+    },
+    {
+      "lane": "effects",
+      "name": "draw",
+      "duration": 0.13002083333333334
+    },
+    {
+      "lane": "effects",
+      "name": "discard",
+      "duration": 0.17002083333333334
+    },
+    {
+      "lane": "effects",
+      "name": "chow",
+      "duration": 0.24
+    },
+    {
+      "lane": "effects",
+      "name": "discard",
+      "duration": 0.17002083333333334
+    },
+    {
+      "lane": "effects",
+      "name": "draw",
+      "duration": 0.13002083333333334
+    },
+    {
+      "lane": "effects",
+      "name": "ui",
+      "duration": 0.08
+    },
+    {
+      "lane": "effects",
+      "name": "discard",
+      "duration": 0.17002083333333334
+    },
+    {
+      "lane": "effects",
+      "name": "draw",
+      "duration": 0.13002083333333334
+    },
+    {
+      "lane": "effects",
+      "name": "discard",
+      "duration": 0.17002083333333334
+    },
+    {
+      "lane": "effects",
+      "name": "draw",
+      "duration": 0.13002083333333334
+    },
+    {
+      "lane": "effects",
+      "name": "discard",
+      "duration": 0.17002083333333334
+    },
+    {
+      "lane": "effects",
+      "name": "draw",
+      "duration": 0.13002083333333334
+    },
+    {
+      "lane": "effects",
+      "name": "discard",
+      "duration": 0.17002083333333334
+    },
+    {
+      "lane": "effects",
+      "name": "draw",
+      "duration": 0.13002083333333334
+    },
+    {
+      "lane": "effects",
+      "name": "ui",
+      "duration": 0.08
+    },
+    {
+      "lane": "effects",
+      "name": "discard",
+      "duration": 0.17002083333333334
+    },
+    {
+      "lane": "effects",
+      "name": "draw",
+      "duration": 0.13002083333333334
+    },
+    {
+      "lane": "effects",
+      "name": "discard",
+      "duration": 0.17002083333333334
+    },
+    {
+      "lane": "effects",
+      "name": "draw",
+      "duration": 0.13002083333333334
+    },
+    {
+      "lane": "effects",
+      "name": "discard",
+      "duration": 0.17002083333333334
+    },
+    {
+      "lane": "effects",
+      "name": "draw",
+      "duration": 0.13002083333333334
+    },
+    {
+      "lane": "effects",
+      "name": "discard",
+      "duration": 0.17002083333333334
+    },
+    {
+      "lane": "effects",
+      "name": "draw",
+      "duration": 0.13002083333333334
+    },
+    {
+      "lane": "effects",
+      "name": "ui",
+      "duration": 0.08
+    },
+    {
+      "lane": "effects",
+      "name": "discard",
+      "duration": 0.17002083333333334
+    },
+    {
+      "lane": "effects",
+      "name": "draw",
+      "duration": 0.13002083333333334
+    },
+    {
+      "lane": "effects",
+      "name": "discard",
+      "duration": 0.17002083333333334
+    },
+    {
+      "lane": "effects",
+      "name": "chow",
+      "duration": 0.24
+    },
+    {
+      "lane": "effects",
+      "name": "discard",
+      "duration": 0.17002083333333334
+    },
+    {
+      "lane": "effects",
+      "name": "draw",
+      "duration": 0.13002083333333334
+    },
+    {
+      "lane": "effects",
+      "name": "discard",
+      "duration": 0.17002083333333334
+    },
+    {
+      "lane": "effects",
+      "name": "draw",
+      "duration": 0.13002083333333334
+    },
+    {
+      "lane": "effects",
+      "name": "ui",
+      "duration": 0.08
+    },
+    {
+      "lane": "effects",
+      "name": "discard",
+      "duration": 0.17002083333333334
+    },
+    {
+      "lane": "effects",
+      "name": "hu",
+      "duration": 0.7
+    },
+    {
+      "lane": "effects",
+      "name": "loss",
+      "duration": 0.49002083333333335
+    }
+  ]
+}
