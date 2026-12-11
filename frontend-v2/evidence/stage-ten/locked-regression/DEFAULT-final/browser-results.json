@@ -1,0 +1,105 @@
+{
+  "viewports": [
+    {
+      "width": 1920,
+      "height": 1080,
+      "draws": 244,
+      "triangles": 24300,
+      "geometries": 15,
+      "textures": 35,
+      "renderMs": 9.9,
+      "bottomGap": 5.2,
+      "minTileWidth": 107.5
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "draws": 244,
+      "triangles": 24300,
+      "geometries": 15,
+      "textures": 35,
+      "renderMs": 5.6,
+      "bottomGap": 5.1,
+      "minTileWidth": 89.6
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "draws": 244,
+      "triangles": 24300,
+      "geometries": 15,
+      "textures": 35,
+      "renderMs": 9.2,
+      "bottomGap": 5,
+      "minTileWidth": 76.5
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "draws": 244,
+      "triangles": 24300,
+      "geometries": 15,
+      "textures": 35,
+      "renderMs": 4.7,
+      "bottomGap": 4.9,
+      "minTileWidth": 65.8
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "draws": 244,
+      "triangles": 24300,
+      "geometries": 15,
+      "textures": 35,
+      "renderMs": 6.5,
+      "bottomGap": 19.7,
+      "minTileWidth": 92.2
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "draws": 244,
+      "triangles": 24300,
+      "geometries": 15,
+      "textures": 35,
+      "renderMs": 5.3,
+      "bottomGap": 8.3,
+      "minTileWidth": 46.8
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "draws": 244,
+      "triangles": 24300,
+      "geometries": 15,
+      "textures": 35,
+      "renderMs": 9.9,
+      "bottomGap": 4.7,
+      "minTileWidth": 39.9
+    }
+  ],
+  "repeatedMounts": [
+    {
+      "textures": 35,
+      "geometries": 15
+    },
+    {
+      "textures": 35,
+      "geometries": 15
+    },
+    {
+      "textures": 35,
+      "geometries": 15
+    },
+    {
+      "textures": 35,
+      "geometries": 15
+    }
+  ],
+  "gallery": 34,
+  "firstTexturedTableMs": 2371,
+  "animation": {
+    "seconds": 1.110300000011921,
+    "rendered": 62
+  }
+}

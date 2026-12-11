@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { writeFile, readdir, readFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 import { GAME_SAVE } from '../src/adapters/game-storage.js';
 import { recordKey } from '../src/lab/export.js';
@@ -136,7 +137,7 @@ export async function verifyStageSeven(browser) {
   assert.deepEqual(JSON.parse(await readFile(join(downloadPath, exported), 'utf8')).summary, record.summary);
   await snap('data-export', '.lab-score-line');
   if (process.env.RECORD) await encodeRecording('algorithm-experiment.mp4');
-  const archive = resolve(output, '..', 'mixed.json');
+  const archive = fileURLToPath(new URL('../evidence/stage-seven/mixed.json', import.meta.url));
   const { root } = await call('DOM.getDocument');
   const { nodeId } = await call('DOM.querySelector', { nodeId:root.nodeId, selector:'.lab-file input' });
   await call('DOM.setFileInputFiles', { nodeId, files:[archive] });

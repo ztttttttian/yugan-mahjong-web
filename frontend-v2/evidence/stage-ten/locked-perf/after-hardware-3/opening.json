@@ -1,0 +1,4850 @@
+{
+  "seed": "stage-ten-locked-opening",
+  "speed": "normal",
+  "width": 1440,
+  "height": 900,
+  "graphics": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000468B) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "browser": {
+    "protocolVersion": "1.3",
+    "product": "Edg/158.0.4370.61",
+    "revision": "@933a6f1fcbadb6aa7d2048f66b7228145e38e68d",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+    "jsVersion": "15.8.13.5"
+  },
+  "pixelRatio": 1,
+  "frames": 477,
+  "elapsedMs": 7863.700000017881,
+  "fps": 60.65846865965326,
+  "draws": 56,
+  "triangles": 32676,
+  "textures": 21,
+  "geometries": 17,
+  "renderMs": 1.5999999940395355,
+  "medianFrameMs": 12.200000000000728,
+  "p95FrameMs": 30.5,
+  "visibleModels": 136,
+  "initialFrames": 2,
+  "events": [
+    {
+      "id": "local-1796956687538-1:1:a:0:null:ROLL_DEALER:view:DICE:1",
+      "type": "DICE",
+      "seat": 2,
+      "time": 3217.4000000059605
+    },
+    {
+      "id": "local-1796956687538-1:1:a:1:null:ROLL_OPEN:view:DICE:1",
+      "type": "DICE",
+      "seat": 3,
+      "time": 4655.5999999940395
+    },
+    {
+      "id": "local-1796956687538-1:1:a:2:null:DEAL:SHUFFLE:null",
+      "type": "SHUFFLE",
+      "seat": null,
+      "time": 6316.4000000059605
+    },
+    {
+      "id": "local-1796956687538-1:1:a:2:null:DEAL:view:STACK:2",
+      "type": "STACK",
+      "seat": null,
+      "time": 7019.9000000059605
+    },
+    {
+      "id": "local-1796956687538-1:1:a:2:null:DEAL:DEAL:3",
+      "type": "DEAL",
+      "seat": 3,
+      "time": 7770.699999988079
+    },
+    {
+      "id": "local-1796956687538-1:1:a:2:null:DEAL:view:REVEAL_BAO:4",
+      "type": "REVEAL_BAO",
+      "seat": null,
+      "time": 9898
+    },
+    {
+      "id": "local-1796956687538-1:1:a:2:null:DEAL:view:SORT:5",
+      "type": "SORT",
+      "seat": 0,
+      "time": 10769.699999988079
+    },
+    {
+      "id": "local-1796956687538-1:1:checkpoint:79",
+      "type": "PREPARE",
+      "seat": null,
+      "time": 11218.5
+    }
+  ],
+  "samples": [
+    {
+      "time": 3251.2999999821186,
+      "frames": 3,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 28.69999998807907,
+      "busy": true
+    },
+    {
+      "time": 3263,
+      "frames": 4,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 4.0999999940395355,
+      "busy": true
+    },
+    {
+      "time": 3275.5999999940395,
+      "frames": 5,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 3.9000000059604645,
+      "busy": true
+    },
+    {
+      "time": 3291.199999988079,
+      "frames": 6,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 7.9000000059604645,
+      "busy": true
+    },
+    {
+      "time": 3298.7999999821186,
+      "frames": 7,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 2.9000000059604645,
+      "busy": true
+    },
+    {
+      "time": 3317.5,
+      "frames": 8,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 9.400000005960464,
+      "busy": true
+    },
+    {
+      "time": 3344.9000000059605,
+      "frames": 9,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 6.699999988079071,
+      "busy": true
+    },
+    {
+      "time": 3366.5,
+      "frames": 10,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 3.7000000178813934,
+      "busy": true
+    },
+    {
+      "time": 3396,
+      "frames": 11,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 3.7999999821186066,
+      "busy": true
+    },
+    {
+      "time": 3418.9000000059605,
+      "frames": 12,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.800000011920929,
+      "busy": true
+    },
+    {
+      "time": 3443.0999999940395,
+      "frames": 13,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.7999999821186066,
+      "busy": true
+    },
+    {
+      "time": 3468.0999999940395,
+      "frames": 14,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 3,
+      "busy": true
+    },
+    {
+      "time": 3500.199999988079,
+      "frames": 15,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.2999999821186066,
+      "busy": true
+    },
+    {
+      "time": 3523.4000000059605,
+      "frames": 16,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.800000011920929,
+      "busy": true
+    },
+    {
+      "time": 3556.2999999821186,
+      "frames": 17,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 3.7000000178813934,
+      "busy": true
+    },
+    {
+      "time": 3579.7999999821186,
+      "frames": 18,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.7000000178813934,
+      "busy": true
+    },
+    {
+      "time": 3603.2999999821186,
+      "frames": 19,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 2.4000000059604645,
+      "busy": true
+    },
+    {
+      "time": 3635.2999999821186,
+      "frames": 20,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.699999988079071,
+      "busy": true
+    },
+    {
+      "time": 3659.0999999940395,
+      "frames": 21,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.800000011920929,
+      "busy": true
+    },
+    {
+      "time": 3683.0999999940395,
+      "frames": 22,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 2.9000000059604645,
+      "busy": true
+    },
+    {
+      "time": 3707,
+      "frames": 23,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 2.5,
+      "busy": true
+    },
+    {
+      "time": 3733.7999999821186,
+      "frames": 24,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.9000000059604645,
+      "busy": true
+    },
+    {
+      "time": 3763.699999988079,
+      "frames": 25,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.7999999821186066,
+      "busy": true
+    },
+    {
+      "time": 3789.5999999940395,
+      "frames": 26,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 3.2999999821186066,
+      "busy": true
+    },
+    {
+      "time": 3813,
+      "frames": 27,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 2.4000000059604645,
+      "busy": true
+    },
+    {
+      "time": 3837.4000000059605,
+      "frames": 28,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 2.5999999940395355,
+      "busy": true
+    },
+    {
+      "time": 3861.0999999940395,
+      "frames": 29,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 2.2999999821186066,
+      "busy": true
+    },
+    {
+      "time": 3884.5,
+      "frames": 30,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.699999988079071,
+      "busy": true
+    },
+    {
+      "time": 3909.199999988079,
+      "frames": 31,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.899999976158142,
+      "busy": true
+    },
+    {
+      "time": 3939.699999988079,
+      "frames": 32,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 2,
+      "busy": true
+    },
+    {
+      "time": 3957.5999999940395,
+      "frames": 33,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 2,
+      "busy": true
+    },
+    {
+      "time": 3979.9000000059605,
+      "frames": 34,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.5999999940395355,
+      "busy": true
+    },
+    {
+      "time": 4003.9000000059605,
+      "frames": 35,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.5,
+      "busy": true
+    },
+    {
+      "time": 4035.5999999940395,
+      "frames": 36,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.899999976158142,
+      "busy": true
+    },
+    {
+      "time": 4058.7999999821186,
+      "frames": 37,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 2.5999999940395355,
+      "busy": true
+    },
+    {
+      "time": 4074.5999999940395,
+      "frames": 38,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 3.399999976158142,
+      "busy": true
+    },
+    {
+      "time": 4099.299999982119,
+      "frames": 39,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.7999999821186066,
+      "busy": true
+    },
+    {
+      "time": 4124.5,
+      "frames": 40,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.899999976158142,
+      "busy": true
+    },
+    {
+      "time": 4146.799999982119,
+      "frames": 41,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.699999988079071,
+      "busy": true
+    },
+    {
+      "time": 4163.0999999940395,
+      "frames": 42,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.5,
+      "busy": true
+    },
+    {
+      "time": 4187.699999988079,
+      "frames": 43,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.9000000059604645,
+      "busy": true
+    },
+    {
+      "time": 4202.9000000059605,
+      "frames": 44,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.5999999940395355,
+      "busy": true
+    },
+    {
+      "time": 4218.9000000059605,
+      "frames": 45,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.5,
+      "busy": true
+    },
+    {
+      "time": 4235.799999982119,
+      "frames": 46,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.5999999940395355,
+      "busy": true
+    },
+    {
+      "time": 4259.4000000059605,
+      "frames": 47,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.5,
+      "busy": true
+    },
+    {
+      "time": 4267.799999982119,
+      "frames": 48,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 2.899999976158142,
+      "busy": true
+    },
+    {
+      "time": 4283.5999999940395,
+      "frames": 49,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.800000011920929,
+      "busy": true
+    },
+    {
+      "time": 4292.299999982119,
+      "frames": 50,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 3.0999999940395355,
+      "busy": true
+    },
+    {
+      "time": 4306.699999988079,
+      "frames": 51,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 2.9000000059604645,
+      "busy": true
+    },
+    {
+      "time": 4322.799999982119,
+      "frames": 52,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 2,
+      "busy": true
+    },
+    {
+      "time": 4340.9000000059605,
+      "frames": 53,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 3.2000000178813934,
+      "busy": true
+    },
+    {
+      "time": 4347.799999982119,
+      "frames": 54,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 2,
+      "busy": true
+    },
+    {
+      "time": 4357.4000000059605,
+      "frames": 55,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.9000000059604645,
+      "busy": true
+    },
+    {
+      "time": 4371.299999982119,
+      "frames": 56,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.2000000178813934,
+      "busy": true
+    },
+    {
+      "time": 4388.0999999940395,
+      "frames": 57,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 2.0999999940395355,
+      "busy": true
+    },
+    {
+      "time": 4403.0999999940395,
+      "frames": 58,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.4000000059604645,
+      "busy": true
+    },
+    {
+      "time": 4419.299999982119,
+      "frames": 59,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.7000000178813934,
+      "busy": true
+    },
+    {
+      "time": 4429,
+      "frames": 60,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1,
+      "busy": true
+    },
+    {
+      "time": 4450.799999982119,
+      "frames": 61,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 3.2000000178813934,
+      "busy": true
+    },
+    {
+      "time": 4460.299999982119,
+      "frames": 62,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.7000000178813934,
+      "busy": true
+    },
+    {
+      "time": 4474.9000000059605,
+      "frames": 63,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.800000011920929,
+      "busy": true
+    },
+    {
+      "time": 4490.9000000059605,
+      "frames": 64,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.800000011920929,
+      "busy": true
+    },
+    {
+      "time": 4506.799999982119,
+      "frames": 65,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 2.199999988079071,
+      "busy": true
+    },
+    {
+      "time": 4514.5999999940395,
+      "frames": 66,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.300000011920929,
+      "busy": true
+    },
+    {
+      "time": 4532.0999999940395,
+      "frames": 67,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.100000023841858,
+      "busy": true
+    },
+    {
+      "time": 4547.299999982119,
+      "frames": 68,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.100000023841858,
+      "busy": true
+    },
+    {
+      "time": 4570.9000000059605,
+      "frames": 69,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 2.9000000059604645,
+      "busy": false
+    },
+    {
+      "time": 4659.699999988079,
+      "frames": 70,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.4000000059604645,
+      "busy": true
+    },
+    {
+      "time": 4667.5,
+      "frames": 71,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 2.600000023841858,
+      "busy": true
+    },
+    {
+      "time": 4682.699999988079,
+      "frames": 72,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 2.5999999940395355,
+      "busy": true
+    },
+    {
+      "time": 4691.4000000059605,
+      "frames": 73,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 2.2000000178813934,
+      "busy": true
+    },
+    {
+      "time": 4707.0999999940395,
+      "frames": 74,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 2.300000011920929,
+      "busy": true
+    },
+    {
+      "time": 4715.699999988079,
+      "frames": 75,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 2.2999999821186066,
+      "busy": true
+    },
+    {
+      "time": 4731.0999999940395,
+      "frames": 76,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 2.2000000178813934,
+      "busy": true
+    },
+    {
+      "time": 4739.9000000059605,
+      "frames": 77,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 2.5,
+      "busy": true
+    },
+    {
+      "time": 4754.699999988079,
+      "frames": 78,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 2,
+      "busy": true
+    },
+    {
+      "time": 4764.5999999940395,
+      "frames": 79,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 2.9000000059604645,
+      "busy": true
+    },
+    {
+      "time": 4788.5999999940395,
+      "frames": 80,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.5,
+      "busy": true
+    },
+    {
+      "time": 4795.4000000059605,
+      "frames": 81,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.2999999821186066,
+      "busy": true
+    },
+    {
+      "time": 4811.4000000059605,
+      "frames": 82,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 2.0999999940395355,
+      "busy": true
+    },
+    {
+      "time": 4818.799999982119,
+      "frames": 83,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 2.5,
+      "busy": true
+    },
+    {
+      "time": 4835.5999999940395,
+      "frames": 84,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 2.899999976158142,
+      "busy": true
+    },
+    {
+      "time": 4842.799999982119,
+      "frames": 85,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 2,
+      "busy": true
+    },
+    {
+      "time": 4861.0999999940395,
+      "frames": 86,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 2.399999976158142,
+      "busy": true
+    },
+    {
+      "time": 4866.799999982119,
+      "frames": 87,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.4000000059604645,
+      "busy": true
+    },
+    {
+      "time": 4884.4000000059605,
+      "frames": 88,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.4000000059604645,
+      "busy": true
+    },
+    {
+      "time": 4890.9000000059605,
+      "frames": 89,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.7999999821186066,
+      "busy": true
+    },
+    {
+      "time": 4907.299999982119,
+      "frames": 90,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.399999976158142,
+      "busy": true
+    },
+    {
+      "time": 4914.9000000059605,
+      "frames": 91,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.800000011920929,
+      "busy": true
+    },
+    {
+      "time": 4930.9000000059605,
+      "frames": 92,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.5999999940395355,
+      "busy": true
+    },
+    {
+      "time": 4938.9000000059605,
+      "frames": 93,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.5999999940395355,
+      "busy": true
+    },
+    {
+      "time": 4954.9000000059605,
+      "frames": 94,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.5999999940395355,
+      "busy": true
+    },
+    {
+      "time": 4963.4000000059605,
+      "frames": 95,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.300000011920929,
+      "busy": true
+    },
+    {
+      "time": 4979.9000000059605,
+      "frames": 96,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.4000000059604645,
+      "busy": true
+    },
+    {
+      "time": 4987.0999999940395,
+      "frames": 97,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.4000000059604645,
+      "busy": true
+    },
+    {
+      "time": 5003.0999999940395,
+      "frames": 98,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.4000000059604645,
+      "busy": true
+    },
+    {
+      "time": 5019.299999982119,
+      "frames": 99,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.4000000059604645,
+      "busy": true
+    },
+    {
+      "time": 5035.4000000059605,
+      "frames": 100,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 2.0999999940395355,
+      "busy": true
+    },
+    {
+      "time": 5042.5999999940395,
+      "frames": 101,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 2.199999988079071,
+      "busy": true
+    },
+    {
+      "time": 5059,
+      "frames": 102,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.5999999940395355,
+      "busy": true
+    },
+    {
+      "time": 5067.0999999940395,
+      "frames": 103,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.5,
+      "busy": true
+    },
+    {
+      "time": 5082.699999988079,
+      "frames": 104,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.800000011920929,
+      "busy": true
+    },
+    {
+      "time": 5091.5999999940395,
+      "frames": 105,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 2.5,
+      "busy": true
+    },
+    {
+      "time": 5106.799999982119,
+      "frames": 106,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.5,
+      "busy": true
+    },
+    {
+      "time": 5115.199999988079,
+      "frames": 107,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.699999988079071,
+      "busy": true
+    },
+    {
+      "time": 5131.5,
+      "frames": 108,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.9000000059604645,
+      "busy": true
+    },
+    {
+      "time": 5140.0999999940395,
+      "frames": 109,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.699999988079071,
+      "busy": true
+    },
+    {
+      "time": 5155.0999999940395,
+      "frames": 110,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 2.399999976158142,
+      "busy": true
+    },
+    {
+      "time": 5163,
+      "frames": 111,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.5999999940395355,
+      "busy": true
+    },
+    {
+      "time": 5181.299999982119,
+      "frames": 112,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.5,
+      "busy": true
+    },
+    {
+      "time": 5195.699999988079,
+      "frames": 113,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.2000000178813934,
+      "busy": true
+    },
+    {
+      "time": 5211.699999988079,
+      "frames": 114,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 2.7000000178813934,
+      "busy": true
+    },
+    {
+      "time": 5218.699999988079,
+      "frames": 115,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.5,
+      "busy": true
+    },
+    {
+      "time": 5234.699999988079,
+      "frames": 116,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 2.5999999940395355,
+      "busy": true
+    },
+    {
+      "time": 5242.799999982119,
+      "frames": 117,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 0.9000000059604645,
+      "busy": true
+    },
+    {
+      "time": 5259.699999988079,
+      "frames": 118,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 2.2999999821186066,
+      "busy": true
+    },
+    {
+      "time": 5267.4000000059605,
+      "frames": 119,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.7000000178813934,
+      "busy": true
+    },
+    {
+      "time": 5284.199999988079,
+      "frames": 120,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.5,
+      "busy": true
+    },
+    {
+      "time": 5298.5999999940395,
+      "frames": 121,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.7000000178813934,
+      "busy": true
+    },
+    {
+      "time": 5308,
+      "frames": 122,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.0999999940395355,
+      "busy": true
+    },
+    {
+      "time": 5323.299999982119,
+      "frames": 123,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.7000000178813934,
+      "busy": true
+    },
+    {
+      "time": 5333.4000000059605,
+      "frames": 124,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 2.0999999940395355,
+      "busy": true
+    },
+    {
+      "time": 5346.9000000059605,
+      "frames": 125,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.600000023841858,
+      "busy": true
+    },
+    {
+      "time": 5363.299999982119,
+      "frames": 126,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.5,
+      "busy": true
+    },
+    {
+      "time": 5371.0999999940395,
+      "frames": 127,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.5,
+      "busy": true
+    },
+    {
+      "time": 5386.699999988079,
+      "frames": 128,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 2.5,
+      "busy": true
+    },
+    {
+      "time": 5394.799999982119,
+      "frames": 129,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.899999976158142,
+      "busy": true
+    },
+    {
+      "time": 5418.799999982119,
+      "frames": 130,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 2.7000000178813934,
+      "busy": true
+    },
+    {
+      "time": 5428,
+      "frames": 131,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 2.600000023841858,
+      "busy": true
+    },
+    {
+      "time": 5443.4000000059605,
+      "frames": 132,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.800000011920929,
+      "busy": true
+    },
+    {
+      "time": 5459.199999988079,
+      "frames": 133,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.199999988079071,
+      "busy": true
+    },
+    {
+      "time": 5466.5999999940395,
+      "frames": 134,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 2,
+      "busy": true
+    },
+    {
+      "time": 5490.699999988079,
+      "frames": 135,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1,
+      "busy": true
+    },
+    {
+      "time": 5499.299999982119,
+      "frames": 136,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.2000000178813934,
+      "busy": true
+    },
+    {
+      "time": 5508.5,
+      "frames": 137,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.5999999940395355,
+      "busy": true
+    },
+    {
+      "time": 5527.0999999940395,
+      "frames": 138,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 3.4000000059604645,
+      "busy": true
+    },
+    {
+      "time": 5532.699999988079,
+      "frames": 139,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.199999988079071,
+      "busy": true
+    },
+    {
+      "time": 5551.4000000059605,
+      "frames": 140,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 3,
+      "busy": true
+    },
+    {
+      "time": 5557.799999982119,
+      "frames": 141,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 2.4000000059604645,
+      "busy": true
+    },
+    {
+      "time": 5573,
+      "frames": 142,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.4000000059604645,
+      "busy": true
+    },
+    {
+      "time": 5580.699999988079,
+      "frames": 143,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.300000011920929,
+      "busy": true
+    },
+    {
+      "time": 5595.799999982119,
+      "frames": 144,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.300000011920929,
+      "busy": true
+    },
+    {
+      "time": 5611.9000000059605,
+      "frames": 145,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.399999976158142,
+      "busy": true
+    },
+    {
+      "time": 5618.5999999940395,
+      "frames": 146,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.5,
+      "busy": true
+    },
+    {
+      "time": 5630.299999982119,
+      "frames": 147,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 2.0999999940395355,
+      "busy": true
+    },
+    {
+      "time": 5643.299999982119,
+      "frames": 148,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.4000000059604645,
+      "busy": true
+    },
+    {
+      "time": 5659.5,
+      "frames": 149,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.300000011920929,
+      "busy": true
+    },
+    {
+      "time": 5668.4000000059605,
+      "frames": 150,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1,
+      "busy": true
+    },
+    {
+      "time": 5683.4000000059605,
+      "frames": 151,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.2000000178813934,
+      "busy": true
+    },
+    {
+      "time": 5690.699999988079,
+      "frames": 152,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.699999988079071,
+      "busy": true
+    },
+    {
+      "time": 5707.5999999940395,
+      "frames": 153,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.300000011920929,
+      "busy": true
+    },
+    {
+      "time": 5714.699999988079,
+      "frames": 154,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.7000000178813934,
+      "busy": true
+    },
+    {
+      "time": 5731.5999999940395,
+      "frames": 155,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.5,
+      "busy": true
+    },
+    {
+      "time": 5738.5999999940395,
+      "frames": 156,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.4000000059604645,
+      "busy": true
+    },
+    {
+      "time": 5755.0999999940395,
+      "frames": 157,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.300000011920929,
+      "busy": true
+    },
+    {
+      "time": 5763,
+      "frames": 158,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.699999988079071,
+      "busy": true
+    },
+    {
+      "time": 5779.5999999940395,
+      "frames": 159,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.699999988079071,
+      "busy": true
+    },
+    {
+      "time": 5787.9000000059605,
+      "frames": 160,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.199999988079071,
+      "busy": true
+    },
+    {
+      "time": 5803.199999988079,
+      "frames": 161,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.7999999821186066,
+      "busy": true
+    },
+    {
+      "time": 5811.4000000059605,
+      "frames": 162,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.4000000059604645,
+      "busy": true
+    },
+    {
+      "time": 5828,
+      "frames": 163,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.2999999821186066,
+      "busy": true
+    },
+    {
+      "time": 5835.4000000059605,
+      "frames": 164,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.300000011920929,
+      "busy": true
+    },
+    {
+      "time": 5850.799999982119,
+      "frames": 165,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.100000023841858,
+      "busy": true
+    },
+    {
+      "time": 5859.9000000059605,
+      "frames": 166,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.5,
+      "busy": true
+    },
+    {
+      "time": 5875.699999988079,
+      "frames": 167,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.5,
+      "busy": true
+    },
+    {
+      "time": 5884,
+      "frames": 168,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.4000000059604645,
+      "busy": true
+    },
+    {
+      "time": 5899.4000000059605,
+      "frames": 169,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.2999999821186066,
+      "busy": true
+    },
+    {
+      "time": 5914.9000000059605,
+      "frames": 170,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.699999988079071,
+      "busy": true
+    },
+    {
+      "time": 5922.799999982119,
+      "frames": 171,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.2999999821186066,
+      "busy": true
+    },
+    {
+      "time": 5939.5,
+      "frames": 172,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.199999988079071,
+      "busy": true
+    },
+    {
+      "time": 5946.5999999940395,
+      "frames": 173,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 2,
+      "busy": true
+    },
+    {
+      "time": 5962.799999982119,
+      "frames": 174,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 3.5,
+      "busy": true
+    },
+    {
+      "time": 5971.5,
+      "frames": 175,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.2999999821186066,
+      "busy": true
+    },
+    {
+      "time": 5986.799999982119,
+      "frames": 176,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.800000011920929,
+      "busy": true
+    },
+    {
+      "time": 5994.699999988079,
+      "frames": 177,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 2.800000011920929,
+      "busy": true
+    },
+    {
+      "time": 6011.299999982119,
+      "frames": 178,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.800000011920929,
+      "busy": true
+    },
+    {
+      "time": 6018.9000000059605,
+      "frames": 179,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.9000000059604645,
+      "busy": true
+    },
+    {
+      "time": 6036.4000000059605,
+      "frames": 180,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 2.300000011920929,
+      "busy": true
+    },
+    {
+      "time": 6042.799999982119,
+      "frames": 181,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 0.800000011920929,
+      "busy": true
+    },
+    {
+      "time": 6058.799999982119,
+      "frames": 182,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.4000000059604645,
+      "busy": true
+    },
+    {
+      "time": 6067.9000000059605,
+      "frames": 183,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.2999999821186066,
+      "busy": true
+    },
+    {
+      "time": 6082.9000000059605,
+      "frames": 184,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.4000000059604645,
+      "busy": true
+    },
+    {
+      "time": 6090.699999988079,
+      "frames": 185,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.5999999940395355,
+      "busy": true
+    },
+    {
+      "time": 6107.5999999940395,
+      "frames": 186,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.0999999940395355,
+      "busy": true
+    },
+    {
+      "time": 6123.699999988079,
+      "frames": 187,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 2,
+      "busy": true
+    },
+    {
+      "time": 6139.0999999940395,
+      "frames": 188,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 2.0999999940395355,
+      "busy": true
+    },
+    {
+      "time": 6148.5999999940395,
+      "frames": 189,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.5,
+      "busy": true
+    },
+    {
+      "time": 6157.5,
+      "frames": 190,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.9000000059604645,
+      "busy": true
+    },
+    {
+      "time": 6181.699999988079,
+      "frames": 192,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 2.100000023841858,
+      "busy": true
+    },
+    {
+      "time": 6203.799999982119,
+      "frames": 193,
+      "draws": 55,
+      "triangles": 5118,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 2.300000011920929,
+      "busy": false
+    },
+    {
+      "time": 6322,
+      "frames": 194,
+      "draws": 13,
+      "triangles": 32646,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.4000000059604645,
+      "busy": true
+    },
+    {
+      "time": 6331.4000000059605,
+      "frames": 195,
+      "draws": 13,
+      "triangles": 32646,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 0.800000011920929,
+      "busy": true
+    },
+    {
+      "time": 6339.9000000059605,
+      "frames": 196,
+      "draws": 13,
+      "triangles": 32646,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.699999988079071,
+      "busy": true
+    },
+    {
+      "time": 6356.799999982119,
+      "frames": 197,
+      "draws": 13,
+      "triangles": 32646,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.300000011920929,
+      "busy": true
+    },
+    {
+      "time": 6364.0999999940395,
+      "frames": 198,
+      "draws": 13,
+      "triangles": 32646,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.0999999940395355,
+      "busy": true
+    },
+    {
+      "time": 6379.5,
+      "frames": 199,
+      "draws": 13,
+      "triangles": 32646,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.2000000178813934,
+      "busy": true
+    },
+    {
+      "time": 6386.699999988079,
+      "frames": 200,
+      "draws": 13,
+      "triangles": 32646,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.0999999940395355,
+      "busy": true
+    },
+    {
+      "time": 6412.299999982119,
+      "frames": 201,
+      "draws": 13,
+      "triangles": 32646,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.0999999940395355,
+      "busy": true
+    },
+    {
+      "time": 6419,
+      "frames": 202,
+      "draws": 13,
+      "triangles": 32646,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1,
+      "busy": true
+    },
+    {
+      "time": 6435.699999988079,
+      "frames": 203,
+      "draws": 13,
+      "triangles": 32646,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.2000000178813934,
+      "busy": true
+    },
+    {
+      "time": 6451.0999999940395,
+      "frames": 204,
+      "draws": 13,
+      "triangles": 32646,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.199999988079071,
+      "busy": true
+    },
+    {
+      "time": 6467,
+      "frames": 205,
+      "draws": 13,
+      "triangles": 32646,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.0999999940395355,
+      "busy": true
+    },
+    {
+      "time": 6483.5,
+      "frames": 206,
+      "draws": 13,
+      "triangles": 32646,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1,
+      "busy": true
+    },
+    {
+      "time": 6499.199999988079,
+      "frames": 207,
+      "draws": 13,
+      "triangles": 32646,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.2999999821186066,
+      "busy": true
+    },
+    {
+      "time": 6509.0999999940395,
+      "frames": 208,
+      "draws": 13,
+      "triangles": 32646,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.199999988079071,
+      "busy": true
+    },
+    {
+      "time": 6531.5,
+      "frames": 209,
+      "draws": 13,
+      "triangles": 32646,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.199999988079071,
+      "busy": true
+    },
+    {
+      "time": 6539.5,
+      "frames": 210,
+      "draws": 13,
+      "triangles": 32646,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.199999988079071,
+      "busy": true
+    },
+    {
+      "time": 6555.4000000059605,
+      "frames": 211,
+      "draws": 13,
+      "triangles": 32646,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.0999999940395355,
+      "busy": true
+    },
+    {
+      "time": 6571.299999982119,
+      "frames": 212,
+      "draws": 13,
+      "triangles": 32646,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.0999999940395355,
+      "busy": true
+    },
+    {
+      "time": 6582.4000000059605,
+      "frames": 213,
+      "draws": 13,
+      "triangles": 32646,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.800000011920929,
+      "busy": true
+    },
+    {
+      "time": 6595.299999982119,
+      "frames": 214,
+      "draws": 13,
+      "triangles": 32646,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.100000023841858,
+      "busy": true
+    },
+    {
+      "time": 6612.4000000059605,
+      "frames": 215,
+      "draws": 13,
+      "triangles": 32646,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.600000023841858,
+      "busy": true
+    },
+    {
+      "time": 6627.5999999940395,
+      "frames": 216,
+      "draws": 13,
+      "triangles": 32646,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1,
+      "busy": true
+    },
+    {
+      "time": 6636,
+      "frames": 217,
+      "draws": 13,
+      "triangles": 32646,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.0999999940395355,
+      "busy": true
+    },
+    {
+      "time": 6659.0999999940395,
+      "frames": 218,
+      "draws": 13,
+      "triangles": 32646,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.5999999940395355,
+      "busy": true
+    },
+    {
+      "time": 6667,
+      "frames": 219,
+      "draws": 13,
+      "triangles": 32646,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1,
+      "busy": true
+    },
+    {
+      "time": 6684.299999982119,
+      "frames": 220,
+      "draws": 13,
+      "triangles": 32646,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1,
+      "busy": true
+    },
+    {
+      "time": 6700,
+      "frames": 221,
+      "draws": 13,
+      "triangles": 32646,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 0.9000000059604645,
+      "busy": true
+    },
+    {
+      "time": 6708.5,
+      "frames": 222,
+      "draws": 13,
+      "triangles": 32646,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.0999999940395355,
+      "busy": true
+    },
+    {
+      "time": 6730.799999982119,
+      "frames": 223,
+      "draws": 13,
+      "triangles": 32646,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 0.7000000178813934,
+      "busy": true
+    },
+    {
+      "time": 6738.9000000059605,
+      "frames": 224,
+      "draws": 13,
+      "triangles": 32646,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1,
+      "busy": true
+    },
+    {
+      "time": 6754.699999988079,
+      "frames": 225,
+      "draws": 13,
+      "triangles": 32646,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 0.9000000059604645,
+      "busy": true
+    },
+    {
+      "time": 6762.9000000059605,
+      "frames": 226,
+      "draws": 13,
+      "triangles": 32646,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1,
+      "busy": true
+    },
+    {
+      "time": 6779.0999999940395,
+      "frames": 227,
+      "draws": 13,
+      "triangles": 32646,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.199999988079071,
+      "busy": true
+    },
+    {
+      "time": 6795.299999982119,
+      "frames": 228,
+      "draws": 13,
+      "triangles": 32646,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.0999999940395355,
+      "busy": true
+    },
+    {
+      "time": 6805.699999988079,
+      "frames": 229,
+      "draws": 13,
+      "triangles": 32646,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.5,
+      "busy": true
+    },
+    {
+      "time": 6819.0999999940395,
+      "frames": 230,
+      "draws": 13,
+      "triangles": 32646,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1,
+      "busy": true
+    },
+    {
+      "time": 6835.4000000059605,
+      "frames": 231,
+      "draws": 13,
+      "triangles": 32646,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 0.7999999821186066,
+      "busy": true
+    },
+    {
+      "time": 6851.4000000059605,
+      "frames": 232,
+      "draws": 13,
+      "triangles": 32646,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1,
+      "busy": true
+    },
+    {
+      "time": 6859.0999999940395,
+      "frames": 233,
+      "draws": 13,
+      "triangles": 32646,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 0.9000000059604645,
+      "busy": true
+    },
+    {
+      "time": 6876.199999988079,
+      "frames": 234,
+      "draws": 13,
+      "triangles": 32646,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 0.800000011920929,
+      "busy": true
+    },
+    {
+      "time": 6891.299999982119,
+      "frames": 235,
+      "draws": 13,
+      "triangles": 32646,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1,
+      "busy": true
+    },
+    {
+      "time": 6907.4000000059605,
+      "frames": 236,
+      "draws": 13,
+      "triangles": 32646,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 0.7999999821186066,
+      "busy": true
+    },
+    {
+      "time": 6915.299999982119,
+      "frames": 237,
+      "draws": 13,
+      "triangles": 32646,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 0.9000000059604645,
+      "busy": true
+    },
+    {
+      "time": 6932.199999988079,
+      "frames": 238,
+      "draws": 13,
+      "triangles": 32646,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.0999999940395355,
+      "busy": true
+    },
+    {
+      "time": 6940.299999982119,
+      "frames": 239,
+      "draws": 13,
+      "triangles": 32646,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 0.7999999821186066,
+      "busy": true
+    },
+    {
+      "time": 6956,
+      "frames": 240,
+      "draws": 13,
+      "triangles": 32646,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 0.8999999761581421,
+      "busy": true
+    },
+    {
+      "time": 6971.799999982119,
+      "frames": 241,
+      "draws": 13,
+      "triangles": 32646,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 0.9000000059604645,
+      "busy": true
+    },
+    {
+      "time": 6986.5999999940395,
+      "frames": 242,
+      "draws": 13,
+      "triangles": 32646,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1,
+      "busy": true
+    },
+    {
+      "time": 7003.699999988079,
+      "frames": 243,
+      "draws": 13,
+      "triangles": 32646,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 0.9000000059604645,
+      "busy": true
+    },
+    {
+      "time": 7021.799999982119,
+      "frames": 244,
+      "draws": 13,
+      "triangles": 32646,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.300000011920929,
+      "busy": true
+    },
+    {
+      "time": 7028.5999999940395,
+      "frames": 245,
+      "draws": 13,
+      "triangles": 32646,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 0.9000000059604645,
+      "busy": true
+    },
+    {
+      "time": 7067.299999982119,
+      "frames": 246,
+      "draws": 13,
+      "triangles": 32646,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1,
+      "busy": true
+    },
+    {
+      "time": 7082.699999988079,
+      "frames": 247,
+      "draws": 13,
+      "triangles": 32646,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.0999999940395355,
+      "busy": true
+    },
+    {
+      "time": 7091.5999999940395,
+      "frames": 248,
+      "draws": 13,
+      "triangles": 32646,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 0.800000011920929,
+      "busy": true
+    },
+    {
+      "time": 7101.5999999940395,
+      "frames": 249,
+      "draws": 13,
+      "triangles": 32646,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 0.7999999821186066,
+      "busy": true
+    },
+    {
+      "time": 7114.799999982119,
+      "frames": 250,
+      "draws": 13,
+      "triangles": 32646,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 0.7999999821186066,
+      "busy": true
+    },
+    {
+      "time": 7131.699999988079,
+      "frames": 251,
+      "draws": 13,
+      "triangles": 32646,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.300000011920929,
+      "busy": true
+    },
+    {
+      "time": 7139,
+      "frames": 252,
+      "draws": 13,
+      "triangles": 32646,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.199999988079071,
+      "busy": true
+    },
+    {
+      "time": 7156.799999982119,
+      "frames": 253,
+      "draws": 13,
+      "triangles": 32646,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.300000011920929,
+      "busy": true
+    },
+    {
+      "time": 7170.9000000059605,
+      "frames": 254,
+      "draws": 13,
+      "triangles": 32646,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.2000000178813934,
+      "busy": true
+    },
+    {
+      "time": 7197.0999999940395,
+      "frames": 255,
+      "draws": 13,
+      "triangles": 32646,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 0.9000000059604645,
+      "busy": true
+    },
+    {
+      "time": 7211,
+      "frames": 256,
+      "draws": 13,
+      "triangles": 32646,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.5999999940395355,
+      "busy": true
+    },
+    {
+      "time": 7219.199999988079,
+      "frames": 257,
+      "draws": 13,
+      "triangles": 32646,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.0999999940395355,
+      "busy": true
+    },
+    {
+      "time": 7229.9000000059605,
+      "frames": 258,
+      "draws": 13,
+      "triangles": 32646,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1,
+      "busy": true
+    },
+    {
+      "time": 7242.9000000059605,
+      "frames": 259,
+      "draws": 13,
+      "triangles": 32646,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.100000023841858,
+      "busy": true
+    },
+    {
+      "time": 7260.5,
+      "frames": 260,
+      "draws": 13,
+      "triangles": 32646,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 0.699999988079071,
+      "busy": true
+    },
+    {
+      "time": 7275.5999999940395,
+      "frames": 261,
+      "draws": 13,
+      "triangles": 32646,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1,
+      "busy": true
+    },
+    {
+      "time": 7284.5999999940395,
+      "frames": 262,
+      "draws": 13,
+      "triangles": 32646,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.0999999940395355,
+      "busy": true
+    },
+    {
+      "time": 7307.5,
+      "frames": 263,
+      "draws": 13,
+      "triangles": 32646,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.0999999940395355,
+      "busy": true
+    },
+    {
+      "time": 7314.799999982119,
+      "frames": 264,
+      "draws": 13,
+      "triangles": 32646,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 0.9000000059604645,
+      "busy": true
+    },
+    {
+      "time": 7332.299999982119,
+      "frames": 265,
+      "draws": 13,
+      "triangles": 32646,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.0999999940395355,
+      "busy": true
+    },
+    {
+      "time": 7347.4000000059605,
+      "frames": 266,
+      "draws": 13,
+      "triangles": 32646,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 0.9000000059604645,
+      "busy": true
+    },
+    {
+      "time": 7357.199999988079,
+      "frames": 267,
+      "draws": 13,
+      "triangles": 32646,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.100000023841858,
+      "busy": true
+    },
+    {
+      "time": 7372.0999999940395,
+      "frames": 268,
+      "draws": 13,
+      "triangles": 32646,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 0.8999999761581421,
+      "busy": true
+    },
+    {
+      "time": 7387.199999988079,
+      "frames": 269,
+      "draws": 13,
+      "triangles": 32646,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.5,
+      "busy": true
+    },
+    {
+      "time": 7402.799999982119,
+      "frames": 270,
+      "draws": 13,
+      "triangles": 32646,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 0.9000000059604645,
+      "busy": true
+    },
+    {
+      "time": 7418.5999999940395,
+      "frames": 271,
+      "draws": 13,
+      "triangles": 32646,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.199999988079071,
+      "busy": true
+    },
+    {
+      "time": 7429.5999999940395,
+      "frames": 272,
+      "draws": 13,
+      "triangles": 32646,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.199999988079071,
+      "busy": true
+    },
+    {
+      "time": 7443.0999999940395,
+      "frames": 273,
+      "draws": 13,
+      "triangles": 32646,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.0999999940395355,
+      "busy": true
+    },
+    {
+      "time": 7459.799999982119,
+      "frames": 274,
+      "draws": 13,
+      "triangles": 32646,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.0999999940395355,
+      "busy": true
+    },
+    {
+      "time": 7475.5999999940395,
+      "frames": 275,
+      "draws": 13,
+      "triangles": 32646,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.0999999940395355,
+      "busy": true
+    },
+    {
+      "time": 7483.5,
+      "frames": 276,
+      "draws": 13,
+      "triangles": 32646,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 0.8999999761581421,
+      "busy": true
+    },
+    {
+      "time": 7499.5,
+      "frames": 277,
+      "draws": 13,
+      "triangles": 32646,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.0999999940395355,
+      "busy": true
+    },
+    {
+      "time": 7514.5999999940395,
+      "frames": 278,
+      "draws": 13,
+      "triangles": 32646,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.2000000178813934,
+      "busy": true
+    },
+    {
+      "time": 7531.699999988079,
+      "frames": 279,
+      "draws": 13,
+      "triangles": 32646,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1,
+      "busy": true
+    },
+    {
+      "time": 7546.9000000059605,
+      "frames": 280,
+      "draws": 13,
+      "triangles": 32646,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.100000023841858,
+      "busy": true
+    },
+    {
+      "time": 7558.4000000059605,
+      "frames": 281,
+      "draws": 13,
+      "triangles": 32646,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.7999999821186066,
+      "busy": true
+    },
+    {
+      "time": 7579.799999982119,
+      "frames": 282,
+      "draws": 13,
+      "triangles": 32646,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.199999988079071,
+      "busy": true
+    },
+    {
+      "time": 7588.5,
+      "frames": 283,
+      "draws": 13,
+      "triangles": 32646,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.699999988079071,
+      "busy": true
+    },
+    {
+      "time": 7612.5,
+      "frames": 284,
+      "draws": 13,
+      "triangles": 32646,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 0.800000011920929,
+      "busy": true
+    },
+    {
+      "time": 7628.5,
+      "frames": 285,
+      "draws": 13,
+      "triangles": 32646,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 0.800000011920929,
+      "busy": true
+    },
+    {
+      "time": 7643,
+      "frames": 286,
+      "draws": 13,
+      "triangles": 32646,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.7999999821186066,
+      "busy": true
+    },
+    {
+      "time": 7659,
+      "frames": 287,
+      "draws": 13,
+      "triangles": 32646,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1,
+      "busy": true
+    },
+    {
+      "time": 7676.199999988079,
+      "frames": 288,
+      "draws": 13,
+      "triangles": 32646,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 2,
+      "busy": true
+    },
+    {
+      "time": 7690.699999988079,
+      "frames": 289,
+      "draws": 13,
+      "triangles": 32646,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.5,
+      "busy": true
+    },
+    {
+      "time": 7706.9000000059605,
+      "frames": 290,
+      "draws": 13,
+      "triangles": 32646,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.9000000059604645,
+      "busy": true
+    },
+    {
+      "time": 7722.9000000059605,
+      "frames": 291,
+      "draws": 13,
+      "triangles": 32646,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1,
+      "busy": true
+    },
+    {
+      "time": 7732.4000000059605,
+      "frames": 292,
+      "draws": 13,
+      "triangles": 32646,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.0999999940395355,
+      "busy": true
+    },
+    {
+      "time": 7775.9000000059605,
+      "frames": 293,
+      "draws": 13,
+      "triangles": 32646,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 2.9000000059604645,
+      "busy": true
+    },
+    {
+      "time": 7783.5999999940395,
+      "frames": 294,
+      "draws": 13,
+      "triangles": 32646,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 2.7999999821186066,
+      "busy": true
+    },
+    {
+      "time": 7847.299999982119,
+      "frames": 296,
+      "draws": 13,
+      "triangles": 32646,
+      "textures": 7,
+      "geometries": 14,
+      "renderMs": 1.5,
+      "busy": true
+    },
+    {
+      "time": 7893.5999999940395,
+      "frames": 297,
+      "draws": 16,
+      "triangles": 32648,
+      "textures": 8,
+      "geometries": 15,
+      "renderMs": 20.5,
+      "busy": true
+    },
+    {
+      "time": 7902.9000000059605,
+      "frames": 298,
+      "draws": 19,
+      "triangles": 32650,
+      "textures": 9,
+      "geometries": 16,
+      "renderMs": 8,
+      "busy": true
+    },
+    {
+      "time": 7938,
+      "frames": 299,
+      "draws": 25,
+      "triangles": 32654,
+      "textures": 11,
+      "geometries": 16,
+      "renderMs": 7.0999999940395355,
+      "busy": true
+    },
+    {
+      "time": 7962.5999999940395,
+      "frames": 300,
+      "draws": 25,
+      "triangles": 32654,
+      "textures": 11,
+      "geometries": 16,
+      "renderMs": 1.0999999940395355,
+      "busy": true
+    },
+    {
+      "time": 8004,
+      "frames": 301,
+      "draws": 25,
+      "triangles": 32654,
+      "textures": 11,
+      "geometries": 16,
+      "renderMs": 1.5,
+      "busy": true
+    },
+    {
+      "time": 8027.0999999940395,
+      "frames": 302,
+      "draws": 25,
+      "triangles": 32654,
+      "textures": 11,
+      "geometries": 16,
+      "renderMs": 1.4000000059604645,
+      "busy": true
+    },
+    {
+      "time": 8052.5,
+      "frames": 303,
+      "draws": 25,
+      "triangles": 32654,
+      "textures": 11,
+      "geometries": 16,
+      "renderMs": 1.4000000059604645,
+      "busy": true
+    },
+    {
+      "time": 8075.699999988079,
+      "frames": 304,
+      "draws": 25,
+      "triangles": 32654,
+      "textures": 11,
+      "geometries": 16,
+      "renderMs": 1.699999988079071,
+      "busy": true
+    },
+    {
+      "time": 8107.5,
+      "frames": 305,
+      "draws": 25,
+      "triangles": 32654,
+      "textures": 11,
+      "geometries": 16,
+      "renderMs": 1.2999999821186066,
+      "busy": true
+    },
+    {
+      "time": 8130.5999999940395,
+      "frames": 306,
+      "draws": 25,
+      "triangles": 32654,
+      "textures": 11,
+      "geometries": 16,
+      "renderMs": 1.199999988079071,
+      "busy": true
+    },
+    {
+      "time": 8156.799999982119,
+      "frames": 307,
+      "draws": 25,
+      "triangles": 32654,
+      "textures": 11,
+      "geometries": 16,
+      "renderMs": 1.5999999940395355,
+      "busy": true
+    },
+    {
+      "time": 8180.799999982119,
+      "frames": 308,
+      "draws": 25,
+      "triangles": 32654,
+      "textures": 11,
+      "geometries": 16,
+      "renderMs": 1.300000011920929,
+      "busy": true
+    },
+    {
+      "time": 8205.5,
+      "frames": 309,
+      "draws": 25,
+      "triangles": 32654,
+      "textures": 11,
+      "geometries": 16,
+      "renderMs": 1.699999988079071,
+      "busy": true
+    },
+    {
+      "time": 8236,
+      "frames": 310,
+      "draws": 25,
+      "triangles": 32654,
+      "textures": 11,
+      "geometries": 16,
+      "renderMs": 1.5,
+      "busy": true
+    },
+    {
+      "time": 8268.199999988079,
+      "frames": 311,
+      "draws": 25,
+      "triangles": 32654,
+      "textures": 11,
+      "geometries": 16,
+      "renderMs": 1.4000000059604645,
+      "busy": true
+    },
+    {
+      "time": 8294.199999988079,
+      "frames": 312,
+      "draws": 28,
+      "triangles": 32656,
+      "textures": 12,
+      "geometries": 16,
+      "renderMs": 5.399999976158142,
+      "busy": true
+    },
+    {
+      "time": 8314.699999988079,
+      "frames": 313,
+      "draws": 31,
+      "triangles": 32658,
+      "textures": 13,
+      "geometries": 16,
+      "renderMs": 11.5,
+      "busy": true
+    },
+    {
+      "time": 8344.59999999404,
+      "frames": 314,
+      "draws": 34,
+      "triangles": 32660,
+      "textures": 14,
+      "geometries": 16,
+      "renderMs": 13.599999994039536,
+      "busy": true
+    },
+    {
+      "time": 8367.799999982119,
+      "frames": 315,
+      "draws": 37,
+      "triangles": 32662,
+      "textures": 15,
+      "geometries": 16,
+      "renderMs": 6.300000011920929,
+      "busy": true
+    },
+    {
+      "time": 8395.40000000596,
+      "frames": 316,
+      "draws": 37,
+      "triangles": 32662,
+      "textures": 15,
+      "geometries": 16,
+      "renderMs": 1.899999976158142,
+      "busy": true
+    },
+    {
+      "time": 8427.59999999404,
+      "frames": 317,
+      "draws": 37,
+      "triangles": 32662,
+      "textures": 15,
+      "geometries": 16,
+      "renderMs": 1.7999999821186066,
+      "busy": true
+    },
+    {
+      "time": 8451.5,
+      "frames": 318,
+      "draws": 37,
+      "triangles": 32662,
+      "textures": 15,
+      "geometries": 16,
+      "renderMs": 1.5,
+      "busy": true
+    },
+    {
+      "time": 8476.40000000596,
+      "frames": 319,
+      "draws": 37,
+      "triangles": 32662,
+      "textures": 15,
+      "geometries": 16,
+      "renderMs": 1.5,
+      "busy": true
+    },
+    {
+      "time": 8502.299999982119,
+      "frames": 320,
+      "draws": 37,
+      "triangles": 32662,
+      "textures": 15,
+      "geometries": 16,
+      "renderMs": 1.5,
+      "busy": true
+    },
+    {
+      "time": 8539.09999999404,
+      "frames": 321,
+      "draws": 37,
+      "triangles": 32662,
+      "textures": 15,
+      "geometries": 16,
+      "renderMs": 1.5999999940395355,
+      "busy": true
+    },
+    {
+      "time": 8547.299999982119,
+      "frames": 322,
+      "draws": 37,
+      "triangles": 32662,
+      "textures": 15,
+      "geometries": 16,
+      "renderMs": 1.4000000059604645,
+      "busy": true
+    },
+    {
+      "time": 8570.699999988079,
+      "frames": 323,
+      "draws": 37,
+      "triangles": 32662,
+      "textures": 15,
+      "geometries": 16,
+      "renderMs": 2.199999988079071,
+      "busy": true
+    },
+    {
+      "time": 8615,
+      "frames": 324,
+      "draws": 37,
+      "triangles": 32662,
+      "textures": 15,
+      "geometries": 16,
+      "renderMs": 2,
+      "busy": true
+    },
+    {
+      "time": 8627.59999999404,
+      "frames": 325,
+      "draws": 37,
+      "triangles": 32662,
+      "textures": 15,
+      "geometries": 16,
+      "renderMs": 1.5999999940395355,
+      "busy": true
+    },
+    {
+      "time": 8650.699999988079,
+      "frames": 326,
+      "draws": 37,
+      "triangles": 32662,
+      "textures": 15,
+      "geometries": 16,
+      "renderMs": 1.300000011920929,
+      "busy": true
+    },
+    {
+      "time": 8682.59999999404,
+      "frames": 327,
+      "draws": 37,
+      "triangles": 32662,
+      "textures": 15,
+      "geometries": 16,
+      "renderMs": 1.5,
+      "busy": true
+    },
+    {
+      "time": 8691.09999999404,
+      "frames": 328,
+      "draws": 37,
+      "triangles": 32662,
+      "textures": 15,
+      "geometries": 16,
+      "renderMs": 1.300000011920929,
+      "busy": true
+    },
+    {
+      "time": 8725,
+      "frames": 329,
+      "draws": 40,
+      "triangles": 32664,
+      "textures": 16,
+      "geometries": 16,
+      "renderMs": 11.900000005960464,
+      "busy": true
+    },
+    {
+      "time": 8735.09999999404,
+      "frames": 330,
+      "draws": 43,
+      "triangles": 32666,
+      "textures": 17,
+      "geometries": 16,
+      "renderMs": 4.199999988079071,
+      "busy": true
+    },
+    {
+      "time": 8768.799999982119,
+      "frames": 331,
+      "draws": 49,
+      "triangles": 32670,
+      "textures": 19,
+      "geometries": 16,
+      "renderMs": 7.300000011920929,
+      "busy": true
+    },
+    {
+      "time": 8795.09999999404,
+      "frames": 332,
+      "draws": 49,
+      "triangles": 32670,
+      "textures": 19,
+      "geometries": 16,
+      "renderMs": 1.5,
+      "busy": true
+    },
+    {
+      "time": 8827.40000000596,
+      "frames": 333,
+      "draws": 49,
+      "triangles": 32670,
+      "textures": 19,
+      "geometries": 16,
+      "renderMs": 1.5,
+      "busy": true
+    },
+    {
+      "time": 8868.40000000596,
+      "frames": 334,
+      "draws": 49,
+      "triangles": 32670,
+      "textures": 19,
+      "geometries": 16,
+      "renderMs": 1.7999999821186066,
+      "busy": true
+    },
+    {
+      "time": 8875.59999999404,
+      "frames": 335,
+      "draws": 49,
+      "triangles": 32670,
+      "textures": 19,
+      "geometries": 16,
+      "renderMs": 1.4000000059604645,
+      "busy": true
+    },
+    {
+      "time": 8898.699999988079,
+      "frames": 336,
+      "draws": 49,
+      "triangles": 32670,
+      "textures": 19,
+      "geometries": 16,
+      "renderMs": 1.5,
+      "busy": true
+    },
+    {
+      "time": 8931.199999988079,
+      "frames": 337,
+      "draws": 49,
+      "triangles": 32670,
+      "textures": 19,
+      "geometries": 16,
+      "renderMs": 2,
+      "busy": true
+    },
+    {
+      "time": 8963.699999988079,
+      "frames": 338,
+      "draws": 49,
+      "triangles": 32670,
+      "textures": 19,
+      "geometries": 16,
+      "renderMs": 2.2000000178813934,
+      "busy": true
+    },
+    {
+      "time": 8974.299999982119,
+      "frames": 339,
+      "draws": 49,
+      "triangles": 32670,
+      "textures": 19,
+      "geometries": 16,
+      "renderMs": 1.300000011920929,
+      "busy": true
+    },
+    {
+      "time": 8995.199999988079,
+      "frames": 340,
+      "draws": 49,
+      "triangles": 32670,
+      "textures": 19,
+      "geometries": 16,
+      "renderMs": 1.4000000059604645,
+      "busy": true
+    },
+    {
+      "time": 9035,
+      "frames": 341,
+      "draws": 49,
+      "triangles": 32670,
+      "textures": 19,
+      "geometries": 16,
+      "renderMs": 2.4000000059604645,
+      "busy": true
+    },
+    {
+      "time": 9043.09999999404,
+      "frames": 342,
+      "draws": 49,
+      "triangles": 32670,
+      "textures": 19,
+      "geometries": 16,
+      "renderMs": 1.399999976158142,
+      "busy": true
+    },
+    {
+      "time": 9066.799999982119,
+      "frames": 343,
+      "draws": 49,
+      "triangles": 32670,
+      "textures": 19,
+      "geometries": 16,
+      "renderMs": 2,
+      "busy": true
+    },
+    {
+      "time": 9083.90000000596,
+      "frames": 344,
+      "draws": 49,
+      "triangles": 32670,
+      "textures": 19,
+      "geometries": 16,
+      "renderMs": 2.0999999940395355,
+      "busy": true
+    },
+    {
+      "time": 9099.199999988079,
+      "frames": 345,
+      "draws": 49,
+      "triangles": 32670,
+      "textures": 19,
+      "geometries": 16,
+      "renderMs": 1.5,
+      "busy": true
+    },
+    {
+      "time": 9115.09999999404,
+      "frames": 346,
+      "draws": 52,
+      "triangles": 32672,
+      "textures": 19,
+      "geometries": 16,
+      "renderMs": 1.7000000178813934,
+      "busy": true
+    },
+    {
+      "time": 9157.699999988079,
+      "frames": 347,
+      "draws": 52,
+      "triangles": 32672,
+      "textures": 19,
+      "geometries": 16,
+      "renderMs": 1.9000000059604645,
+      "busy": true
+    },
+    {
+      "time": 9171.299999982119,
+      "frames": 348,
+      "draws": 52,
+      "triangles": 32672,
+      "textures": 19,
+      "geometries": 16,
+      "renderMs": 2.300000011920929,
+      "busy": true
+    },
+    {
+      "time": 9180.5,
+      "frames": 349,
+      "draws": 52,
+      "triangles": 32672,
+      "textures": 19,
+      "geometries": 16,
+      "renderMs": 1.399999976158142,
+      "busy": true
+    },
+    {
+      "time": 9194.699999988079,
+      "frames": 350,
+      "draws": 52,
+      "triangles": 32672,
+      "textures": 19,
+      "geometries": 16,
+      "renderMs": 2,
+      "busy": true
+    },
+    {
+      "time": 9211,
+      "frames": 351,
+      "draws": 52,
+      "triangles": 32672,
+      "textures": 19,
+      "geometries": 16,
+      "renderMs": 1.699999988079071,
+      "busy": true
+    },
+    {
+      "time": 9218.699999988079,
+      "frames": 352,
+      "draws": 52,
+      "triangles": 32672,
+      "textures": 19,
+      "geometries": 16,
+      "renderMs": 2.2999999821186066,
+      "busy": true
+    },
+    {
+      "time": 9243.699999988079,
+      "frames": 353,
+      "draws": 52,
+      "triangles": 32672,
+      "textures": 19,
+      "geometries": 16,
+      "renderMs": 2.5,
+      "busy": true
+    },
+    {
+      "time": 9250.90000000596,
+      "frames": 354,
+      "draws": 52,
+      "triangles": 32672,
+      "textures": 19,
+      "geometries": 16,
+      "renderMs": 1.4000000059604645,
+      "busy": true
+    },
+    {
+      "time": 9283.699999988079,
+      "frames": 355,
+      "draws": 52,
+      "triangles": 32672,
+      "textures": 19,
+      "geometries": 16,
+      "renderMs": 1.5,
+      "busy": true
+    },
+    {
+      "time": 9300.40000000596,
+      "frames": 356,
+      "draws": 52,
+      "triangles": 32672,
+      "textures": 19,
+      "geometries": 16,
+      "renderMs": 2.9000000059604645,
+      "busy": true
+    },
+    {
+      "time": 9311.40000000596,
+      "frames": 357,
+      "draws": 52,
+      "triangles": 32672,
+      "textures": 19,
+      "geometries": 16,
+      "renderMs": 4,
+      "busy": true
+    },
+    {
+      "time": 9322.90000000596,
+      "frames": 358,
+      "draws": 52,
+      "triangles": 32672,
+      "textures": 19,
+      "geometries": 16,
+      "renderMs": 1.800000011920929,
+      "busy": true
+    },
+    {
+      "time": 9340.40000000596,
+      "frames": 359,
+      "draws": 52,
+      "triangles": 32672,
+      "textures": 19,
+      "geometries": 16,
+      "renderMs": 3.7000000178813934,
+      "busy": true
+    },
+    {
+      "time": 9346.799999982119,
+      "frames": 360,
+      "draws": 52,
+      "triangles": 32672,
+      "textures": 19,
+      "geometries": 16,
+      "renderMs": 2.0999999940395355,
+      "busy": true
+    },
+    {
+      "time": 9381,
+      "frames": 361,
+      "draws": 52,
+      "triangles": 32672,
+      "textures": 19,
+      "geometries": 16,
+      "renderMs": 1.5,
+      "busy": true
+    },
+    {
+      "time": 9394.90000000596,
+      "frames": 362,
+      "draws": 52,
+      "triangles": 32672,
+      "textures": 19,
+      "geometries": 16,
+      "renderMs": 1.7000000178813934,
+      "busy": true
+    },
+    {
+      "time": 9411.199999988079,
+      "frames": 363,
+      "draws": 52,
+      "triangles": 32672,
+      "textures": 19,
+      "geometries": 16,
+      "renderMs": 1.7999999821186066,
+      "busy": true
+    },
+    {
+      "time": 9430.5,
+      "frames": 365,
+      "draws": 52,
+      "triangles": 32672,
+      "textures": 19,
+      "geometries": 16,
+      "renderMs": 1.699999988079071,
+      "busy": true
+    },
+    {
+      "time": 9443.299999982119,
+      "frames": 366,
+      "draws": 52,
+      "triangles": 32672,
+      "textures": 19,
+      "geometries": 16,
+      "renderMs": 1.699999988079071,
+      "busy": true
+    },
+    {
+      "time": 9484.59999999404,
+      "frames": 367,
+      "draws": 52,
+      "triangles": 32672,
+      "textures": 19,
+      "geometries": 16,
+      "renderMs": 1.9000000059604645,
+      "busy": true
+    },
+    {
+      "time": 9499.40000000596,
+      "frames": 368,
+      "draws": 52,
+      "triangles": 32672,
+      "textures": 19,
+      "geometries": 16,
+      "renderMs": 1.7999999821186066,
+      "busy": true
+    },
+    {
+      "time": 9508.59999999404,
+      "frames": 369,
+      "draws": 52,
+      "triangles": 32672,
+      "textures": 19,
+      "geometries": 16,
+      "renderMs": 1.9000000059604645,
+      "busy": true
+    },
+    {
+      "time": 9523.699999988079,
+      "frames": 370,
+      "draws": 52,
+      "triangles": 32672,
+      "textures": 19,
+      "geometries": 16,
+      "renderMs": 1.7000000178813934,
+      "busy": true
+    },
+    {
+      "time": 9533.59999999404,
+      "frames": 371,
+      "draws": 52,
+      "triangles": 32672,
+      "textures": 19,
+      "geometries": 16,
+      "renderMs": 2.2999999821186066,
+      "busy": true
+    },
+    {
+      "time": 9547.199999988079,
+      "frames": 372,
+      "draws": 52,
+      "triangles": 32672,
+      "textures": 19,
+      "geometries": 16,
+      "renderMs": 2.2999999821186066,
+      "busy": true
+    },
+    {
+      "time": 9557.199999988079,
+      "frames": 373,
+      "draws": 52,
+      "triangles": 32672,
+      "textures": 19,
+      "geometries": 16,
+      "renderMs": 2.300000011920929,
+      "busy": true
+    },
+    {
+      "time": 9579.699999988079,
+      "frames": 374,
+      "draws": 52,
+      "triangles": 32672,
+      "textures": 19,
+      "geometries": 16,
+      "renderMs": 2.2000000178813934,
+      "busy": true
+    },
+    {
+      "time": 9595.799999982119,
+      "frames": 375,
+      "draws": 52,
+      "triangles": 32672,
+      "textures": 19,
+      "geometries": 16,
+      "renderMs": 2.199999988079071,
+      "busy": true
+    },
+    {
+      "time": 9606.40000000596,
+      "frames": 376,
+      "draws": 52,
+      "triangles": 32672,
+      "textures": 19,
+      "geometries": 16,
+      "renderMs": 3,
+      "busy": true
+    },
+    {
+      "time": 9627.699999988079,
+      "frames": 377,
+      "draws": 52,
+      "triangles": 32672,
+      "textures": 19,
+      "geometries": 16,
+      "renderMs": 2,
+      "busy": true
+    },
+    {
+      "time": 9634.699999988079,
+      "frames": 378,
+      "draws": 52,
+      "triangles": 32672,
+      "textures": 19,
+      "geometries": 16,
+      "renderMs": 1.300000011920929,
+      "busy": true
+    },
+    {
+      "time": 9658.799999982119,
+      "frames": 379,
+      "draws": 52,
+      "triangles": 32672,
+      "textures": 19,
+      "geometries": 16,
+      "renderMs": 2.0999999940395355,
+      "busy": true
+    },
+    {
+      "time": 9674.699999988079,
+      "frames": 380,
+      "draws": 52,
+      "triangles": 32672,
+      "textures": 19,
+      "geometries": 16,
+      "renderMs": 2.4000000059604645,
+      "busy": true
+    },
+    {
+      "time": 9691.59999999404,
+      "frames": 381,
+      "draws": 52,
+      "triangles": 32672,
+      "textures": 19,
+      "geometries": 16,
+      "renderMs": 3,
+      "busy": true
+    },
+    {
+      "time": 9711.299999982119,
+      "frames": 382,
+      "draws": 52,
+      "triangles": 32672,
+      "textures": 19,
+      "geometries": 16,
+      "renderMs": 4.4000000059604645,
+      "busy": true
+    },
+    {
+      "time": 9730.699999988079,
+      "frames": 383,
+      "draws": 52,
+      "triangles": 32672,
+      "textures": 19,
+      "geometries": 16,
+      "renderMs": 2,
+      "busy": true
+    },
+    {
+      "time": 9747.199999988079,
+      "frames": 384,
+      "draws": 52,
+      "triangles": 32672,
+      "textures": 19,
+      "geometries": 16,
+      "renderMs": 1.7999999821186066,
+      "busy": true
+    },
+    {
+      "time": 9764.40000000596,
+      "frames": 385,
+      "draws": 52,
+      "triangles": 32672,
+      "textures": 19,
+      "geometries": 16,
+      "renderMs": 3.300000011920929,
+      "busy": true
+    },
+    {
+      "time": 9787.799999982119,
+      "frames": 386,
+      "draws": 52,
+      "triangles": 32672,
+      "textures": 19,
+      "geometries": 16,
+      "renderMs": 2.4000000059604645,
+      "busy": true
+    },
+    {
+      "time": 9807.699999988079,
+      "frames": 387,
+      "draws": 52,
+      "triangles": 32672,
+      "textures": 19,
+      "geometries": 16,
+      "renderMs": 4,
+      "busy": true
+    },
+    {
+      "time": 9827.699999988079,
+      "frames": 388,
+      "draws": 52,
+      "triangles": 32672,
+      "textures": 19,
+      "geometries": 16,
+      "renderMs": 2.7999999821186066,
+      "busy": true
+    },
+    {
+      "time": 9847.5,
+      "frames": 389,
+      "draws": 52,
+      "triangles": 32672,
+      "textures": 19,
+      "geometries": 16,
+      "renderMs": 2.5999999940395355,
+      "busy": true
+    },
+    {
+      "time": 9860.90000000596,
+      "frames": 390,
+      "draws": 52,
+      "triangles": 32672,
+      "textures": 19,
+      "geometries": 16,
+      "renderMs": 2.399999976158142,
+      "busy": true
+    },
+    {
+      "time": 9883.699999988079,
+      "frames": 391,
+      "draws": 52,
+      "triangles": 32672,
+      "textures": 19,
+      "geometries": 16,
+      "renderMs": 3.2000000178813934,
+      "busy": true
+    },
+    {
+      "time": 9900.59999999404,
+      "frames": 392,
+      "draws": 55,
+      "triangles": 32674,
+      "textures": 19,
+      "geometries": 16,
+      "renderMs": 2,
+      "busy": true
+    },
+    {
+      "time": 9920.699999988079,
+      "frames": 393,
+      "draws": 55,
+      "triangles": 32674,
+      "textures": 20,
+      "geometries": 16,
+      "renderMs": 10.099999994039536,
+      "busy": true
+    },
+    {
+      "time": 9935.5,
+      "frames": 394,
+      "draws": 55,
+      "triangles": 32674,
+      "textures": 20,
+      "geometries": 16,
+      "renderMs": 4.4000000059604645,
+      "busy": true
+    },
+    {
+      "time": 9947.09999999404,
+      "frames": 395,
+      "draws": 55,
+      "triangles": 32674,
+      "textures": 20,
+      "geometries": 16,
+      "renderMs": 1.800000011920929,
+      "busy": true
+    },
+    {
+      "time": 9962.699999988079,
+      "frames": 396,
+      "draws": 55,
+      "triangles": 32674,
+      "textures": 20,
+      "geometries": 16,
+      "renderMs": 3.800000011920929,
+      "busy": true
+    },
+    {
+      "time": 9986,
+      "frames": 397,
+      "draws": 55,
+      "triangles": 32674,
+      "textures": 20,
+      "geometries": 16,
+      "renderMs": 4.9000000059604645,
+      "busy": true
+    },
+    {
+      "time": 9994.59999999404,
+      "frames": 398,
+      "draws": 55,
+      "triangles": 32674,
+      "textures": 20,
+      "geometries": 16,
+      "renderMs": 3.399999976158142,
+      "busy": true
+    },
+    {
+      "time": 10011.799999982119,
+      "frames": 399,
+      "draws": 55,
+      "triangles": 32674,
+      "textures": 20,
+      "geometries": 16,
+      "renderMs": 2,
+      "busy": true
+    },
+    {
+      "time": 10019,
+      "frames": 400,
+      "draws": 55,
+      "triangles": 32674,
+      "textures": 20,
+      "geometries": 16,
+      "renderMs": 3.4000000059604645,
+      "busy": true
+    },
+    {
+      "time": 10031.59999999404,
+      "frames": 401,
+      "draws": 55,
+      "triangles": 32674,
+      "textures": 20,
+      "geometries": 16,
+      "renderMs": 3.7000000178813934,
+      "busy": true
+    },
+    {
+      "time": 10043,
+      "frames": 402,
+      "draws": 55,
+      "triangles": 32674,
+      "textures": 20,
+      "geometries": 16,
+      "renderMs": 2.4000000059604645,
+      "busy": true
+    },
+    {
+      "time": 10059,
+      "frames": 403,
+      "draws": 55,
+      "triangles": 32674,
+      "textures": 20,
+      "geometries": 16,
+      "renderMs": 1.800000011920929,
+      "busy": true
+    },
+    {
+      "time": 10066.90000000596,
+      "frames": 404,
+      "draws": 55,
+      "triangles": 32674,
+      "textures": 20,
+      "geometries": 16,
+      "renderMs": 2,
+      "busy": true
+    },
+    {
+      "time": 10083,
+      "frames": 405,
+      "draws": 55,
+      "triangles": 32674,
+      "textures": 20,
+      "geometries": 16,
+      "renderMs": 1.800000011920929,
+      "busy": true
+    },
+    {
+      "time": 10096.40000000596,
+      "frames": 406,
+      "draws": 55,
+      "triangles": 32674,
+      "textures": 20,
+      "geometries": 16,
+      "renderMs": 2.5,
+      "busy": true
+    },
+    {
+      "time": 10107.199999988079,
+      "frames": 407,
+      "draws": 55,
+      "triangles": 32674,
+      "textures": 20,
+      "geometries": 16,
+      "renderMs": 2,
+      "busy": true
+    },
+    {
+      "time": 10122.699999988079,
+      "frames": 408,
+      "draws": 55,
+      "triangles": 32674,
+      "textures": 20,
+      "geometries": 16,
+      "renderMs": 1.800000011920929,
+      "busy": true
+    },
+    {
+      "time": 10139.90000000596,
+      "frames": 409,
+      "draws": 55,
+      "triangles": 32674,
+      "textures": 20,
+      "geometries": 16,
+      "renderMs": 2.0999999940395355,
+      "busy": true
+    },
+    {
+      "time": 10147.90000000596,
+      "frames": 410,
+      "draws": 55,
+      "triangles": 32674,
+      "textures": 20,
+      "geometries": 16,
+      "renderMs": 1.9000000059604645,
+      "busy": true
+    },
+    {
+      "time": 10159.5,
+      "frames": 411,
+      "draws": 55,
+      "triangles": 32674,
+      "textures": 20,
+      "geometries": 16,
+      "renderMs": 4.199999988079071,
+      "busy": true
+    },
+    {
+      "time": 10172.199999988079,
+      "frames": 412,
+      "draws": 55,
+      "triangles": 32674,
+      "textures": 20,
+      "geometries": 16,
+      "renderMs": 1.9000000059604645,
+      "busy": true
+    },
+    {
+      "time": 10186.699999988079,
+      "frames": 413,
+      "draws": 55,
+      "triangles": 32674,
+      "textures": 20,
+      "geometries": 16,
+      "renderMs": 2,
+      "busy": true
+    },
+    {
+      "time": 10195.299999982119,
+      "frames": 414,
+      "draws": 55,
+      "triangles": 32674,
+      "textures": 20,
+      "geometries": 16,
+      "renderMs": 1.9000000059604645,
+      "busy": true
+    },
+    {
+      "time": 10206.40000000596,
+      "frames": 415,
+      "draws": 55,
+      "triangles": 32674,
+      "textures": 20,
+      "geometries": 16,
+      "renderMs": 2.699999988079071,
+      "busy": true
+    },
+    {
+      "time": 10220.699999988079,
+      "frames": 416,
+      "draws": 55,
+      "triangles": 32674,
+      "textures": 20,
+      "geometries": 16,
+      "renderMs": 2.100000023841858,
+      "busy": true
+    },
+    {
+      "time": 10229.299999982119,
+      "frames": 417,
+      "draws": 55,
+      "triangles": 32674,
+      "textures": 20,
+      "geometries": 16,
+      "renderMs": 2,
+      "busy": true
+    },
+    {
+      "time": 10243,
+      "frames": 418,
+      "draws": 55,
+      "triangles": 32674,
+      "textures": 20,
+      "geometries": 16,
+      "renderMs": 2.699999988079071,
+      "busy": true
+    },
+    {
+      "time": 10259.199999988079,
+      "frames": 419,
+      "draws": 55,
+      "triangles": 32674,
+      "textures": 20,
+      "geometries": 16,
+      "renderMs": 1.5,
+      "busy": true
+    },
+    {
+      "time": 10275.299999982119,
+      "frames": 420,
+      "draws": 55,
+      "triangles": 32674,
+      "textures": 20,
+      "geometries": 16,
+      "renderMs": 2.0999999940395355,
+      "busy": true
+    },
+    {
+      "time": 10282.90000000596,
+      "frames": 421,
+      "draws": 55,
+      "triangles": 32674,
+      "textures": 20,
+      "geometries": 16,
+      "renderMs": 1.2999999821186066,
+      "busy": true
+    },
+    {
+      "time": 10299.199999988079,
+      "frames": 422,
+      "draws": 55,
+      "triangles": 32674,
+      "textures": 20,
+      "geometries": 16,
+      "renderMs": 1.5999999940395355,
+      "busy": true
+    },
+    {
+      "time": 10309,
+      "frames": 423,
+      "draws": 55,
+      "triangles": 32674,
+      "textures": 20,
+      "geometries": 16,
+      "renderMs": 2.7999999821186066,
+      "busy": true
+    },
+    {
+      "time": 10328.09999999404,
+      "frames": 424,
+      "draws": 55,
+      "triangles": 32674,
+      "textures": 20,
+      "geometries": 16,
+      "renderMs": 1.600000023841858,
+      "busy": true
+    },
+    {
+      "time": 10338.90000000596,
+      "frames": 425,
+      "draws": 55,
+      "triangles": 32674,
+      "textures": 20,
+      "geometries": 16,
+      "renderMs": 1.5999999940395355,
+      "busy": true
+    },
+    {
+      "time": 10355.699999988079,
+      "frames": 426,
+      "draws": 55,
+      "triangles": 32674,
+      "textures": 20,
+      "geometries": 16,
+      "renderMs": 2,
+      "busy": true
+    },
+    {
+      "time": 10362.90000000596,
+      "frames": 427,
+      "draws": 55,
+      "triangles": 32674,
+      "textures": 20,
+      "geometries": 16,
+      "renderMs": 1.4000000059604645,
+      "busy": true
+    },
+    {
+      "time": 10379.299999982119,
+      "frames": 428,
+      "draws": 55,
+      "triangles": 32674,
+      "textures": 20,
+      "geometries": 16,
+      "renderMs": 1.699999988079071,
+      "busy": true
+    },
+    {
+      "time": 10396.40000000596,
+      "frames": 429,
+      "draws": 55,
+      "triangles": 32674,
+      "textures": 20,
+      "geometries": 16,
+      "renderMs": 2.199999988079071,
+      "busy": true
+    },
+    {
+      "time": 10405,
+      "frames": 430,
+      "draws": 55,
+      "triangles": 32674,
+      "textures": 20,
+      "geometries": 16,
+      "renderMs": 1.699999988079071,
+      "busy": true
+    },
+    {
+      "time": 10419.59999999404,
+      "frames": 431,
+      "draws": 55,
+      "triangles": 32674,
+      "textures": 20,
+      "geometries": 16,
+      "renderMs": 1.899999976158142,
+      "busy": true
+    },
+    {
+      "time": 10429,
+      "frames": 432,
+      "draws": 55,
+      "triangles": 32674,
+      "textures": 20,
+      "geometries": 16,
+      "renderMs": 1.5999999940395355,
+      "busy": true
+    },
+    {
+      "time": 10443.90000000596,
+      "frames": 433,
+      "draws": 55,
+      "triangles": 32674,
+      "textures": 20,
+      "geometries": 16,
+      "renderMs": 1.699999988079071,
+      "busy": true
+    },
+    {
+      "time": 10459.40000000596,
+      "frames": 434,
+      "draws": 55,
+      "triangles": 32674,
+      "textures": 20,
+      "geometries": 16,
+      "renderMs": 1.699999988079071,
+      "busy": true
+    },
+    {
+      "time": 10474.799999982119,
+      "frames": 435,
+      "draws": 55,
+      "triangles": 32674,
+      "textures": 20,
+      "geometries": 16,
+      "renderMs": 1.9000000059604645,
+      "busy": true
+    },
+    {
+      "time": 10482.90000000596,
+      "frames": 436,
+      "draws": 55,
+      "triangles": 32674,
+      "textures": 20,
+      "geometries": 16,
+      "renderMs": 1.199999988079071,
+      "busy": true
+    },
+    {
+      "time": 10499.799999982119,
+      "frames": 437,
+      "draws": 55,
+      "triangles": 32674,
+      "textures": 20,
+      "geometries": 16,
+      "renderMs": 1.4000000059604645,
+      "busy": true
+    },
+    {
+      "time": 10507.90000000596,
+      "frames": 438,
+      "draws": 55,
+      "triangles": 32674,
+      "textures": 20,
+      "geometries": 16,
+      "renderMs": 1.699999988079071,
+      "busy": true
+    },
+    {
+      "time": 10523.699999988079,
+      "frames": 439,
+      "draws": 55,
+      "triangles": 32674,
+      "textures": 20,
+      "geometries": 16,
+      "renderMs": 2,
+      "busy": true
+    },
+    {
+      "time": 10533.299999982119,
+      "frames": 440,
+      "draws": 55,
+      "triangles": 32674,
+      "textures": 20,
+      "geometries": 16,
+      "renderMs": 2.4000000059604645,
+      "busy": true
+    },
+    {
+      "time": 10555.59999999404,
+      "frames": 441,
+      "draws": 55,
+      "triangles": 32674,
+      "textures": 20,
+      "geometries": 16,
+      "renderMs": 1.7000000178813934,
+      "busy": true
+    },
+    {
+      "time": 10563.09999999404,
+      "frames": 442,
+      "draws": 55,
+      "triangles": 32674,
+      "textures": 20,
+      "geometries": 16,
+      "renderMs": 1.300000011920929,
+      "busy": true
+    },
+    {
+      "time": 10579.299999982119,
+      "frames": 443,
+      "draws": 55,
+      "triangles": 32674,
+      "textures": 20,
+      "geometries": 16,
+      "renderMs": 2.199999988079071,
+      "busy": true
+    },
+    {
+      "time": 10595.5,
+      "frames": 444,
+      "draws": 55,
+      "triangles": 32674,
+      "textures": 20,
+      "geometries": 16,
+      "renderMs": 1.7000000178813934,
+      "busy": true
+    },
+    {
+      "time": 10605,
+      "frames": 445,
+      "draws": 55,
+      "triangles": 32674,
+      "textures": 20,
+      "geometries": 16,
+      "renderMs": 1.699999988079071,
+      "busy": true
+    },
+    {
+      "time": 10620,
+      "frames": 446,
+      "draws": 55,
+      "triangles": 32674,
+      "textures": 20,
+      "geometries": 16,
+      "renderMs": 2,
+      "busy": true
+    },
+    {
+      "time": 10628.5,
+      "frames": 447,
+      "draws": 55,
+      "triangles": 32674,
+      "textures": 20,
+      "geometries": 16,
+      "renderMs": 1.300000011920929,
+      "busy": true
+    },
+    {
+      "time": 10643.09999999404,
+      "frames": 448,
+      "draws": 55,
+      "triangles": 32674,
+      "textures": 20,
+      "geometries": 16,
+      "renderMs": 1.899999976158142,
+      "busy": true
+    },
+    {
+      "time": 10659.90000000596,
+      "frames": 449,
+      "draws": 55,
+      "triangles": 32674,
+      "textures": 20,
+      "geometries": 16,
+      "renderMs": 2.2000000178813934,
+      "busy": true
+    },
+    {
+      "time": 10675.199999988079,
+      "frames": 450,
+      "draws": 55,
+      "triangles": 32674,
+      "textures": 20,
+      "geometries": 16,
+      "renderMs": 1.5999999940395355,
+      "busy": true
+    },
+    {
+      "time": 10683,
+      "frames": 451,
+      "draws": 55,
+      "triangles": 32674,
+      "textures": 20,
+      "geometries": 16,
+      "renderMs": 1.5,
+      "busy": true
+    },
+    {
+      "time": 10698.90000000596,
+      "frames": 452,
+      "draws": 55,
+      "triangles": 32674,
+      "textures": 20,
+      "geometries": 16,
+      "renderMs": 1.5999999940395355,
+      "busy": true
+    },
+    {
+      "time": 10715.09999999404,
+      "frames": 453,
+      "draws": 55,
+      "triangles": 32674,
+      "textures": 20,
+      "geometries": 16,
+      "renderMs": 1.300000011920929,
+      "busy": true
+    },
+    {
+      "time": 10731.09999999404,
+      "frames": 454,
+      "draws": 55,
+      "triangles": 32674,
+      "textures": 20,
+      "geometries": 16,
+      "renderMs": 1.5999999940395355,
+      "busy": true
+    },
+    {
+      "time": 10739,
+      "frames": 455,
+      "draws": 55,
+      "triangles": 32674,
+      "textures": 20,
+      "geometries": 16,
+      "renderMs": 1.9000000059604645,
+      "busy": true
+    },
+    {
+      "time": 10769.40000000596,
+      "frames": 456,
+      "draws": 56,
+      "triangles": 32676,
+      "textures": 21,
+      "geometries": 17,
+      "renderMs": 2.800000011920929,
+      "busy": true
+    },
+    {
+      "time": 10772.59999999404,
+      "frames": 457,
+      "draws": 56,
+      "triangles": 32676,
+      "textures": 21,
+      "geometries": 17,
+      "renderMs": 2,
+      "busy": true
+    },
+    {
+      "time": 10828.59999999404,
+      "frames": 458,
+      "draws": 56,
+      "triangles": 32676,
+      "textures": 21,
+      "geometries": 17,
+      "renderMs": 1.600000023841858,
+      "busy": true
+    },
+    {
+      "time": 10843.5,
+      "frames": 459,
+      "draws": 56,
+      "triangles": 32676,
+      "textures": 21,
+      "geometries": 17,
+      "renderMs": 1.300000011920929,
+      "busy": true
+    },
+    {
+      "time": 10853.299999982119,
+      "frames": 460,
+      "draws": 56,
+      "triangles": 32676,
+      "textures": 21,
+      "geometries": 17,
+      "renderMs": 1.800000011920929,
+      "busy": true
+    },
+    {
+      "time": 10867.59999999404,
+      "frames": 461,
+      "draws": 56,
+      "triangles": 32676,
+      "textures": 21,
+      "geometries": 17,
+      "renderMs": 1.5,
+      "busy": true
+    },
+    {
+      "time": 10884.199999988079,
+      "frames": 462,
+      "draws": 56,
+      "triangles": 32676,
+      "textures": 21,
+      "geometries": 17,
+      "renderMs": 2,
+      "busy": true
+    },
+    {
+      "time": 10891.09999999404,
+      "frames": 463,
+      "draws": 56,
+      "triangles": 32676,
+      "textures": 21,
+      "geometries": 17,
+      "renderMs": 1.7999999821186066,
+      "busy": true
+    },
+    {
+      "time": 10907.09999999404,
+      "frames": 464,
+      "draws": 56,
+      "triangles": 32676,
+      "textures": 21,
+      "geometries": 17,
+      "renderMs": 1.199999988079071,
+      "busy": true
+    },
+    {
+      "time": 10914.699999988079,
+      "frames": 465,
+      "draws": 56,
+      "triangles": 32676,
+      "textures": 21,
+      "geometries": 17,
+      "renderMs": 1.699999988079071,
+      "busy": true
+    },
+    {
+      "time": 10931.09999999404,
+      "frames": 466,
+      "draws": 56,
+      "triangles": 32676,
+      "textures": 21,
+      "geometries": 17,
+      "renderMs": 1.5999999940395355,
+      "busy": true
+    },
+    {
+      "time": 10939.799999982119,
+      "frames": 467,
+      "draws": 56,
+      "triangles": 32676,
+      "textures": 21,
+      "geometries": 17,
+      "renderMs": 1.4000000059604645,
+      "busy": true
+    },
+    {
+      "time": 10956.299999982119,
+      "frames": 468,
+      "draws": 56,
+      "triangles": 32676,
+      "textures": 21,
+      "geometries": 17,
+      "renderMs": 1.5,
+      "busy": true
+    },
+    {
+      "time": 10971.299999982119,
+      "frames": 469,
+      "draws": 56,
+      "triangles": 32676,
+      "textures": 21,
+      "geometries": 17,
+      "renderMs": 2,
+      "busy": true
+    },
+    {
+      "time": 10981.299999982119,
+      "frames": 470,
+      "draws": 56,
+      "triangles": 32676,
+      "textures": 21,
+      "geometries": 17,
+      "renderMs": 2.2000000178813934,
+      "busy": true
+    },
+    {
+      "time": 10996.299999982119,
+      "frames": 471,
+      "draws": 56,
+      "triangles": 32676,
+      "textures": 21,
+      "geometries": 17,
+      "renderMs": 1.800000011920929,
+      "busy": true
+    },
+    {
+      "time": 11011.5,
+      "frames": 472,
+      "draws": 56,
+      "triangles": 32676,
+      "textures": 21,
+      "geometries": 17,
+      "renderMs": 1.800000011920929,
+      "busy": true
+    },
+    {
+      "time": 11027.699999988079,
+      "frames": 473,
+      "draws": 56,
+      "triangles": 32676,
+      "textures": 21,
+      "geometries": 17,
+      "renderMs": 1.4000000059604645,
+      "busy": true
+    },
+    {
+      "time": 11035.299999982119,
+      "frames": 474,
+      "draws": 56,
+      "triangles": 32676,
+      "textures": 21,
+      "geometries": 17,
+      "renderMs": 1.7000000178813934,
+      "busy": true
+    },
+    {
+      "time": 11051.199999988079,
+      "frames": 475,
+      "draws": 56,
+      "triangles": 32676,
+      "textures": 21,
+      "geometries": 17,
+      "renderMs": 1.800000011920929,
+      "busy": true
+    },
+    {
+      "time": 11060.199999988079,
+      "frames": 476,
+      "draws": 56,
+      "triangles": 32676,
+      "textures": 21,
+      "geometries": 17,
+      "renderMs": 2.4000000059604645,
+      "busy": true
+    },
+    {
+      "time": 11075.199999988079,
+      "frames": 477,
+      "draws": 56,
+      "triangles": 32676,
+      "textures": 21,
+      "geometries": 17,
+      "renderMs": 1.9000000059604645,
+      "busy": true
+    },
+    {
+      "time": 11092,
+      "frames": 478,
+      "draws": 56,
+      "triangles": 32676,
+      "textures": 21,
+      "geometries": 17,
+      "renderMs": 1.5999999940395355,
+      "busy": true
+    },
+    {
+      "time": 11108.5,
+      "frames": 479,
+      "draws": 56,
+      "triangles": 32676,
+      "textures": 21,
+      "geometries": 17,
+      "renderMs": 2.5999999940395355,
+      "busy": true
+    },
+    {
+      "time": 11115,
+      "frames": 480,
+      "draws": 56,
+      "triangles": 32676,
+      "textures": 21,
+      "geometries": 17,
+      "renderMs": 1.9000000059604645,
+      "busy": true
+    },
+    {
+      "time": 11138.799999982119,
+      "frames": 481,
+      "draws": 56,
+      "triangles": 32676,
+      "textures": 21,
+      "geometries": 17,
+      "renderMs": 1.5999999940395355,
+      "busy": false
+    },
+    {
+      "time": 11225.299999982119,
+      "frames": 482,
+      "draws": 56,
+      "triangles": 32676,
+      "textures": 21,
+      "geometries": 17,
+      "renderMs": 1.5999999940395355,
+      "busy": false
+    }
+  ],
+  "longTasks": []
+}

@@ -32,6 +32,20 @@ export async function verifyTileArt({ call, evaluate, until, shot, dimensions, d
   assert.equal(receipts.teaching,34);
   await shot('teaching');
   if (process.env.STAGE_TEN_FEEDBACK) {
+    const idle = await evaluate(`(() => {
+      const current = document.querySelector('.rules-nav button[aria-current]');
+      const style = getComputedStyle(current);
+      return [style.borderLeftWidth, style.boxShadow, style.backgroundColor];
+    })()`);
+    assert.deepEqual(idle.slice(0, 2), ['0px', 'none']);
+    assert.notEqual(idle[2], 'rgba(0, 0, 0, 0)');
+    await call('Input.dispatchKeyEvent', { type:'keyDown', key:'Tab', code:'Tab', windowsVirtualKeyCode:9 });
+    await call('Input.dispatchKeyEvent', { type:'keyUp', key:'Tab', code:'Tab', windowsVirtualKeyCode:9 });
+    assert.ok(await evaluate(`(() => {
+      const active = document.activeElement;
+      const style = getComputedStyle(active);
+      return active.matches(':focus-visible') && style.outlineStyle !== 'none' && parseFloat(style.outlineWidth) > 0;
+    })()`));
     await evaluate("document.querySelector('.rules-nav nav button:nth-child(2)').click()");
     for (const [index,label] of [[1,'wrong'],[2,'correct']]) {
       await evaluate(`document.querySelector('.practice-options button:nth-child(${index})').click()`);

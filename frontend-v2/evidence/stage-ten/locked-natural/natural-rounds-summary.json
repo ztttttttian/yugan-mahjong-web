@@ -1,0 +1,44 @@
+[
+  {
+    "difficulty": "casual",
+    "ownDiscards": 8,
+    "hints": 3,
+    "expectedOpening": "local-1796956789518-1:1",
+    "terminal": "点炮胡牌",
+    "terminalPhoto": true,
+    "revision": 199,
+    "remaining": 47,
+    "bao": "Ton",
+    "result": "点炮胡牌",
+    "scores": [
+      -2,
+      8,
+      -2,
+      -4
+    ],
+    "seed": "random-163c8a3ec34db3195ab88e0031b09b26",
+    "replayActions": 199,
+    "decisions": 41
+  },
+  {
+    "difficulty": "challenge",
+    "ownDiscards": 3,
+    "hints": 3,
+    "expectedOpening": "local-1796956806062-2:1",
+    "terminal": "自摸胡牌",
+    "terminalPhoto": true,
+    "revision": 58,
+    "remaining": 73,
+    "bao": "Man7",
+    "result": "自摸胡牌",
+    "scores": [
+      -4,
+      8,
+      -2,
+      -2
+    ],
+    "seed": "random-51216b82d2f01ad39f45246fce687700",
+    "replayActions": 58,
+    "decisions": 11
+  }
+]

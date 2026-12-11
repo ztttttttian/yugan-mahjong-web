@@ -1,0 +1,47 @@
+{
+  "source": "测试浏览器把 zimo.wav 请求映射到项目既有 HU 音效，验证传输和解码。样本没有中文台词。",
+  "decoded": {
+    "unlocked": true,
+    "context": "running",
+    "music": "",
+    "error": "",
+    "seen": 3,
+    "tracks": [],
+    "active": {
+      "effects": 0,
+      "voice": 1
+    },
+    "cached": [
+      "voice/zh-CN/zimo.wav"
+    ],
+    "samples": [
+      {
+        "lane": "voice",
+        "name": "zimo",
+        "duration": 0.7
+      }
+    ]
+  },
+  "afterLeave": {
+    "unlocked": true,
+    "context": "running",
+    "music": "",
+    "error": "",
+    "seen": 3,
+    "tracks": [],
+    "active": {
+      "effects": 0,
+      "voice": 0
+    },
+    "cached": [
+      "voice/zh-CN/zimo.wav"
+    ],
+    "samples": [
+      {
+        "lane": "voice",
+        "name": "zimo",
+        "duration": 0.7
+      }
+    ]
+  }
+}

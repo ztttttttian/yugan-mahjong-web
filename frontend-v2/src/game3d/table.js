@@ -14,12 +14,12 @@ import { wallSize } from './wall-layout.js';
 
 export function createTable(host, handlers, { live = false } = {}) {
   const stage = createStage(host, { resize, error: handlers.error, context: recoverContext,
-    frame: () => { wallInstances?.update(entries); } });
+    frame: () => { concealedInstances?.update(entries); } });
   const { scene, camera, renderer, canvas, invalidate } = stage;
   const tiles = createTileKit(scene, invalidate, Math.min(8, renderer.capabilities.getMaxAnisotropy()));
   const props = createProps(scene, tiles.ivory, live ? { round: '', remaining: 0, turn: null } : demo, seats);
   const entries = new Map();
-  const wallInstances = live ? tiles.createWallInstances(wallSize) : null;
+  const concealedInstances = live ? tiles.createConcealedInstances(wallSize) : null;
   const pool = new Map();
   const effects = [];
   const ray = new THREE.Raycaster();
@@ -81,7 +81,9 @@ export function createTable(host, handlers, { live = false } = {}) {
     if (existing?.face === entry.face) return existing;
     if (existing) release(existing);
     const tile = acquire(entry.face);
-    if (wallInstances && entry.area === 'wall') tile.pivot.children.forEach(mesh => { mesh.visible = false; });
+    tile.instanced = Boolean(concealedInstances && !entry.face && (entry.area === 'wall' || entry.area === 'rack'));
+    // The original nodes still carry animation and layout transforms for the batch.
+    if (tile.instanced) tile.pivot.children.forEach(mesh => { mesh.visible = false; });
     entries.set(entry.id, tile);
     return tile;
   }
@@ -373,7 +375,7 @@ export function createTable(host, handlers, { live = false } = {}) {
       entries.clear();
       pool.clear();
       effects.length = 0;
-      wallInstances?.dispose();
+      concealedInstances?.dispose();
       tiles.dispose();
       props.dispose();
       stage.dispose();

@@ -1,0 +1,55 @@
+{
+  "viewports": [
+    {
+      "width": 1920,
+      "height": 1080,
+      "wall": 82,
+      "models": 136
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "wall": 82,
+      "models": 136
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "wall": 82,
+      "models": 136
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "wall": 82,
+      "models": 136
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "wall": 82,
+      "models": 136
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "wall": 82,
+      "models": 136
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "wall": 82,
+      "models": 136
+    }
+  ],
+  "steps": 156,
+  "traces": 30,
+  "downloads": [
+    "mahjong-round-1-actions.csv",
+    "mahjong-round-1-decisions.csv",
+    "mahjong-round-1-scores.csv",
+    "mahjong-round-1.json"
+  ],
+  "source": "经真实引擎自然终局的固定种子棋谱"
+}

@@ -47,6 +47,39 @@ export async function verifyStageEight({ call, evaluate, select, until, dimensio
   await until(() => exists('.review-wall'));
   if (process.env.STATIC) { await step(Math.floor(last / 2)); await shot('production-replay'); return; }
   await until(async () => (await inspect())?.snapshot.engineRevision === 0);
+  if (process.env.PROFILE_REPLAY) {
+    await dimensions(1920,1080);
+    await until(() => evaluate('innerWidth === 1920 && innerHeight === 1080'));
+    await delay(250);
+    const targets = [0.23, 0.72, 0.34, 0.91, 0.51, 0.13].map(fraction => Math.floor(last * fraction));
+    const samples = await evaluate(`(async targets => {
+      const range = document.querySelector('.review-timeline input[type=range]');
+      const host = document.querySelector('[data-replay-canvas]');
+      const samples = [];
+      for (const target of targets) {
+        const initial = host.inspect();
+        const start = performance.now();
+        range.value = target;
+        range.dispatchEvent(new Event('input', { bubbles: true }));
+        for (;;) {
+          await new Promise(requestAnimationFrame);
+          const state = host.inspect();
+          if (state.frames > initial.frames && state.snapshot.engineRevision === target && !state.busy) {
+            samples.push({ target, ms: performance.now() - start, draws: state.draws,
+              triangles: state.triangles, textures: state.textures, geometries: state.geometries,
+              canvasWidth: state.width, canvasHeight: state.height, pixelRatio: state.pixelRatio, graphics: state.graphics });
+            break;
+          }
+          if (performance.now() - start > 3000) throw new Error('Replay frame did not reach ' + target);
+        }
+      }
+      return samples;
+    })(${JSON.stringify(targets)})`);
+    await shot('replay-jump');
+    await writeFile(join(output, 'replay-profile.json'), JSON.stringify({ width:1920, height:1080,
+      browser:await call('Browser.getVersion'), actions:last, samples }, null, 2));
+    return;
+  }
   await shot('replay-start');
   await step(3);
   await snap('replay-opening', '.review-board');

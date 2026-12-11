@@ -127,7 +127,7 @@ export function createTileKit(scene, invalidate, anisotropy) {
     badgeMaterial?.map.dispose();
     badgeMaterial?.dispose();
   }
-  function createWallInstances(capacity) {
+  function createConcealedInstances(capacity) {
     const layers = [[body, ivory], [back, jade]].map(([shape, material]) => {
       const mesh = new THREE.InstancedMesh(shape, material, capacity);
       mesh.count = 0;
@@ -143,7 +143,7 @@ export function createTileKit(scene, invalidate, anisotropy) {
         let index = 0;
         let changed = false;
         for (const [id, tile] of entries) {
-          if (!id.startsWith('@wall-') || !tile.root.visible) continue;
+          if (!tile.instanced || !tile.root.visible) continue;
           const { position, quaternion, scale } = tile.root;
           const { y } = tile.pivot.position;
           const pitch = tile.pivot.rotation.x;
@@ -170,7 +170,7 @@ export function createTileKit(scene, invalidate, anisotropy) {
     };
   }
   return {
-    create, dispose, ivory, createWallInstances,
+    create, dispose, ivory, createConcealedInstances,
     get loaded() { return loaded; },
     get texturesReady() { return loaded === decals.size; },
   };

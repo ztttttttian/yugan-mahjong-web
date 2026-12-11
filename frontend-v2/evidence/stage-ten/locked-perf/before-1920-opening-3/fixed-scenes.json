@@ -1,0 +1,43 @@
+{
+  "dense-melds": {
+    "framesIn500Ms": 0,
+    "wall": 78,
+    "models": 136,
+    "draws": 175,
+    "triangles": 32738,
+    "geometries": 14,
+    "textures": 22,
+    "renderMs": 76.80000001192093
+  },
+  "midgame": {
+    "framesIn500Ms": 0,
+    "wall": 42,
+    "models": 136,
+    "draws": 258,
+    "triangles": 32760,
+    "geometries": 15,
+    "textures": 36,
+    "renderMs": 156.19999998807907
+  },
+  "late": {
+    "framesIn500Ms": 0,
+    "wall": 3,
+    "models": 136,
+    "draws": 377,
+    "triangles": 32842,
+    "geometries": 15,
+    "textures": 42,
+    "renderMs": 38.099999994039536
+  },
+  "home": {
+    "frames": 19,
+    "draws": 15,
+    "triangles": 2612,
+    "textures": 7,
+    "geometries": 7,
+    "renderMs": 0.3999999761581421,
+    "ready": true,
+    "active": true,
+    "framesIn1000Ms": 17
+  }
+}

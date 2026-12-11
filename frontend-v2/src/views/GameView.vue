@@ -121,7 +121,10 @@ onMounted(() => {
     session.hold('animation', busy.value);
     document.addEventListener('visibilitychange', visibility);
     visibility();
-    if (import.meta.env.DEV) host.value.inspect = table.inspect;
+    if (import.meta.env.DEV) {
+      host.value.inspect = table.inspect;
+      host.value.measure = table.measure;
+    }
   } catch (error) {
     console.warn(error);
     failure.value = '无法打开当前牌桌。你的存档仍可从首页查看。';

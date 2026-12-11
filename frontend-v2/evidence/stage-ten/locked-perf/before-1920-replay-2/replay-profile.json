@@ -1,0 +1,86 @@
+{
+  "width": 1920,
+  "height": 1080,
+  "browser": {
+    "protocolVersion": "1.3",
+    "product": "Edg/158.0.4370.61",
+    "revision": "@933a6f1fcbadb6aa7d2048f66b7228145e38e68d",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+    "jsVersion": "15.8.13.5"
+  },
+  "actions": 156,
+  "samples": [
+    {
+      "target": 35,
+      "ms": 407.09999999403954,
+      "draws": 155,
+      "triangles": 32690,
+      "textures": 14,
+      "geometries": 15,
+      "canvasWidth": 1092,
+      "canvasHeight": 560,
+      "pixelRatio": 1,
+      "graphics": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000468B) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "target": 112,
+      "ms": 312.90000000596046,
+      "draws": 202,
+      "triangles": 32728,
+      "textures": 14,
+      "geometries": 15,
+      "canvasWidth": 1572,
+      "canvasHeight": 682.390625,
+      "pixelRatio": 1,
+      "graphics": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000468B) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "target": 53,
+      "ms": 177,
+      "draws": 167,
+      "triangles": 32702,
+      "textures": 23,
+      "geometries": 15,
+      "canvasWidth": 1572,
+      "canvasHeight": 682.390625,
+      "pixelRatio": 1,
+      "graphics": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000468B) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "target": 141,
+      "ms": 106.09999999403954,
+      "draws": 167,
+      "triangles": 32702,
+      "textures": 25,
+      "geometries": 15,
+      "canvasWidth": 1572,
+      "canvasHeight": 682.390625,
+      "pixelRatio": 1,
+      "graphics": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000468B) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "target": 79,
+      "ms": 123.60000002384186,
+      "draws": 218,
+      "triangles": 32740,
+      "textures": 31,
+      "geometries": 15,
+      "canvasWidth": 1572,
+      "canvasHeight": 682.390625,
+      "pixelRatio": 1,
+      "graphics": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000468B) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "target": 20,
+      "ms": 41.900000005960464,
+      "draws": 182,
+      "triangles": 32712,
+      "textures": 31,
+      "geometries": 15,
+      "canvasWidth": 1572,
+      "canvasHeight": 682.390625,
+      "pixelRatio": 1,
+      "graphics": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000468B) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    }
+  ]
+}

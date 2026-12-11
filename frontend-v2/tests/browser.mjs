@@ -129,6 +129,7 @@ try {
   await call('Page.enable');
   await call('Runtime.enable');
   await call('Network.enable');
+  await call('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'no-preference' }] });
   await dimensions(1440, 900);
   const started = performance.now();
   const formal = process.env.STAGE_FOUR || process.env.STAGE_FIVE || process.env.STAGE_EIGHT_LIVE || process.env.STAGE_NINE_LIVE;
@@ -524,7 +525,7 @@ try {
         assert.deepEqual(await evaluate(`['difficulty','speed'].map(key => document.querySelector('[name='+key+']:checked').value)`), ['challenge', 'relaxed']);
         assert.ok(await evaluate("[...document.querySelectorAll('.setup-toggles input')].every(input => !input.checked)"));
         await returnHome();
-        for (let step = 0; step < 4; step++) {
+        for (let step = 0; step < 10; step++) {
           await evaluate("location.hash = '/prototype'");
           await until(tableReady);
           assert.equal(await evaluate("document.querySelectorAll('canvas').length"), 1);
@@ -540,7 +541,7 @@ try {
         await select('.motion-option input');
         await escape();
         await until(() => evaluate("!document.querySelector('dialog[open]')"));
-        assert.equal((await homeInfo()).active, true);
+        await until(async () => (await homeInfo())?.active === true);
         await call('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
         await until(async () => !(await homeInfo()).active);
       }
@@ -550,7 +551,7 @@ try {
     assert.deepEqual(issues, []);
     assert.deepEqual([...externals], []);
   } else if (process.env.STATIC) {
-    await until(() => evaluate("document.querySelector('canvas')?.width > 10 && performance.getEntriesByType('resource').filter(r => r.name.endsWith('.svg')).length >= 24"));
+    await until(() => evaluate("document.querySelector('canvas')?.width > 10 && performance.getEntriesByType('resource').filter(r => r.name.includes('/tiles/') && /\\.(svg|png)$/.test(r.name)).length >= 24"));
     await delay(350);
     await shot('production-subpath');
     await evaluate("location.hash = '/tiles'");
@@ -698,6 +699,9 @@ try {
     await until(() => evaluate("Boolean(document.querySelector('.model-scene canvas'))"));
     assert.deepEqual(await evaluate(`Promise.all([...document.querySelectorAll('.faces button')].map(async tile => {
       const image = tile.querySelector('img');
+      if (image.src.endsWith('.png')) {
+        return image.naturalWidth === 512 && image.naturalHeight === 768 ? null : image.src;
+      }
       const markup = await (await fetch(image.src)).text();
       const document = new DOMParser().parseFromString(markup, 'image/svg+xml');
       const rank = image.src.match(/(?:Pin|Sou)([1-9])\\.svg$/)?.[1];
@@ -736,7 +740,8 @@ try {
       if (count === 3) {
         await select('[aria-label="游戏菜单"]');
         await select('[aria-label="声音设置"]');
-        assert.match(await evaluate("document.querySelector('.settings-body').textContent"), /实际播放/);
+        assert.deepEqual(await evaluate("[...document.querySelectorAll('.settings-body [role=switch]')].map(control => control.getAttribute('aria-label'))"),
+          ['背景音乐', '动作音效', '中文语音']);
         await escape();
         await until(() => evaluate("!document.querySelector('dialog[open]')"));
         await select('#game-menu button:last-child');

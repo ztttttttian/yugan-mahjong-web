@@ -1,0 +1,57 @@
+{
+  "hardware": {
+    "before": {
+      "fps": 62.677,
+      "deal_window_fps": 50.352,
+      "frame_p95_ms": 30.4,
+      "draw_calls": 136,
+      "peak_draw_calls": 136,
+      "median_cpu_submit_ms": 2.0,
+      "long_tasks": 0
+    },
+    "after": {
+      "fps": 61.372,
+      "deal_window_fps": 46.494,
+      "frame_p95_ms": 36.2,
+      "draw_calls": 56,
+      "peak_draw_calls": 56,
+      "median_cpu_submit_ms": 1.7,
+      "long_tasks": 0
+    }
+  },
+  "software": {
+    "before": {
+      "fps": 5.527,
+      "deal_window_fps": 3.632,
+      "frame_p95_ms": 366.6,
+      "draw_calls": 136,
+      "peak_draw_calls": 136,
+      "median_cpu_submit_ms": 2.75,
+      "long_tasks": 55
+    },
+    "after": {
+      "fps": 5.693,
+      "deal_window_fps": 3.467,
+      "frame_p95_ms": 366.7,
+      "draw_calls": 56,
+      "peak_draw_calls": 56,
+      "median_cpu_submit_ms": 2.4,
+      "long_tasks": 55
+    }
+  },
+  "visual_diff": {
+    "bounds": [
+      90,
+      534,
+      106,
+      575
+    ],
+    "max_rgb": [
+      1,
+      1,
+      1
+    ],
+    "changed_pixels": 4,
+    "pixels": 1296000
+  }
+}

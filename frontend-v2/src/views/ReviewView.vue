@@ -109,7 +109,7 @@ async function seek(target, animate = false, peek = before.value, analyze = fals
     } else table.begin(frame.view);
     if (highlight) table.highlight(highlight);
     decision.value = frame.decision;
-    busy.value = table.inspect().busy;
+    busy.value = table.measure().busy;
     advance();
   } catch (failure) {
     if (token !== generation || destroyed) return;
