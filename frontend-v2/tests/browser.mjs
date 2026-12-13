@@ -483,6 +483,8 @@ try {
         assert.ok((await homeInfo()).frames > moving.frames);
         await select('[aria-label="设置"]');
         await select('.settings-sections button:nth-child(2)');
+        assert.equal(await evaluate(`document.querySelector('[aria-label="背景音乐"]').checked`), true);
+        await select('[aria-label="背景音乐"]');
         await select('[aria-label="背景音乐"]');
         await evaluate(`(() => {
           const slider = document.querySelector('[aria-label="音乐音量"]');

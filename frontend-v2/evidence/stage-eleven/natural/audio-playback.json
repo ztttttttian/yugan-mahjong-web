@@ -1,0 +1,662 @@
+{
+  "unlocked": true,
+  "context": "running",
+  "music": "hall",
+  "error": "",
+  "seen": 0,
+  "tracks": [
+    {
+      "name": "hall",
+      "paused": false,
+      "time": 11.078224,
+      "volume": 0.35
+    },
+    {
+      "name": "table",
+      "paused": true,
+      "time": 44.73151,
+      "volume": 0
+    }
+  ],
+  "active": {
+    "effects": 0,
+    "voice": 0
+  },
+  "cached": [
+    "effects/chow.wav",
+    "voice/actions/chi.mp3",
+    "effects/discard.wav",
+    "effects/draw.wav",
+    "voice/system/your_turn.mp3",
+    "voice/tiles/wan_6.mp3",
+    "effects/ui.wav",
+    "voice/tiles/tiao_6.mp3",
+    "voice/tiles/wan_5.mp3",
+    "voice/tiles/tiao_8.mp3",
+    "effects/fly-bao.wav",
+    "voice/actions/feibao.mp3",
+    "voice/tiles/tiao_7.mp3",
+    "voice/tiles/wan_2.mp3",
+    "voice/tiles/tiao_9.mp3",
+    "voice/tiles/white.mp3",
+    "voice/tiles/red.mp3",
+    "effects/hu.wav",
+    "voice/actions/zimo.mp3",
+    "effects/loss.wav",
+    "voice/system/game_over.mp3",
+    "voice/system/game_start.mp3",
+    "effects/dice.wav",
+    "effects/shuffle.wav",
+    "effects/open.wav",
+    "effects/deal.wav",
+    "effects/pong.wav",
+    "voice/actions/peng.mp3",
+    "voice/tiles/tiao_3.mp3",
+    "effects/exposed-kong.wav",
+    "voice/system/minggang.mp3",
+    "voice/tiles/tiao_5.mp3",
+    "voice/actions/hu.mp3"
+  ],
+  "samples": [
+    {
+      "lane": "effects",
+      "name": "discard",
+      "duration": 0.17002267573696145
+    },
+    {
+      "lane": "voice",
+      "name": "tiles/wan_5",
+      "duration": 0.6791836734693878
+    },
+    {
+      "lane": "effects",
+      "name": "draw",
+      "duration": 0.13002267573696144
+    },
+    {
+      "lane": "voice",
+      "name": "tiles/tiao_8",
+      "duration": 0.6530612244897959
+    },
+    {
+      "lane": "effects",
+      "name": "discard",
+      "duration": 0.17002267573696145
+    },
+    {
+      "lane": "effects",
+      "name": "draw",
+      "duration": 0.13002267573696144
+    },
+    {
+      "lane": "effects",
+      "name": "discard",
+      "duration": 0.17002267573696145
+    },
+    {
+      "lane": "effects",
+      "name": "draw",
+      "duration": 0.13002267573696144
+    },
+    {
+      "lane": "effects",
+      "name": "discard",
+      "duration": 0.17002267573696145
+    },
+    {
+      "lane": "voice",
+      "name": "system/your_turn",
+      "duration": 0.9142857142857143
+    },
+    {
+      "lane": "effects",
+      "name": "draw",
+      "duration": 0.13002267573696144
+    },
+    {
+      "lane": "effects",
+      "name": "ui",
+      "duration": 0.08
+    },
+    {
+      "lane": "effects",
+      "name": "discard",
+      "duration": 0.17002267573696145
+    },
+    {
+      "lane": "voice",
+      "name": "tiles/wan_6",
+      "duration": 0.6791836734693878
+    },
+    {
+      "lane": "effects",
+      "name": "fly-bao",
+      "duration": 0.43002267573696146
+    },
+    {
+      "lane": "effects",
+      "name": "draw",
+      "duration": 0.13002267573696144
+    },
+    {
+      "lane": "voice",
+      "name": "actions/feibao",
+      "duration": 0.7575510204081632
+    },
+    {
+      "lane": "effects",
+      "name": "discard",
+      "duration": 0.17002267573696145
+    },
+    {
+      "lane": "effects",
+      "name": "draw",
+      "duration": 0.13002267573696144
+    },
+    {
+      "lane": "effects",
+      "name": "discard",
+      "duration": 0.17002267573696145
+    },
+    {
+      "lane": "effects",
+      "name": "draw",
+      "duration": 0.13002267573696144
+    },
+    {
+      "lane": "voice",
+      "name": "system/your_turn",
+      "duration": 0.9142857142857143
+    },
+    {
+      "lane": "effects",
+      "name": "discard",
+      "duration": 0.17002267573696145
+    },
+    {
+      "lane": "voice",
+      "name": "system/your_turn",
+      "duration": 0.9142857142857143
+    },
+    {
+      "lane": "effects",
+      "name": "draw",
+      "duration": 0.13002267573696144
+    },
+    {
+      "lane": "effects",
+      "name": "ui",
+      "duration": 0.08
+    },
+    {
+      "lane": "effects",
+      "name": "discard",
+      "duration": 0.17002267573696145
+    },
+    {
+      "lane": "voice",
+      "name": "tiles/tiao_7",
+      "duration": 0.7053061224489796
+    },
+    {
+      "lane": "effects",
+      "name": "draw",
+      "duration": 0.13002267573696144
+    },
+    {
+      "lane": "voice",
+      "name": "tiles/wan_2",
+      "duration": 0.7053061224489796
+    },
+    {
+      "lane": "effects",
+      "name": "discard",
+      "duration": 0.17002267573696145
+    },
+    {
+      "lane": "effects",
+      "name": "draw",
+      "duration": 0.13002267573696144
+    },
+    {
+      "lane": "effects",
+      "name": "discard",
+      "duration": 0.17002267573696145
+    },
+    {
+      "lane": "effects",
+      "name": "draw",
+      "duration": 0.13002267573696144
+    },
+    {
+      "lane": "effects",
+      "name": "discard",
+      "duration": 0.17002267573696145
+    },
+    {
+      "lane": "voice",
+      "name": "system/your_turn",
+      "duration": 0.9142857142857143
+    },
+    {
+      "lane": "effects",
+      "name": "draw",
+      "duration": 0.13002267573696144
+    },
+    {
+      "lane": "effects",
+      "name": "ui",
+      "duration": 0.08
+    },
+    {
+      "lane": "effects",
+      "name": "discard",
+      "duration": 0.17002267573696145
+    },
+    {
+      "lane": "voice",
+      "name": "tiles/tiao_9",
+      "duration": 0.7053061224489796
+    },
+    {
+      "lane": "voice",
+      "name": "tiles/tiao_7",
+      "duration": 0.7053061224489796
+    },
+    {
+      "lane": "effects",
+      "name": "draw",
+      "duration": 0.13002267573696144
+    },
+    {
+      "lane": "effects",
+      "name": "discard",
+      "duration": 0.17002267573696145
+    },
+    {
+      "lane": "effects",
+      "name": "draw",
+      "duration": 0.13002267573696144
+    },
+    {
+      "lane": "effects",
+      "name": "discard",
+      "duration": 0.17002267573696145
+    },
+    {
+      "lane": "effects",
+      "name": "draw",
+      "duration": 0.13002267573696144
+    },
+    {
+      "lane": "effects",
+      "name": "discard",
+      "duration": 0.17002267573696145
+    },
+    {
+      "lane": "voice",
+      "name": "system/your_turn",
+      "duration": 0.9142857142857143
+    },
+    {
+      "lane": "effects",
+      "name": "draw",
+      "duration": 0.13002267573696144
+    },
+    {
+      "lane": "effects",
+      "name": "ui",
+      "duration": 0.08
+    },
+    {
+      "lane": "effects",
+      "name": "discard",
+      "duration": 0.17002267573696145
+    },
+    {
+      "lane": "voice",
+      "name": "tiles/white",
+      "duration": 0.6791836734693878
+    },
+    {
+      "lane": "voice",
+      "name": "tiles/tiao_9",
+      "duration": 0.7053061224489796
+    },
+    {
+      "lane": "effects",
+      "name": "draw",
+      "duration": 0.13002267573696144
+    },
+    {
+      "lane": "effects",
+      "name": "discard",
+      "duration": 0.17002267573696145
+    },
+    {
+      "lane": "effects",
+      "name": "chow",
+      "duration": 0.24
+    },
+    {
+      "lane": "voice",
+      "name": "actions/chi",
+      "duration": 0.5224489795918368
+    },
+    {
+      "lane": "effects",
+      "name": "discard",
+      "duration": 0.17002267573696145
+    },
+    {
+      "lane": "effects",
+      "name": "draw",
+      "duration": 0.13002267573696144
+    },
+    {
+      "lane": "effects",
+      "name": "discard",
+      "duration": 0.17002267573696145
+    },
+    {
+      "lane": "voice",
+      "name": "system/your_turn",
+      "duration": 0.9142857142857143
+    },
+    {
+      "lane": "effects",
+      "name": "draw",
+      "duration": 0.13002267573696144
+    },
+    {
+      "lane": "effects",
+      "name": "ui",
+      "duration": 0.08
+    },
+    {
+      "lane": "effects",
+      "name": "discard",
+      "duration": 0.17002267573696145
+    },
+    {
+      "lane": "voice",
+      "name": "tiles/red",
+      "duration": 0.7575510204081632
+    },
+    {
+      "lane": "voice",
+      "name": "tiles/wan_5",
+      "duration": 0.6791836734693878
+    },
+    {
+      "lane": "effects",
+      "name": "draw",
+      "duration": 0.13002267573696144
+    },
+    {
+      "lane": "voice",
+      "name": "actions/zimo",
+      "duration": 0.6530612244897959
+    },
+    {
+      "lane": "effects",
+      "name": "hu",
+      "duration": 0.7
+    },
+    {
+      "lane": "effects",
+      "name": "loss",
+      "duration": 0.49002267573696145
+    },
+    {
+      "lane": "voice",
+      "name": "system/game_over",
+      "duration": 1.0971428571428572
+    },
+    {
+      "lane": "voice",
+      "name": "system/game_start",
+      "duration": 1.253877551020408
+    },
+    {
+      "lane": "effects",
+      "name": "dice",
+      "duration": 0.34
+    },
+    {
+      "lane": "effects",
+      "name": "dice",
+      "duration": 0.34
+    },
+    {
+      "lane": "effects",
+      "name": "shuffle",
+      "duration": 0.4
+    },
+    {
+      "lane": "effects",
+      "name": "open",
+      "duration": 0.5500226757369614
+    },
+    {
+      "lane": "effects",
+      "name": "deal",
+      "duration": 0.36
+    },
+    {
+      "lane": "effects",
+      "name": "discard",
+      "duration": 0.17002267573696145
+    },
+    {
+      "lane": "effects",
+      "name": "draw",
+      "duration": 0.13002267573696144
+    },
+    {
+      "lane": "effects",
+      "name": "discard",
+      "duration": 0.17002267573696145
+    },
+    {
+      "lane": "effects",
+      "name": "pong",
+      "duration": 0.2700226757369614
+    },
+    {
+      "lane": "voice",
+      "name": "actions/peng",
+      "duration": 0.5746938775510204
+    },
+    {
+      "lane": "effects",
+      "name": "discard",
+      "duration": 0.17002267573696145
+    },
+    {
+      "lane": "effects",
+      "name": "draw",
+      "duration": 0.13002267573696144
+    },
+    {
+      "lane": "effects",
+      "name": "discard",
+      "duration": 0.17002267573696145
+    },
+    {
+      "lane": "effects",
+      "name": "pong",
+      "duration": 0.2700226757369614
+    },
+    {
+      "lane": "voice",
+      "name": "actions/peng",
+      "duration": 0.5746938775510204
+    },
+    {
+      "lane": "effects",
+      "name": "discard",
+      "duration": 0.17002267573696145
+    },
+    {
+      "lane": "voice",
+      "name": "system/your_turn",
+      "duration": 0.9142857142857143
+    },
+    {
+      "lane": "effects",
+      "name": "draw",
+      "duration": 0.13002267573696144
+    },
+    {
+      "lane": "voice",
+      "name": "tiles/tiao_7",
+      "duration": 0.7053061224489796
+    },
+    {
+      "lane": "effects",
+      "name": "ui",
+      "duration": 0.08
+    },
+    {
+      "lane": "effects",
+      "name": "discard",
+      "duration": 0.17002267573696145
+    },
+    {
+      "lane": "effects",
+      "name": "pong",
+      "duration": 0.2700226757369614
+    },
+    {
+      "lane": "voice",
+      "name": "tiles/tiao_3",
+      "duration": 0.7836734693877551
+    },
+    {
+      "lane": "effects",
+      "name": "discard",
+      "duration": 0.17002267573696145
+    },
+    {
+      "lane": "voice",
+      "name": "actions/peng",
+      "duration": 0.5746938775510204
+    },
+    {
+      "lane": "effects",
+      "name": "exposed-kong",
+      "duration": 0.34
+    },
+    {
+      "lane": "voice",
+      "name": "system/minggang",
+      "duration": 0.8359183673469388
+    },
+    {
+      "lane": "effects",
+      "name": "draw",
+      "duration": 0.13002267573696144
+    },
+    {
+      "lane": "effects",
+      "name": "discard",
+      "duration": 0.17002267573696145
+    },
+    {
+      "lane": "effects",
+      "name": "pong",
+      "duration": 0.2700226757369614
+    },
+    {
+      "lane": "voice",
+      "name": "actions/peng",
+      "duration": 0.5746938775510204
+    },
+    {
+      "lane": "effects",
+      "name": "discard",
+      "duration": 0.17002267573696145
+    },
+    {
+      "lane": "effects",
+      "name": "pong",
+      "duration": 0.2700226757369614
+    },
+    {
+      "lane": "voice",
+      "name": "actions/peng",
+      "duration": 0.5746938775510204
+    },
+    {
+      "lane": "effects",
+      "name": "discard",
+      "duration": 0.17002267573696145
+    },
+    {
+      "lane": "effects",
+      "name": "draw",
+      "duration": 0.13002267573696144
+    },
+    {
+      "lane": "effects",
+      "name": "discard",
+      "duration": 0.17002267573696145
+    },
+    {
+      "lane": "voice",
+      "name": "system/your_turn",
+      "duration": 0.9142857142857143
+    },
+    {
+      "lane": "effects",
+      "name": "draw",
+      "duration": 0.13002267573696144
+    },
+    {
+      "lane": "voice",
+      "name": "tiles/tiao_5",
+      "duration": 0.6530612244897959
+    },
+    {
+      "lane": "effects",
+      "name": "ui",
+      "duration": 0.08
+    },
+    {
+      "lane": "effects",
+      "name": "discard",
+      "duration": 0.17002267573696145
+    },
+    {
+      "lane": "voice",
+      "name": "tiles/tiao_6",
+      "duration": 0.7836734693877551
+    },
+    {
+      "lane": "effects",
+      "name": "hu",
+      "duration": 0.7
+    },
+    {
+      "lane": "effects",
+      "name": "loss",
+      "duration": 0.49002267573696145
+    },
+    {
+      "lane": "voice",
+      "name": "actions/hu",
+      "duration": 0.626938775510204
+    },
+    {
+      "lane": "voice",
+      "name": "system/game_over",
+      "duration": 1.0971428571428572
+    },
+    {
+      "lane": "voice",
+      "name": "system/game_start",
+      "duration": 1.253877551020408
+    }
+  ]
+}

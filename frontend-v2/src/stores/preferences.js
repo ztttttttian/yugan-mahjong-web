@@ -4,7 +4,7 @@ import { difficulties, speeds } from '../adapters/configuration.js';
 const storageKey = 'lintable.v2.preferences';
 const defaults = Object.freeze({
   difficulty: 'casual', speed: 'normal', sorted: true, animations: true, seatStatus: true,
-  hints: true, music: false, musicVolume: 35, sound: false, volume: 45, voice: false, voiceVolume: 65,
+  hints: true, music: true, musicVolume: 35, sound: false, volume: 45, voice: false, voiceVolume: 65,
 });
 
 function read() {

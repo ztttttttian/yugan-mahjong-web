@@ -28,6 +28,12 @@ export function presentationBatches(api, previous, next, options) {
   const goal = project(next, api.buildView(next, options.sorted));
   const action = next.actionLog.at(-1);
   const events = projectLegacyEvents(api.publicFeedback(previous, next));
+  for (const event of events) {
+    if (event.seat === 0 && event.type === 'DISCARD') {
+      event.face = goal.rivers[0].find(card => card.id === event.tileId)?.face;
+    }
+    if (event.type === 'HU') event.winners = [...next.settlement.winners];
+  }
   const batches = [];
   let step = 0;
   function push(items, snapshot = goal) {

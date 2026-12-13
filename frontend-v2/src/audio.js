@@ -1,14 +1,16 @@
+import { actionVoice, tileVoice } from './voice-map.js';
+
 const asset = path => import.meta.env.BASE_URL + 'audio/' + path;
+const musicFiles = { hall: 'bgm/hall.mp3', table: 'bgm/table.mp3' };
 const effects = {
   DICE:'dice', SHUFFLE:'shuffle', STACK:'open', DEAL:'deal', DRAW:'draw', DRAW_BAO:'draw-bao',
   DISCARD:'discard', CHOW:'chow', PONG:'pong', EXPOSED_KONG:'exposed-kong', CONCEALED_KONG:'concealed-kong',
   ADDED_KONG:'added-kong', HU:'hu', FLY_BAO:'fly-bao', FOUR_BAO:'four-bao', DRAWN:'drawn',
 };
-const calls = { CHOW:'chi', PONG:'peng', EXPOSED_KONG:'gang', CONCEALED_KONG:'gang',
-  ADDED_KONG:'gang', HU:'hu', SELF_DRAW:'zimo', FLY_BAO:'feibao', FOUR_BAO:'sibao', DRAWN:'liuju' };
 
 export function connectAudio(preferences, router) {
   const tracks = new Map();
+  const starting = new Set();
   const clips = new Map();
   const requests = new AbortController();
   const active = { effects: new Set(), voice: new Set() };
@@ -20,7 +22,9 @@ export function connectAudio(preferences, router) {
   let playing = '';
   let fade = 0;
   let generation = 0;
-  let voiceTicket = 0;
+  const voiceQueue = [];
+  let voiceGeneration = 0;
+  let loadingVoice = false;
   let roundId;
   let latestTick = 0;
   let ended = false;
@@ -50,16 +54,24 @@ export function connectAudio(preferences, router) {
   }
   function cancelClips() {
     generation++;
-    voiceTicket++;
-    stopLane('voice');
+    clearVoice();
     stopLane('effects');
+  }
+  function clearVoice() {
+    voiceGeneration++;
+    voiceQueue.length = 0;
+    loadingVoice = false;
+    stopLane('voice');
   }
   function mix() {
     if (context && gains.effects) {
       for (const [lane, level] of [['effects', preferences.sound ? preferences.volume : 0],
         ['voice', preferences.voice ? preferences.voiceVolume : 0]]) {
         gains[lane].gain.setTargetAtTime(level / 100, context.currentTime, 0.025);
-        if (!level) stopLane(lane);
+        if (!level) {
+          if (lane === 'voice') clearVoice();
+          else stopLane(lane);
+        }
       }
     }
   }
@@ -72,54 +84,91 @@ export function connectAudio(preferences, router) {
     }
     return clips.get(path);
   }
+  const available = () => !ended && gesture && context?.state === 'running' && !document.hidden;
+  const voiceEnabled = () => available() && preferences.voice && preferences.voiceVolume;
+
   async function clip(lane, name) {
-    const enabled = () => lane === 'voice' ? preferences.voice && preferences.voiceVolume : preferences.sound && preferences.volume;
-    if (!name || !gesture || context?.state !== 'running' || document.hidden || !enabled()) return;
+    if (!name || !available() || !preferences.sound || !preferences.volume) return;
     const token = generation;
-    const ticket = lane === 'voice' ? ++voiceTicket : 0;
     const started = performance.now();
-    const path = lane === 'voice' ? 'voice/zh-CN/' + name + '.wav' : 'effects/' + name + '.wav';
-    const sample = await buffer(path);
-    if (!sample || ended || token !== generation || !enabled() || document.hidden ||
-        performance.now() - started > 600 || (ticket && ticket !== voiceTicket)) return;
+    const sample = await buffer('effects/' + name + '.wav');
+    if (!sample || !available() || token !== generation || !preferences.sound || !preferences.volume ||
+        performance.now() - started > 600) return;
     const sources = active[lane];
-    if (lane === 'voice') stopLane(lane);
-    else if (sources.size >= 4) {
+    if (sources.size >= 4) {
       const first = sources.values().next().value;
       first.stop();
       first.disconnect();
       sources.delete(first);
     }
+    playSample(lane, name, sample);
+  }
+  function playSample(lane, name, sample) {
+    const sources = active[lane];
     const source = context.createBufferSource();
     source.buffer = sample;
     source.connect(gains[lane]);
     sources.add(source);
-    source.onended = () => { source.disconnect(); sources.delete(source); };
+    source.onended = () => {
+      source.disconnect();
+      sources.delete(source);
+      if (lane === 'voice') void drainVoice();
+    };
     source.start();
     if (import.meta.env.DEV) {
       samples.push({ lane, name, duration: sample.duration });
       if (samples.length > 120) samples.shift();
     }
   }
+  function speak(names, priority, lifetime = 1800) {
+    if (!voiceEnabled() || !names.length) return;
+    const expires = performance.now() + lifetime;
+    voiceQueue.push(...names.map(name => ({ name, priority, expires })));
+    voiceQueue.sort((a, b) => b.priority - a.priority);
+    voiceQueue.length = Math.min(voiceQueue.length, 8);
+    void drainVoice();
+  }
+  async function drainVoice() {
+    if (!voiceEnabled() || loadingVoice || active.voice.size) return;
+    const token = voiceGeneration;
+    loadingVoice = true;
+    try {
+      while (voiceQueue.length) {
+        const { name, expires } = voiceQueue.shift();
+        if (performance.now() >= expires) continue;
+        const sample = await buffer('voice/' + name + '.mp3');
+        if (token !== voiceGeneration || !voiceEnabled()) return;
+        if (!sample || performance.now() >= expires) continue;
+        playSample('voice', name, sample);
+        return;
+      }
+    } finally {
+      if (token === voiceGeneration) loadingVoice = false;
+    }
+  }
 
   function music() {
-    const next = gesture && !document.hidden && preferences.music && preferences.musicVolume
+    const next = !document.hidden && preferences.music && preferences.musicVolume
       ? router.currentRoute.value.path === '/game' ? 'table' : 'hall' : '';
     const target = preferences.musicVolume / 100;
     if (next && !tracks.has(next)) {
-      const audio = new Audio(asset('music/' + next + '.ogg'));
+      const audio = new Audio(asset(musicFiles[next]));
       audio.loop = true;
       audio.preload = 'auto';
       audio.volume = 0;
       tracks.set(next, audio);
     }
     const selected = tracks.get(next);
-    if (selected?.paused) selected.play().then(() => {
-      if (playing === next) error = '';
-    }).catch(failure => {
-      if (playing !== next || failure.name === 'AbortError') return;
-      error = failure.name === 'NotAllowedError' ? '等待下次网页交互' : '音乐无法播放';
-    });
+    if (selected?.paused && !starting.has(selected)) {
+      selected.volume = 0;
+      starting.add(selected);
+      selected.play().then(() => {
+        if (playing === next) error = '';
+      }).catch(failure => {
+        if (playing !== next || failure.name === 'AbortError') return;
+        error = failure.name === 'NotAllowedError' ? '等待下次网页交互' : '音乐无法播放';
+      }).finally(() => starting.delete(selected));
+    }
     if (playing === next && !fade && (!next || selected.volume === target)) return;
     playing = next;
     cancelAnimationFrame(fade);
@@ -164,12 +213,38 @@ export function connectAudio(preferences, router) {
     playing = '';
     for (const audio of tracks.values()) { audio.pause(); audio.volume = 0; }
   }
-  function begin(id) { roundId = id; seen.clear(); cancelClips(); }
+  function begin(id, fresh) {
+    roundId = id;
+    seen.clear();
+    cancelClips();
+    if (fresh) speak(['system/game_start'], 3);
+  }
+  function turn(id, revision) {
+    const key = id + ':turn:' + revision;
+    if (id !== roundId || seen.has(key)) return;
+    seen.add(key);
+    speak(['system/your_turn'], 3);
+  }
   function event(item) {
     if (item.demo || item.roundId !== roundId || !item.eventId || seen.has(item.eventId)) return;
     seen.add(item.eventId);
     clip('effects', effects[item.type]);
-    clip('voice', calls[item.type === 'HU' && item.selfDraw ? 'SELF_DRAW' : item.type]);
+    const action = actionVoice[item.type === 'HU' && item.selfDraw ? 'SELF_DRAW' : item.type];
+    if (item.type === 'HU' || item.type === 'DRAWN') {
+      const key = roundId + ':terminal-voice';
+      if (seen.has(key)) return;
+      seen.add(key);
+      clearVoice();
+      const winners = item.winners ?? [];
+      const announcements = winners.length === 3 ? ['system/triple_hu']
+        : winners.length > 1 ? [] : [action];
+      if (winners.includes(0) && winners.length < 3) announcements.push('system/victory');
+      speak([...announcements, 'system/game_over'], 3, 6000);
+    } else if (action) {
+      speak([action], action.startsWith('system/') ? 3 : 2);
+    } else if (item.seat === 0 && item.type === 'DISCARD' && tileVoice[item.face]) {
+      speak([tileVoice[item.face]], 1);
+    }
   }
   function select() {
     if (performance.now() - gestureTime > 1500 || performance.now() - latestTick < 75) return;
@@ -189,7 +264,9 @@ export function connectAudio(preferences, router) {
     } else mix();
     music();
   }, { detached:true, flush:'sync' });
-  const unroute = router.afterEach(() => { cancelClips(); music(); });
+  const unroute = router.afterEach((_to, _from, failure) => {
+    if (!failure) { cancelClips(); music(); }
+  });
   document.addEventListener('pointerdown', activate, true);
   document.addEventListener('pointerup', activate, true);
   document.addEventListener('keydown', activate, true);
@@ -198,7 +275,7 @@ export function connectAudio(preferences, router) {
   window.addEventListener('pagehide', pageHidden);
   window.addEventListener('pageshow', visibility);
   return {
-    begin, event, select, settle, cancelClips,
+    begin, turn, event, select, settle, cancelClips,
     inspect: () => ({ unlocked: gesture, context: context?.state, music: playing, error, seen: seen.size,
       tracks: Array.from(tracks, ([name,audio]) => ({ name, paused:audio.paused, time:audio.currentTime, volume:audio.volume })),
       active: Object.fromEntries(Object.entries(active).map(([name, sources]) => [name, sources.size])), cached: [...clips.keys()],

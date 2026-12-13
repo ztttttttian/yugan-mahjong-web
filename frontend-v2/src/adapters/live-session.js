@@ -63,7 +63,9 @@ export function createLiveSession(api, initial, config) {
     view = buildView(next, options.sorted);
     save();
     const final = project(next, view);
-    if (!session || previous.roundId !== next.roundId) config.present('begin', final);
+    if (!session || previous.roundId !== next.roundId) {
+      config.present('begin', final, next.revision === 0 || previous.roundId !== next.roundId);
+    }
     else {
       // LocalSession may append forced passes after the user's action. Replay only
       // that accepted suffix into temporary states to recover real checkpoints.

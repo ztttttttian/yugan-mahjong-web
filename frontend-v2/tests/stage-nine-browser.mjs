@@ -34,6 +34,7 @@ export async function verifyStageNine({ call, evaluate, inspect, select, until, 
     await call('Input.dispatchMouseEvent', { type:'mouseReleased', x,y, button:'left', clickCount:1 });
   }
   await physical('.settings-body [role=switch]');
+  await physical('.settings-body [role=switch]');
   await until(async () => (await audio()).tracks.some(track => track.name === 'hall' && track.time > 0.12),20000);
   await physical('[aria-label="动作音效"]');
   await physical('[aria-label="中文语音"]');
@@ -90,8 +91,8 @@ export async function verifyStageNine({ call, evaluate, inspect, select, until, 
     const state = await audio();
     return state.samples.some(sample => sample.name === 'hu') && state.tracks.filter(track => !track.paused).length === 1 && state;
   });
-  assert.ok(played.cached.some(path => path === 'voice/zh-CN/zimo.wav'));
-  assert.ok(!played.samples.some(sample => sample.lane === 'voice'));
+  assert.ok((await until(async () => (await audio()).samples.some(sample =>
+    sample.lane === 'voice' && sample.name === 'actions/zimo'))));
   evidence.playback = played;
   await move('/rules');
   await until(() => query('.catalogue img'));
@@ -160,11 +161,6 @@ export async function verifyVoiceReplacement({ call, evaluate, inspect, select, 
   createGameStorage(game, { getItem: () => null, setItem(key,value) { if (key === GAME_SAVE) saved = value; } })
     .write(initial,{speed:'fast'},true);
   await evaluate(`localStorage.setItem(${JSON.stringify(GAME_SAVE)},${JSON.stringify(saved)})`);
-  await call('Page.addScriptToEvaluateOnNewDocument', { source:`(() => {
-    const network = window.fetch;
-    window.fetch = (input, options) => network(
-      String(input).endsWith('/voice/zh-CN/zimo.wav') ? './audio/effects/hu.wav' : input, options);
-  })()` });
   const time = await evaluate('performance.timeOrigin');
   await call('Page.reload');
   await until(async () => {
@@ -181,9 +177,14 @@ export async function verifyVoiceReplacement({ call, evaluate, inspect, select, 
   await select('[data-live-action=HU]');
   const decoded = await until(async () => {
     const state = await audio();
-    return state.samples.some(sample => sample.name === 'zimo') && state;
+    return state.samples.some(sample => sample.name === 'system/game_over') && state;
+  }).catch(async error => {
+    console.error('Voice state at timeout:', await audio());
+    throw error;
   });
-  assert.deepEqual(decoded.samples.map(({lane,name}) => [lane,name]),[['voice','zimo']]);
+  assert.deepEqual(decoded.samples.map(({lane,name}) => [lane,name]),[
+    ['voice','actions/zimo'], ['voice','system/victory'], ['voice','system/game_over'],
+  ]);
   assert.equal(decoded.tracks.length,0);
   assert.equal(JSON.parse(await evaluate(`localStorage.getItem(${JSON.stringify(pref)})`)).voiceVolume,24);
   const board = await inspect();
@@ -194,8 +195,155 @@ export async function verifyVoiceReplacement({ call, evaluate, inspect, select, 
   await until(() => evaluate("Boolean(document.querySelector('.home-screen'))"));
   await delay(350);
   assert.deepEqual((await audio()).active,{ effects:0, voice:0 });
+  const claims = [];
+  const otherHands = [
+    [10,11,12,13,14,15,16,17,18,23,27,28,30],
+    [10,11,12,13,14,15,16,17,19,24,27,29,31], [4],
+  ];
+  const { act, tripleFixture } = require('../../tests/helpers.js');
+  const tileSamples = async () => (await audio()).samples
+    .filter(sample => sample.lane === 'voice' && sample.name.startsWith('tiles/'))
+    .map(sample => sample.name);
+  const drawState = fixture({ phase:'DRAW', hands:[[9,31], ...otherHands] });
+  createGameStorage(game, { getItem:() => null, setItem(key,value) { if (key === GAME_SAVE) saved = value; } })
+    .write(drawState,{speed:'fast'},false);
+  const beforeTiles = await tileSamples();
+  await evaluate(`localStorage.setItem(${JSON.stringify(GAME_SAVE)},${JSON.stringify(saved)})`);
+  await evaluate("location.hash='/game'");
+  const ownDraw = table => table?.feedback.some(event =>
+    event.seat === 0 && ['DRAW', 'DRAW_BAO'].includes(event.type));
+  await until(async () => ownDraw(await inspect()));
+  await delay(2000);
+  assert.deepEqual(await tileSamples(), beforeTiles);
+  for (const [face, expected] of [['Man1','tiles/wan_1'], ['Chun','tiles/red']]) {
+    const tile = await until(async () => {
+      const table = await inspect();
+      if (!table || table.busy) return false;
+      if (!table.snapshot.canDiscard) {
+        if (await evaluate("Boolean(document.querySelector('[data-live-action=PASS]:enabled'))")) {
+          await select('[data-live-action=PASS]');
+        }
+        return false;
+      }
+      const id = table.snapshot.own.find(card => card.face === face)?.id;
+      return table.hand.find(card => card.id === id && card.visible);
+    }, 45000);
+    await call('Input.dispatchTouchEvent', { type:'touchStart', touchPoints:[{ x:tile.x, y:tile.y }] });
+    await call('Input.dispatchTouchEvent', { type:'touchEnd', touchPoints:[] });
+    await until(() => evaluate("Boolean(document.querySelector('.commit-button:enabled'))"));
+    assert.deepEqual(await tileSamples(), beforeTiles);
+    await select('.commit-button');
+    beforeTiles.push(expected);
+    await until(async () => (await tileSamples()).length >= beforeTiles.length);
+    assert.deepEqual(await tileSamples(), beforeTiles);
+  }
+  await delay(2000);
+  assert.deepEqual(await tileSamples(), beforeTiles);
+  await evaluate("location.hash='/home'");
+  await until(() => evaluate("Boolean(document.querySelector('.home-screen'))"));
+  const cases = [
+    ['CHOW', [3,5], 'actions/chi'], ['PONG', [4,4], 'actions/peng'],
+    ['KONG', [4,4,4], 'system/minggang'],
+  ].map(([type, hand, file]) => {
+    const start = fixture({ currentSeat:3, hands:[hand,...otherHands] });
+    const response = act(start, 'DISCARD', 3, { tileId:start.players[3].hand[0] });
+    return [type, response, file];
+  });
+  cases.push(
+    ['KONG', fixture({ hands:[[4,4,4,4],[],[],[]] }), 'system/angang'],
+    ['KONG', fixture({ melds:[{ seat:0, kind:'PONG', types:[6,6,6] }], hands:[[6],[],[],[]] }), 'system/bugang'],
+    ['REVEAL_FOUR', fixture({ bao:4, hands:[[4,4,4,4],[],[],[]] }), 'actions/sibao'],
+  );
+  for (const [type, state, file] of cases) {
+    createGameStorage(game, { getItem:() => null, setItem(key,value) { if (key === GAME_SAVE) saved = value; } })
+      .write(state,{speed:'fast'},false);
+    await evaluate(`localStorage.setItem(${JSON.stringify(GAME_SAVE)},${JSON.stringify(saved)})`);
+    await evaluate("location.hash='/game'");
+    const selector = `[data-live-action=${type}]:enabled`;
+    await until(() => evaluate(`Boolean(document.querySelector(${JSON.stringify(selector)}))`));
+    const before = (await audio()).samples.length;
+    const tilesBeforeClaim = await tileSamples();
+    await select(selector);
+    if (await evaluate("Boolean(document.querySelector('dialog[open] .live-choice-list button'))")) {
+      const label = file === 'system/bugang' ? '补杠' : '';
+      await evaluate(`[...document.querySelectorAll('dialog[open] .live-choice-list button')]
+        .find(button => button.textContent.includes(${JSON.stringify(label)})).click()`);
+    }
+    await until(async () => (await audio()).samples.slice(before).some(sample => sample.name === file));
+    if (file === 'system/angang') {
+      await until(async () => ownDraw(await inspect()));
+      await delay(2000);
+      assert.deepEqual(await tileSamples(), tilesBeforeClaim);
+    }
+    await shot('voice-' + file.split('/').at(-1));
+    claims.push({ type, file });
+    await evaluate("location.hash='/home'");
+    await until(() => evaluate("Boolean(document.querySelector('.home-screen'))"));
+  }
+  const empty = fixture({ phase:'DRAW' });
+  empty.wall.splice(0).forEach((id, index) => empty.discards.push({
+    id, seat:index % 4, eventId:'voice-used-' + index, active:true, claimedBy:null, winBy:[],
+  }));
+  createGameStorage(game, { getItem:() => null, setItem(key,value) { if (key === GAME_SAVE) saved = value; } })
+    .write(empty,{speed:'fast'},false);
+  await evaluate(`localStorage.setItem(${JSON.stringify(GAME_SAVE)},${JSON.stringify(saved)})`);
+  const beforeDraw = (await audio()).samples.length;
+  await evaluate("location.hash='/game'");
+  const draw = await until(async () => {
+    const clips = (await audio()).samples.slice(beforeDraw).map(sample => sample.name);
+    return clips.includes('system/game_over') && clips;
+  });
+  assert.deepEqual(draw,['actions/liuju','system/game_over']);
+  await shot('voice-drawn');
+  await evaluate("location.hash='/home'");
+  await until(() => evaluate("Boolean(document.querySelector('.home-screen'))"));
+  const ready = tripleFixture(false);
+  const pending = act(ready, 'DISCARD', 0, { tileId:ready.players[0].hand[0] });
+  createGameStorage(game, { getItem:() => null, setItem(key,value) { if (key === GAME_SAVE) saved = value; } })
+    .write(pending,{speed:'fast'},false);
+  await evaluate(`localStorage.setItem(${JSON.stringify(GAME_SAVE)},${JSON.stringify(saved)})`);
+  const beforeTriple = (await audio()).samples.length;
+  await evaluate("location.hash='/game'");
+  const triple = await until(async () => {
+    const clips = (await audio()).samples.slice(beforeTriple).map(sample => sample.name);
+    return clips.includes('system/game_over') && clips;
+  });
+  assert.deepEqual(triple,['system/triple_hu','system/game_over']);
+  assert.equal((await audio()).active.voice, 1);
+  await evaluate(`document.querySelector('#app').__vue_app__.config.globalProperties.$pinia.state.value.preferences.voice = false`);
+  assert.equal((await audio()).active.voice, 0);
+  await shot('voice-triple-hu');
+  await evaluate("location.hash='/home'");
+  await until(() => evaluate("Boolean(document.querySelector('.home-screen'))"));
+  async function voiceSettings() {
+    await select('.home-header button');
+    await select('.settings-sections button:nth-child(2)');
+  }
+  await voiceSettings();
+  await shot('voice-disabled');
+  const muted = await evaluate(`JSON.parse(localStorage.getItem(${JSON.stringify(pref)}))`);
+  assert.deepEqual([muted.voice, muted.voiceVolume, muted.volume, muted.musicVolume], [false,24,17,28]);
+  const beforeReload = await evaluate('performance.timeOrigin');
+  await call('Page.reload');
+  await until(async () => await evaluate('performance.timeOrigin') !== beforeReload && (await audio())?.unlocked === false);
+  await until(() => evaluate("Boolean(document.querySelector('.home-screen'))"));
+  await voiceSettings();
+  assert.equal(await evaluate(`document.querySelector('[aria-label="中文语音"]').checked`), false);
+  await select('[aria-label="中文语音"]');
+  await shot('voice-reenabled');
+  assert.equal(await evaluate(`JSON.parse(localStorage.getItem(${JSON.stringify(pref)})).voice`), true);
+  await call('Input.dispatchTouchEvent', { type:'touchStart', touchPoints:[{ x:12,y:12 }] });
+  await call('Input.dispatchTouchEvent', { type:'touchEnd', touchPoints:[] });
+  await until(async () => (await audio()).context === 'running');
+  createGameStorage(game, { getItem:() => null, setItem(key,value) { if (key === GAME_SAVE) saved = value; } })
+    .write(initial,{speed:'fast'},false);
+  await evaluate(`localStorage.setItem(${JSON.stringify(GAME_SAVE)},${JSON.stringify(saved)})`);
+  await evaluate("location.hash='/game'");
+  await until(() => evaluate("Boolean(document.querySelector('[data-live-action=HU]:enabled'))"));
+  await select('[data-live-action=HU]');
+  await until(async () => (await audio()).samples.some(sample => sample.name === 'actions/zimo'));
   await writeFile(join(output,'voice-transport.json'),JSON.stringify({
-    source:'测试浏览器把 zimo.wav 请求映射到项目既有 HU 音效，验证传输和解码。样本没有中文台词。',
-    decoded, afterLeave:await audio(),
+    source:'实际女声 MP3，经正式对局的确认事件播放。',
+    decoded, discardVoice:beforeTiles, claims, draw, triple, muted, afterReenable:await audio(),
   },null,2));
 }

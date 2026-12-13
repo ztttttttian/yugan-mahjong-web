@@ -1,0 +1,44 @@
+[
+  {
+    "difficulty": "casual",
+    "ownDiscards": 9,
+    "hints": 3,
+    "expectedOpening": "local-1797155195039-1:1",
+    "terminal": "自摸胡牌",
+    "terminalPhoto": true,
+    "revision": 176,
+    "remaining": 51,
+    "bao": "Man1",
+    "result": "自摸胡牌",
+    "scores": [
+      -2,
+      8,
+      -4,
+      -2
+    ],
+    "seed": "random-c7d96d3a1224920e7de48b45b2d2f35a",
+    "replayActions": 176,
+    "decisions": 32
+  },
+  {
+    "difficulty": "challenge",
+    "ownDiscards": 2,
+    "hints": 2,
+    "expectedOpening": "local-1797155269968-2:1",
+    "terminal": "点炮胡牌",
+    "terminalPhoto": true,
+    "revision": 58,
+    "remaining": 76,
+    "bao": "Pin6",
+    "result": "点炮胡牌",
+    "scores": [
+      -5,
+      -3,
+      11,
+      -3
+    ],
+    "seed": "random-4b343284d7cd6d638e496888c820a94d",
+    "replayActions": 58,
+    "decisions": 17
+  }
+]

@@ -202,7 +202,9 @@ export async function verifyGame(browser) {
 
   await homeReady();
   if (process.env.STAGE_EIGHT_LIVE || stageNine) {
-    await evaluate(`localStorage.setItem(${JSON.stringify(pref)}, JSON.stringify({ animations: ${stageNine}, music:${stageNine}, sound:${stageNine} }))`);
+    await evaluate(`localStorage.setItem(${JSON.stringify(pref)}, JSON.stringify({
+      animations:${stageNine}, music:${stageNine}, sound:${stageNine}, voice:${stageNine}
+    }))`);
     await reload();
     await homeReady();
     await evaluate(`(() => {
