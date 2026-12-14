@@ -1,13 +1,46 @@
-export function bindHandInput(canvas,{enabled,version,hit,select,discard}){
- let down=null,clicks=[],disposed=false;
- const primary=e=>e.button===0&&e.isPrimary!==false;
- const close=(a,b)=>Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)<=10;
- function reset(){down=null;clicks=[];}
- function start(e){if(disposed||!primary(e)||!enabled())return reset();const id=hit(e);if(!id)return reset();down={id,key:version(),pointerId:e.pointerId,clientX:e.clientX,clientY:e.clientY};}
- function move(e){if(down&&(e.pointerId!==down.pointerId||!close(down,e)))reset();}
- function end(e){const a=down;down=null;if(disposed||!a||!primary(e)||!enabled()||e.pointerId!==a.pointerId||!close(a,e)||a.key!==version())return reset();const id=hit(e);if(!id||id!==a.id)return reset();clicks=[...clicks.slice(-1),{...a,clientX:e.clientX,clientY:e.clientY}];select(id);}
- function double(e){const[a,b]=clicks,valid=!disposed&&e.button===0&&enabled()&&a&&b&&a.id===b.id&&a.key===b.key&&b.key===version()&&close(b,e);reset();if(valid)discard?.(b.id);}
- const listeners={pointerdown:start,pointermove:move,pointerup:end,pointercancel:reset,dblclick:double};
- for(const[type,fn]of Object.entries(listeners))canvas.addEventListener(type,fn);
- return{reset,dispose(){disposed=true;reset();for(const[type,fn]of Object.entries(listeners))canvas.removeEventListener(type,fn);}};
+// Keep native double-click recognition, but require two hits on the same hand entity.
+export function bindHandInput(canvas, { enabled, version, hit, select, discard }) {
+  let down = null;
+  let clicks = [];
+  let disposed = false;
+  const primary = event => event.button === 0 && event.isPrimary !== false;
+  const samePoint = (a, b) => Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY) <= 10;
+  function reset() { down = null; clicks = []; }
+  function pointerDown(event) {
+    if (disposed || !primary(event) || !enabled()) return reset();
+    const id = hit(event);
+    if (!id) return reset();
+    down = { id, key: version(), pointerId: event.pointerId, clientX: event.clientX, clientY: event.clientY };
+  }
+  function pointerMove(event) {
+    if (down && (event.pointerId !== down.pointerId || !samePoint(down, event))) reset();
+  }
+  function pointerUp(event) {
+    const start = down;
+    down = null;
+    if (disposed || !start || !primary(event) || !enabled() || event.pointerId !== start.pointerId ||
+        !samePoint(start, event) || start.key !== version()) return reset();
+    const id = hit(event);
+    if (!id || id !== start.id) return reset();
+    clicks = [...clicks.slice(-1), { ...start, clientX: event.clientX, clientY: event.clientY }];
+    select(id);
+  }
+  function doubleClick(event) {
+    const [first, second] = clicks;
+    const valid = !disposed && event.button === 0 && enabled() && first && second &&
+      first.id === second.id && first.key === second.key && second.key === version() && samePoint(second, event);
+    reset();
+    if (valid) discard?.(second.id);
+  }
+  const listeners = { pointerdown: pointerDown, pointermove: pointerMove, pointerup: pointerUp,
+    pointercancel: reset, dblclick: doubleClick };
+  for (const [type, handler] of Object.entries(listeners)) canvas.addEventListener(type, handler);
+  return {
+    reset,
+    dispose() {
+      disposed = true;
+      reset();
+      for (const [type, handler] of Object.entries(listeners)) canvas.removeEventListener(type, handler);
+    },
+  };
 }

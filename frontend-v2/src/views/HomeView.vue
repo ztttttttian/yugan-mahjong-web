@@ -65,6 +65,5 @@ onMounted(async () => {
 
 <style scoped>
 .home-rules { display:flex; align-items:center; width:100%; gap:10px; color:#edf4ed; font-weight:700; text-decoration:none; }
-.home-rules svg:last-child { margin-left:auto; }
 .home-rules:hover { color:#f2cd84; }
 </style>

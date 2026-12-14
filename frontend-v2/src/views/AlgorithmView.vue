@@ -58,7 +58,7 @@ function open(key) { panel.value = key; window.scrollTo({ top: 0, behavior: 'ins
           <ol>
             <li v-for="(node,i) in flow" :key="node.label">
               <button type="button" :aria-pressed="i === activeNode" @click="activeNode = i">{{ node.label }}</button>
-              
+
             </li>
           </ol>
           <div class="lab-node" role="status">

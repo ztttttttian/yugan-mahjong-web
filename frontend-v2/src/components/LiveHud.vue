@@ -31,7 +31,7 @@ function actionLabel(action, phase) {
     <div class="header-actions">
       <button v-if="busy" class="icon-button" aria-label="跳过动画" @click="$emit('skip')">跳过</button>
       <button v-if="current && !current.review" class="icon-button" :aria-label="current.paused ? '继续游戏' : '暂停游戏'"
-        @click="$emit('pause')">{{current.paused?'继续':'暂停'}}</button>
+        @click="$emit('pause')">{{ current.paused ? '继续' : '暂停' }}</button>
     </div>
     <section v-if="menu" class="table-panel game-menu" aria-label="对局菜单">
       <strong>临桌 · 余干麻将</strong>
@@ -61,7 +61,7 @@ function actionLabel(action, phase) {
     <span v-if="visual.turn !== null"> · {{ seats[visual.turn].wind }}家行动</span></span>
   </div>
   <div v-if="current && !$slots.prompt" class="status-line live-status" data-live-status role="status"
-    :class="{'has-ting':current.waits?.length&&!current.review}">{{current.paused?'对局已暂停':status||current.status}}</div>
+    :class="{ 'has-ting': current.waits?.length && !current.review }">{{ current.paused ? '对局已暂停' : status || current.status }}</div>
   <section v-if="current" class="table-controls live-controls" aria-label="对局操作">
     <slot name="prompt" />
     <div class="action-row">
@@ -77,18 +77,20 @@ function actionLabel(action, phase) {
       </template>
     </div>
   </section>
-  <button v-if="current?.waits?.length&&!current.review" class="live-ting-button" data-ting-button type="button" :disabled="!ready||busy"
-    aria-label="听牌，查看可以胡的牌" aria-haspopup="dialog" @click="$emit('ting',$event.currentTarget)">听</button>
+  <button v-if="current?.waits?.length && !current.review" type="button" class="live-ting-button" data-ting-button :disabled="!ready || busy"
+    aria-label="听牌，查看可以胡的牌" aria-haspopup="dialog" @click="$emit('ting', $event.currentTarget)">听</button>
   <SettingsDialog ref="settings" @open-change="$emit('modal', 'settings', $event)" />
 </template>
 
 <style scoped>
-.live-status,.live-ting-button{--corner-right:max(24px,env(safe-area-inset-right));--corner-bottom:max(112px,17dvh,var(--hand-corner-bottom,0px));--ting-size:54px;position:absolute;right:var(--corner-right);bottom:var(--corner-bottom)}
-.live-status{z-index:5;max-width:min(300px,calc(100% - 32px));margin:0;padding:8px 12px;border:1px solid #678b8b55;border-radius:8px;background:#173640dc;font-size:clamp(12px,1.05vw,16px);line-height:1.45;white-space:normal;text-align:right;overflow-wrap:anywhere;pointer-events:none}
-.live-status.has-ting{right:calc(var(--corner-right) + var(--ting-size) + 12px);bottom:calc(var(--corner-bottom) + 6px);max-width:min(300px,calc(100% - 112px))}
-.live-ting-button{z-index:6;width:var(--ting-size);height:var(--ting-size);display:grid;place-items:center;padding:0;border:2px solid #f4d18e;border-radius:50%;background:#efc37a;color:#302d22;font-size:30px;font-weight:650;box-shadow:0 3px 0 #846535;cursor:pointer}
-.live-ting-button:focus-visible{outline:3px solid #fff4d4;outline-offset:4px}
-@media(max-width:600px),(max-height:550px){.live-status,.live-ting-button{--corner-right:max(14px,env(safe-area-inset-right));--corner-bottom:max(88px,16dvh,var(--hand-corner-bottom,0px));--ting-size:44px}.live-status{padding:6px 9px}.live-ting-button{font-size:25px}}
+.live-status,.live-ting-button {--corner-right:max(24px,env(safe-area-inset-right));--corner-bottom:max(112px,17dvh,var(--hand-corner-bottom,0px));--ting-size:54px;position:absolute;right:var(--corner-right);bottom:var(--corner-bottom);}
+.live-status {z-index:5;max-width:min(300px,calc(100% - 32px));margin:0;padding:8px 12px;border:1px solid #678b8b55;border-radius:8px;background:#173640dc;font-size:clamp(12px,1.05vw,16px);line-height:1.45;white-space:normal;text-align:right;overflow-wrap:anywhere;pointer-events:none;}
+.live-status.has-ting {right:calc(var(--corner-right) + var(--ting-size) + 12px);bottom:calc(var(--corner-bottom) + 6px);max-width:min(300px,calc(100% - 112px));}
+.live-ting-button {z-index:6;width:var(--ting-size);height:var(--ting-size);display:grid;place-items:center;padding:0;border:2px solid #f4d18e;border-radius:50%;background:#efc37a;color:#302d22;font-size:30px;font-weight:650;box-shadow:0 3px 0 #846535,0 5px 12px #071a2355;cursor:pointer;}
+.live-ting-button:hover {background:#ffda95;}
+.live-ting-button:focus-visible {outline:3px solid #fff4d4;outline-offset:4px;}
+@media(max-width:600px),(max-height:550px){.live-status,.live-ting-button {--corner-right:max(14px,env(safe-area-inset-right));--corner-bottom:max(88px,16dvh,var(--hand-corner-bottom,0px));--ting-size:44px;}.live-status {padding:6px 9px;}.live-ting-button {font-size:25px;}}
+
 .terminal-delta { position:absolute; right:4px; top:100%; z-index:2; color:#ffdb86; font-size:clamp(13px,2.15vw,28px);
   line-height:1.05; padding:2px 6px; background:#182e36ed; border-radius:5px; text-shadow:0 1px 2px #071b20;
   animation:score-enter .48s both; }

@@ -14,7 +14,8 @@ import { engine, storage } from '../adapters/browser-game.js';
 const preferences = usePreferences();
 const router = useRouter();
 const draft = reactive({ ...preferences.setup });
-const styles=difficulties;
+const algorithmOptions = algorithms;
+const styles = difficulties;
 const confirm = ref(null);
 const error = ref('');
 const starting = ref(false);
@@ -49,7 +50,7 @@ function start() {
         <div class="setup-notice"><strong>本地人机对局</strong><p>真人一席，三家电脑。开局设置和每次已确认的动作会保存到此浏览器。</p></div>
       </aside>
       <form class="setup-form" @submit.prevent="start">
-        <OptionGroup v-model="draft.algorithm" name="algorithm" label="选择电脑算法" :options="algorithms" class="setup-algorithms" />
+        <OptionGroup v-model="draft.algorithm" name="algorithm" label="选择电脑算法" :options="algorithmOptions" class="setup-algorithms" />
         <OptionGroup v-model="draft.difficulty" name="difficulty" label="电脑打法" :options="styles" />
         <OptionGroup v-model="draft.speed" name="speed" label="出牌节奏" :options="speeds" compact />
         <div class="setup-toggles">

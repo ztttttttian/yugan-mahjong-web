@@ -1,0 +1,77 @@
+{
+  "checks": [
+    "真实上家中 + 发/白板宝可吃，点击后实体转移、暗手数量及副露正确",
+    "截图二准确列出三条、九条、北、白板；查看期间停止推进且关闭后恢复",
+    "手动暂停状态下查看再关闭听牌不会擅自继续",
+    "七种尺寸下听按钮位于右下、34种听牌弹窗可滚动且无横向溢出",
+    "补成胡牌后隐藏听按钮，点击真实胡牌成功并保留带宝证明",
+    "未听牌时不显示听按钮",
+    "四种原有算法均在三维对局中实际执行，搜索与网络计数符合各自路径"
+  ],
+  "viewports": [
+    {
+      "width": 2048,
+      "height": 1232,
+      "position": "bottom-right",
+      "waitTypes": 34
+    },
+    {
+      "width": 1536,
+      "height": 960,
+      "position": "bottom-right",
+      "waitTypes": 34
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "position": "bottom-right",
+      "waitTypes": 34
+    },
+    {
+      "width": 1000,
+      "height": 580,
+      "position": "bottom-right",
+      "waitTypes": 34
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "position": "bottom-right",
+      "waitTypes": 34
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "position": "bottom-right",
+      "waitTypes": 34
+    },
+    {
+      "width": 320,
+      "height": 700,
+      "position": "bottom-right",
+      "waitTypes": 34
+    }
+  ],
+  "algorithms": [
+    {
+      "algorithm": "rules",
+      "iterations": 0,
+      "network": 0
+    },
+    {
+      "algorithm": "mcts",
+      "iterations": 224,
+      "network": 0
+    },
+    {
+      "algorithm": "neural",
+      "iterations": 0,
+      "network": 13
+    },
+    {
+      "algorithm": "hybrid",
+      "iterations": 224,
+      "network": 793
+    }
+  ]
+}

@@ -38,7 +38,6 @@
 .ui-option input:checked + .ui-option-body { border-color:#82ab9d; background:#24464a; }
 .ui-option input:focus-visible + .ui-option-body, .ui-switch input:focus-visible + i { outline:2px solid var(--ui-accent); outline-offset:3px; }
 .ui-option-body strong { font-size:21px; line-height:1.2; }
-.ui-option-icon { color: #a5cec2; }
 .ui-option-description { font-size: 16px; color: var(--ui-ink); }
 .ui-option-body small { font-size: 14px; color: var(--ui-muted); }
 .ui-option-indicator {

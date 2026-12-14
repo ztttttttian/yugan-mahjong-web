@@ -152,7 +152,7 @@ function discard() {
 .rules-nav nav { display:grid; gap:1px; }
 .rules-nav nav button { display:flex; align-items:center; gap:9px; min-height:46px; padding:5px 9px; text-align:left; border:0; border-radius:6px; color:inherit; background:transparent; cursor:pointer; font-size:clamp(18px,1.36vw,20px); }
 .rules-nav nav button span { color:#617e72; min-width:17px; font-size:13px; }
-.rules-completed{margin-left:auto;font-size:12px;white-space:nowrap}
+.rules-completed { margin-left:auto; font-size:12px; white-space:nowrap; }
 .rules-nav nav button:hover,.rules-nav nav button[aria-current] { background:#deeadc; font-weight:700; }
 .rules-reset { display:flex; align-items:center; gap:6px; border:0; color:#315e50; background:transparent; min-height:44px; cursor:pointer; }
 .rules-content { min-width:0; padding:clamp(23px,4.1vw,68px) clamp(16px,4.5vw,82px) 25px; --strip-tile:clamp(28px, 4.4vw,65px); }

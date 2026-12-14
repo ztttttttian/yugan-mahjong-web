@@ -1,4 +1,4 @@
-import {isAlgorithm} from '../ai/catalog.js';
+import { isAlgorithm } from '../ai/catalog.js';
 import { roundReview } from '../adapters/round-review.js';
 
 export const format = 'lintable-mahjong-history';
@@ -13,7 +13,7 @@ export function seal(api, state, options = {}, tracking = {}) {
   if (!state.settlement) throw Error('本局尚未终局。');
   return {
     format, version, engineVersion, id: 'local:' + state.roundId, source: 'local',
-    roundId: state.roundId, sessionId: state.sessionId, algorithm:options.algorithm??'rules', difficulty: options.difficulty ?? null,
+    roundId: state.roundId, sessionId: state.sessionId, algorithm: options.algorithm ?? 'rules', difficulty: options.difficulty ?? null,
     startedAt: tracking.startedAt ?? null, endedAt: tracking.endedAt ?? null,
     replay: api.game.replayRecord(state), final: api.game.serialize(state),
     result: roundReview(state, api.buildView(state)),
@@ -40,8 +40,8 @@ export function importEnvelope(input) {
   const replay = checkReplay(input?.format === format ? input.replay : input);
   return {
     format, version, engineVersion: input?.engineVersion ?? null, id: 'import:' + crypto.randomUUID(),
-    source: 'import', algorithm:isAlgorithm(input?.algorithm)?input.algorithm:'rules', roundId: input?.format === format ? input.roundId : replay.actions.at(-1).roundId,
-    sessionId: replay.sessionId, difficulty: ['casual','challenge'].includes(input?.difficulty) ? input.difficulty : null,
+    source: 'import', roundId: input?.format === format ? input.roundId : replay.actions.at(-1).roundId,
+    sessionId: replay.sessionId, algorithm: isAlgorithm(input?.algorithm) ? input.algorithm : 'rules', difficulty: ['casual','challenge'].includes(input?.difficulty) ? input.difficulty : null,
     startedAt: Number.isFinite(input?.startedAt) ? input.startedAt : null, endedAt: Number.isFinite(input?.endedAt) ? input.endedAt : null,
     replay, final: typeof input?.final === 'string' ? input.final : null,
     decisions: input?.format === format && Array.isArray(input.decisions) ? input.decisions : [],
@@ -55,8 +55,14 @@ export function validDecisions(record) {
         !['casual','challenge'].includes(trace.difficulty) || trace.roundId !== record.roundId || ![1,2,3].includes(trace.seat)) continue;
     const action = record.replay.actions[trace.revision];
     if (action?.actionId === trace.actionId && action.roundId === trace.roundId && action.seat === trace.seat && !action.automatic) {
-      const { roundId, revision, actionId, seat, difficulty, algorithmMs,algorithm,diagnostics } = trace;
-      selected.set(revision, { roundId, revision, actionId, seat, difficulty, algorithmMs, ...(isAlgorithm(algorithm)?{algorithm,diagnostics}:{}) });
+      const { roundId, revision, actionId, seat, difficulty, algorithmMs } = trace;
+      const policy = isAlgorithm(trace.algorithm) ? { algorithm: trace.algorithm } : {};
+      if (trace.diagnostics && policy.algorithm) {
+        policy.diagnostics = Object.fromEntries(['ruleEvaluations','networkEvaluations','iterations','nodes','maxDepth','simulatedDraws','simulatedWins']
+          .filter(key => Number.isSafeInteger(trace.diagnostics[key]) && trace.diagnostics[key] >= 0)
+          .map(key => [key, trace.diagnostics[key]]));
+      }
+      selected.set(revision, { roundId, revision, actionId, seat, difficulty, algorithmMs, ...policy });
     }
   }
   return selected;

@@ -11,7 +11,7 @@ import { arrangement } from './table-layout.js';
 import { animateBatch } from './table-animations.js';
 import { createAnimationQueue } from './animation-queue.js';
 import { wallSize } from './wall-layout.js';
-import {bindHandInput} from './hand-input.js';
+import { bindHandInput } from './hand-input.js';
 
 export function createTable(host, handlers, { live = false } = {}) {
   const stage = createStage(host, { resize, error: handlers.error, context: recoverContext,
@@ -29,7 +29,7 @@ export function createTable(host, handlers, { live = false } = {}) {
   let inset = 0;
   let selected = null;
   let handInput;
-  let inputSuspended=false;
+  let inputSuspended = false;
   let suggested = null;
   let previewed = null;
   let motion = true;
@@ -51,8 +51,8 @@ export function createTable(host, handlers, { live = false } = {}) {
     },
     reconcile,
     state(status) {
-      inputSuspended=status.suspended;
-      if(status.busy||status.suspended)handInput?.reset();
+      inputSuspended = status.suspended;
+      if (status.busy || status.suspended) handInput?.reset();
       stage.setAnimationQuality(status.busy && !status.suspended);
       handlers.playing(status);
     },
@@ -166,8 +166,9 @@ export function createTable(host, handlers, { live = false } = {}) {
   function placeControls() {
     const surface = host.parentElement;
     const { width, height } = stage.size;
-    const hand=[...rendered.values()].filter(entry=>entry.area==='hand').map(entry=>bounds(entries.get(entry.id)));
-    if(hand.length)surface.style.setProperty('--hand-corner-bottom',(height-Math.min(...hand.map(r=>r.top))+14)+'px');
+    const hand = [...rendered.values()].filter(entry => entry.area === 'hand')
+      .map(entry => bounds(entries.get(entry.id)));
+    if (hand.length) surface.style.setProperty('--hand-corner-bottom', (height - Math.min(...hand.map(rect => rect.top)) + 14) + 'px');
     else surface.style.removeProperty('--hand-corner-bottom');
     const own = [...rendered.values()].filter(entry => entry.area === 'meld' && entry.seat === 0)
       .map(entry => bounds(entries.get(entry.id))).filter(rect => rect.left < width / 2 + 150 && rect.right > width / 2 - 150);
@@ -232,13 +233,18 @@ export function createTable(host, handlers, { live = false } = {}) {
     const hit = ray.intersectObjects([...map.keys()], true)[0];
     let node = hit?.object;
     while (node && !map.has(node)) node = node.parent;
-    return node?map.get(node):null;
+    return node ? map.get(node) : null;
   }
-  handInput=bindHandInput(canvas,{
-    enabled:()=>!queue.busy&&!inputSuspended&&Boolean(queue.current?.canDiscard)&&handlers.canPick?.()!==false,
-    version:()=>JSON.stringify([queue.current?.roundId,queue.current?.engineRevision,queue.current?.revision]),
-    hit:hitHand,select,
-    discard:live?id=>{const snapshot=queue.current,card=snapshot.own.find(item=>item.id===id);if(card&&rendered.get(id)?.area==='hand')handlers.discard?.(card,snapshot);}:undefined,
+  handInput = bindHandInput(canvas, {
+    enabled: () => !queue.busy && !inputSuspended && Boolean(queue.current?.canDiscard) && handlers.canPick?.() !== false,
+    version: () => JSON.stringify([queue.current?.roundId, queue.current?.engineRevision, queue.current?.revision]),
+    hit: hitHand,
+    select,
+    discard: live ? id => {
+      const snapshot = queue.current;
+      const card = snapshot.own.find(item => item.id === id);
+      if (card && rendered.get(id)?.area === 'hand') handlers.discard?.(card, snapshot);
+    } : undefined,
   });
   function begin(snapshot) {
     handInput?.reset();
@@ -319,7 +325,7 @@ export function createTable(host, handlers, { live = false } = {}) {
       winningTileRendered: [...rendered.values()].filter(entry => entry.id === queue.current.winningId).length,
       hand: queue.current.own.map(({ id }) => {
         const tile = entries.get(id);
-        let left = Infinity, right = -Infinity, bottom = -Infinity;
+        let left = Infinity, right = -Infinity, top = Infinity, bottom = -Infinity;
         tile.pivot.children.slice(0, 2).forEach(mesh => {
           const positions = mesh.geometry.attributes.position;
           for (let i = 0; i < positions.count; i++) {
@@ -327,12 +333,13 @@ export function createTable(host, handlers, { live = false } = {}) {
             const { x, y } = screenPoint(point, camera, stage.size);
             left = Math.min(left, x);
             right = Math.max(right, x);
+            top = Math.min(top, y);
             bottom = Math.max(bottom, y);
           }
         });
         tile.pivot.localToWorld(point.set(0, 0, tileSize.depth / 2));
         return { ...screenPoint(point, camera, stage.size), id, recommended: id === suggested, previewed: id === previewed, selected: id === selected,
-          lift: tile.root.position.y, visible: tile.root.visible, width: right - left, left, right, bottom };
+          lift: tile.root.position.y, visible: tile.root.visible, width: right - left, left, right, top, bottom };
       }),
       dice: props.dice.filter(cube => cube.visible).map(cube => {
         const up = new THREE.Vector3(0, 1, 0);

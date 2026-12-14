@@ -104,6 +104,8 @@ defineExpose({ open: trigger => dialog.value.open(trigger), close: () => dialog.
 .round-section h3 { display:flex; gap:7px; align-items:center; margin:0 0 10px; }
 .round-section p { margin:5px 0 9px; }
 .result-proof summary { display:flex; justify-content:space-between; gap:10px; color:#f4cd80; cursor:pointer; }
+.result-proof summary::after { content:"展开"; font-size:12px; align-self:center; color:#bad7ce; }
+.result-proof[open] summary::after { content:"收起"; }
 .proof-groups { display:flex; flex-wrap:wrap; gap:12px 16px; margin:7px 0 10px; }
 .proof-groups span { display:block; margin:0 0 6px; font-size:14px; color:#bad7ce; }
 .result-bao { display:grid; justify-items:start; gap:4px; margin-bottom:12px; }

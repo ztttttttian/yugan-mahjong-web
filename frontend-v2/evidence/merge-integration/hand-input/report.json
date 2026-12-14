@@ -1,0 +1,172 @@
+{
+  "checks": [
+    "单击只选牌；快速点击两张同图案、不同实体的牌不出牌",
+    "真实画布双击同一张手牌只提交一次合法弃牌，后续连击不会重复提交",
+    "原有单击选牌加确认出牌仍可使用",
+    "暂停、设置弹窗和电脑回合不能通过双击出牌，思考提示已独立放到右下角",
+    "八种尺寸下提示处于右下、与听按钮错开，不接管画布点击且页面无横向溢出",
+    "开启三维动画时双击仍可出牌，动画及后续回合拒绝重复出牌"
+  ],
+  "viewports": [
+    {
+      "width": 2560,
+      "height": 1440,
+      "status": {
+        "left": 2364,
+        "right": 2470,
+        "top": 1123.5625,
+        "bottom": 1164.75,
+        "width": 106,
+        "height": 41.1875
+      },
+      "ting": {
+        "left": 2482,
+        "right": 2536,
+        "top": 1116.75,
+        "bottom": 1170.75,
+        "width": 54,
+        "height": 54
+      }
+    },
+    {
+      "width": 2048,
+      "height": 1232,
+      "status": {
+        "left": 1852,
+        "right": 1958,
+        "top": 951.78125,
+        "bottom": 992.96875,
+        "width": 106,
+        "height": 41.1875
+      },
+      "ting": {
+        "left": 1970,
+        "right": 2024,
+        "top": 944.96875,
+        "bottom": 998.96875,
+        "width": 54,
+        "height": 54
+      }
+    },
+    {
+      "width": 1536,
+      "height": 960,
+      "status": {
+        "left": 1340,
+        "right": 1446,
+        "top": 727.15625,
+        "bottom": 768.34375,
+        "width": 106,
+        "height": 41.1875
+      },
+      "ting": {
+        "left": 1458,
+        "right": 1512,
+        "top": 720.34375,
+        "bottom": 774.34375,
+        "width": 54,
+        "height": 54
+      }
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "status": {
+        "left": 1096.796875,
+        "right": 1190,
+        "top": 532.640625,
+        "bottom": 570.125,
+        "width": 93.203125,
+        "height": 37.484375
+      },
+      "ting": {
+        "left": 1202,
+        "right": 1256,
+        "top": 522.125,
+        "bottom": 576.125,
+        "width": 54,
+        "height": 54
+      }
+    },
+    {
+      "width": 1000,
+      "height": 580,
+      "status": {
+        "left": 824,
+        "right": 910,
+        "top": 419.125,
+        "bottom": 454.515625,
+        "width": 86,
+        "height": 35.390625
+      },
+      "ting": {
+        "left": 922,
+        "right": 976,
+        "top": 406.515625,
+        "bottom": 460.515625,
+        "width": 54,
+        "height": 54
+      }
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "status": {
+        "left": 240,
+        "right": 320,
+        "top": 565.890625,
+        "bottom": 597.28125,
+        "width": 80,
+        "height": 31.390625
+      },
+      "ting": {
+        "left": 332,
+        "right": 376,
+        "top": 559.28125,
+        "bottom": 603.28125,
+        "width": 44,
+        "height": 44
+      }
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "status": {
+        "left": 694,
+        "right": 774,
+        "top": 264.328125,
+        "bottom": 295.71875,
+        "width": 80,
+        "height": 31.390625
+      },
+      "ting": {
+        "left": 786,
+        "right": 830,
+        "top": 257.71875,
+        "bottom": 301.71875,
+        "width": 44,
+        "height": 44
+      }
+    },
+    {
+      "width": 320,
+      "height": 700,
+      "status": {
+        "left": 170,
+        "right": 250,
+        "top": 461.109375,
+        "bottom": 492.5,
+        "width": 80,
+        "height": 31.390625
+      },
+      "ting": {
+        "left": 262,
+        "right": 306,
+        "top": 454.5,
+        "bottom": 498.5,
+        "width": 44,
+        "height": 44
+      }
+    }
+  ]
+}

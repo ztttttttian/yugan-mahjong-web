@@ -77,7 +77,7 @@
 .lab-page .lab-chart { min-width:0; width:100%; height:clamp(300px,45cqi,460px); }
 .hand-lab .lab-chart { height:clamp(300px,35cqi,400px); }
 .batch-lab .lab-chart { height:clamp(330px,41cqi,530px); }
-.lab-chart-save { position:absolute; top:7px; right:7px; display:grid; place-items:center; width:auto;min-width:48px;height:36px;padding:4px 8px;font-size:13px;
+.lab-chart-save { position:absolute; top:7px; right:7px; display:grid; place-items:center; width:auto; min-width:48px; height:36px; padding:4px 8px; font-size:13px;
   color:#255f51; background:#f2f6e8; border:1px solid #c5d5c2; border-radius:6px; cursor:pointer; }
 .lab-candidates { display:flex; flex-wrap:wrap; gap:5px; }
 .lab-candidates button { display:grid; grid-template-columns:auto 1fr; gap:0 5px; text-align:left;
@@ -121,7 +121,7 @@
 @media (max-width:480px) {
   .lab-metrics { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .lab-action { white-space:normal; }
-  .lab-chart-save{min-width:48px;height:36px}
+  .lab-chart-save { min-width:48px; height:36px; }
   .lab-form label { max-width:100%; font-size:16px; }
   .lab-heading { padding-right:0; }
 }

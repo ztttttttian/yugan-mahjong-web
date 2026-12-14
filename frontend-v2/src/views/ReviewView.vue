@@ -251,7 +251,7 @@ onBeforeUnmount(() => {
         <div class="review-buttons">
           <button type="button" aria-label="回到开局" @click="selectStep(0)">开局</button>
           <button type="button" aria-label="上一步" :disabled="step === 0" @click="selectStep(step - 1)">上一步</button>
-          <button type="button" :aria-label="playing ? '暂停' : '播放'" :disabled="step >= max && !playing" @click="toggle">{{playing?'暂停':'播放'}}</button>
+          <button type="button" :aria-label="playing ? '暂停' : '播放'" :disabled="step >= max && !playing" @click="toggle">{{ playing ? '暂停' : '播放' }}</button>
           <button type="button" aria-label="下一步" :disabled="step >= max" @click="selectStep(step + 1)">下一步</button>
           <button type="button" aria-label="跳到终局" @click="selectStep(max)">终局</button>
           <select v-model.number="speed" aria-label="播放倍速"><option v-for="value in [.5,1,2,4]" :key="value" :value="value">{{ value }}×</option></select>

@@ -37,7 +37,7 @@ function demoAction(key) {
     <div class="header-actions">
       <button v-if="store.busy || store.paused" class="icon-button"
         :aria-label="store.paused ? '恢复动画' : '暂停动画'" :title="store.paused ? '恢复动画' : '暂停动画'"
-        @click="$emit('action', store.paused ? 'resume' : 'pause')">{{store.paused?'继续':'暂停'}}</button>
+        @click="$emit('action', store.paused ? 'resume' : 'pause')">{{ store.paused ? '继续' : '暂停' }}</button>
       <button v-if="store.busy" class="icon-button" title="跳过动画" aria-label="跳过动画" @click="$emit('action', 'skip')">跳过</button>
       <button class="tools-toggle icon-button" aria-label="演示工具" :aria-expanded="panel === 'tools'"
         aria-controls="game-tools" @click="toggle('tools')"><span>演示工具</span></button>

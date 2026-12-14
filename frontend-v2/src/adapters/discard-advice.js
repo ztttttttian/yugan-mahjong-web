@@ -3,9 +3,9 @@ import { publicCard } from './public-events.js';
 export const advicePolicy = 'legacy-visible-rank-v1';
 
 export function adviceInput(visible) {
-  const { roundId, revision, seat, baoType, indicator, wallRemaining, hand, legal, players, discards, rules } = visible;
+  const { roundId, revision, seat, baoType, indicator, wallRemaining, hand, legal, players, discards,rules } = visible;
   return {
-    roundId, revision, seat, baoType, indicator, wallRemaining, rules,
+    roundId, revision, seat, baoType, indicator, wallRemaining,rules,
     hand: hand.map(({ id, type }) => ({ id, type })),
     legal: legal.filter(action => action.type === 'DISCARD').map(({ type, tileId }) => ({ type, tileId })),
     discards: discards.filter(discard => discard.active).map(({ id }) => ({ id, active: true })),
