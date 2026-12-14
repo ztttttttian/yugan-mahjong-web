@@ -60,10 +60,15 @@ export function arrangement(snapshot, { camera, portrait, inset, height, baoDock
       snapshot.demo ? (scattered ? 0.32 * Math.sin(order * 2.4) : 0) : seatAngle(side),
       -flatAngle, snapshot.demo ? (scattered ? 0.64 : 0.83) : scale);
   }
+  // Center the remaining concealed hand, independently of its exposed melds.
+  const handLayout = snapshot.demo ? undefined : {
+    count: snapshot.own.length,
+    hasDrawn: Boolean(snapshot.drawnId && snapshot.own.at(-1)?.id === snapshot.drawnId),
+  };
   snapshot.own.forEach(({ id, face }, index) => {
     const drawn = snapshot.drawnId === id && index === snapshot.own.length - 1;
     const slot = snapshot.demo && drawn ? 13 : index;
-    const { point, pitch, scale } = handPosition(camera, portrait, slot, inset, drawn);
+    const { point, pitch, scale } = handPosition(camera, portrait, slot, inset, drawn, handLayout);
     add(id, face, 'hand', 0, point, 0, pitch, scale);
   });
   for (let seat = 1; seat < 4; seat++) {
