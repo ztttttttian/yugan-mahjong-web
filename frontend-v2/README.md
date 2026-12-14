@@ -1,10 +1,6 @@
 # 临桌 · 余干麻将三维前端
 
-<<<<<<< Updated upstream
-余干麻将课程项目的新版前端。Vue 3、Pinia 和 Vue Router 管理界面与状态，Three.js 和 GSAP 绘制三维牌桌与动画，ECharts 和 Web Worker 支撑算法实验及复盘分析。新版使用独立规则入口，并复用旧版的洗牌、计分等纯函数；旧版页面及其规则文件保持不变。
-=======
-余干麻将课程项目的新版前端。Vue 3、Pinia 和 Vue Router 管理界面与状态，Three.js 和 GSAP 绘制三维牌桌与动画，ECharts 和 Web Worker 支撑算法实验及复盘分析。新旧前端共用规则裁决；新版在 `src/ai/` 提供规则、MCTS、神经网络和融合四种电脑算法。
->>>>>>> Stashed changes
+余干麻将课程项目的新版前端。Vue 3、Pinia 和 Vue Router 管理界面与状态，Three.js 和 GSAP 绘制三维牌桌与动画，ECharts 和 Web Worker 支撑算法实验及复盘分析。新版使用独立规则入口，并复用旧版的洗牌、计分等纯函数；旧版页面及其规则文件保持不变。 新版在 `src/ai/` 提供规则、MCTS、神经网络和融合四种电脑算法。
 
 ## 本地运行
 

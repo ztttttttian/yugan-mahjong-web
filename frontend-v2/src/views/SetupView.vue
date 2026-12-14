@@ -1,16 +1,8 @@
 <script setup>
-<<<<<<< Updated upstream
 import { reactive, ref } from 'vue';
 import { useRouter } from 'vue-router';
 import { difficulties, speeds } from '../adapters/configuration.js';
 import {algorithms} from '../ai/catalog.js';
-=======
-import { ArrowUpRight, Leaf, Target, ListChecks, GitBranch, Brain, Layers } from '@lucide/vue';
-import { reactive, ref } from 'vue';
-import { useRouter } from 'vue-router';
-import { difficulties, speeds } from '../adapters/configuration.js';
-import { algorithms } from '../ai/catalog.js';
->>>>>>> Stashed changes
 import { usePreferences } from '../stores/preferences.js';
 import CloseButton from '../components/ui/CloseButton.vue';
 import GameButton from '../components/ui/GameButton.vue';
@@ -22,13 +14,8 @@ import { engine, storage } from '../adapters/browser-game.js';
 const preferences = usePreferences();
 const router = useRouter();
 const draft = reactive({ ...preferences.setup });
-<<<<<<< Updated upstream
 const algorithmOptions = algorithms;
 const styles = difficulties;
-=======
-const algorithmOptions = algorithms.map((option, index) => ({ ...option, icon: [ListChecks, GitBranch, Brain, Layers][index] }));
-const styles = difficulties.map((option, index) => ({ ...option, icon: index === 0 ? Leaf : Target }));
->>>>>>> Stashed changes
 const confirm = ref(null);
 const error = ref('');
 const starting = ref(false);

@@ -27,11 +27,7 @@ export function createLiveSession(api, initial, config) {
     if (value) locks.add(name);
     else locks.delete(name);
     clock.hold(name, value);
-<<<<<<< Updated upstream
-    if(locks.size)session?.cancelComputation?.();
-=======
     if (locks.size) session?.cancelComputation?.();
->>>>>>> Stashed changes
   }
   function save() {
     try { config.save?.(state, options, manual, config.complete ? tracking : undefined); return true; }
@@ -43,25 +39,17 @@ export function createLiveSession(api, initial, config) {
       ({ key, label, cards: cards.map(publicCard) })) }));
     const review = roundReview(state, view);
     config.update({ snapshot, revision: state.revision, phase: view.phase, status: view.status,
-<<<<<<< Updated upstream
       waits:(view.waits||[]).map(w=>({type:w.type,face:faceOfType(w.type),label:w.type===33?'白板':w.label,base:w.candidates[0].base,patterns:[...new Set(w.candidates.map(c=>c.label))]})),
       paused: manual, actions, review, algorithm:options.algorithm, difficulty: options.difficulty, speed: options.speed, sorted: options.sorted });
-=======
-      paused: manual, actions, review, algorithm: options.algorithm, difficulty: options.difficulty, speed: options.speed, sorted: options.sorted });
->>>>>>> Stashed changes
   }
   function committed(next) {
     if (closed) return;
     const previous = state;
     state = next;
     if (previous.roundId !== next.roundId) tracking = { roundId: next.roundId, startedAt: Date.now(), decisions: [] };
-<<<<<<< Updated upstream
-    if (pendingTrace && next.actionLog[pendingTrace.revision]?.actionId === pendingTrace.actionId) { tracking.decisions.push(pendingTrace);config.decision?.(pendingTrace); }
-=======
     if (pendingTrace && next.actionLog[pendingTrace.revision]?.actionId === pendingTrace.actionId) {
       tracking.decisions.push(pendingTrace); config.decision?.(pendingTrace);
     }
->>>>>>> Stashed changes
     if (next.settlement && config.complete && archived !== next.roundId) {
       archived = next.roundId;
       const endedAt = tracking.endedAt ?? (previous !== next && !previous.settlement ? Date.now() : null);
@@ -79,7 +67,9 @@ export function createLiveSession(api, initial, config) {
     view = buildView(next, options.sorted);
     save();
     const final = project(next, view);
-    if (!session || previous.roundId !== next.roundId) config.present('begin', final);
+    if (!session || previous.roundId !== next.roundId) {
+      config.present('begin', final, next.revision === 0 || previous.roundId !== next.roundId);
+    }
     else {
       // LocalSession may append forced passes after the user's action. Replay only
       // that accepted suffix into temporary states to recover real checkpoints.
@@ -106,13 +96,8 @@ export function createLiveSession(api, initial, config) {
     }
     publish();
   }
-<<<<<<< Updated upstream
-  const Session = trackedSession(api, trace => { pendingTrace = trace; },config.aiClient?{client:config.aiClient}:{});
-  session = new Session(initial, { algorithm:options.algorithm, difficulty: options.difficulty, speed: options.speed,
-=======
   const Session = trackedSession(api, trace => { pendingTrace = trace; }, config.aiClient ? {client:config.aiClient} : {});
   session = new Session(initial, { algorithm: options.algorithm, difficulty: options.difficulty, speed: options.speed,
->>>>>>> Stashed changes
     animations: false, setTimer: clock.setTimer, clearTimer: clock.clearTimer, onChange: committed, onError: config.error });
 
   function reject(error) { return { ok: false, error }; }

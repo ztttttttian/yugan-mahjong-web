@@ -1,0 +1,107 @@
+{
+  "source": "实际女声 MP3，经正式对局的确认事件播放。",
+  "decoded": {
+    "unlocked": true,
+    "context": "running",
+    "music": "",
+    "error": "",
+    "seen": 4,
+    "tracks": [],
+    "active": {
+      "effects": 0,
+      "voice": 1
+    },
+    "cached": [
+      "voice/actions/zimo.mp3",
+      "voice/system/victory.mp3",
+      "voice/system/game_over.mp3"
+    ],
+    "samples": [
+      {
+        "lane": "voice",
+        "name": "actions/zimo",
+        "duration": 0.6530612244897959
+      },
+      {
+        "lane": "voice",
+        "name": "system/victory",
+        "duration": 1.0710204081632653
+      },
+      {
+        "lane": "voice",
+        "name": "system/game_over",
+        "duration": 1.0971428571428572
+      }
+    ]
+  },
+  "claims": [
+    {
+      "type": "CHOW",
+      "file": "actions/chi"
+    },
+    {
+      "type": "PONG",
+      "file": "actions/peng"
+    },
+    {
+      "type": "KONG",
+      "file": "system/minggang"
+    },
+    {
+      "type": "KONG",
+      "file": "system/angang"
+    },
+    {
+      "type": "KONG",
+      "file": "system/bugang"
+    },
+    {
+      "type": "REVEAL_FOUR",
+      "file": "actions/sibao"
+    }
+  ],
+  "draw": [
+    "actions/liuju",
+    "system/game_over"
+  ],
+  "triple": [
+    "system/triple_hu",
+    "system/game_over"
+  ],
+  "muted": {
+    "difficulty": "casual",
+    "speed": "normal",
+    "sorted": true,
+    "animations": false,
+    "seatStatus": true,
+    "hints": true,
+    "music": false,
+    "musicVolume": 28,
+    "sound": false,
+    "volume": 17,
+    "voice": false,
+    "voiceVolume": 24
+  },
+  "afterReenable": {
+    "unlocked": true,
+    "context": "running",
+    "music": "",
+    "error": "",
+    "seen": 4,
+    "tracks": [],
+    "active": {
+      "effects": 0,
+      "voice": 1
+    },
+    "cached": [
+      "voice/actions/zimo.mp3"
+    ],
+    "samples": [
+      {
+        "lane": "voice",
+        "name": "actions/zimo",
+        "duration": 0.6530612244897959
+      }
+    ]
+  }
+}

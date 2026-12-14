@@ -111,6 +111,12 @@ onMounted(() => {
       complete: (state, options, tracking) => history.add(seal(engine, state, options, tracking)),
       save: storage.write, abandon: storage.abandon, error: value => { notice.value = value; },
       update(value) {
+        const old = current.value;
+        const ownMove = data => data?.snapshot.turn === 0 &&
+          (data.snapshot.canDiscard || data.actions.length > 0) && !data.review;
+        if (old && ownMove(value) && (!ownMove(old) || old.phase !== value.phase)) {
+          audio.turn(value.snapshot.roundId, value.revision);
+        }
         if (current.value && (current.value.revision !== value.revision || current.value.snapshot.roundId !== value.snapshot.roundId)) {
           notice.value = '';
           table.clearSelection();
@@ -118,8 +124,8 @@ onMounted(() => {
         }
         current.value = value;
       },
-      present(type, payload) {
-        if (type === 'begin') { audio.begin(payload.roundId); table.begin(payload); }
+      present(type, payload, fresh) {
+        if (type === 'begin') { audio.begin(payload.roundId, fresh); table.begin(payload); }
         else if (type === 'batch') {
           if (!table.accept(payload)) table.synchronize(payload.snapshot);
         } else if (type === 'silent') table.checkpoint(payload);
@@ -162,7 +168,10 @@ onBeforeUnmount(() => {
 function visibility() { modal('background', document.hidden); }
 function modal(name, open) {
   session?.hold(name, open);
-  if (open) { table?.pause(name); audio.cancelClips(); }
+  if (open) {
+    table?.pause(name);
+    if (name !== 'result') audio.cancelClips();
+  }
   else table?.resume(name);
 }
 function pause() {

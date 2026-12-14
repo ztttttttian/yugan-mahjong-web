@@ -1,0 +1,324 @@
+{
+  "homeReadyMs": 1158.800000011921,
+  "viewports": [
+    {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "navigation": {
+        "overflow": false,
+        "left": 0,
+        "height": 1080,
+        "width": 334,
+        "total": 34
+      }
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "navigation": {
+        "overflow": false,
+        "left": 0,
+        "height": 900,
+        "width": 316.796875,
+        "total": 34
+      }
+    },
+    {
+      "viewport": [
+        1366,
+        768
+      ],
+      "navigation": {
+        "overflow": false,
+        "left": 0,
+        "height": 768,
+        "width": 300.515625,
+        "total": 34
+      }
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "navigation": {
+        "overflow": false,
+        "left": 0,
+        "height": 768,
+        "width": 280,
+        "total": 34
+      }
+    },
+    {
+      "viewport": [
+        768,
+        1024
+      ],
+      "navigation": {
+        "overflow": false,
+        "left": 15,
+        "height": 112.453125,
+        "width": 738,
+        "total": 34
+      }
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "navigation": {
+        "overflow": false,
+        "left": 15,
+        "height": 112.453125,
+        "width": 360,
+        "total": 34
+      }
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "navigation": {
+        "overflow": false,
+        "left": 15,
+        "height": 112.453125,
+        "width": 799,
+        "total": 34
+      }
+    }
+  ],
+  "cases": [
+    {
+      "name": "east-ordinary",
+      "seat": 0,
+      "proof": "普通胡",
+      "delta": [
+        24,
+        -8,
+        -8,
+        -8
+      ],
+      "render": {
+        "draws": 175,
+        "triangles": 32754,
+        "textures": 27,
+        "geometries": 14,
+        "framesSampled": 2,
+        "averageFrameMs": 299.9500000000003,
+        "p95FrameMs": 350
+      }
+    },
+    {
+      "name": "south-triplets",
+      "seat": 1,
+      "proof": "碰碰胡",
+      "delta": [
+        -32,
+        64,
+        -16,
+        -16
+      ],
+      "render": {
+        "draws": 175,
+        "triangles": 32754,
+        "textures": 23,
+        "geometries": 14,
+        "framesSampled": 2,
+        "averageFrameMs": 333.35699999999997,
+        "p95FrameMs": 466.7000000000007
+      }
+    },
+    {
+      "name": "west-scattered",
+      "seat": 2,
+      "proof": "十三烂",
+      "delta": [
+        -16,
+        -8,
+        32,
+        -8
+      ],
+      "render": {
+        "draws": 175,
+        "triangles": 32754,
+        "textures": 30,
+        "geometries": 14,
+        "framesSampled": 4,
+        "averageFrameMs": 329.1680000000006,
+        "p95FrameMs": 749.9000000000015
+      }
+    },
+    {
+      "name": "north-wild",
+      "seat": 3,
+      "proof": "普通胡",
+      "delta": [
+        -4,
+        -2,
+        -2,
+        8
+      ],
+      "render": {
+        "draws": 176,
+        "triangles": 32756,
+        "textures": 28,
+        "geometries": 15,
+        "framesSampled": 2,
+        "averageFrameMs": 266.66799999999967,
+        "p95FrameMs": 333.2999999999993
+      }
+    }
+  ],
+  "playback": {
+    "unlocked": true,
+    "context": "running",
+    "music": "table",
+    "error": "",
+    "seen": 4,
+    "tracks": [
+      {
+        "name": "hall",
+        "paused": true,
+        "time": 6.740059,
+        "volume": 0
+      },
+      {
+        "name": "table",
+        "paused": false,
+        "time": 18.514138,
+        "volume": 0.35
+      }
+    ],
+    "active": {
+      "effects": 0,
+      "voice": 0
+    },
+    "cached": [
+      "effects/ui.wav",
+      "effects/hu.wav",
+      "voice/actions/zimo.mp3",
+      "effects/settle.wav",
+      "voice/system/victory.mp3",
+      "voice/system/game_over.mp3",
+      "effects/loss.wav"
+    ],
+    "samples": [
+      {
+        "lane": "effects",
+        "name": "ui",
+        "duration": 0.08
+      },
+      {
+        "lane": "effects",
+        "name": "ui",
+        "duration": 0.08
+      },
+      {
+        "lane": "voice",
+        "name": "actions/zimo",
+        "duration": 0.6530612244897959
+      },
+      {
+        "lane": "effects",
+        "name": "hu",
+        "duration": 0.7
+      },
+      {
+        "lane": "effects",
+        "name": "settle",
+        "duration": 0.42
+      },
+      {
+        "lane": "voice",
+        "name": "system/victory",
+        "duration": 1.0710204081632653
+      },
+      {
+        "lane": "effects",
+        "name": "ui",
+        "duration": 0.08
+      },
+      {
+        "lane": "effects",
+        "name": "hu",
+        "duration": 0.7
+      },
+      {
+        "lane": "voice",
+        "name": "actions/zimo",
+        "duration": 0.6530612244897959
+      },
+      {
+        "lane": "voice",
+        "name": "system/game_over",
+        "duration": 1.0971428571428572
+      },
+      {
+        "lane": "effects",
+        "name": "loss",
+        "duration": 0.49002267573696145
+      },
+      {
+        "lane": "effects",
+        "name": "ui",
+        "duration": 0.08
+      },
+      {
+        "lane": "effects",
+        "name": "hu",
+        "duration": 0.7
+      },
+      {
+        "lane": "voice",
+        "name": "actions/zimo",
+        "duration": 0.6530612244897959
+      },
+      {
+        "lane": "voice",
+        "name": "system/game_over",
+        "duration": 1.0971428571428572
+      },
+      {
+        "lane": "effects",
+        "name": "loss",
+        "duration": 0.49002267573696145
+      },
+      {
+        "lane": "effects",
+        "name": "ui",
+        "duration": 0.08
+      },
+      {
+        "lane": "effects",
+        "name": "hu",
+        "duration": 0.7
+      },
+      {
+        "lane": "voice",
+        "name": "actions/zimo",
+        "duration": 0.6530612244897959
+      },
+      {
+        "lane": "voice",
+        "name": "system/game_over",
+        "duration": 1.0971428571428572
+      },
+      {
+        "lane": "effects",
+        "name": "loss",
+        "duration": 0.49002267573696145
+      },
+      {
+        "lane": "effects",
+        "name": "ui",
+        "duration": 0.08
+      }
+    ]
+  }
+}

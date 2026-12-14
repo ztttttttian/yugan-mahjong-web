@@ -58,18 +58,11 @@
 .setup-notice strong { color:#c8e5db; font-size:16px; }
 .setup-notice p { color:var(--ui-muted); font-size:15px; margin:4px 0 0; }
 .setup-form { display:grid; gap:22px; }
-<<<<<<< Updated upstream
 .setup-algorithms .ui-option-body {min-height:108px;padding-block:13px;gap:5px;}
 .setup-algorithms .ui-option-body strong {font-size:19px;}
 .setup-algorithms .ui-option-description {font-size:14px;}
 .setup-algorithms .ui-option-body small {font-size:12px;}
 @media(max-width:480px){.setup-algorithms .ui-option-body {min-height:145px;padding:11px 9px;}.setup-algorithms .ui-option-body strong {font-size:17px;}}
-=======
-.setup-algorithms .ui-option-body { min-height:108px; padding-block:13px; gap:5px; }
-.setup-algorithms .ui-option-body strong { font-size:19px; }
-.setup-algorithms .ui-option-description { font-size:14px; }
-.setup-algorithms .ui-option-body small { font-size:12px; }
->>>>>>> Stashed changes
 .setup-toggles { display:grid; grid-template-columns:1fr 1fr; gap:22px; border-top:1px solid var(--ui-line); border-bottom:1px solid var(--ui-line); padding:2px 0; }
 .setup-submit { display:flex; justify-content:flex-end; }
 .setup-submit .ui-button { min-width:200px; justify-content:space-between; }

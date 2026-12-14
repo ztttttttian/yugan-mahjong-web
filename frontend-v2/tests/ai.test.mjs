@@ -8,14 +8,19 @@ import { random } from '../src/ai/random.js';
 import { features, FEATURE_SIZE } from '../src/ai/features.js';
 import { forward } from '../src/ai/network.js';
 import model from '../src/ai/neural-model.js';
-import { dataset } from '../scripts/train-ai.mjs';
+import { dataset } from '../scripts/train-ai-modular.mjs';
 import { createAIClient } from '../src/ai/client.js';
 import { createLiveSession } from '../src/adapters/live-session.js';
 import { gameOptions,createGameStorage } from '../src/adapters/game-storage.js';
 import { seal,validDecisions } from '../src/replay/archive.js';
 const require=createRequire(import.meta.url),api=require('../src/adapters/legacy-entry.cjs');
-const {fixture,act}=require('../../tests/helpers.js');
+const {fixture}=require('../../tests/helpers.js');
 const {game}=api;
+function act(state, type, seat, payload) {
+  const result = game.dispatch(state, game.makeAction(state, type, seat, payload));
+  assert.equal(result.ok, true, result.error);
+  return result.state;
+}
 const modes=algorithms.map(a=>a.value);
 const searchOptions={difficulty:'challenge',iterations:64,horizon:3,budgetMs:Infinity};
 function boot(seed='algorithm-smoke') {
