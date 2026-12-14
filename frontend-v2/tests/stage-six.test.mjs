@@ -12,8 +12,12 @@ import { roundReview } from '../src/adapters/round-review.js';
 
 const require = createRequire(import.meta.url);
 const api = require('../src/adapters/legacy-entry.cjs');
-const { fixture, act, discardHistory } = require('../../tests/helpers.js');
+const { fixture, discardHistory } = require('../../tests/helpers.js');
 const { game, buildView } = api;
+const act=(state,type,seat,payload={})=>{
+  const result=game.dispatch(state,game.makeAction(state,type,seat,payload));
+  assert.equal(result.ok,true,result.error);return result.state;
+};
 
 test('every contiguous public wall count has unique slots and supported upper layers', () => {
   for (let head = 0; head <= wallSize; head++) for (let count = 0; count <= wallSize - head; count++) {

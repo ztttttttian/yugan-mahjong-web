@@ -1,0 +1,157 @@
+{
+  "rule": "winner-or-triple-discarder",
+  "cases": [
+    {
+      "name": "self-draw-0",
+      "originalDealer": 2,
+      "winners": [
+        0
+      ],
+      "discarder": null,
+      "resultText": "我胡牌。 下局庄家 我。",
+      "nextDealer": 0,
+      "dealerCards": 14,
+      "upgraded": false
+    },
+    {
+      "name": "self-draw-1",
+      "originalDealer": 3,
+      "winners": [
+        1
+      ],
+      "discarder": null,
+      "resultText": "小竹胡牌。 下局庄家 小竹。",
+      "nextDealer": 1,
+      "dealerCards": 14,
+      "upgraded": false
+    },
+    {
+      "name": "self-draw-2",
+      "originalDealer": 0,
+      "winners": [
+        2
+      ],
+      "discarder": null,
+      "resultText": "阿万胡牌。 下局庄家 阿万。",
+      "nextDealer": 2,
+      "dealerCards": 14,
+      "upgraded": false
+    },
+    {
+      "name": "self-draw-3",
+      "originalDealer": 1,
+      "winners": [
+        3
+      ],
+      "discarder": null,
+      "resultText": "圆圆胡牌。 下局庄家 圆圆。",
+      "nextDealer": 3,
+      "dealerCards": 14,
+      "upgraded": false
+    },
+    {
+      "name": "discard-hu",
+      "originalDealer": 1,
+      "winners": [
+        0
+      ],
+      "discarder": 3,
+      "resultText": "我胡牌，圆圆点炮。 下局庄家 我。",
+      "nextDealer": 0,
+      "dealerCards": 14,
+      "upgraded": false
+    },
+    {
+      "name": "triple-0",
+      "originalDealer": 1,
+      "winners": [
+        1,
+        2,
+        3
+      ],
+      "discarder": 0,
+      "resultText": "小竹、阿万、圆圆胡牌，我点炮。 下局庄家 我。",
+      "nextDealer": 0,
+      "dealerCards": 14,
+      "upgraded": false
+    },
+    {
+      "name": "triple-1",
+      "originalDealer": 2,
+      "winners": [
+        2,
+        3,
+        0
+      ],
+      "discarder": 1,
+      "resultText": "阿万、圆圆、我胡牌，小竹点炮。 下局庄家 小竹。",
+      "nextDealer": 1,
+      "dealerCards": 14,
+      "upgraded": false
+    },
+    {
+      "name": "triple-2",
+      "originalDealer": 3,
+      "winners": [
+        3,
+        0,
+        1
+      ],
+      "discarder": 2,
+      "resultText": "圆圆、我、小竹胡牌，阿万点炮。 下局庄家 阿万。",
+      "nextDealer": 2,
+      "dealerCards": 14,
+      "upgraded": false
+    },
+    {
+      "name": "triple-3",
+      "originalDealer": 0,
+      "winners": [
+        0,
+        1,
+        2
+      ],
+      "discarder": 3,
+      "resultText": "我、小竹、阿万胡牌，圆圆点炮。 下局庄家 圆圆。",
+      "nextDealer": 3,
+      "dealerCards": 14,
+      "upgraded": false
+    },
+    {
+      "name": "old-save-winner",
+      "originalDealer": 0,
+      "winners": [
+        2
+      ],
+      "discarder": null,
+      "resultText": "阿万胡牌。 下局庄家 阿万。",
+      "nextDealer": 2,
+      "dealerCards": 14,
+      "upgraded": true
+    },
+    {
+      "name": "old-save-triple",
+      "originalDealer": 0,
+      "winners": [
+        0,
+        1,
+        2
+      ],
+      "discarder": 3,
+      "resultText": "我、小竹、阿万胡牌，圆圆点炮。 下局庄家 圆圆。",
+      "nextDealer": 3,
+      "dealerCards": 14,
+      "upgraded": true
+    },
+    {
+      "name": "draw",
+      "originalDealer": 2,
+      "winners": [],
+      "discarder": null,
+      "resultText": "牌墙已空，杠分和已领取的奖励保留。 下局庄家 阿万。",
+      "nextDealer": 2,
+      "dealerCards": 14,
+      "upgraded": false
+    }
+  ]
+}
