@@ -10,11 +10,16 @@
     "test:browser": "node tests/browser.mjs",
     "test:animation": "node --test tests/animation.test.mjs",
     "test:game": "node --test tests/live-game.test.mjs",
+<<<<<<< Updated upstream
     "test:ui:browser": "node tests/run-no-icons-browser.mjs",
     "test:input": "node --test tests/hand-input.test.mjs",
     "test:input:browser": "node tests/run-hand-browser.mjs",
     "test:rules": "node --test tests/chow-ting.test.mjs",
     "test:rules:browser": "node tests/run-rule-browser.mjs",
+=======
+    "test:ai": "node --test tests/ai.test.mjs tests/ai-privacy.test.mjs",
+    "test:ai:browser": "node tests/ai-browser.mjs",
+>>>>>>> Stashed changes
     "train:ai": "node scripts/train-ai.mjs"
   },
   "dependencies": {

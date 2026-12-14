@@ -58,11 +58,18 @@
 .setup-notice strong { color:#c8e5db; font-size:16px; }
 .setup-notice p { color:var(--ui-muted); font-size:15px; margin:4px 0 0; }
 .setup-form { display:grid; gap:22px; }
+<<<<<<< Updated upstream
 .setup-algorithms .ui-option-body {min-height:108px;padding-block:13px;gap:5px;}
 .setup-algorithms .ui-option-body strong {font-size:19px;}
 .setup-algorithms .ui-option-description {font-size:14px;}
 .setup-algorithms .ui-option-body small {font-size:12px;}
 @media(max-width:480px){.setup-algorithms .ui-option-body {min-height:145px;padding:11px 9px;}.setup-algorithms .ui-option-body strong {font-size:17px;}}
+=======
+.setup-algorithms .ui-option-body { min-height:108px; padding-block:13px; gap:5px; }
+.setup-algorithms .ui-option-body strong { font-size:19px; }
+.setup-algorithms .ui-option-description { font-size:14px; }
+.setup-algorithms .ui-option-body small { font-size:12px; }
+>>>>>>> Stashed changes
 .setup-toggles { display:grid; grid-template-columns:1fr 1fr; gap:22px; border-top:1px solid var(--ui-line); border-bottom:1px solid var(--ui-line); padding:2px 0; }
 .setup-submit { display:flex; justify-content:flex-end; }
 .setup-submit .ui-button { min-width:200px; justify-content:space-between; }
@@ -90,6 +97,9 @@
   .home-footer { min-height:47px; font-size:12px; }
   .setup-close { top:max(12px, env(safe-area-inset-top)); right:max(14px, env(safe-area-inset-right)); }
   .setup-form { gap:15px; }
+  .setup-algorithms .ui-option-body { min-height:145px; padding:11px 9px; }
+  .setup-algorithms .ui-option-body strong { font-size:17px; }
+  .setup-algorithms .ui-option-description { font-size:13px; }
   .ui-option-list { gap:7px; }
   .ui-option-body { padding:11px 9px; gap:5px; }
   .ui-option-body strong { font-size:18px; }
@@ -120,6 +130,8 @@
   .setup-shell { grid-template-columns:minmax(150px,.7fr) minmax(0,1.7fr); gap:20px; }
   .setup-heading h1 { font-size:43px; margin:7px 0 17px; }
   .setup-form { gap:9px; padding-top:3px; }
+  .setup-algorithms .ui-option-body { min-height:82px; padding:7px 10px; }
+  .setup-algorithms .ui-option-body small { display:none; }
   .ui-options legend { font-size:17px; margin-bottom:5px; }
   .ui-option-body { gap:3px; padding:8px 11px; }
   .ui-option-body strong { font-size:17px; }
