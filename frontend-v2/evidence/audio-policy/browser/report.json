@@ -1,0 +1,31 @@
+{
+  "reminderDelayMs": 10058.200000047684,
+  "seats": [
+    {
+      "seat": 0,
+      "face": "Sou2",
+      "name": "tiles/tiao_2",
+      "duration": 0.6791666666666667
+    },
+    {
+      "seat": 1,
+      "face": "Man3",
+      "name": "tiles/wan_3",
+      "duration": 0.7575416666666667
+    },
+    {
+      "seat": 2,
+      "face": "Pin4",
+      "name": "tiles/tong_4",
+      "duration": 0.8620208333333333
+    },
+    {
+      "seat": 3,
+      "face": "Pei",
+      "name": "tiles/north",
+      "duration": 0.7052916666666667
+    }
+  ],
+  "pendingReminderCanceled": true,
+  "discardCancelsTimer": true
+}

@@ -29,8 +29,8 @@ export function presentationBatches(api, previous, next, options) {
   const action = next.actionLog.at(-1);
   const events = projectLegacyEvents(api.publicFeedback(previous, next));
   for (const event of events) {
-    if (event.seat === 0 && event.type === 'DISCARD') {
-      event.face = goal.rivers[0].find(card => card.id === event.tileId)?.face;
+    if (event.type === 'DISCARD') {
+      event.face = goal.rivers[event.seat]?.find(card => card.id === event.tileId)?.face;
     }
     if (event.type === 'HU') event.winners = [...next.settlement.winners];
   }
