@@ -1,6 +1,5 @@
 <script setup>
 import { computed } from 'vue';
-import { ArrowRight } from '@lucide/vue';
 
 const { review } = defineProps({ review: { type:Object, required:true } });
 defineEmits(['details']);
@@ -15,7 +14,7 @@ const labels = computed(() => review.winners.map(seat => {
   <section class="terminal-reveal" aria-label="三维终局" data-terminal-reveal>
     <h2 role="status">{{ review.title }}</h2>
     <p v-if="labels.length">{{ labels.join(' ／ ') }}</p>
-    <button type="button" @click="$emit('details', $event.currentTarget)">查看结算 <ArrowRight :size="17" /></button>
+    <button type="button" @click="$emit('details', $event.currentTarget)">查看结算 </button>
   </section>
 </template>
 

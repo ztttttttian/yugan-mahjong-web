@@ -1,7 +1,6 @@
 <script setup>
 import { computed, defineAsyncComponent, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
-import { ChevronLeft, ChevronRight, FastForward, Pause, Play, Rewind } from '@lucide/vue';
 import { usePreferences } from '../stores/preferences.js';
 import { createTable } from '../game3d/table.js';
 import { names, faceUrl } from '../game3d/tiles.js';
@@ -250,11 +249,11 @@ onBeforeUnmount(() => {
       </div>
       <nav class="review-timeline" aria-label="复盘控制">
         <div class="review-buttons">
-          <button type="button" aria-label="回到开局" @click="selectStep(0)"><Rewind :size="19" /></button>
-          <button type="button" aria-label="上一步" :disabled="step === 0" @click="selectStep(step - 1)"><ChevronLeft :size="21" /></button>
-          <button type="button" :aria-label="playing ? '暂停' : '播放'" :disabled="step >= max && !playing" @click="toggle"><Pause v-if="playing" :size="20" /><Play v-else :size="20" /></button>
-          <button type="button" aria-label="下一步" :disabled="step >= max" @click="selectStep(step + 1)"><ChevronRight :size="21" /></button>
-          <button type="button" aria-label="跳到终局" @click="selectStep(max)"><FastForward :size="19" /></button>
+          <button type="button" aria-label="回到开局" @click="selectStep(0)">开局</button>
+          <button type="button" aria-label="上一步" :disabled="step === 0" @click="selectStep(step - 1)">上一步</button>
+          <button type="button" :aria-label="playing ? '暂停' : '播放'" :disabled="step >= max && !playing" @click="toggle">{{ playing ? '暂停' : '播放' }}</button>
+          <button type="button" aria-label="下一步" :disabled="step >= max" @click="selectStep(step + 1)">下一步</button>
+          <button type="button" aria-label="跳到终局" @click="selectStep(max)">终局</button>
           <select v-model.number="speed" aria-label="播放倍速"><option v-for="value in [.5,1,2,4]" :key="value" :value="value">{{ value }}×</option></select>
         </div>
         <input aria-label="复盘时间轴" type="range" min="0" :max="max" :value="step" @input="selectStep($event.target.value)">

@@ -1,6 +1,5 @@
 <script setup>
 import { computed, onMounted, ref, shallowRef } from 'vue';
-import { ArrowRight, BookOpen, History as HistoryIcon, Upload } from '@lucide/vue';
 import { engine } from '../adapters/browser-game.js';
 import CloseButton from '../components/ui/CloseButton.vue';
 import GameButton from '../components/ui/GameButton.vue';
@@ -105,7 +104,7 @@ async function remove() {
   <main class="history-page">
     <CloseButton class="history-close" to="/home" />
     <div class="history-content" data-enter-content>
-      <header class="history-heading"><p><HistoryIcon :size="22" />临桌 · 余干麻将</p><h1 data-page-title tabindex="-1">历史对局</h1>
+      <header class="history-heading"><p>临桌 · 余干麻将</p><h1 data-page-title tabindex="-1">历史对局</h1>
         <p v-if="!loading">本机战绩<span v-if="stats.imported"> · {{ stats.imported }} 份导入棋谱</span><span v-if="stats.examples"> · {{ stats.examples }} 份测试示例</span></p></header>
       <dl v-if="!loading" class="history-stats" aria-label="本机正式对局统计">
         <div><dt>总对局</dt><dd data-stat="games">{{ stats.games }}</dd></div>
@@ -125,14 +124,14 @@ async function remove() {
         <label>排序 <select v-model="order"><option value="newest">时间倒序</option><option value="oldest">时间正序</option></select></label>
       </div>
       <div class="history-tools">
-        <label class="history-action"><Upload :size="19" />{{ importing ? '正在校验' : '导入棋谱' }}<input type="file" accept=".json,application/json" :disabled="importing" @change="loadFile"></label>
+        <label class="history-action">{{ importing ? '正在校验' : '导入棋谱' }}<input type="file" accept=".json,application/json" :disabled="importing" @change="loadFile"></label>
         <button v-if="list.length" class="history-action quiet" type="button" @click="ask(null, $event.currentTarget)">清空历史</button>
       </div>
       </div>
       <p v-if="notice" role="status">{{ notice }}</p>
       <p v-if="loading">正在读取棋谱…</p>
       <div v-else-if="!matches.length" class="history-empty">
-        <BookOpen :size="27" /><h2>{{ list.length ? '没有符合条件的对局' : '还没有历史对局' }}</h2>
+        <h2>{{ list.length ? '没有符合条件的对局' : '还没有历史对局' }}</h2>
         <p>{{ list.length ? '可以调整筛选条件。' : '完成正式对局后会自动保存，也可导入旧版已结束的 JSON 棋谱。' }}</p>
       </div>
       <div v-else class="history-rows">
@@ -146,7 +145,7 @@ async function remove() {
             <span>{{ outcomes[resultKind(item)] }} · {{ Number.isFinite(item.result.players[0].delta) ? '本局积分' : '积分未记录' }}</span>
           </div>
           <div class="history-row-actions">
-            <RouterLink :to="{ path:'/review', query:{ id:item.id } }" class="history-action primary">复盘 <ArrowRight :size="16" /></RouterLink>
+            <RouterLink :to="{ path:'/review', query:{ id:item.id } }" class="history-action primary">复盘 </RouterLink>
             <button class="history-action" type="button" @click="show(item, $event.currentTarget)">结算</button>
             <button class="history-action quiet" type="button" @click="exportRound(item, 'json')">导出</button>
             <button class="history-action quiet" type="button" @click="ask(item, $event.currentTarget)">删除</button>

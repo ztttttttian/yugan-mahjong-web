@@ -1,13 +1,13 @@
 import { createSessionClock } from './session-clock.js';
 import { gameOptions } from './game-storage.js';
 import { project, presentationBatches } from './engine-presentation.js';
-import { publicCard } from './public-events.js';
+import { faceOfType, publicCard } from './public-events.js';
 import { adviceInput } from './discard-advice.js';
 import { roundReview } from './round-review.js';
 import { trackedSession } from '../replay/tracked-session.js';
 
 export function createLiveSession(api, initial, config) {
-  const { game, buildView, LocalSession } = api;
+  const { game, buildView } = api;
   const clock = createSessionClock(config.timers);
   let options = gameOptions(config.options);
   let state = initial;
@@ -27,6 +27,7 @@ export function createLiveSession(api, initial, config) {
     if (value) locks.add(name);
     else locks.delete(name);
     clock.hold(name, value);
+    if (locks.size) session?.cancelComputation?.();
   }
   function save() {
     try { config.save?.(state, options, manual, config.complete ? tracking : undefined); return true; }
@@ -38,14 +39,17 @@ export function createLiveSession(api, initial, config) {
       ({ key, label, cards: cards.map(publicCard) })) }));
     const review = roundReview(state, view);
     config.update({ snapshot, revision: state.revision, phase: view.phase, status: view.status,
-      paused: manual, actions, review, difficulty: options.difficulty, speed: options.speed, sorted: options.sorted });
+      waits:(view.waits||[]).map(w=>({type:w.type,face:faceOfType(w.type),label:w.type===33?'白板':w.label,base:w.candidates[0].base,patterns:[...new Set(w.candidates.map(c=>c.label))]})),
+      paused: manual, actions, review, algorithm:options.algorithm, difficulty: options.difficulty, speed: options.speed, sorted: options.sorted });
   }
   function committed(next) {
     if (closed) return;
     const previous = state;
     state = next;
     if (previous.roundId !== next.roundId) tracking = { roundId: next.roundId, startedAt: Date.now(), decisions: [] };
-    if (pendingTrace && next.actionLog[pendingTrace.revision]?.actionId === pendingTrace.actionId) tracking.decisions.push(pendingTrace);
+    if (pendingTrace && next.actionLog[pendingTrace.revision]?.actionId === pendingTrace.actionId) {
+      tracking.decisions.push(pendingTrace); config.decision?.(pendingTrace);
+    }
     if (next.settlement && config.complete && archived !== next.roundId) {
       archived = next.roundId;
       const endedAt = tracking.endedAt ?? (previous !== next && !previous.settlement ? Date.now() : null);
@@ -92,8 +96,8 @@ export function createLiveSession(api, initial, config) {
     }
     publish();
   }
-  const Session = config.complete ? trackedSession(api, trace => { pendingTrace = trace; }) : LocalSession;
-  session = new Session(initial, { difficulty: options.difficulty, speed: options.speed,
+  const Session = trackedSession(api, trace => { pendingTrace = trace; }, config.aiClient ? {client:config.aiClient} : {});
+  session = new Session(initial, { algorithm: options.algorithm, difficulty: options.difficulty, speed: options.speed,
     animations: false, setTimer: clock.setTimer, clearTimer: clock.clearTimer, onChange: committed, onError: config.error });
 
   function reject(error) { return { ok: false, error }; }

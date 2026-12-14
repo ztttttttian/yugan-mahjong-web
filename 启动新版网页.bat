@@ -22,15 +22,15 @@ if errorlevel 2 goto port_in_use
 if not errorlevel 1 goto open_existing
 
 echo Checking frontend-v2 dependencies...
-call npm.cmd ls --all --include=dev --json >nul 2>nul
-if errorlevel 1 goto install
-if exist "node_modules\.bin\vite.cmd" goto launch
+node.exe scripts/check-install.mjs
+if not errorlevel 1 goto launch
 
 :install
 echo Installing frontend-v2 dependencies with npm ci...
 call npm.cmd ci --include=dev
 if errorlevel 1 goto install_failed
-if not exist "node_modules\.bin\vite.cmd" goto install_failed
+node.exe scripts/check-install.mjs
+if errorlevel 1 goto install_failed
 
 :launch
 echo Starting Yugan Mahjong at %YUGAN_V2_URL%
@@ -65,7 +65,7 @@ echo ERROR: Port 5174 is already in use by a different service.
 echo Stop that service and run this launcher again.
 goto fail_in_project
 :install_failed
-echo ERROR: npm ci did not install the required dependencies. See the npm output above.
+echo ERROR: Frontend dependencies are incomplete. See the installation or validation error above.
 goto fail_in_project
 :launch_failed
 echo ERROR: The Vite server could not start or exited with an error. See the output above.

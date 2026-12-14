@@ -1,6 +1,5 @@
 <script setup>
 import { computed, defineAsyncComponent, ref, watch } from 'vue';
-import { ArrowLeft, ArrowRight, BookOpen, Check, RotateCcw } from '@lucide/vue';
 import engine from 'virtual:legacy-mahjong';
 import { lessons, lessonProgressKey, readProgress, tileCatalogue } from '../adapters/lessons.js';
 import { wallSlots } from '../game3d/wall-layout.js';
@@ -68,16 +67,16 @@ function discard() {
   <main class="rules-page">
     <CloseButton class="rules-close" to="/home" />
     <aside class="rules-nav">
-      <div class="rules-brand"><BookOpen :size="22" />临桌 · 余干麻将</div>
+      <div class="rules-brand">临桌 · 余干麻将</div>
       <p class="rules-progress">已完成 {{ completed.length }} / {{ lessons.length }} 课</p>
       <progress :value="completed.length" :max="lessons.length" aria-label="学习进度"></progress>
       <nav aria-label="章节">
         <button v-for="(item, index) in lessons" :key="item.title" type="button"
           :aria-current="index === selected ? 'step' : undefined" @click="select(index)">
-          <span>{{ index + 1 }}</span>{{ item.title }}<Check v-if="completed.includes(index)" :size="16" aria-label="已完成" />
+          <span>{{ index + 1 }}</span>{{ item.title }}<small v-if="completed.includes(index)" class="rules-completed" aria-label="已完成">已完成</small>
         </button>
       </nav>
-      <button type="button" class="rules-reset" @click="resetDialog.open($event.currentTarget)"><RotateCcw :size="16" />重置进度</button>
+      <button type="button" class="rules-reset" @click="resetDialog.open($event.currentTarget)">重置进度</button>
     </aside>
     <article class="rules-content" data-enter-content>
       <header class="chapter-header">
@@ -129,8 +128,8 @@ function discard() {
         </div>
       </section>
       <footer class="rules-foot">
-        <button type="button" :disabled="selected === 0" @click="select(selected - 1)"><ArrowLeft :size="17" />上一课</button>
-        <button type="button" :disabled="selected === lessons.length - 1" @click="select(selected + 1)">下一课<ArrowRight :size="17" /></button>
+        <button type="button" :disabled="selected === 0" @click="select(selected - 1)">上一课</button>
+        <button type="button" :disabled="selected === lessons.length - 1" @click="select(selected + 1)">下一课</button>
       </footer>
     </article>
     <GameDialog ref="resetDialog" title="重置学习进度？">
@@ -153,7 +152,7 @@ function discard() {
 .rules-nav nav { display:grid; gap:1px; }
 .rules-nav nav button { display:flex; align-items:center; gap:9px; min-height:46px; padding:5px 9px; text-align:left; border:0; border-radius:6px; color:inherit; background:transparent; cursor:pointer; font-size:clamp(18px,1.36vw,20px); }
 .rules-nav nav button span { color:#617e72; min-width:17px; font-size:13px; }
-.rules-nav nav button svg { margin-left:auto; }
+.rules-completed { margin-left:auto; font-size:12px; white-space:nowrap; }
 .rules-nav nav button:hover,.rules-nav nav button[aria-current] { background:#deeadc; font-weight:700; }
 .rules-reset { display:flex; align-items:center; gap:6px; border:0; color:#315e50; background:transparent; min-height:44px; cursor:pointer; }
 .rules-content { min-width:0; padding:clamp(23px,4.1vw,68px) clamp(16px,4.5vw,82px) 25px; --strip-tile:clamp(28px, 4.4vw,65px); }

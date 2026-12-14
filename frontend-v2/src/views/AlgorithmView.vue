@@ -1,7 +1,6 @@
 <script setup>
 import { defineAsyncComponent, ref } from 'vue';
 import { useRoute } from 'vue-router';
-import { Activity, ArrowDown, ArrowRight, ChartNoAxesCombined, Cpu, FlaskConical, GitBranch, Layers3 } from '@lucide/vue';
 import CloseButton from '../components/ui/CloseButton.vue';
 import './algorithm.css';
 
@@ -9,8 +8,8 @@ const HandLab = defineAsyncComponent(() => import('../components/lab/HandLab.vue
 const BatchLab = defineAsyncComponent(() => import('../components/lab/BatchLab.vue'));
 const PerformanceLab = defineAsyncComponent(() => import('../components/lab/PerformanceLab.vue'));
 const modules = [
-  ['overview','算法总览', GitBranch], ['hu','胡牌算法', Layers3], ['shape','向听与进张', Activity],
-  ['discard','智能出牌', FlaskConical], ['batch','AI 策略对照', ChartNoAxesCombined], ['performance','算法性能', Cpu],
+  ['overview','算法总览'], ['hu','胡牌算法'], ['shape','向听与进张'],
+  ['discard','智能出牌'], ['batch','AI 策略对照'], ['performance','算法性能'],
 ];
 const labDraft = ref(null);
 if (useRoute().query.from === 'review') {
@@ -36,10 +35,10 @@ function open(key) { panel.value = key; window.scrollTo({ top: 0, behavior: 'ins
   <main class="lab-page">
     <CloseButton class="lab-close" to="/home" />
     <aside class="lab-nav">
-      <div class="lab-brand"><FlaskConical :size="24" /><span>临桌<small>余干麻将 · 算法实验室</small></span></div>
+      <div class="lab-brand"><span>临桌<small>余干麻将 · 算法实验室</small></span></div>
       <nav aria-label="实验室模块">
-        <button v-for="[key,label, Icon] in modules" :key="key" type="button" :aria-current="panel === key ? 'page' : undefined" :data-module="key" @click="open(key)">
-          <component :is="Icon" :size="23" />{{ label }}<ArrowRight v-if="panel === key" :size="18" />
+        <button v-for="[key,label] in modules" :key="key" type="button" :aria-current="panel === key ? 'page' : undefined" :data-module="key" @click="open(key)">
+          {{ label }}
         </button>
       </nav>
       <label class="lab-mobile-nav">切换模块 <select :value="panel" @change="open($event.target.value)">
@@ -48,10 +47,10 @@ function open(key) { panel.value = key; window.scrollTo({ top: 0, behavior: 'ins
     </aside>
     <article class="lab-content" data-enter-content>
       <section v-if="panel === 'overview'" class="lab-overview">
-        <header class="lab-heading"><p><GitBranch :size="18" />真实引擎 · 交互实验</p>
+        <header class="lab-heading"><p>真实引擎 · 交互实验</p>
           <h1 data-page-title tabindex="-1">博弈算法实验室</h1>
           <p>四人、不完全信息、随机摸牌。用同一个余干麻将引擎，从一手牌的取舍查到完整的策略对局。</p>
-          <div class="lab-inline"><button type="button" class="lab-action primary" @click="open('discard')">分析一手牌 <ArrowRight :size="17" /></button>
+          <div class="lab-inline"><button type="button" class="lab-action primary" @click="open('discard')">分析一手牌 </button>
             <button type="button" class="lab-action" @click="open('batch')">运行策略对照</button></div>
         </header>
         <section class="lab-flow" aria-labelledby="lab-flow-title">
@@ -59,7 +58,7 @@ function open(key) { panel.value = key; window.scrollTo({ top: 0, behavior: 'ins
           <ol>
             <li v-for="(node,i) in flow" :key="node.label">
               <button type="button" :aria-pressed="i === activeNode" @click="activeNode = i">{{ node.label }}</button>
-              <ArrowDown v-if="i < flow.length - 1" :size="16" />
+
             </li>
           </ol>
           <div class="lab-node" role="status">

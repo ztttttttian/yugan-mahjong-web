@@ -21,7 +21,7 @@ export function createReplayIndex(api, record) {
   const trace = validDecisions(record);
   const checkpoints = new Map();
   const rows = [];
-  let state = game.createGame({ seed: input.seed, sessionId: input.sessionId, names: input.names });
+  let state = game.createGame({ seed: input.seed, sessionId: input.sessionId, names: input.names,rules:input.rules||api.LEGACY_RULES });
   let offset;
   function add(item, accepted, events = []) {
     const step = rows.length;

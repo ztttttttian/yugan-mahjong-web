@@ -25,6 +25,8 @@ const audio = inject('gameAudio');
 const host = ref(null);
 const exitDialog = ref(null);
 const choiceDialog = ref(null);
+const tingDialog=ref(null);
+const tingCards=shallowRef([]);
 const result = ref(null);
 const selected = ref(null);
 const advice = shallowRef(null);
@@ -81,7 +83,13 @@ onMounted(() => {
         suspended.value = state.suspended;
         session?.hold('animation', state.busy);
       },
-      canPick: () => !suspended.value && !current.value?.paused && current.value?.snapshot.canDiscard,
+      canPick: canPickHand,
+      discard(card, snapshot) {
+        const data = current.value;
+        if (!canPickHand() || snapshot.roundId !== data.snapshot.roundId || snapshot.engineRevision !== data.revision ||
+            !data.snapshot.own.some(item => item.id === card.id)) return;
+        submit({ type: 'DISCARD', id: card.id, revision: snapshot.engineRevision });
+      },
       pick(card) {
         if (card?.id && card.id !== selected.value) audio.select();
         selected.value = card?.id ?? null;
@@ -172,6 +180,11 @@ function pause() {
   if (value) { table.pause('user'); audio.cancelClips(); }
   else table.resume('user');
 }
+function canPickHand() {
+  const data = current.value;
+  return !closed && !failure.value && !busy.value && !suspended.value && Boolean(data?.snapshot.canDiscard) &&
+    !data.paused && !data.review && visual.value?.roundId === data.snapshot.roundId && visual.value?.engineRevision === data.revision;
+}
 function submit(action) {
   const outcome = session.submit(action);
   if (!outcome.ok) {
@@ -198,6 +211,11 @@ function submitChoice(key) {
   choiceDialog.value.close();
   session.hold('choice', false);
   submit({ type, key, revision });
+}
+function openTing(trigger){
+  if(!current.value?.waits?.length||current.value.review||busy.value||suspended.value)return;
+  tingCards.value=current.value.waits;
+  tingDialog.value.open(trigger);
 }
 function measure(name, start) {
   performance.clearMeasures(name);
@@ -304,7 +322,7 @@ async function reviewRound(jump) {
     <LiveHud :current="current" :visual="visual" :selected="selected" :advice-open="!!advice" :busy="busy"
       :can-hint="!!adviceKey" :hint-pending="hintPending" :status="hintPending ? '正在分析出牌…' : notice"
       :ready="!failure && !suspended" @action="act" @modal="modal" @exit="openExit" @pause="pause"
-      :terminal="terminal" @skip="skip" @hint="hint" @sort="session?.sort(!current.sorted)" @review="openResult">
+      :terminal="terminal" @ting="openTing" @skip="skip" @hint="hint" @sort="session?.sort(!current.sorted)" @review="openResult">
       <template v-if="advice" #prompt>
         <DiscardAdvice :result="advice" @dismiss="dismissAdvice(true)" @locate="locateAdvice" @open-change="adviceModal" />
       </template>
@@ -328,7 +346,25 @@ async function reviewRound(jump) {
       </div>
       <div class="dialog-actions"><GameButton @click="choiceDialog.close()">取消</GameButton></div>
     </GameDialog>
+    <GameDialog ref="tingDialog" title="听牌" @open-change="modal('ting', $event)">
+      <p class="ui-note">以下 {{ tingCards.length }} 种牌可以与当前手牌组成胡牌。</p>
+      <div class="ting-grid" data-ting-panel>
+        <article v-for="card in tingCards" :key="card.type" class="ting-card" :data-wait-type="card.type" :class="{ 'is-bao': card.face===current?.snapshot.bao }">
+          <div class="ting-face"><img :src="faceUrl(card.face)" :alt="card.label"><span v-if="card.face===current?.snapshot.bao" class="ting-bao">宝</span></div>
+          <strong>{{ card.label }}</strong><span>{{ card.patterns.join(' / ') }}</span><small>最高底分 {{ card.base }}</small>
+        </article>
+      </div>
+    </GameDialog>
     <GameResult ref="result" :review="current?.review" replay-tools @open-change="modal('result', $event)"
       @leave="leave()" @next="nextRound" @replay="reviewRound(true)" @export="reviewRound(false)" />
   </main>
 </template>
+
+<style scoped>
+.ting-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(86px,1fr));gap:12px;padding:4px 1px;}
+.ting-card {display:flex;flex-direction:column;align-items:center;gap:6px;padding:13px 6px;border:1px solid var(--ui-line);border-radius:8px;background:#1b353d;text-align:center;}
+.ting-face {position:relative;line-height:0;padding:5px 4px 7px;border-radius:4px;background:linear-gradient(#fffef2,#e9e9d8);border-bottom:3px solid #769b70;box-shadow:0 3px 5px #071a2266;}.ting-face img {display:block;width:42px;height:60px;object-fit:contain;filter:drop-shadow(0 3px 1px #061c25aa);}
+.ting-bao {position:absolute;top:1px;right:0;padding:2px;border-radius:2px;background:#efc37a;color:#392a12;font-size:10px;line-height:1;}
+.ting-card.is-bao {border-color:#d6b570;}.ting-card>strong {font-size:15px;}.ting-card>span {font-size:12px;color:var(--ui-muted);}.ting-card>small {font-size:12px;color:#edce8f;}
+@media(max-width:480px){.ting-grid {grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}.ting-face img {width:35px;height:50px;}}
+</style>

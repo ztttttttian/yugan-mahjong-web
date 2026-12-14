@@ -1,6 +1,5 @@
 ﻿<script setup>
 import { computed, ref, watch } from 'vue';
-import { ArrowRight, ChevronDown, ReceiptText } from '@lucide/vue';
 import GameDialog from './ui/GameDialog.vue';
 import GameButton from './ui/GameButton.vue';
 import TileStrip from './TileStrip.vue';
@@ -38,13 +37,13 @@ defineExpose({ open: trigger => dialog.value.open(trigger), close: () => dialog.
         <GameButton v-if="replayTools" @click="emit('replay')">本局复盘</GameButton>
         <GameButton v-if="replayTools" @click="emit('export')">导出棋谱</GameButton>
         <GameButton @click="emit('leave')">返回首页</GameButton>
-        <GameButton variant="primary" @click="emit('next')">下一局 <ArrowRight :size="18" /></GameButton>
+        <GameButton variant="primary" @click="emit('next')">下一局 </GameButton>
       </div>
       <section v-if="review.groups.length" class="round-section" aria-label="胡牌证据">
         <h3>胡牌证据</h3>
         <p v-if="review.winningCard">胡入牌 {{ names[review.winningCard.face] }} · {{ review.selfDraw ? '自摸' : review.players[review.discarder]?.nickname + '打出' }}</p>
         <details v-for="proof in review.groups" :key="proof.seat" class="result-proof" open>
-          <summary>{{ review.players[proof.seat].nickname }} · {{ proof.label }} <ChevronDown :size="16" /></summary>
+          <summary>{{ review.players[proof.seat].nickname }} · {{ proof.label }} </summary>
           <div class="proof-groups">
             <div v-for="(group, index) in proof.groups" :key="index">
               <span>{{ groupName[group.kind] }}</span>
@@ -58,14 +57,14 @@ defineExpose({ open: trigger => dialog.value.open(trigger), close: () => dialog.
             <strong>宝牌替代</strong>
             <button v-for="sub in proof.substitutions" :key="sub.tileId" type="button" :aria-pressed="marked === sub.tileId"
               @click="marked = sub.tileId">
-              <TileStrip :cards="[{ face:sub.from }]" /><ArrowRight :size="16" /><TileStrip :cards="[{ face:sub.to }]" />
+              <TileStrip :cards="[{ face:sub.from }]" /><span>代作</span><TileStrip :cards="[{ face:sub.to }]" />
               <span>{{ groupName[proof.groups[sub.group].kind] }} · {{ names[sub.from] }}代{{ names[sub.to] }}</span>
             </button>
           </div>
         </details>
       </section>
       <section class="round-section result-ledger" aria-label="计分账本">
-        <h3><ReceiptText :size="21" />计分账本</h3>
+        <h3>计分账本</h3>
         <label>查看玩家
           <select v-model="focusSeat">
             <option :value="null">全部玩家</option>
@@ -75,7 +74,7 @@ defineExpose({ open: trigger => dialog.value.open(trigger), close: () => dialog.
         <p v-if="!entries.length">本范围无积分转移。</p>
         <details v-for="line in entries" :key="line.id" class="ledger-line">
           <summary>
-            <span>{{ review.players[line.from].nickname }} <ArrowRight :size="14" /> {{ review.players[line.to].nickname }}</span>
+            <span>{{ review.players[line.from].nickname }} 支付给 {{ review.players[line.to].nickname }}</span>
             <span>{{ line.reason }}</span><strong>{{ line.amount }} 分</strong>
           </summary>
           <p v-if="line.factors">底分 {{ line.factors.base }} × 胡 {{ line.factors.win }} × 庄 {{ line.factors.dealer }} × 杠开 {{ line.factors.kong }} × 单吊 {{ line.factors.single }}</p>
@@ -105,6 +104,8 @@ defineExpose({ open: trigger => dialog.value.open(trigger), close: () => dialog.
 .round-section h3 { display:flex; gap:7px; align-items:center; margin:0 0 10px; }
 .round-section p { margin:5px 0 9px; }
 .result-proof summary { display:flex; justify-content:space-between; gap:10px; color:#f4cd80; cursor:pointer; }
+.result-proof summary::after { content:"展开"; font-size:12px; align-self:center; color:#bad7ce; }
+.result-proof[open] summary::after { content:"收起"; }
 .proof-groups { display:flex; flex-wrap:wrap; gap:12px 16px; margin:7px 0 10px; }
 .proof-groups span { display:block; margin:0 0 6px; font-size:14px; color:#bad7ce; }
 .result-bao { display:grid; justify-items:start; gap:4px; margin-bottom:12px; }

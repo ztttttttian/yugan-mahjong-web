@@ -1,5 +1,4 @@
 <script setup>
-import { ArrowRight, ArrowUpRight, BookOpen, ChevronDown, History, Play, Settings2, Swords } from '@lucide/vue';
 import { onMounted, ref } from 'vue';
 import GameButton from '../components/ui/GameButton.vue';
 import HomeHero from '../components/HomeHero.vue';
@@ -27,7 +26,7 @@ onMounted(async () => {
 <template>
   <main class="home-screen">
     <header class="home-header">
-      <GameButton variant="quiet" aria-label="设置" @click="settings.open($event.currentTarget)"><Settings2 :size="21" :stroke-width="1.8" />设置</GameButton>
+      <GameButton variant="quiet" aria-label="设置" @click="settings.open($event.currentTarget)">设置</GameButton>
     </header>
 
     <section class="home-stage" aria-labelledby="home-title">
@@ -38,16 +37,16 @@ onMounted(async () => {
           <p>余干麻将</p>
         </div>
         <div class="home-actions">
-          <GameButton to="/setup" variant="primary" class="start-game"><Play :size="21" />开始游戏 <ArrowRight :size="22" /></GameButton>
+          <GameButton to="/setup" variant="primary" class="start-game">开始游戏 </GameButton>
           <GameButton v-if="resume" to="/game" class="resume-game">{{ resume.finished ? '查看上一局结算' : '继续对局' }}
             <small>{{ resume.imported ? '旧版 · ' : '' }}第 {{ resume.round }} 局</small></GameButton>
           <GameButton v-else disabled class="resume-game">继续对局 <small>暂无存档</small></GameButton>
           <small v-if="storageNotice" class="ui-note" role="status">{{ storageNotice }}</small>
         </div>
         <ul class="home-upcoming" aria-label="游戏功能">
-          <li><RouterLink class="home-rules" to="/rules"><BookOpen :size="18" />玩法教学<ArrowRight :size="16" /></RouterLink></li>
-          <li><RouterLink class="home-rules" to="/algorithm"><Swords :size="18" />算法实验室<ArrowRight :size="16" /></RouterLink></li>
-          <li><RouterLink class="home-rules" to="/history"><History :size="18" />历史记录<ArrowRight :size="16" /></RouterLink></li>
+          <li><RouterLink class="home-rules" to="/rules">玩法教学</RouterLink></li>
+          <li><RouterLink class="home-rules" to="/algorithm">算法实验室</RouterLink></li>
+          <li><RouterLink class="home-rules" to="/history">历史记录</RouterLink></li>
         </ul>
       </div>
     </section>
@@ -55,9 +54,9 @@ onMounted(async () => {
     <footer class="home-footer">
       <span>算法设计 · 计算机博弈</span>
       <details class="home-dev">
-        <summary>开发工具 <ChevronDown :size="16" /></summary>
-        <div><RouterLink to="/prototype">三维牌桌演示 <ArrowUpRight :size="16" /></RouterLink>
-          <RouterLink to="/tiles">麻将模型图册 <ArrowUpRight :size="16" /></RouterLink></div>
+        <summary>开发工具 </summary>
+        <div><RouterLink to="/prototype">三维牌桌演示 </RouterLink>
+          <RouterLink to="/tiles">麻将模型图册 </RouterLink></div>
       </details>
     </footer>
     <SettingsDialog ref="settings" />
@@ -66,6 +65,5 @@ onMounted(async () => {
 
 <style scoped>
 .home-rules { display:flex; align-items:center; width:100%; gap:10px; color:#edf4ed; font-weight:700; text-decoration:none; }
-.home-rules svg:last-child { margin-left:auto; }
 .home-rules:hover { color:#f2cd84; }
 </style>
