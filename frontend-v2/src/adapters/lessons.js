@@ -53,13 +53,15 @@ export const lessons = [
     question('揭宝后还剩多少张可摸？', ['83 张', '82 张'], Number(api.RULES.remainingAfterDeal === 82), '发出 53 张手牌，另移出一张指示牌。')),
   lesson('摸牌与出牌', '正常摸牌从墙头取牌，杠后从墙尾补牌。自己的新摸牌独立留缝。先点选，再确认出牌。', [], () =>
     question('普通弃牌会再消耗一张牌墙吗？', ['会', '不会'], 1, '出牌把手牌移到弃牌区。下一次真实摸牌才消耗牌墙。')),
-  lesson('吃牌', '只能吃上家弃牌。用本人两张同花色连续数字牌组成顺子。宝可按本牌使用，吃牌时不能代替缺张。', [2,3,4], api => {
-    const state = api.createScenario('chow');
-    const from = state.response.tileId;
-    const legal = api.game.legalActions(state, 0).filter(action => action.choice === 'CHOW');
-    const [one, two] = legal[0].tileIds.map(id => api.tile(id).type);
-    return question('上家打出' + names[faceOfType(api.tile(from).type)] + '，哪组可以吃？', [cards([0,1]), cards([one,two]), cards([27,28])], 1,
-      '只有第二组和弃牌组成同花色的三张连续数字牌。');
+  lesson('吃牌', '只能吃上家弃牌。本人两张真实手牌可与弃牌组成同花色数字顺子、中发白或任意三种不同风牌。宝可按本牌吃碰杠，不能替代缺张。', [31,32,33], api => {
+    let state=api.game.adoptRules(api.table([[31,32],[],[],[33]],3,9));
+    const target=state.players[3].hand.find(id=>api.tile(id).type===33);
+    const result=api.game.dispatch(state,api.game.makeAction(state,'DISCARD',3,{tileId:target}));
+    if(!result.ok)throw Error(result.error);
+    const legal=api.game.legalActions(result.state,0).find(action=>action.choice==='CHOW');
+    if(!legal)throw Error('中发吃白板的规则示例不可用');
+    return question('上家打出白板，手中哪两张可以吃？',[cards([27,28]),cards(legal.tileIds.map(id=>api.tile(id).type)),cards([31,31])],1,
+      '中、发与上家的白板组成中发白。这一组允许吃牌；宝只能按本牌使用。');
   }),
   lesson('碰牌', '任一家打出牌时，手中有两张同种牌即可申请碰。同级响应仍按引擎优先级裁决。', [4,4,4], api =>
     question('手中两张五条，其他玩家打出五条，可以碰吗？', ['可申请碰', '必须是上家才可以'],
@@ -68,7 +70,7 @@ export const lessons = [
   lesson('明杠、暗杠、补杠', '三张同牌可直杠他家打出的第四张。手中四张可暗杠，已有碰组可用第四张补杠。杠成从墙尾补牌。', [4,4,4,4], api =>
     question('引擎分别验证了手中四张、已有碰组再拿一张、直杠弃牌。这些操作都合法时，哪种需要已有碰组？',
       ['暗杠', '补杠', '明杠'], kongActions(api).every(Boolean) ? 1 : -1, '只有补杠以已组成的碰组为前提。')),
-  lesson('普通胡牌', '四组顺子、刻子或杠，加一对将牌。宝参与替代时，按带宝牌形结算。', ordinary, api =>
+  lesson('普通胡牌', '四组顺子、刻子或杠，加一对将牌。顺子包含中发白和任意三种不同风牌。宝参与替代时，按带宝牌形结算。', ordinary, api =>
     ownWinQuiz(api, '上方这副牌能普通胡吗？', ordinary, 'normal', '引擎找到了四组顺子及一对东作为将牌。')),
   lesson('碰碰胡与十三烂', '碰碰胡由刻或杠与将组成，吃过不能算。十三烂没有公开组，字牌至少五种，数字同花色不重复且间隔至少三。七种字牌齐全为七星。', scattered,
     api => ownWinQuiz(api, '上方各花色数字隔三、五种不同字牌，可构成十三烂吗？', scattered, 'scattered',

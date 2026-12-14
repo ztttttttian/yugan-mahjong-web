@@ -54,12 +54,13 @@ test('mixed recipes rotate fairly, keep paired seeds and reproduce an actual rou
   assert.deepEqual(cases.map(row => row.strategies.indexOf('challenge')), [0,1,2,3]);
   assert.equal(new Set([0,1,2,3,4,5].map(index => scenario({ ...config, mode:'pairs' }, index).strategies.join())).size, 6);
   const setup = scenario({ ...config, mode: 'challenge' }, 0);
-  const run = playRound(api, setup);
+  const legacyApi={...api,game:{...api.game,createGame:options=>api.game.createGame({...options,rules:api.LEGACY_RULES})}};
+  const run = playRound(legacyApi, setup);
   const authority = play(setup.seed, 1, { difficulty: 'challenge' });
   assert.deepEqual(run.scores, authority.results[0].scores);
   assert.deepEqual(run.winners, authority.results[0].winners);
   assert.equal(run.steps, authority.state.revision);
-  const repeat = playRound(api, setup);
+  const repeat = playRound(legacyApi, setup);
   assert.deepEqual({ ...repeat, decisions: null }, { ...run, decisions: null });
   const limited = playRound(api, setup, 1);
   const summary = summarize([run, limited]);

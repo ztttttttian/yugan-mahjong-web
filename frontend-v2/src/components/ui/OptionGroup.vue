@@ -23,7 +23,6 @@ function select(event) {
       <label v-for="option in options" :key="option.value" class="ui-option">
         <input v-model="value" :name="name" :value="option.value" type="radio" @change="select">
         <span class="ui-option-body">
-          <component :is="option.icon" v-if="option.icon" :size="23" :stroke-width="1.65" class="ui-option-icon" />
           <strong>{{ option.label }}</strong>
           <span v-if="option.description" class="ui-option-description">{{ option.description }}</span>
           <small v-if="option.detail || option.audience">{{ option.detail || option.audience }}</small>

@@ -2,6 +2,7 @@ export const GAME_SAVE = 'lintable.v2.game';
 export const LEGACY_SAVE = 'yugan.web.game.v2';
 export const HISTORY = 'lintable.v2.result.';
 const LEGACY_IMPORTED = 'lintable.v2.legacy-imported';
+import {isAlgorithm} from '../ai/catalog.js';
 const difficulties = ['casual', 'challenge'];
 const speeds = ['fast', 'normal', 'relaxed'];
 
@@ -17,6 +18,7 @@ function legacyVersion(serialized) {
 
 export function gameOptions(input = {}) {
   return {
+    algorithm: isAlgorithm(input.algorithm) ? input.algorithm : 'rules',
     difficulty: difficulties.includes(input.difficulty) ? input.difficulty : 'casual',
     speed: speeds.includes(input.speed) ? input.speed : 'normal',
     sorted: input.sorted !== false,

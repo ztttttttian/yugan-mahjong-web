@@ -1,8 +1,8 @@
 <script setup>
-import { ArrowUpRight, Leaf, Target } from '@lucide/vue';
 import { reactive, ref } from 'vue';
 import { useRouter } from 'vue-router';
 import { difficulties, speeds } from '../adapters/configuration.js';
+import {algorithms} from '../ai/catalog.js';
 import { usePreferences } from '../stores/preferences.js';
 import CloseButton from '../components/ui/CloseButton.vue';
 import GameButton from '../components/ui/GameButton.vue';
@@ -14,7 +14,7 @@ import { engine, storage } from '../adapters/browser-game.js';
 const preferences = usePreferences();
 const router = useRouter();
 const draft = reactive({ ...preferences.setup });
-const styles = difficulties.map((option, index) => ({ ...option, icon: index === 0 ? Leaf : Target }));
+const styles=difficulties;
 const confirm = ref(null);
 const error = ref('');
 const starting = ref(false);
@@ -49,6 +49,7 @@ function start() {
         <div class="setup-notice"><strong>本地人机对局</strong><p>真人一席，三家电脑。开局设置和每次已确认的动作会保存到此浏览器。</p></div>
       </aside>
       <form class="setup-form" @submit.prevent="start">
+        <OptionGroup v-model="draft.algorithm" name="algorithm" label="选择电脑算法" :options="algorithms" class="setup-algorithms" />
         <OptionGroup v-model="draft.difficulty" name="difficulty" label="电脑打法" :options="styles" />
         <OptionGroup v-model="draft.speed" name="speed" label="出牌节奏" :options="speeds" compact />
         <div class="setup-toggles">
@@ -56,7 +57,7 @@ function start() {
           <GameSwitch v-model="draft.animations" label="牌桌动效" />
         </div>
         <footer class="setup-submit">
-          <GameButton variant="primary" type="submit" :disabled="starting">开始对局 <ArrowUpRight :size="22" /></GameButton>
+          <GameButton variant="primary" type="submit" :disabled="starting">开始对局 </GameButton>
         </footer>
         <p v-if="error" class="ui-note" role="alert">{{ error }}</p>
       </form>

@@ -124,3 +124,8 @@
   .setup-toggles .ui-switch-row { min-height:37px; padding:2px 0; }
   .setup-submit .ui-button { min-height:41px; font-size:16px; }
 }
+
+.setup-algorithms .ui-option-body {min-height:104px;padding:12px;gap:5px;}
+.setup-algorithms .ui-option-body strong {font-size:19px;}
+.setup-algorithms .ui-option-description {font-size:14px;}
+@media(max-width:480px){.setup-algorithms .ui-option-body {min-height:140px;padding:11px 9px;}.setup-algorithms .ui-option-body strong {font-size:17px;}}

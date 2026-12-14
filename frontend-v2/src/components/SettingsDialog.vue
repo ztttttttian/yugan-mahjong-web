@@ -1,6 +1,5 @@
 <script setup>
 import { ref } from 'vue';
-import { AudioLines, Monitor } from '@lucide/vue';
 import GameDialog from './ui/GameDialog.vue';
 import GameSwitch from './ui/GameSwitch.vue';
 import VolumeSlider from './ui/VolumeSlider.vue';
@@ -21,8 +20,8 @@ defineExpose({ open });
 <template>
   <GameDialog ref="dialog" title="设置" @open-change="$emit('open-change', $event)">
     <div class="settings-sections" role="group" aria-label="设置分类">
-      <button :aria-pressed="section === 'display'" @click="section = 'display'"><Monitor :size="17" />游戏显示</button>
-      <button :aria-pressed="section === 'audio'" @click="section = 'audio'"><AudioLines :size="18" />声音</button>
+      <button :aria-pressed="section === 'display'" @click="section = 'display'">游戏显示</button>
+      <button :aria-pressed="section === 'audio'" @click="section = 'audio'">声音</button>
     </div>
     <div v-if="section === 'display'" class="settings-body">
       <GameSwitch v-model="preferences.animations" class="motion-option" label="播放三维动效" detail="应用于首页、正式牌桌和复盘" />

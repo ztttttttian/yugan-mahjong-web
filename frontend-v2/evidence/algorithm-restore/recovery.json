@@ -1,0 +1,38 @@
+{
+  "originalWorker": "D:\\GoogleDownload\\yugan-mahjong-web\\frontend-v2\\dist\\assets\\worker-DLaoxSR2.js",
+  "sha256": "50964e457912b7f0cfb6d4a94bfc7742e5574f02f305905ecc8769e5ba41617b",
+  "api": "e1",
+  "decision": "o1",
+  "model": "lintable-value-mlp-v2-dragon",
+  "layers": [
+    [
+      162,
+      32
+    ],
+    [
+      32,
+      16
+    ],
+    [
+      16,
+      1
+    ]
+  ],
+  "training": {
+    "method": "supervised state-value distillation with v2 dragon group rules",
+    "seed": 20261213,
+    "hands": 1300,
+    "examples": 12656,
+    "validationExamples": 2082,
+    "epochs": 36,
+    "baselineMSE": 0.022792838795979337,
+    "validationMSE": 0.009161848507306428
+  },
+  "recoveredFiles": [
+    "src/engine/index.cjs",
+    "src/ai/runtime.js",
+    "src/ai/model.js",
+    "src/ai/worker.js",
+    "src/adapters/legacy-entry.cjs"
+  ]
+}

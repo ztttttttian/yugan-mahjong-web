@@ -1,6 +1,6 @@
 # 临桌 · 余干麻将三维前端
 
-余干麻将课程项目的新版前端。Vue 3、Pinia 和 Vue Router 管理界面与状态，Three.js 和 GSAP 绘制三维牌桌与动画，ECharts 和 Web Worker 支撑算法实验及复盘分析。新旧前端共用规则与 AI 引擎。
+余干麻将课程项目的新版前端。Vue 3、Pinia 和 Vue Router 管理界面与状态，Three.js 和 GSAP 绘制三维牌桌与动画，ECharts 和 Web Worker 支撑算法实验及复盘分析。新版使用独立的规则入口和四种算法实现，保留旧版页面及其规则文件。
 
 ## 本地运行
 
@@ -45,3 +45,41 @@ npm.cmd --prefix frontend-v2 run test:browser -- evidence/local-regression
 ## 公开发布条件
 
 本地稳定版使用 16 张 PNG 和 18 张 SVG。16 张 PNG 及参考图的公开再分发许可待确认，项目合成音乐和音效也需核实分发权限。公开部署前核对许可及 Git 历史，并用合规资源从干净副本验证。 [资源与发布清单](FINAL-HANDOFF.md)
+
+## 开局算法选择与恢复记录
+
+新版入口仍为项目根目录的 `启动新版网页.bat`，或 [开局设置](http://localhost:5174/#/setup)。在“电脑打法”上方选择规则、MCTS 搜索树、神经网络或三者结合。算法选择独立于休闲/挑战打法和出牌节奏，写入个人设置和当前牌局，刷新后保留。
+
+四种模式分别执行规则评分、UCT MCTS、训练后 MLP 推理及规则/网络/PUCT 融合；实际运行记录保留 `algorithm` 和搜索、网络推理等诊断。Worker 计算可以取消，过期回合的结果不允许提交。模型为 162 → 32 → 16 → 1，训练样本 12656，保留原始权重和验证指标。
+
+本次从目录中仍完整的已验证生产构建恢复缺失的实现，校验信息在 `evidence/algorithm-restore/recovery.json`。恢复的规则内核在 `src/engine/index.cjs`，算法在 `src/ai/`；旧版 `web/` 未修改。保留文字界面、听牌、右下状态提示和双击出牌。
+
+```powershell
+# 在 frontend-v2/ 执行
+npm.cmd run test:algorithms
+node --test tests/*.test.mjs
+# 浏览器测试前需先启动新版 5174 服务
+npm.cmd run test:algorithms:browser
+npm.cmd run build
+```
+
+本次 50/50 Node 测试通过。浏览器中逐一选取四种算法、实际开局、检查计算记录及刷新保存，并验证四种视口，记录在 `evidence/algorithm-restore/ui-report.json`。手机为浏览器尺寸模拟，未做手机真机测试。
+
+另存源码备份至 `evidence/algorithm-restore/`，压缩包内保留 `frontend-v2/` 路径，可在原仓库恢复对应源码；不包含依赖目录和原有公共图片资源。
+
+
+## 风牌规则与纯文字界面 · 2026-12-14
+
+最新版允许任意三种不同风牌组成一组：东南西、东南北、东西北、南西北，吃牌、普通胡与听牌使用同一份组合定义。吃仍只限上家，宝可按本牌参加吃碰杠；只有胡牌时可以替代缺张。原有中发白成组规则保留。
+
+旧实时存档会记录规则升级后继续，牌墙、手牌、积分和暂停状态不变；旧棋谱按原规则复现。截图中的四五六万副露、一二三条、六条刻子、三万一对、南西可听四筒宝、东、北，东或北为无宝普通胡底分 2，宝替风为底分 1。真人未选择胡、吃或过之前不会自动继续摸牌。
+
+算法实验室加入“任意三风 · 无宝普通胡”“任意三风 · 宝代东”两项预设，便于手动核验。最新版所有线条装饰图标已移除，导航和操作保留文字；四种真实电脑算法继续可选。新版启动脚本打开带版本参数的主页，页面版本为 `v2-wind-groups-20261214`。
+
+验证：63/63 Node 测试、生产构建、四算法下的真人风牌胡牌响应、风牌吃组归属及桌面/390×844/844×390 听牌弹层通过。浏览器记录在 `evidence/wind-rule/browser/wind-report.json`，手机为浏览器尺寸模拟。
+
+```powershell
+# 在 frontend-v2/ 执行；浏览器检查前需启动 5174 服务
+npm.cmd run test:wind
+npm.cmd run test:wind:browser
+```

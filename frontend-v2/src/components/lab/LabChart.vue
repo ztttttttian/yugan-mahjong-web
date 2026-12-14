@@ -4,7 +4,6 @@ import { init, use } from 'echarts/core';
 import { BarChart, LineChart } from 'echarts/charts';
 import { AriaComponent, GridComponent, LegendComponent, MarkLineComponent, TitleComponent, TooltipComponent } from 'echarts/components';
 import { CanvasRenderer } from 'echarts/renderers';
-import { Download } from '@lucide/vue';
 import { usePreferences } from '../../stores/preferences.js';
 
 use([BarChart, LineChart, AriaComponent, GridComponent, LegendComponent, MarkLineComponent, TitleComponent, TooltipComponent, CanvasRenderer]);
@@ -89,6 +88,6 @@ function save() {
 <template>
   <div class="lab-chart-wrap">
     <div ref="root" class="lab-chart"></div>
-    <button type="button" class="lab-chart-save" aria-label="导出图表 PNG" title="导出图表 PNG" @click="save"><Download :size="17" /></button>
+    <button type="button" class="lab-chart-save" aria-label="导出图表 PNG" title="导出图表 PNG" @click="save">导出</button>
   </div>
 </template>

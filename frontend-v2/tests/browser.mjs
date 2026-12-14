@@ -132,9 +132,21 @@ try {
   await call('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'no-preference' }] });
   await dimensions(1440, 900);
   const started = performance.now();
-  const formal = process.env.STAGE_FOUR || process.env.STAGE_FIVE || process.env.STAGE_EIGHT_LIVE || process.env.STAGE_NINE_LIVE;
+  const formal = process.env.WIND_RULES || process.env.WHITE_CHOW || process.env.AI_RECOVERY || process.env.STAGE_FOUR || process.env.STAGE_FIVE || process.env.STAGE_EIGHT_LIVE || process.env.STAGE_NINE_LIVE;
   await call('Page.navigate', { url: process.env.WIDE_LAYOUT || process.env.TILE_ART || process.env.STAGE_TWO || formal || process.env.STAGE_SIX || process.env.STAGE_SEVEN || process.env.STAGE_EIGHT || process.env.STAGE_NINE || process.env.STAGE_NINE_AUDIO ? base : base + '#/prototype' });
-  if (process.env.WIDE_LAYOUT) {
+  if (process.env.WIND_RULES) {
+    const {verifyWindRules}=await import('./wind-rules-browser.mjs');
+    await verifyWindRules({call,evaluate,select,until,shot,dimensions,delay,output});
+    assert.deepEqual(issues,[]);assert.deepEqual([...externals],[]);
+  } else if (process.env.WHITE_CHOW) {
+    const {verifyWhiteChow}=await import('./white-chow-browser.mjs');
+    await verifyWhiteChow({call,evaluate,select,until,shot,dimensions,delay,output});
+    assert.deepEqual(issues,[]);assert.deepEqual([...externals],[]);
+  } else if (process.env.AI_RECOVERY) {
+    const {verifyAlgorithms}=await import('./algorithms-browser.mjs');
+    await verifyAlgorithms({call,evaluate,select,until,shot,dimensions,delay,output});
+    assert.deepEqual(issues,[]);assert.deepEqual([...externals],[]);
+  } else if (process.env.WIDE_LAYOUT) {
     const { verifyWideLayout } = await import('./wide-layout-browser.mjs');
     await verifyWideLayout({ call, evaluate, select, until, shot, dimensions, delay, output });
     assert.deepEqual(issues, []);

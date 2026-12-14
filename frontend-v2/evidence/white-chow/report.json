@@ -1,0 +1,60 @@
+{
+  "cases": [
+    {
+      "algorithm": "rules",
+      "offer": [
+        "吃",
+        "过"
+      ],
+      "chow": [
+        "中",
+        "发",
+        "白板"
+      ],
+      "hand": 11,
+      "waitingPreserved": true
+    },
+    {
+      "algorithm": "mcts",
+      "offer": [
+        "吃",
+        "过"
+      ],
+      "chow": [
+        "中",
+        "发",
+        "白板"
+      ],
+      "hand": 11,
+      "waitingPreserved": true
+    },
+    {
+      "algorithm": "neural",
+      "offer": [
+        "吃",
+        "过"
+      ],
+      "chow": [
+        "中",
+        "发",
+        "白板"
+      ],
+      "hand": 11,
+      "waitingPreserved": true
+    },
+    {
+      "algorithm": "hybrid",
+      "offer": [
+        "吃",
+        "过"
+      ],
+      "chow": [
+        "中",
+        "发",
+        "白板"
+      ],
+      "hand": 11,
+      "waitingPreserved": true
+    }
+  ]
+}

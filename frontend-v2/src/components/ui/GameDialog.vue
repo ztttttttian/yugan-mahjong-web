@@ -1,5 +1,5 @@
 <script setup>
-import { onBeforeUnmount, ref, useId } from 'vue';
+import { nextTick,onBeforeUnmount, ref, useId } from 'vue';
 import { gsap } from 'gsap';
 import CloseButton from './CloseButton.vue';
 import { usePreferences } from '../../stores/preferences.js';
@@ -34,7 +34,7 @@ function close() {
     gsap.set(surface.value, { clearProps: 'transform,opacity' });
     closing = false;
     emit('open-change', false);
-    if (invoker?.isConnected) invoker.focus({ preventScroll: true });
+    const target=invoker;nextTick(()=>{if(target?.isConnected)target.focus({preventScroll:true});});
   };
   if (preferences.motion) animation = gsap.to(surface.value, { opacity: 0, y: 7, duration: 0.16, onComplete: finish });
   else finish();

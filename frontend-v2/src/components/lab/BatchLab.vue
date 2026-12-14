@@ -1,6 +1,5 @@
 <script setup>
 import { computed, onBeforeUnmount, ref, shallowRef, watch } from 'vue';
-import { FlaskConical, Pause, Play, Square, Upload } from '@lucide/vue';
 import { buildVersion, settings, strategyNames, summarize, windNames } from '../../lab/batch.js';
 import { download, localRecords, roundsCsv, storeRecords, summaryCsv } from '../../lab/export.js';
 import { useLabWorker } from '../../lab/useWorker.js';
@@ -115,7 +114,7 @@ function exportData(kind) {
 
 <template>
   <section class="batch-lab">
-    <header class="lab-heading"><p><FlaskConical :size="17" />真实规则对照</p><h1>AI 策略对照</h1>
+    <header class="lab-heading"><p>真实规则对照</p><h1>AI 策略对照</h1>
       <p>每局重新开桌，给各座位分配实际策略。实验直接运行规则引擎，直到胡牌或流局。</p></header>
     <div class="lab-editor">
       <form class="lab-form" @submit.prevent="begin()">
@@ -126,7 +125,7 @@ function exportData(kind) {
         </select></label>
         <label>计划局数 <input v-model.number="form.rounds" :disabled="active" type="number" min="1" max="500" list="batch-sizes" required></label>
         <datalist id="batch-sizes"><option value="20"></option><option value="100"></option><option value="500"></option></datalist>
-        <button class="lab-action primary" type="submit" :disabled="active"><Play :size="16" />启动实验</button>
+        <button class="lab-action primary" type="submit" :disabled="active">启动实验</button>
       </form>
       <p>四家同策略用各自独立的种子序号。混合策略在同一种子内轮换挑战座位，双挑战遍历六种组合。完整轮次分别为 4 局、6 局。</p>
       <p>暂停与取消在当前局结束后生效。固定种子对应相同起手条件，后续摸打会随着策略分歧。</p>
@@ -137,8 +136,8 @@ function exportData(kind) {
         <span>{{ record.rows.length }} / {{ record.config.rounds }} 局</span></div>
       <progress :value="record.rows.length" :max="record.config.rounds" aria-label="实验进度"></progress>
       <div v-if="active" class="lab-inline">
-        <button type="button" class="lab-action" @click="command(record.status === 'paused' ? 'resume' : 'pause')"><Pause :size="16" />{{ record.status === 'paused' ? '继续' : '暂停' }}</button>
-        <button type="button" class="lab-action" @click="command('cancel')"><Square :size="16" />取消</button>
+        <button type="button" class="lab-action" @click="command(record.status === 'paused' ? 'resume' : 'pause')">{{ record.status === 'paused' ? '继续' : '暂停' }}</button>
+        <button type="button" class="lab-action" @click="command('cancel')">取消</button>
       </div>
     </div>
     <section v-if="stats" class="lab-results">
@@ -171,7 +170,7 @@ function exportData(kind) {
     </section>
     <section class="lab-results">
       <h2>本机实验记录</h2>
-      <label class="lab-file lab-action"><Upload :size="16" />导入实验 JSON<input type="file" accept=".json,application/json" :disabled="active" @change="importRecord"></label>
+      <label class="lab-file lab-action">导入实验 JSON<input type="file" accept=".json,application/json" :disabled="active" @change="importRecord"></label>
       <p v-if="!saved.length">完成或取消实验后，记录保存在此浏览器。</p>
       <div v-for="item in saved" :key="item.id" class="lab-record">
         <span><b>{{ item.config.name }}</b><small>{{ strategyNames[item.config.mode] }} · {{ item.summary.natural }} 局 · {{ item.config.seed }}</small></span>
