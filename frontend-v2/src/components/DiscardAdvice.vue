@@ -1,6 +1,5 @@
 <script setup>
 import { computed, ref } from 'vue';
-import { Crosshair, List, X } from '@lucide/vue';
 import GameDialog from './ui/GameDialog.vue';
 import { faceUrl, names } from '../game3d/tiles.js';
 
@@ -40,8 +39,8 @@ function locate() {
       <strong>建议打{{ names[best.face] }}</strong>
       <span>{{ quickReason }}</span>
     </div>
-    <button type="button" class="advice-link" @click="open($event.currentTarget)"><List :size="16" />分析</button>
-    <button type="button" class="advice-dismiss" aria-label="关闭提示" @click="$emit('dismiss')"><X :size="16" /></button>
+    <button type="button" class="advice-link" @click="open($event.currentTarget)">分析</button>
+    <button type="button" class="advice-dismiss" aria-label="关闭提示" @click="$emit('dismiss')">关闭</button>
   </div>
   <GameDialog ref="dialog" class="advice-dialog" :title="detail ? '候选出牌分析' : '出牌推荐'"
     @open-change="$emit('open-change', $event)">
@@ -52,7 +51,7 @@ function locate() {
     </section>
     <div class="advice-candidate">
       <strong>{{ names[candidate.face] }}<span v-if="candidate.isBao"> · 本局宝牌</span></strong>
-      <button type="button" class="advice-link" @click="locate"><Crosshair :size="17" />定位手牌</button>
+      <button type="button" class="advice-link" @click="locate">定位手牌</button>
       <p v-if="detail">分路径估值：普通 {{ route(candidate.routes.normal) }} · 碰碰胡 {{ route(candidate.routes.triplets) }} · 十三烂类 {{ route(candidate.routes.scattered) }}</p>
     </div>
     <div class="advice-table-scroll" :class="{ 'advice-table-full': detail }">

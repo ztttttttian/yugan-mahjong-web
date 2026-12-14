@@ -1,6 +1,5 @@
 <script setup>
 import { onBeforeUnmount, onMounted, ref, watch } from 'vue';
-import { ArrowUpRight, RotateCcw, X } from '@lucide/vue';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { createStage } from '../game3d/renderer.js';
@@ -79,7 +78,7 @@ onBeforeUnmount(() => {
   <main class="catalog">
     <header class="catalog-header">
       <div><span class="catalog-brand">临桌 · 余干麻将</span><h1>麻将模型图册</h1></div>
-      <RouterLink class="icon-button" to="/home" aria-label="关闭图册"><X :size="22" /></RouterLink>
+      <RouterLink class="icon-button" to="/home" aria-label="关闭图册">关闭</RouterLink>
     </header>
     <div class="catalog-body">
       <section class="model-card" aria-label="三维麻将模型">
@@ -89,7 +88,7 @@ onBeforeUnmount(() => {
         <div class="model-controls">
           <button v-for="[id, label] in [['front', '正面'], ['back', '背面'], ['side', '侧面'], ['top', '顶部'], ['flat', '平放']]" :key="id"
             :aria-pressed="orientation === id" @click="orientation = id; adjust()">{{ label }}</button>
-          <button aria-label="恢复初始视角" @click="orientation = 'front'; adjust()"><RotateCcw :size="17" /></button>
+          <button aria-label="恢复初始视角" @click="orientation = 'front'; adjust()">复位</button>
         </div>
       </section>
       <section class="face-list" aria-label="34 种牌面">
@@ -101,7 +100,7 @@ onBeforeUnmount(() => {
             </button>
           </div>
         </div>
-        <RouterLink class="catalog-link" to="/prototype">查看三维牌桌 <ArrowUpRight :size="17" /></RouterLink>
+        <RouterLink class="catalog-link" to="/prototype">查看三维牌桌 </RouterLink>
       </section>
     </div>
   </main>

@@ -9,7 +9,13 @@
     "preview": "vite preview --host 127.0.0.1",
     "test:browser": "node tests/browser.mjs",
     "test:animation": "node --test tests/animation.test.mjs",
-    "test:game": "node --test tests/live-game.test.mjs"
+    "test:game": "node --test tests/live-game.test.mjs",
+    "test:ui:browser": "node tests/run-no-icons-browser.mjs",
+    "test:input": "node --test tests/hand-input.test.mjs",
+    "test:input:browser": "node tests/run-hand-browser.mjs",
+    "test:rules": "node --test tests/chow-ting.test.mjs",
+    "test:rules:browser": "node tests/run-rule-browser.mjs",
+    "train:ai": "node scripts/train-ai.mjs"
   },
   "dependencies": {
     "@lucide/vue": "1.88.0",

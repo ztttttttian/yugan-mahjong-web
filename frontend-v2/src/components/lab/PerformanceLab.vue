@@ -1,6 +1,5 @@
 <script setup>
 import { shallowRef, ref, watch } from 'vue';
-import { Cpu, Play } from '@lucide/vue';
 import { useLabWorker } from '../../lab/useWorker.js';
 import { download } from '../../lab/export.js';
 import LabChart from './LabChart.vue';
@@ -21,9 +20,9 @@ function run() { pending.value = true; start('benchmark'); }
 
 <template>
   <section>
-    <header class="lab-heading"><p><Cpu :size="18" />测量与复杂度</p><h1>算法性能</h1>
+    <header class="lab-heading"><p>测量与复杂度</p><h1>算法性能</h1>
       <p>在新建 Worker 中测第一次运行，再对同一样本重复 25 次。各项按页面顺序执行，后续项目可能继承前项的缓存。</p></header>
-    <button class="lab-action primary" type="button" :disabled="pending" @click="run"><Play :size="16" />{{ pending ? '测量中' : '运行性能测量' }}</button>
+    <button class="lab-action primary" type="button" :disabled="pending" @click="run">{{ pending ? '测量中' : '运行性能测量' }}</button>
     <p v-if="error" role="alert">{{ error }}</p>
     <section v-if="results" class="lab-results">
       <h2>浏览器实测</h2>

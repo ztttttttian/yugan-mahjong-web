@@ -30,7 +30,7 @@
 .home-actions .ui-button { justify-content:flex-start; padding-inline:16px; }
 .home-actions .start-game { font-size:clamp(20px,1.65vw,26px); }
 .home-actions .resume-game, .home-header .ui-button { font-size:clamp(16px,1.43vw,21px); }
-.start-game svg:last-child, .resume-game small { margin-left:auto; }
+.resume-game small { margin-left:auto; }
 .resume-game { background:#1a333a; border-color:#355058; }
 .resume-game small { font-size:13px; color:#a6c1ba; }
 .home-upcoming { width:min(100%,312px); list-style:none; padding:0; margin:21px 0 0; display:grid; gap:0; }
@@ -58,6 +58,11 @@
 .setup-notice strong { color:#c8e5db; font-size:16px; }
 .setup-notice p { color:var(--ui-muted); font-size:15px; margin:4px 0 0; }
 .setup-form { display:grid; gap:22px; }
+.setup-algorithms .ui-option-body {min-height:108px;padding-block:13px;gap:5px;}
+.setup-algorithms .ui-option-body strong {font-size:19px;}
+.setup-algorithms .ui-option-description {font-size:14px;}
+.setup-algorithms .ui-option-body small {font-size:12px;}
+@media(max-width:480px){.setup-algorithms .ui-option-body {min-height:145px;padding:11px 9px;}.setup-algorithms .ui-option-body strong {font-size:17px;}}
 .setup-toggles { display:grid; grid-template-columns:1fr 1fr; gap:22px; border-top:1px solid var(--ui-line); border-bottom:1px solid var(--ui-line); padding:2px 0; }
 .setup-submit { display:flex; justify-content:flex-end; }
 .setup-submit .ui-button { min-width:200px; justify-content:space-between; }
@@ -120,7 +125,6 @@
   .ui-option-body strong { font-size:17px; }
   .ui-option-description, .ui-option-body small { font-size:13px; }
   .ui-option-list--compact .ui-option-body { padding-block:7px; }
-  .ui-option-icon { width:18px; height:18px; }
   .setup-toggles .ui-switch-row { min-height:37px; padding:2px 0; }
   .setup-submit .ui-button { min-height:41px; font-size:16px; }
 }

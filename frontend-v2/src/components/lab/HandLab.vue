@@ -1,6 +1,5 @@
 <script setup>
 import { computed, ref, shallowRef, watch } from 'vue';
-import { ArrowRight, FlaskConical, Play, RotateCcw } from '@lucide/vue';
 import { examples, paths, proofNames } from '../../lab/analysis.js';
 import { download } from '../../lab/export.js';
 import { useLabWorker } from '../../lab/useWorker.js';
@@ -98,14 +97,14 @@ function save() { download('手牌算法实验.json', JSON.stringify({ mode: pro
 
 <template>
   <section class="hand-lab">
-    <header class="lab-heading"><p><FlaskConical :size="17" />手牌实验</p><h1>{{ titles[mode] }}</h1>
+    <header class="lab-heading"><p>手牌实验</p><h1>{{ titles[mode] }}</h1>
       <p>使用独立构造的手牌与公开牌。点击牌面添加，点击已选牌可移除。</p></header>
     <div class="lab-editor">
       <div class="lab-form">
         <label>预设 <select v-model="preset" @change="load"><option v-if="initialDraft" :value="-1">复盘动作前的实验草稿</option><option v-for="(item, i) in examples" :key="item.name" :value="i">{{ item.name }}</option></select></label>
         <p v-if="preset === -1">编辑和运行仅影响实验草稿，原棋谱保持原样。</p>
         <label>宝牌 <select v-model.number="draft.bao"><option v-for="item in faces" :key="item.type" :value="item.type">{{ names[item.face] }}</option></select></label>
-        <button type="button" class="lab-action" @click="load"><RotateCcw :size="15" />重置预设</button>
+        <button type="button" class="lab-action" @click="load">重置预设</button>
       </div>
       <div class="lab-hand"><strong>手牌 {{ draft.hand.length }} / {{ expectedSize }}</strong>
         <div class="lab-tiles" aria-label="已选手牌"><button v-for="(type, i) in draft.hand" :key="i" type="button"
@@ -135,7 +134,7 @@ function save() { download('手牌算法实验.json', JSON.stringify({ mode: pro
         </div>
       </details>
       <div class="lab-inline">
-        <button type="button" class="lab-action primary lab-run" :disabled="pending" @click="run"><Play :size="16" />{{ pending ? '正在计算' : '运行实验' }}</button>
+        <button type="button" class="lab-action primary lab-run" :disabled="pending" @click="run">{{ pending ? '正在计算' : '运行实验' }}</button>
         <button v-if="result" type="button" class="lab-action" @click="save">导出分析 JSON</button>
       </div>
       <p v-if="validation || error" role="alert">{{ validation || error }}</p>
@@ -190,7 +189,7 @@ function save() { download('手牌算法实验.json', JSON.stringify({ mode: pro
         <p>{{ kinds.length }} 种 · 估计 {{ candidate?.estimatedCopies ?? result.estimated }} 张。根据可见牌扣除，包含可能在其他玩家手中的牌张。</p>
         <LabChart v-if="kinds.length" presentation title="逐牌种有效余张" :subtitle="'逐张调用真实判定 · ' + kinds.length + ' 种'" unit="张"
           :labels="kinds.map(row => names[row.face])" :series="[{ type:'bar', data:kinds.map(row => row.available) }]" :selected="chosenKind" @select="chosenKind = $event" />
-        <div v-if="selectedKind" class="lab-inline"><TileStrip :cards="[selectedKind]" /><ArrowRight :size="17" />
+        <div v-if="selectedKind" class="lab-inline"><TileStrip :cards="[selectedKind]" />
           <span>估计 {{ selectedKind.available }} 张 · {{ selectedKind.win ? '此牌可形成引擎认可的胡牌' : selectedKind.before + ' → ' + selectedKind.after + ' 向听估值' }}</span></div>
         <p v-if="candidate?.kinds === null">源接口只返回总张数，本次逐种探测与总值未对齐。</p>
       </section>

@@ -1,9 +1,10 @@
 import { defineStore } from 'pinia';
 import { difficulties, speeds } from '../adapters/configuration.js';
+import {isAlgorithm} from '../ai/catalog.js';
 
 const storageKey = 'lintable.v2.preferences';
 const defaults = Object.freeze({
-  difficulty: 'casual', speed: 'normal', sorted: true, animations: true, seatStatus: true,
+  algorithm:'rules', difficulty: 'casual', speed: 'normal', sorted: true, animations: true, seatStatus: true,
   hints: true, music: false, musicVolume: 35, sound: false, volume: 45, voice: false, voiceVolume: 65,
 });
 
@@ -17,6 +18,7 @@ function read() {
         result[key] = Math.round(Math.max(0, Math.min(100, saved[key])));
       }
     }
+    if(isAlgorithm(saved.algorithm))result.algorithm=saved.algorithm;
     if (difficulties.some(option => option.value === saved.difficulty)) result.difficulty = saved.difficulty;
     if (speeds.some(option => option.value === saved.speed)) result.speed = saved.speed;
   } catch {
@@ -32,7 +34,7 @@ export const usePreferences = defineStore('preferences', {
   }),
   getters: {
     motion: state => state.animations && !state.systemReduced,
-    setup: ({ difficulty, speed, sorted, animations }) => ({ difficulty, speed, sorted, animations }),
+    setup: ({ algorithm,difficulty, speed, sorted, animations }) => ({ algorithm,difficulty, speed, sorted, animations }),
   },
   actions: {
     confirmSetup(draft) { this.$patch(draft); },

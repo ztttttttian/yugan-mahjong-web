@@ -11,6 +11,7 @@ import { arrangement } from './table-layout.js';
 import { animateBatch } from './table-animations.js';
 import { createAnimationQueue } from './animation-queue.js';
 import { wallSize } from './wall-layout.js';
+import { bindHandInput } from './hand-input.js';
 
 export function createTable(host, handlers, { live = false } = {}) {
   const stage = createStage(host, { resize, error: handlers.error, context: recoverContext,
@@ -27,6 +28,8 @@ export function createTable(host, handlers, { live = false } = {}) {
   let portrait = false;
   let inset = 0;
   let selected = null;
+  let handInput;
+  let inputSuspended = false;
   let suggested = null;
   let previewed = null;
   let motion = true;
@@ -48,6 +51,8 @@ export function createTable(host, handlers, { live = false } = {}) {
     },
     reconcile,
     state(status) {
+      inputSuspended = status.suspended;
+      if (status.busy || status.suspended) handInput?.reset();
       stage.setAnimationQuality(status.busy && !status.suspended);
       handlers.playing(status);
     },
@@ -130,6 +135,7 @@ export function createTable(host, handlers, { live = false } = {}) {
     invalidate();
   }
   function resize(width, height) {
+    handInput?.reset();
     const safeBottom = parseFloat(getComputedStyle(host).getPropertyValue('--safe-bottom')) || 0;
     inset = 2 * safeBottom / height;
     portrait = frameTable(camera, width, height, safeBottom);
@@ -160,6 +166,10 @@ export function createTable(host, handlers, { live = false } = {}) {
   function placeControls() {
     const surface = host.parentElement;
     const { width, height } = stage.size;
+    const hand = [...rendered.values()].filter(entry => entry.area === 'hand')
+      .map(entry => bounds(entries.get(entry.id)));
+    if (hand.length) surface.style.setProperty('--hand-corner-bottom', (height - Math.min(...hand.map(rect => rect.top)) + 14) + 'px');
+    else surface.style.removeProperty('--hand-corner-bottom');
     const own = [...rendered.values()].filter(entry => entry.area === 'meld' && entry.seat === 0)
       .map(entry => bounds(entries.get(entry.id))).filter(rect => rect.left < width / 2 + 150 && rect.right > width / 2 - 150);
     if (!portrait && own.length) {
@@ -215,8 +225,7 @@ export function createTable(host, handlers, { live = false } = {}) {
     invalidate();
     return queue.current.own.find(tile => tile.id === suggested) || null;
   }
-  function pick(event) {
-    if (!queue.current?.canDiscard || handlers.canPick?.() === false) return;
+  function hitHand(event) {
     const rect = canvas.getBoundingClientRect();
     pointer.set((event.clientX - rect.left) / rect.width * 2 - 1, 1 - (event.clientY - rect.top) / rect.height * 2);
     ray.setFromCamera(pointer, camera);
@@ -224,10 +233,21 @@ export function createTable(host, handlers, { live = false } = {}) {
     const hit = ray.intersectObjects([...map.keys()], true)[0];
     let node = hit?.object;
     while (node && !map.has(node)) node = node.parent;
-    if (node) select(map.get(node));
+    return node ? map.get(node) : null;
   }
-  canvas.addEventListener('pointerup', pick);
+  handInput = bindHandInput(canvas, {
+    enabled: () => !queue.busy && !inputSuspended && Boolean(queue.current?.canDiscard) && handlers.canPick?.() !== false,
+    version: () => JSON.stringify([queue.current?.roundId, queue.current?.engineRevision, queue.current?.revision]),
+    hit: hitHand,
+    select,
+    discard: live ? id => {
+      const snapshot = queue.current;
+      const card = snapshot.own.find(item => item.id === id);
+      if (card && rendered.get(id)?.area === 'hand') handlers.discard?.(card, snapshot);
+    } : undefined,
+  });
   function begin(snapshot) {
+    handInput?.reset();
     selected = suggested = previewed = null;
     history.length = 0;
     lastProducedRevision = snapshot.revision;
@@ -305,7 +325,7 @@ export function createTable(host, handlers, { live = false } = {}) {
       winningTileRendered: [...rendered.values()].filter(entry => entry.id === queue.current.winningId).length,
       hand: queue.current.own.map(({ id }) => {
         const tile = entries.get(id);
-        let left = Infinity, right = -Infinity, bottom = -Infinity;
+        let left = Infinity, right = -Infinity, top = Infinity, bottom = -Infinity;
         tile.pivot.children.slice(0, 2).forEach(mesh => {
           const positions = mesh.geometry.attributes.position;
           for (let i = 0; i < positions.count; i++) {
@@ -313,12 +333,13 @@ export function createTable(host, handlers, { live = false } = {}) {
             const { x, y } = screenPoint(point, camera, stage.size);
             left = Math.min(left, x);
             right = Math.max(right, x);
+            top = Math.min(top, y);
             bottom = Math.max(bottom, y);
           }
         });
         tile.pivot.localToWorld(point.set(0, 0, tileSize.depth / 2));
         return { ...screenPoint(point, camera, stage.size), id, recommended: id === suggested, previewed: id === previewed, selected: id === selected,
-          lift: tile.root.position.y, visible: tile.root.visible, width: right - left, left, right, bottom };
+          lift: tile.root.position.y, visible: tile.root.visible, width: right - left, left, right, top, bottom };
       }),
       dice: props.dice.filter(cube => cube.visible).map(cube => {
         const up = new THREE.Vector3(0, 1, 0);
@@ -340,6 +361,7 @@ export function createTable(host, handlers, { live = false } = {}) {
       }] });
     },
     clearSelection() {
+      handInput.reset();
       if (!selected) return;
       if (queue.busy) selected = null;
       else updateSelection(null);
@@ -354,6 +376,7 @@ export function createTable(host, handlers, { live = false } = {}) {
       invalidate();
     },
     synchronize(snapshot) {
+      handInput.reset();
       const applied = queue.synchronize(snapshot);
       if (applied) handlers.clearFeedback?.();
       return applied;
@@ -371,7 +394,7 @@ export function createTable(host, handlers, { live = false } = {}) {
     dispose() {
       queue.dispose();
       killSelection([...entries.values()]);
-      canvas.removeEventListener('pointerup', pick);
+      handInput.dispose();
       entries.clear();
       pool.clear();
       effects.length = 0;

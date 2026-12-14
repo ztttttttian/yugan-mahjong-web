@@ -25,7 +25,7 @@ export async function verifyGame(browser) {
     })()`), text);
   }
   const dialog = () => evaluate("Boolean(document.querySelector('dialog[open]'))");
-  const status = () => evaluate("document.querySelector('.live-controls [role=status]')?.textContent");
+  const status = () => evaluate("document.querySelector('[data-live-status]')?.textContent");
   const actionSelector = type => `[data-live-action="${type}"]:enabled`;
   const present = selector => evaluate('Boolean(document.querySelector(' + JSON.stringify(selector) + '))');
   const pause = value => select(`[aria-label="${value ? '暂停游戏' : '继续游戏'}"]`);
