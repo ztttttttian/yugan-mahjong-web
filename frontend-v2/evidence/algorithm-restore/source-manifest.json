@@ -1,0 +1,577 @@
+[
+  {
+    "path": "src/App.vue",
+    "sha256": "0CC50A96B446DF39E0898CB6DF6C852DFD82924C56D0B4BCF452EF8E0AE97396",
+    "bytes": 1045
+  },
+  {
+    "path": "src/audio.js",
+    "sha256": "0F8E2429CFEF75A1BB86E7094AD5A395A1C23B6C02B2E0165E71E9EEE175034F",
+    "bytes": 11388
+  },
+  {
+    "path": "src/launch.css",
+    "sha256": "E880ED6F5F9192EEF9E8AF2D3AF9386D2E2239623132A083A4B2C3071431E197",
+    "bytes": 8175
+  },
+  {
+    "path": "src/main.js",
+    "sha256": "FB3057F6F5EF240AB6048F966E629F49B14F4ECDDCE6E7F9DB519B12005C1F32",
+    "bytes": 1550
+  },
+  {
+    "path": "src/style.css",
+    "sha256": "F3004F457743247540917368F73D36A87C002455794E77270C18971C8232F988",
+    "bytes": 13874
+  },
+  {
+    "path": "src/ui.css",
+    "sha256": "965C3851B4F23A4A9A7F97A5F16CCA28AD536BF3DFEF0FA787016048E151BCF7",
+    "bytes": 5077
+  },
+  {
+    "path": "src/voice-map.js",
+    "sha256": "B943B920F1FDEB26BA24B234B553282F1567FA95DC3686A9F2DD349069E13E50",
+    "bytes": 736
+  },
+  {
+    "path": "src/adapters/advice-client.js",
+    "sha256": "E49F139FE14BB3CBA522A5F4A788562A2B02123FDD66A82D63048BC41F3D554B",
+    "bytes": 1133
+  },
+  {
+    "path": "src/adapters/browser-game.js",
+    "sha256": "29CE7009CEA4E956968F4F6C13FCF615013197199E1D8A05CB95985A13696187",
+    "bytes": 622
+  },
+  {
+    "path": "src/adapters/configuration.js",
+    "sha256": "F47E0017B70B6B84513A32BC4503F784A50CEB47EA225FD7A40512C0E736831E",
+    "bytes": 708
+  },
+  {
+    "path": "src/adapters/demo-flow.js",
+    "sha256": "BC6A26CDCF61E20A7C7784137AEE07EAC6DF9DD4CD6AFFE2EF4DDC3E44B70EA3",
+    "bytes": 9071
+  },
+  {
+    "path": "src/adapters/demo.js",
+    "sha256": "EF19DF233794A3724AB868B5D5155404C66AB739F80BA6104AE8ACA109F726DD",
+    "bytes": 795
+  },
+  {
+    "path": "src/adapters/discard-advice.js",
+    "sha256": "1D87E95D6038E78D854B272346DDAE2C23BD759DF863ED779553F88F433566B9",
+    "bytes": 1863
+  },
+  {
+    "path": "src/adapters/discard-advice.worker.js",
+    "sha256": "9F803F90CBCFA6771261DC92DA27A50FBB9F4A4927825124E25C60B3F05E141C",
+    "bytes": 416
+  },
+  {
+    "path": "src/adapters/engine-presentation.js",
+    "sha256": "58EB711A3D823FA85980CBE295322FFEE278B073959974F8770D51F6538AE92A",
+    "bytes": 4032
+  },
+  {
+    "path": "src/adapters/game-storage.js",
+    "sha256": "F920057F011D0B9BD0367194C4544F03C7B529DA4B83EC34B57F5BADF51E9983",
+    "bytes": 2705
+  },
+  {
+    "path": "src/adapters/legacy-entry.cjs",
+    "sha256": "5FBF3067B4BB00F945AAE2A5EC5B7FAA48DD371FF26C6315DCB50CFFEB859589",
+    "bytes": 126
+  },
+  {
+    "path": "src/adapters/lessons.js",
+    "sha256": "6C194B0104AD1D1DB2945804BAC681F628064D01CFA8D47BC01F2FD9D6D34F9F",
+    "bytes": 10209
+  },
+  {
+    "path": "src/adapters/live-session.js",
+    "sha256": "5B001AE930FE350E4CF4FA579A426353F1E648C3F498407A478B2B9AA07869B4",
+    "bytes": 6986
+  },
+  {
+    "path": "src/adapters/public-events.js",
+    "sha256": "98536BD2FE321FE86BE1320B3E7CBB5AB6F5D8CF1621896F01A4A2C2CBD0C393",
+    "bytes": 3934
+  },
+  {
+    "path": "src/adapters/round-review.js",
+    "sha256": "1E46F8D296D2E44EBB0B3A03F422CBB55674FF411688D76BA696249514B97522",
+    "bytes": 1606
+  },
+  {
+    "path": "src/adapters/session-clock.js",
+    "sha256": "A87308EF6EAF1CB8BD9D4802441F7872989831F6D89AA283FD0E982FA214AE3B",
+    "bytes": 1431
+  },
+  {
+    "path": "src/ai/catalog.js",
+    "sha256": "55230A1B42E80EEAF45D10C82BE5289E6B71559D27A9D312C5A0D3AF0921ED1F",
+    "bytes": 577
+  },
+  {
+    "path": "src/ai/client.js",
+    "sha256": "0D82DE3B3F0E045EB70A33AC193EC7506AA98B3607546203683536153AB75EEB",
+    "bytes": 1315
+  },
+  {
+    "path": "src/ai/model.js",
+    "sha256": "A87CB335A860DAFA7B27353FD9DDC982F4E9A56803917F1DC5B293BA591D7BC3",
+    "bytes": 112490
+  },
+  {
+    "path": "src/ai/runtime.js",
+    "sha256": "09BAD47C4E90D123F3BC0B3138DD286F6E9B55209FBFCD90A5D0CD20A7C80234",
+    "bytes": 122053
+  },
+  {
+    "path": "src/ai/worker.js",
+    "sha256": "30C436F00713E5353F8D52CAE0B2C989CB6A19C5F7B96AA5D712B9C67CB14032",
+    "bytes": 352
+  },
+  {
+    "path": "src/components/ActionFeedback.vue",
+    "sha256": "14C67378F1842BA0DF50A226FAB55FF5F04F9A7B71E1F3EEF81FEE20119C8231",
+    "bytes": 1179
+  },
+  {
+    "path": "src/components/DiscardAdvice.vue",
+    "sha256": "A8F14ED92265EBBA89C1C93136023DF7E97852B84B59CE63F29F01965AE07C31",
+    "bytes": 8229
+  },
+  {
+    "path": "src/components/GameHud.vue",
+    "sha256": "0FBC5C30748E8D722DBAB211C3B4E72917CECBDCFB515419CAA04AE03487312F",
+    "bytes": 6045
+  },
+  {
+    "path": "src/components/GameResult.vue",
+    "sha256": "8151AD204FAC0154C13B3EAF6E3A415DE041ABED03A44C742A5A372199AC5E7B",
+    "bytes": 7802
+  },
+  {
+    "path": "src/components/HomeHero.vue",
+    "sha256": "79831FA2F60000D35411FC2C7C38F941016066CA29CD6CE221BD66526A4B96B2",
+    "bytes": 1227
+  },
+  {
+    "path": "src/components/LiveHud.vue",
+    "sha256": "5268DEE593BB728C07DAED009CF05D107110333E4822B3CD0D498DAECFBD7974",
+    "bytes": 7205
+  },
+  {
+    "path": "src/components/SettingsDialog.vue",
+    "sha256": "40D58D828BE4C5B87C069A4DE8C564F3E34D7393A4AF656EE54A3577574859E3",
+    "bytes": 2271
+  },
+  {
+    "path": "src/components/TeachingTable.vue",
+    "sha256": "8C484ED1E8CCBF77D1F476E3C247D88ABCA9DA40F98B61E382ED32A00261F11A",
+    "bytes": 1867
+  },
+  {
+    "path": "src/components/TerminalReveal.vue",
+    "sha256": "73100C6BB511FCECB2DC97146B29AEFF98530D8061125874C3BFC471832B7225",
+    "bytes": 2097
+  },
+  {
+    "path": "src/components/TileStrip.vue",
+    "sha256": "363201BB081E1866A46E69DAFECBEB570275A909ABB4FD8114FEF85EE221E309",
+    "bytes": 1490
+  },
+  {
+    "path": "src/components/lab/BatchLab.vue",
+    "sha256": "17D03ECBDEAC61CB5550AAD4AC2D60E2A7695D72858E442EDB7549A46C8DC10F",
+    "bytes": 13025
+  },
+  {
+    "path": "src/components/lab/HandLab.vue",
+    "sha256": "8B8AA70A6C777F6B0CEEFB16B3F5043C7FE0BE31DDF0E1E37052184144ED3757",
+    "bytes": 13360
+  },
+  {
+    "path": "src/components/lab/LabChart.vue",
+    "sha256": "679A84AF34BD95ED0533A73349FF48693CD37AC983F9BFC5A1D550A43A1CAA16",
+    "bytes": 5122
+  },
+  {
+    "path": "src/components/lab/PerformanceLab.vue",
+    "sha256": "A3ADC7B78650BD4A2573E6E30F2D26763CCA4D7020734661BAD44F08FFE14A50",
+    "bytes": 3810
+  },
+  {
+    "path": "src/components/ui/CloseButton.vue",
+    "sha256": "6691B76797DB3BF9CE7059EBDD679EF0CFD294BE2B1ED588978032AB2035CC48",
+    "bytes": 352
+  },
+  {
+    "path": "src/components/ui/GameButton.vue",
+    "sha256": "71351A6209D9FF25B728FD1485F688CAE86F100FCDD1BB65ACBA429EE69B3B0A",
+    "bytes": 762
+  },
+  {
+    "path": "src/components/ui/GameDialog.vue",
+    "sha256": "C190A791D35432E3D887AA2E660774480A29C43C4E45E6C2E9D51F6F7C345FAF",
+    "bytes": 1863
+  },
+  {
+    "path": "src/components/ui/GameSwitch.vue",
+    "sha256": "3648652874CCBE1B254913986DD6C28A5547982D74615EE20D17C35E9F2131B6",
+    "bytes": 431
+  },
+  {
+    "path": "src/components/ui/OptionGroup.vue",
+    "sha256": "BA79C5B37F904BDB1BBA5D26EEC3C600FE64C974BF519B9C22DA6B4CDC2C2A55",
+    "bytes": 1347
+  },
+  {
+    "path": "src/components/ui/VolumeSlider.vue",
+    "sha256": "693A165405F524E9AC7C86B5F0D0556380AB19FF73572A27F09520D292D15490",
+    "bytes": 356
+  },
+  {
+    "path": "src/engine/index.cjs",
+    "sha256": "0330F56107FB24A77B31824F9451C58098AB78FF5E719C1F97AE9C0F12D23AF5",
+    "bytes": 176257
+  },
+  {
+    "path": "src/game3d/animation-queue.js",
+    "sha256": "940E99D54C96472C6DC078448C32E95D852BD9D0D6EFE1542FAEB2D373827E95",
+    "bytes": 4133
+  },
+  {
+    "path": "src/game3d/hand-input.js",
+    "sha256": "51FDCA0E84A41FD68C59DF18F14190B8BB2AFCBC352C141569F2FB6C792EB0CC",
+    "bytes": 1354
+  },
+  {
+    "path": "src/game3d/hero.js",
+    "sha256": "94077BE6052424C4E32B880BC9AE3F99DCC65FDCB18D31E8AE2054DBBFBF883E",
+    "bytes": 3536
+  },
+  {
+    "path": "src/game3d/layout.js",
+    "sha256": "689272F05A3D3EB04369BDE4A2D7FC2D963CDC7CC3B22E96310D6594B468222C",
+    "bytes": 3538
+  },
+  {
+    "path": "src/game3d/motion.js",
+    "sha256": "E75C42758CE929157262AA20987AA69E6E32CA010BB79AF9A34173C9C17DBDED",
+    "bytes": 2847
+  },
+  {
+    "path": "src/game3d/props.js",
+    "sha256": "643B656CB3503608B92312492011264B9E5F6FECD2A0FD88BC1763B14612E1E7",
+    "bytes": 9302
+  },
+  {
+    "path": "src/game3d/renderer.js",
+    "sha256": "5EB9A5B32E8BCDDA999B9E6E1E9321DA33B4C7E19EA48144B9B33A2F40DABEAF",
+    "bytes": 4726
+  },
+  {
+    "path": "src/game3d/table-animations.js",
+    "sha256": "A53D018B8041F1FD8E35622DD0F5CFE5DC13A02702E07C3B38440DA5BE607F87",
+    "bytes": 6087
+  },
+  {
+    "path": "src/game3d/table-layout.js",
+    "sha256": "B96CDD7319FB044C96211A64F21C1A444F7F5801B7E9C9A422CF97D37A3A3282",
+    "bytes": 7988
+  },
+  {
+    "path": "src/game3d/table.js",
+    "sha256": "82898872B7DD7E9AA5D851F4C8E8385E2BC077FBD0DC0883B4E93804B6CE8852",
+    "bytes": 18063
+  },
+  {
+    "path": "src/game3d/tiles.js",
+    "sha256": "7CD3274A8A10E3E835C4B054CB342853DB3B1123C165C71827B04E51FC3C546B",
+    "bytes": 7358
+  },
+  {
+    "path": "src/game3d/wall-layout.js",
+    "sha256": "64DF9F2925AB5F8CC4902CB9A019020B18B183E29CDD18E9A7747274072000B9",
+    "bytes": 515
+  },
+  {
+    "path": "src/lab/analysis.js",
+    "sha256": "D6F808CA1152B6E73D804DECBE862D41A6E06CC1A87001B7C509A968BE3DAE1A",
+    "bytes": 7563
+  },
+  {
+    "path": "src/lab/batch.js",
+    "sha256": "56A4FB696DDA0E1C101B95EA91A5F87BB83B041E66A68E92A241E895ECBF47C9",
+    "bytes": 5563
+  },
+  {
+    "path": "src/lab/export.js",
+    "sha256": "6FE10993D9BFA631C41F2CC0310486400525CA76C72C3A86D842B535D766CAA6",
+    "bytes": 2563
+  },
+  {
+    "path": "src/lab/lab.worker.js",
+    "sha256": "121B2776E9A832B70E317D0125B321D724D69C9EF311787618AEC17345D32492",
+    "bytes": 2358
+  },
+  {
+    "path": "src/lab/useWorker.js",
+    "sha256": "CFE40BA39B941D52C88968E0F19F1A8C33685F9B0909BC020EAAC9569D3A70CD",
+    "bytes": 910
+  },
+  {
+    "path": "src/replay/archive.js",
+    "sha256": "093C2BB69B53257DA2E79A9285BBABA71EEF19BD44419726EABBA715DAAD2320",
+    "bytes": 4028
+  },
+  {
+    "path": "src/replay/export.js",
+    "sha256": "2573B2EA3BD729586CD63587EF0D25FD49570CB55CAA8D18FF63818A6FDAE5D3",
+    "bytes": 1485
+  },
+  {
+    "path": "src/replay/history-store.js",
+    "sha256": "242B9183D2CC8EDEBCF4BA28815E77AD1C3BE37AABF4556AE21C7E0D6587FA62",
+    "bytes": 2395
+  },
+  {
+    "path": "src/replay/index.js",
+    "sha256": "BEB4ACE10E05737331ADB4BB5EEDDCDE3023B664710EB70867DA783FE0D2ED93",
+    "bytes": 7722
+  },
+  {
+    "path": "src/replay/replay.worker.js",
+    "sha256": "5ACF604D5932DB113AAFAC321B24D9C93601825C94AB89D0AAAA4038E2203D18",
+    "bytes": 2275
+  },
+  {
+    "path": "src/replay/tracked-session.js",
+    "sha256": "0017794A7FBF2C20EF618796B9A87969F789F6C6BCFF6E1204A07B555F14D925",
+    "bytes": 2382
+  },
+  {
+    "path": "src/replay/useReplayWorker.js",
+    "sha256": "F683EBD7D71EF1681D9AE8347D67D106EC5468EA54A6B94E14D41A49F7111E6A",
+    "bytes": 1676
+  },
+  {
+    "path": "src/stores/preferences.js",
+    "sha256": "88AC4D296EACC684695AA717B7AB3819CD48F8615A0DAAC95A9AE0E4047A3998",
+    "bytes": 2694
+  },
+  {
+    "path": "src/stores/table.js",
+    "sha256": "7B0FF3B2325B5E72B9D14475DF35AAA8F861DE764C026982142A2B1E41480416",
+    "bytes": 337
+  },
+  {
+    "path": "src/views/algorithm.css",
+    "sha256": "F62233439BCCD39AF019B1826135A894B5A3776B17D6EDF2B006E608F167F46A",
+    "bytes": 9213
+  },
+  {
+    "path": "src/views/AlgorithmView.vue",
+    "sha256": "8FEBCAC62EF6E25BA3F45FE8E30F27061EE3ACCB6A97D7F040884366CD85A64B",
+    "bytes": 4913
+  },
+  {
+    "path": "src/views/GameView.vue",
+    "sha256": "A9295B0AB263BFEB040C297E940F5C6135480E212C75E71B0EE3E7B3BBAFD1A7",
+    "bytes": 16398
+  },
+  {
+    "path": "src/views/history.css",
+    "sha256": "7110E75AD9706045AC9359515D3D10DDA6F0BA827FE20E7EECF4F3318C113130",
+    "bytes": 10371
+  },
+  {
+    "path": "src/views/HistoryView.vue",
+    "sha256": "088762928EF8A79B8EDBDE6EC631E2FF1AC61F7C6F77CD500962EF4109B0AE5E",
+    "bytes": 9783
+  },
+  {
+    "path": "src/views/HomeView.vue",
+    "sha256": "D87C32FA66ECB7F87CF0EA48FB86555111261F14EB9D53D27D5AA2311096574F",
+    "bytes": 2932
+  },
+  {
+    "path": "src/views/ReviewView.vue",
+    "sha256": "23B6BE75794650FF2C9D4380AE3F72EED1F36D2432385BAE03EF3328AE93EF81",
+    "bytes": 18099
+  },
+  {
+    "path": "src/views/RulesView.vue",
+    "sha256": "02355F1C2B2DB1E4E2840FBB4F867D44D2717A4DA58CDEA69EA61AEF0EC5A980",
+    "bytes": 11996
+  },
+  {
+    "path": "src/views/SetupView.vue",
+    "sha256": "81B767CBF0F82A80409D45C3C98657712FA544DFF0FAFDF21750BEBB02FDD5C6",
+    "bytes": 3259
+  },
+  {
+    "path": "src/views/TableView.vue",
+    "sha256": "0EB35C3AF207A96147A219BCB5F17957668EDF68ADC7B9A401A10059875B881E",
+    "bytes": 4397
+  },
+  {
+    "path": "src/views/TilesView.vue",
+    "sha256": "E65D16DA15D3C97B100BD2ECAF91C50A0AA542D1D6D54DC711D870064B8C03AE",
+    "bytes": 4253
+  },
+  {
+    "path": "scripts/draw-tiles.mjs",
+    "sha256": "7CC3597824BFE21298B8E0EF7F37C4404DF8F611166ACB3C37DF16B67127D1FF",
+    "bytes": 15261
+  },
+  {
+    "path": "scripts/lab-batch.mjs",
+    "sha256": "95AC0FB914748F0CB487C199940FB40C4A1F0D09E16CB2BE56DD5F8BEFB84FAC",
+    "bytes": 1543
+  },
+  {
+    "path": "scripts/legacy-plugin.mjs",
+    "sha256": "A0FBFCCA69F627CC24CB340D72673FB03462807180E5DF99D4F9BCC1B1528BA3",
+    "bytes": 852
+  },
+  {
+    "path": "scripts/LXGW-WenKai-TC-OFL.txt",
+    "sha256": "4FFF27D35DB0E22CD81D58DA6F20E09F415CF354A3338E3CF1FC0EB9222C7174",
+    "bytes": 4390
+  },
+  {
+    "path": "scripts/stage-ten-glyphs.json",
+    "sha256": "EDAC939FEF491B53BF6355A4BBA6EA1B3485C34ACF1D70CFB6D13B3B945C92E8",
+    "bytes": 17386
+  },
+  {
+    "path": "tests/algorithms-browser.mjs",
+    "sha256": "9328DEECAC81E81288B1BFB913D2306C2C0F82990F2E6781A64989191F295230",
+    "bytes": 4591
+  },
+  {
+    "path": "tests/algorithms.test.mjs",
+    "sha256": "7C4C60B6306B7ECC1B0BC27DC99478404A57FD6D4938BD382574D6D4B573A5C2",
+    "bytes": 4647
+  },
+  {
+    "path": "tests/animation.test.mjs",
+    "sha256": "B25DDFE8748AA3D20D64E177104198FA31A23224BFE83ABF2E39069C5F6B9836",
+    "bytes": 7074
+  },
+  {
+    "path": "tests/browser.mjs",
+    "sha256": "A72EBA3EB54B43801098F594CEFD06EBD6D5AC8326D2E0C9F783F9D1A20C89F0",
+    "bytes": 40754
+  },
+  {
+    "path": "tests/discard-advice.test.mjs",
+    "sha256": "90BF143DC90393EE8635B89C89A259693756137472E60D3AB43F1642A651DF71",
+    "bytes": 5982
+  },
+  {
+    "path": "tests/lab.test.mjs",
+    "sha256": "F1447691C150E8AD80830163FE9ADEF2FF63D22CE7296FCF00935E81011A5FDB",
+    "bytes": 5350
+  },
+  {
+    "path": "tests/live-browser.mjs",
+    "sha256": "1363D17549B617BF83EEAC56854DAD2BDEE121011B1A7FCC65DA82C2E0D0BC37",
+    "bytes": 26765
+  },
+  {
+    "path": "tests/live-game.test.mjs",
+    "sha256": "30806F8A47A002F1F44FBBEBBFE8FF0FD2AAAD121270BA159F98C1EAFE52CF03",
+    "bytes": 11887
+  },
+  {
+    "path": "tests/replay.test.mjs",
+    "sha256": "4216291A54EEAA288436DCBB896FE9A0E45B7CE462D220526785B31A2673C435",
+    "bytes": 6299
+  },
+  {
+    "path": "tests/run-algorithms-browser.mjs",
+    "sha256": "39FFA58CD0F588A955695C4F02BFAA2F5B77AE65C2EA9F9A16C7EB1823D72CA9",
+    "bytes": 486
+  },
+  {
+    "path": "tests/stage-eight-browser.mjs",
+    "sha256": "6815D357A079A6FD1AFA8F3FD09082F20AA5D55E0A8A40D1F4B676772C3976F4",
+    "bytes": 10468
+  },
+  {
+    "path": "tests/stage-nine-browser.mjs",
+    "sha256": "A8E870D0BC679792711B5A764A6EE8FA772347DDD8E2AFBE1789D95F4883C882",
+    "bytes": 19768
+  },
+  {
+    "path": "tests/stage-nine.test.mjs",
+    "sha256": "76A19B160B826CE2B4FC02382D03433454C356542BFE7C36EC574D99713B1207",
+    "bytes": 3180
+  },
+  {
+    "path": "tests/stage-seven-browser.mjs",
+    "sha256": "D312FB68571552ADC7EF403EE0F7034F45412CB4ACB007C06CD997171BA0042A",
+    "bytes": 9522
+  },
+  {
+    "path": "tests/stage-six-browser.mjs",
+    "sha256": "C22913611A19CA65EDF579A89903CC1EA110339322455FCE3A294C30FF982559",
+    "bytes": 17000
+  },
+  {
+    "path": "tests/stage-six.test.mjs",
+    "sha256": "24C36E71C77616E626C596448786FD6857D40214C95927C1921C72ED803DD97B",
+    "bytes": 6156
+  },
+  {
+    "path": "tests/tile-art-browser.mjs",
+    "sha256": "76DADBFD67FA2CB7DA5DC8B164C2A2440F4587DF04BDF1F361E31A2E915047A6",
+    "bytes": 10576
+  },
+  {
+    "path": "tests/tile-art.test.mjs",
+    "sha256": "D0F91727F65D66A83E67FD039CE443F7727CF24F5DCF29DEA7D508FCC27C4120",
+    "bytes": 1736
+  },
+  {
+    "path": "tests/wide-layout-browser.mjs",
+    "sha256": "E03ED6EA45AD493D068C8419C7758C7D983F595F4FDB8569C54AECDE3EEFADEE",
+    "bytes": 8236
+  },
+  {
+    "path": "package.json",
+    "sha256": "CFD774684DF4F0FFD4C4BD65E2E66BD61FF9D5E4ED10DA96644922F2F98F5755",
+    "bytes": 856
+  },
+  {
+    "path": "package-lock.json",
+    "sha256": "FB6A516D90095F9C49CAB719AB3FD3BE2B95A76A9AA8BABBC1834759BBDC3833",
+    "bytes": 51944
+  },
+  {
+    "path": "vite.config.js",
+    "sha256": "0F00CC3208CB119BFF60E0F8E39DB22121A736D9D909EA4F72B37EEBA41BCE16",
+    "bytes": 668
+  },
+  {
+    "path": "index.html",
+    "sha256": "FCD0E1B4D780B011FE3B906D029D4AC2285F8AB4FC2C9B8AD7A25A43BC698A37",
+    "bytes": 359
+  },
+  {
+    "path": "README.md",
+    "sha256": "C14120B3140E8220F1C7F453B82E0BAE1BA581FBD9FF2BD568214FA5F7843F89",
+    "bytes": 4625
+  },
+  {
+    "path": ".gitignore",
+    "sha256": "F937B5FB3716894CF565E6D252B3BB47B397D4A0DA0DE0FA067C2E247FBE1DCA",
+    "bytes": 518
+  }
+]

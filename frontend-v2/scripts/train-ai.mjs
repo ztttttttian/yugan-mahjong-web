@@ -16,7 +16,7 @@ function generated(rng){for(;;){const groups=[];for(let j=0;j<4;j++){const suite
  for(let n=0,limit=Math.floor(rng()*35);n<limit;n++){const t=pick(unseen,rng);if(t!==null)unseen[t]--;}
  const bao=rng()<.15?null:rng()<.5?hand[Math.floor(rng()*hand.length)]:Math.floor(rng()*34);return {hand:counts(hand),melds,unseen,bao};
 }}
-export function dataset(hands,seed){const rng=random(seed),rows=[];for(let n=0;n<hands;n++){const state=generated(rng);for(let t=0;t<34;t++)if(state.hand[t]){const hand=state.hand.slice();hand[t]--;const shanten=api.routeShanten(hand,state.melds,state.bao).best;rows.push({input:features({...state,hand}),target:Math.max(.02,Math.min(.98,.95-Math.max(0,shanten)*.13))});}}return rows;}
+export function dataset(hands,seed,rules=api.DRAGON_RULES){const rng=random(seed),rows=[];for(let n=0;n<hands;n++){const state=generated(rng);for(let t=0;t<34;t++)if(state.hand[t]){const hand=state.hand.slice();hand[t]--;const shanten=api.routeShanten(hand,state.melds,state.bao,rules.dragonSequence===true,rules.windSequence===true).best;rows.push({input:features({...state,hand}),target:Math.max(.02,Math.min(.98,.95-Math.max(0,shanten)*.13))});}}return rows;}
 function mse(rows,model){return rows.reduce((s,r)=>s+(forward(r.input,model)-r.target)**2,0)/rows.length;}
 export function train({hands=1300,epochs=36,seed=20261213}={}){
  const training=dataset(hands,seed),validation=dataset(Math.max(100,Math.floor(hands/6)),seed+9173),rng=random(seed+1),sizes=[162,32,16,1];

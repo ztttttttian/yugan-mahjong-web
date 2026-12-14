@@ -14,6 +14,8 @@ export const examples = [
     { seat: 1, kind: 'PONG', types: [26,26,26] }, { seat: 1, kind: 'PONG', types: [27,27,27] },
     { seat: 1, kind: 'PONG', types: [28,28,28] },
   ] },
+  { name: '任意三风 · 无宝普通胡', hand: [0,1,2,3,4,5,9,10,11,27,28,29,18,18], bao: 33 },
+  { name: '任意三风 · 宝代东', hand: [0,1,2,3,4,5,9,10,11,33,28,29,18,18], bao: 33 },
 ];
 
 export function experimentInput(api, draft, mode) {
@@ -30,7 +32,7 @@ export function experimentInput(api, draft, mode) {
   const cards = hand.map(type => ({ id: take(type), type }));
   const players = [0,1,2,3].map(playerSeat => ({ seat: playerSeat, flyCount: 0,
     melds: melds.filter(group => group.seat === playerSeat).map(({ kind, types }) => ({ kind, tiles: types.map(take) })) }));
-  if (players.some(player => !api.validateMelds(player.melds))) throw Error('每家最多四组，吃须同花色连续三张，碰须三张同牌，杠须四张同牌。');
+  if (players.some(player => !api.validateMelds(player.melds))) throw Error('每家最多四组，吃须同花色连续三张、中发白或任意三种不同风牌；碰须三张同牌，杠须四张同牌。');
   if (melds.some(group => !players[group.seat] || group.seat !== 0 && group.kind === 'CONCEALED_KONG')) throw Error('对手暗杠牌面不能用于公开分析。');
   const expected = (mode === 'shape' ? 13 : 14) - players[seat].melds.length * 3;
   if (hand.length !== expected) throw Error('当前模块需要 ' + expected + ' 张手牌，已选 ' + hand.length + ' 张。');

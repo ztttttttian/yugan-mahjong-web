@@ -50,7 +50,7 @@ export function decideAction(api,input,options={}){const algorithm=options.algor
  const seen=new Set(),actions=view.legal.filter(a=>{const k=[a.type,a.choice,a.kind,a.meldId,a.tileId?api.tile(a.tileId).type:'',(a.tileIds||[]).map(id=>api.tile(id).type).sort().join(',')].join('/');if(seen.has(k))return false;seen.add(k);return true;});
  if(actions.length===1){d.forced=true;return {action:actions[0],diagnostics:d};}
  const s=rootState(api,view),rng=rngFor(view,algorithm),cache=new Map();
- const rule=x=>{d.ruleEvaluations++;return clamp((7-Math.max(0,api.routeShanten(x.hand,x.melds,x.bao,x.rules?.dragonSequence===true).best))/8);};
+ const rule=x=>{d.ruleEvaluations++;return clamp((7-Math.max(0,api.routeShanten(x.hand,x.melds,x.bao,x.rules?.dragonSequence===true,x.rules?.windSequence===true).best))/8);};
  const net=x=>{const k=[x.hand.join(''),x.unseen.join(''),x.bao,x.melds.map(m=>m.kind+':'+m.types.join('.')).join('/')].join('|');if(cache.has(k))return cache.get(k);d.networkEvaluations++;const value=forward(features(x));cache.set(k,value);return value;};
  let action;
  if(algorithm==='rules'){d.ruleEvaluations++;action=api.chooseAction(view,options);}

@@ -24,7 +24,8 @@ test('四席中发白吃牌逐种穷举：白板宝按本牌吃中，宝不替�
  assert.equal(isLegalChow(ids([27,32]),3,0,red,ids([27,32])),false);
  const numeric=ids([4,5]),seven=ids([6])[0];assert.equal(isLegalChow(numeric,3,0,seven,numeric),true);
  const missing=ids([33,4]),six=ids([5])[0];assert.equal(isLegalChow(missing,3,0,six,missing),false);
- assert.equal(isLegalChow(ids([27,28]),3,0,ids([29])[0],ids([27,28])),false);
+ assert.equal(isLegalChow(ids([27,28]),3,0,ids([29])[0],ids([27,28]),api.DRAGON_RULES),false);
+ assert.equal(isLegalChow(ids([27,28]),3,0,ids([29])[0],ids([27,28]),api.RULES),true);
 });
 test('截图一真实响应：保留吃/过提示，吃后移交中发白实体且直接出牌',()=>{
  let s=upgrade(fixture({currentSeat:3,bao:33,hands:[screenshotOne,[],[],[31]]}));

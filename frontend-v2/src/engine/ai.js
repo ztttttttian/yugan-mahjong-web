@@ -1,5 +1,5 @@
 'use strict';
-const { tile, TILES, countsOf } = require('./tiles');
+const { tile, TILES, countsOf, WIND_SEQUENCES } = require('./tiles');
 const { evaluateHand, SUIT_SETS } = require('./hu');
 const { flyReward } = require('../../../web/src/engine/scoring.js');
 const {seedValue,randomFromState}=require('../../../web/src/engine/random.js');
@@ -11,8 +11,8 @@ const routeCache = new Map();
 function boundedSet(cache, key, value, limit) { if (cache.size >= limit) cache.clear(); cache.set(key, value); return value; }
 
 // 普通形向听的局部拆分：完整面子、两张搭子、将。每个花色独立缓存。
-function suitStates(counts, suited,dragonSequence) {
-  const key = (suited ? 's' : dragonSequence ? 'd' : 'h') + counts.join('');
+function suitStates(counts, suited,dragonSequence,windSequence=false) {
+  const key = (suited ? 's' : dragonSequence ? 'd' : 'h') + ':' + windSequence + ':' + counts.join('');
   if (suitCache.has(key)) return suitCache.get(key);
   const first = counts.findIndex(n => n > 0);
   if (first < 0) return [[0, 0, 0]];
@@ -20,7 +20,7 @@ function suitStates(counts, suited,dragonSequence) {
   function branch(indices, dm, dt, dp) {
     const rest = counts.slice();
     for (const i of indices) { if (!rest[i]) return; rest[i]--; }
-    suitStates(rest, suited,dragonSequence).forEach(([m, t, p]) => {
+    suitStates(rest, suited,dragonSequence,windSequence).forEach(([m, t, p]) => {
       m += dm; t += dt; p += dp;
       if (m > 4 || t > 4 || p > 1) return;
       const k = m + ':' + p;
@@ -34,13 +34,17 @@ function suitStates(counts, suited,dragonSequence) {
     if (first <= 6 && counts[first + 1] && counts[first + 2]) branch([first, first + 1, first + 2], 1, 0, 0);
     for (const delta of [1, 2]) if (first + delta <= 8 && counts[first + delta]) branch([first, first + delta], 0, 1, 0);
   }
+  if(!suited&&windSequence&&first<4){
+    for(const group of WIND_SEQUENCES){const indices=group.map(type=>type-27);if(indices.includes(first))branch(indices,1,0,0);}
+    for(let other=first+1;other<4;other++)branch([first,other],0,1,0);
+  }
   if(!suited&&dragonSequence&&first>=4){branch([4,5,6],1,0,0);for(let other=first+1;other<=6;other++)branch([first,other],0,1,0);}
   return boundedSet(suitCache, key, Array.from(best.values()), 18000);
 }
-function standardShanten(counts, open,dragonSequence=true) {
+function standardShanten(counts, open,dragonSequence=true,windSequence=true) {
   let combined = [[0, 0, 0]];
   for (let part = 0; part < 4; part++) {
-    const local = suitStates(counts.slice(part * 9, part === 3 ? 34 : part * 9 + 9), part < 3,part===3&&dragonSequence);
+    const local = suitStates(counts.slice(part * 9, part === 3 ? 34 : part * 9 + 9), part < 3,part===3&&dragonSequence,part===3&&windSequence);
     const next = new Map();
     combined.forEach(a => local.forEach(b => {
       const m = a[0] + b[0]; const t = Math.min(4, a[1] + b[1]); const p = a[2] + b[2];
@@ -83,14 +87,14 @@ function scatteredShanten(counts, wild) {
   }
   return 13 - Math.min(14, retained + wild);
 }
-function routeShanten(counts, melds, bao,dragonSequence=true) {
-  const key = counts.join('') + '/' + bao + '/' + dragonSequence + '/' + melds.map(m => m.kind).sort().join(',');
+function routeShanten(counts, melds, bao,dragonSequence=true,windSequence=true) {
+  const key = counts.join('') + '/' + bao + '/' + dragonSequence + '/' + windSequence + '/' + melds.map(m => m.kind).sort().join(',');
   if (routeCache.has(key)) return routeCache.get(key);
   const noBao = counts.slice();
   const wild = bao === null ? 0 : counts[bao];
   if (bao !== null) noBao[bao] = 0;
   // 宝的普通形距离采用可缓存的向听估值；临近成牌时用完整胡牌算法校正实际进张。
-  const normal = Math.min(standardShanten(counts, melds.length,dragonSequence), standardShanten(noBao, melds.length,dragonSequence) - wild);
+  const normal = Math.min(standardShanten(counts, melds.length,dragonSequence,windSequence), standardShanten(noBao, melds.length,dragonSequence,windSequence) - wild);
   const triplets = melds.some(m => m.kind === 'CHOW') ? Infinity : Math.min(tripletsShanten(counts, melds.length, 0), tripletsShanten(noBao, melds.length, wild));
   const scattered = melds.length ? Infinity : Math.min(scatteredShanten(counts, 0), scatteredShanten(noBao, wild));
   return boundedSet(routeCache, key, { normal, triplets, scattered, best: Math.max(-1, Math.min(normal, triplets, scattered)) }, 9000);
@@ -109,7 +113,7 @@ function hypotheticalWin(ids, melds, bao, type,rules=RULES) {
 }
 function quality(ids, melds, view, known) {
   const counts = countsOf(ids);
-  const routes = routeShanten(counts, melds, view.baoType,(view.rules||RULES).dragonSequence===true);
+  const routes = routeShanten(counts, melds, view.baoType,(view.rules||RULES).dragonSequence===true,(view.rules||RULES).windSequence===true);
   let shanten = Math.max(0, routes.best);
   let effective = 0;
   for (let type = 0; type < 34; type++) {
@@ -118,7 +122,7 @@ function quality(ids, melds, view, known) {
     if (shanten === 0) { if (hypotheticalWin(ids, melds, view.baoType, type,view.rules||RULES)) effective += available; }
     else {
       counts[type]++;
-      if (routeShanten(counts, melds, view.baoType,(view.rules||RULES).dragonSequence===true).best < shanten) effective += available;
+      if (routeShanten(counts, melds, view.baoType,(view.rules||RULES).dragonSequence===true,(view.rules||RULES).windSequence===true).best < shanten) effective += available;
       counts[type]--;
     }
   }

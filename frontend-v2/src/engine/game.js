@@ -1,5 +1,5 @@
 'use strict';
-const { RULES, LEGACY_RULES, validateRules } = require('./config');
+const { RULES, DRAGON_RULES, LEGACY_RULES, validateRules } = require('./config');
 const { TILES, tile, countsOf, name, isSequence } = require('./tiles');
 const { freshSeed, seedValue, randomFromState, rollDice } = require('../../../web/src/engine/random.js');
 const { targetSeat, buildWall, deal } = require('../../../web/src/engine/wall.js');
@@ -154,7 +154,7 @@ function recordBaoMeld(state, player, meld, ownedIds, count) {
 function applyClaim(state, answer) {
   const r = state.response;
   const p = state.players[answer.seat];
-  if (answer.choice === 'CHOW') requireThat(isLegalChow(p.hand, r.fromSeat, answer.seat, r.tileId, answer.tileIds,state.rules), '吃牌须用两张真实手牌与上家弃牌组成数字顺子或中发白');
+  if (answer.choice === 'CHOW') requireThat(isLegalChow(p.hand, r.fromSeat, answer.seat, r.tileId, answer.tileIds,state.rules), '吃牌须用两张真实手牌与上家弃牌组成同色数字顺子、中发白或三种不同风牌');
   removeHand(p, answer.tileIds);
   const kind = answer.choice === 'CHOW' ? 'CHOW' : answer.choice === 'PONG' ? 'PONG' : 'EXPOSED_KONG';
   const meld = { id: r.eventId + ':meld', kind, tiles: answer.tileIds.concat(r.tileId), fromSeat: r.fromSeat, claimedId: r.tileId };
@@ -188,6 +188,11 @@ function mutate(state, action) {
   const seat = action.seat;
   if(action.type==='ADOPT_DRAGON_RULES'){
     requireThat(seat===null&&!state.rules.dragonChow,'当前牌局无需升级三元牌规则');
+    if(!state.initialRules)state.initialRules=clone(state.rules);
+    state.rules=clone(DRAGON_RULES);return;
+  }
+  if(action.type==='ADOPT_WIND_RULES'){
+    requireThat(seat===null&&state.rules.dragonChow===true&&!state.rules.windChow,'当前牌局无需升级风牌规则');
     if(!state.initialRules)state.initialRules=clone(state.rules);
     state.rules=clone(RULES);return;
   }
@@ -238,7 +243,7 @@ function mutate(state, action) {
   if (action.type === 'RESPOND') {
     const r = state.response;
     requireThat(state.phase === PHASE.RESPONSE && r && action.eventId === r.eventId && action.targetId === r.tileId, '响应事件已过期或目标弃牌不匹配');
-    if (action.choice === 'CHOW') requireThat(isLegalChow(state.players[seat].hand, r.fromSeat, seat, r.tileId, action.tileIds,state.rules), '吃牌须用两张真实手牌与上家弃牌组成数字顺子或中发白');
+    if (action.choice === 'CHOW') requireThat(isLegalChow(state.players[seat].hand, r.fromSeat, seat, r.tileId, action.tileIds,state.rules), '吃牌须用两张真实手牌与上家弃牌组成同色数字顺子、中发白或三种不同风牌');
     const option = responseOptions(state, seat).find(o => o.choice === action.choice && (!o.tileIds || sameIds(o.tileIds, action.tileIds)));
     requireThat(option, '不合法或重复的响应');
     r.answers.push({ seat, choice: action.choice, tileIds: option.tileIds || [] });
@@ -364,5 +369,12 @@ function replay(record) {
 }
 function replayRecord(state) { return { version: 1, seed: state.seed, sessionId: state.sessionId, names: state.initialNames,rules:clone(state.initialRules||state.rules), actions: clone(state.actionLog) }; }
 
-function adoptRules(state){if(state.rules.dragonChow)return state;const r=dispatch(state,makeAction(state,'ADOPT_DRAGON_RULES',null));requireThat(r.ok,r.error);return r.state;}
+function adoptRules(state){
+ let current=state;
+ for(const [flag,type] of [['dragonChow','ADOPT_DRAGON_RULES'],['windChow','ADOPT_WIND_RULES']]){
+  if(current.rules[flag])continue;
+  const result=dispatch(current,makeAction(current,type,null));requireThat(result.ok,result.error);current=result.state;
+ }
+ return current;
+}
 module.exports = { adoptRules, PHASE, createGame, dispatch, makeAction, legalActions, responseOptions, getPlayerView, assertState, serialize, restore, replay, replayRecord, fourBaoAvailable, distanceClockwise, distanceCounterclockwise };

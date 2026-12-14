@@ -36,10 +36,12 @@ function countsOf(ids) {
   return counts;
 }
 function sortIds(ids) { return ids.slice().sort((a, b) => tile(a).type - tile(b).type || a.localeCompare(b)); }
+const WIND_SEQUENCES=Object.freeze([[27,28,29],[27,28,30],[27,29,30],[28,29,30]].map(Object.freeze));
 function isSequence(types,rules=RULES) {
   const a = types.slice().sort((x, y) => x - y);
+  if(a.length===3&&rules.windChow===true&&WIND_SEQUENCES.some(group=>group.every((type,index)=>type===a[index])))return true;
   if(a.length===3&&rules.dragonChow===true&&a.join(',')==='31,32,33')return true;
   return a.length === 3 && a[0] < 27 && Math.floor(a[0] / 9) === Math.floor(a[2] / 9) && a[1] === a[0] + 1 && a[2] === a[1] + 1;
 }
 
-module.exports = { TILES, tile, name, face, nextBao, countsOf, sortIds, isSequence };
+module.exports = { TILES, tile, name, face, nextBao, countsOf, sortIds, isSequence, WIND_SEQUENCES };

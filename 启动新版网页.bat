@@ -1,6 +1,6 @@
 @echo off
 setlocal DisableDelayedExpansion
-set "YUGAN_V2_URL=http://localhost:5174/#/home"
+set "YUGAN_V2_URL=http://localhost:5174/?v=20261214-wind-groups#/home"
 
 pushd "%~dp0frontend-v2" 2>nul
 if errorlevel 1 goto missing_project

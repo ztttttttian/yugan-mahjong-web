@@ -18,10 +18,15 @@
     "test:ai": "node --test tests/ai.test.mjs tests/ai-privacy.test.mjs",
     "test:ai:browser": "node tests/ai-browser.mjs",
     "train:ai": "node scripts/train-ai.mjs",
-    "train:ai:modular": "node scripts/train-ai-modular.mjs"
+    "train:ai:modular": "node scripts/train-ai-modular.mjs",
+    "test:chow": "node --test tests/white-chow.test.mjs",
+    "test:chow:browser": "node tests/run-white-chow-browser.mjs",
+    "test:algorithms": "node --test tests/algorithms.test.mjs",
+    "test:algorithms:browser": "node tests/run-algorithms-browser.mjs",
+    "test:wind": "node --test tests/wind-rules.test.mjs",
+    "test:wind:browser": "node tests/run-wind-browser.mjs"
   },
   "dependencies": {
-    "@lucide/vue": "1.88.0",
     "echarts": "6.1.0",
     "gsap": "^3.14.2",
     "pinia": "^3.0.4",

@@ -1,5 +1,5 @@
 'use strict';
-const { tile, countsOf, isSequence } = require('./tiles');
+const { tile, countsOf, isSequence, WIND_SEQUENCES } = require('./tiles');
 const { RULES } = require('./config');
 
 const patternCache = new Map();
@@ -11,7 +11,7 @@ function cachePut(key, value) {
 }
 
 // 返回实际目标牌组。万能牌按需使用，不能把顺子限定为以最小实体牌开头。
-function splitGroups(counts, wild, need, tripletsOnly, bao, dragonSequence, memo) {
+function splitGroups(counts, wild, need, tripletsOnly, bao, dragonSequence, memo, windSequence=false) {
   if (need === 0) return wild === 0 && counts.every(n => n === 0) ? [] : null;
   const key = counts.join('') + ':' + wild + ':' + need;
   if (memo.has(key)) return memo.get(key);
@@ -26,19 +26,21 @@ function splitGroups(counts, wild, need, tripletsOnly, bao, dragonSequence, memo
     for (let start = Math.max(base, first - 2); start <= first && start <= base + 6; start++) options.push({ kind: 'sequence', types: [start, start + 1, start + 2] });
   }
   if(!tripletsOnly&&dragonSequence&&first>=31)options.push({kind:'sequence',types:[31,32,33]});
+  if(!tripletsOnly&&windSequence&&first>=27&&first<=30)
+    for(const types of WIND_SEQUENCES)if(types.includes(first))options.push({kind:'sequence',types});
   for (const option of options) {
     const rest = counts.slice();
     let used = 0;
     option.types.forEach(t => { if (rest[t] > 0) rest[t]--; else used++; });
     if (used > wild) continue;
-    const tail = splitGroups(rest, wild - used, need - 1, tripletsOnly, bao, dragonSequence, memo);
+    const tail = splitGroups(rest, wild - used, need - 1, tripletsOnly, bao, dragonSequence, memo, windSequence);
     if (tail) { const result = [option].concat(tail); memo.set(key, result); return result; }
   }
   memo.set(key, null); return null;
 }
 
-function standardPattern(original, bao, melds, mode, useWild, dragonSequence) {
-  const key = ['standard', mode, useWild, bao, dragonSequence, original.join(','), melds.map(m => m.kind + ':' + m.tiles.map(id => tile(id).type).join('.')).join('|')].join('/');
+function standardPattern(original, bao, melds, mode, useWild, dragonSequence, windSequence=false) {
+  const key = ['standard', mode, useWild, bao, dragonSequence, windSequence, original.join(','), melds.map(m => m.kind + ':' + m.tiles.map(id => tile(id).type).join('.')).join('|')].join('/');
   if (patternCache.has(key)) return patternCache.get(key);
   if (mode === 'triplets' && melds.some(m => m.kind === 'CHOW')) return cachePut(key, null);
   const counts = original.slice();
@@ -52,7 +54,7 @@ function standardPattern(original, bao, melds, mode, useWild, dragonSequence) {
     const take = Math.min(2, counts[t]);
     if (2 - take > wild) continue;
     const rest = counts.slice(); rest[t] -= take;
-    const groups = splitGroups(rest, wild - (2 - take), need, mode === 'triplets', bao, dragonSequence, new Map());
+    const groups = splitGroups(rest, wild - (2 - take), need, mode === 'triplets', bao, dragonSequence, new Map(), windSequence);
     if (groups) return cachePut(key, { groups, pair: { kind: 'pair', types: [t, t] } });
   }
   return cachePut(key, null);
@@ -147,8 +149,8 @@ function evaluateHand(input) {
   const counts = countsOf(ids);
   const results = [];
   for (const mode of ['normal', 'triplets']) {
-    let pattern = standardPattern(counts, bao, melds, mode, false,rules.dragonSequence===true);
-    if (!pattern && bao !== null && counts[bao]) pattern = standardPattern(counts, bao, melds, mode, true,rules.dragonSequence===true);
+    let pattern = standardPattern(counts, bao, melds, mode, false,rules.dragonSequence===true,rules.windSequence===true);
+    if (!pattern && bao !== null && counts[bao]) pattern = standardPattern(counts, bao, melds, mode, true,rules.dragonSequence===true,rules.windSequence===true);
     if (!pattern) continue;
     const proof = evidence(ids, bao, pattern);
     results.push(Object.assign({ type: mode, label: mode === 'normal' ? '普通胡' : '碰碰胡', base: RULES.bases[mode + (proof.usesWild ? 'Wild' : 'Natural')], openMelds: melds }, proof));

@@ -1,0 +1,50 @@
+{
+  "algorithms": [
+    {
+      "algorithm": "rules",
+      "iterations": 0,
+      "network": 0,
+      "rule": 1
+    },
+    {
+      "algorithm": "mcts",
+      "iterations": 128,
+      "network": 0,
+      "rule": 127
+    },
+    {
+      "algorithm": "neural",
+      "iterations": 0,
+      "network": 11,
+      "rule": 0
+    },
+    {
+      "algorithm": "hybrid",
+      "iterations": 128,
+      "network": 439,
+      "rule": 448
+    }
+  ],
+  "viewports": [
+    {
+      "width": 1440,
+      "height": 1000,
+      "selected": "hybrid"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "selected": "hybrid"
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "selected": "hybrid"
+    },
+    {
+      "width": 320,
+      "height": 700,
+      "selected": "hybrid"
+    }
+  ]
+}

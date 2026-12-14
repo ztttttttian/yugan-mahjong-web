@@ -16,7 +16,7 @@ export function context(api, view) {
   const melds = view.players[view.seat].melds.map(meld => ({ id: meld.id, kind: meld.kind,
     types: meld.tiles.map(id => api.tile(id).type) }));
   const unseen = api.visibleCounts(view).map(n => Math.max(0, 4 - n));
-  return { hand, melds, unseen, bao: view.baoType, wall: view.wallRemaining,
+  return { hand, melds, unseen, bao: view.baoType, rules:view.rules||api.RULES, wall: view.wallRemaining,
     stage: 'discard', drawCost: 4, drawn: 0 };
 }
 export function copy(state) {
@@ -52,7 +52,7 @@ export function materialize(state) {
   };
   const melds = state.melds.map(m => ({ kind: m.kind, tiles: m.types.map(take) }));
   const hand = state.hand.flatMap((n, type) => Array.from({ length: n }, () => take(type)));
-  return { hand, melds, baoType: state.bao };
+  return { hand, melds, baoType: state.bao, rules:state.rules };
 }
 export function canWin(api, state) {
   if (state.hand.reduce((a,b) => a+b, 0) !== 14 - 3 * state.melds.length) return false;
@@ -77,7 +77,7 @@ export function discard(state, type) {
   return next;
 }
 export function heuristicValue(api, state) {
-  const route = api.routeShanten(state.hand, state.melds, state.bao).best;
+  const route = api.routeShanten(state.hand, state.melds, state.bao,(state.rules||api.RULES).dragonSequence===true,(state.rules||api.RULES).windSequence===true).best;
   return clamp((7 - Math.max(0, route)) / 8);
 }
 export function rolloutDiscard(state, rng) {

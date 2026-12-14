@@ -7,7 +7,7 @@ function waitingTiles(input){
  if(!Array.isArray(hand)||hand.length!==13-3*melds.length||!validateMelds(melds,rules))return [];
  const all=hand.concat(melds.flatMap(m=>m.tiles)),used=new Set(all);
  if(used.size!==all.length||countsOf(all).some(n=>n>4))return [];
- const key=JSON.stringify([hand.slice().sort(),melds.map(m=>[m.kind,m.tiles.slice().sort()]),input.baoType,rules.dragonChow,rules.dragonSequence]);
+ const key=JSON.stringify([hand.slice().sort(),melds.map(m=>[m.kind,m.tiles.slice().sort()]),input.baoType,rules.dragonChow,rules.dragonSequence,rules.windChow,rules.windSequence]);
  if(cache.has(key))return cache.get(key);
  const result=[];
  for(let type=0;type<34;type++){const extra=TILES.find(t=>t.type===type&&!used.has(t.id));if(!extra)continue;const candidates=evaluateHand({...input,hand:hand.concat(extra.id),melds,rules});if(candidates.length)result.push({type,label:name(type),candidates});}

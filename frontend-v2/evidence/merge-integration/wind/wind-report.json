@@ -1,0 +1,64 @@
+{
+  "release": "v2-wind-groups-20261214",
+  "cases": [
+    {
+      "kind": "wind-chow",
+      "preserved": true,
+      "group": [
+        "东",
+        "南",
+        "西"
+      ]
+    },
+    {
+      "algorithm": "rules",
+      "kind": "wind-hu",
+      "waits": [
+        21,
+        27,
+        30
+      ],
+      "humanWait": true
+    },
+    {
+      "algorithm": "mcts",
+      "kind": "wind-hu",
+      "waits": [
+        21,
+        27,
+        30
+      ],
+      "humanWait": true
+    },
+    {
+      "algorithm": "neural",
+      "kind": "wind-hu",
+      "waits": [
+        21,
+        27,
+        30
+      ],
+      "humanWait": true
+    },
+    {
+      "algorithm": "hybrid",
+      "kind": "wind-hu",
+      "waits": [
+        21,
+        27,
+        30
+      ],
+      "humanWait": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "tingVisible": true
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "tingVisible": true
+    }
+  ]
+}
