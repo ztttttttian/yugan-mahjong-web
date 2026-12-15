@@ -114,8 +114,8 @@ function exportData(kind) {
 
 <template>
   <section class="batch-lab">
-    <header class="lab-heading"><p>真实规则对照</p><h1>AI 策略对照</h1>
-      <p>每局重新开桌，给各座位分配实际策略。实验直接运行规则引擎，直到胡牌或流局。</p></header>
+    <header class="lab-results"><h2>动手实验 · 比较两种打法</h2>
+      <p>四个座位都采用规则策略。为各座位分配休闲或挑战打法，让牌局自动打到胡牌或流局，再比较结果。</p></header>
     <div class="lab-editor">
       <form class="lab-form" @submit.prevent="begin()">
         <label>实验名称 <input v-model="form.name" :disabled="active" maxlength="48"></label>
@@ -127,8 +127,8 @@ function exportData(kind) {
         <datalist id="batch-sizes"><option value="20"></option><option value="100"></option><option value="500"></option></datalist>
         <button class="lab-action primary" type="submit" :disabled="active">启动实验</button>
       </form>
-      <p>四家同策略用各自独立的种子序号。混合策略在同一种子内轮换挑战座位，双挑战遍历六种组合。完整轮次分别为 4 局、6 局。</p>
-      <p>暂停与取消在当前局结束后生效。固定种子对应相同起手条件，后续摸打会随着策略分歧。</p>
+      <p>混合对局可以轮换挑战座位。单挑战每四局轮完四个座位，双挑战每六局轮完所有座位组合。</p>
+      <p>相同的固定种子可复用同一组起手条件。后续摸打会随打法变化。暂停与取消在当前局结束后生效。</p>
       <p v-if="fault || error" role="alert">{{ fault || error }}</p>
     </div>
     <div v-if="record" class="lab-progress" aria-live="polite">
@@ -161,7 +161,7 @@ function exportData(kind) {
           <p v-if="plot === 'seats'">{{ stats.strategies[mode].seats.map((seat, i) => windNames[i] + ' ' + seat.wins + '/' + seat.n).join(' · ') }}</p>
         </div>
       </div>
-      <p>一炮三响可以产生多个获胜人次。异常不计入自然终局。纯策略对照中的四家积分总和为零，可用混合场次比较策略人均变化。决策耗时仅测 chooseAction，自动过牌不计。</p>
+      <p>一炮多响可产生多个获胜人次。胜率统计使用自然结束的牌局，同桌对照可观察两种打法的人均净积分。计算用时只统计需要评估的决策。</p>
       <div class="lab-inline">
         <button class="lab-action" type="button" @click="exportData('summary')">汇总 CSV</button>
         <button class="lab-action" type="button" @click="exportData('rounds')">逐局 CSV</button>

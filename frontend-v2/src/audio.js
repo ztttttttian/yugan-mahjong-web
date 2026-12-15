@@ -25,6 +25,10 @@ export function connectAudio(preferences, router) {
   const voiceQueue = [];
   let voiceGeneration = 0;
   let loadingVoice = false;
+  const demoSeen = new Set();
+  const demoEffects = [];
+  let demoEffectGeneration = 0;
+  let playingDemoEffect = false;
   let roundId;
   let latestTick = 0;
   let ended = false;
@@ -55,7 +59,17 @@ export function connectAudio(preferences, router) {
   function cancelClips() {
     generation++;
     clearVoice();
+    clearEffects();
+  }
+  function clearEffects() {
+    demoEffectGeneration++;
+    demoEffects.length = 0;
+    playingDemoEffect = false;
     stopLane('effects');
+  }
+  function resetDemo() {
+    demoSeen.clear();
+    cancelClips();
   }
   function clearVoice() {
     voiceGeneration++;
@@ -70,7 +84,7 @@ export function connectAudio(preferences, router) {
         gains[lane].gain.setTargetAtTime(level / 100, context.currentTime, 0.025);
         if (!level) {
           if (lane === 'voice') clearVoice();
-          else stopLane(lane);
+          else clearEffects();
         }
       }
     }
@@ -86,13 +100,14 @@ export function connectAudio(preferences, router) {
   }
   const available = () => !ended && gesture && context?.state === 'running' && !document.hidden;
   const voiceEnabled = () => available() && preferences.voice && preferences.voiceVolume;
+  const effectsEnabled = () => available() && preferences.sound && preferences.volume;
 
   async function clip(lane, name) {
-    if (!name || !available() || !preferences.sound || !preferences.volume) return;
+    if (!name || !effectsEnabled()) return;
     const token = generation;
     const started = performance.now();
     const sample = await buffer('effects/' + name + '.wav');
-    if (!sample || !available() || token !== generation || !preferences.sound || !preferences.volume ||
+    if (!sample || !effectsEnabled() || token !== generation ||
         performance.now() - started > 600) return;
     const sources = active[lane];
     if (sources.size >= 4) {
@@ -103,7 +118,7 @@ export function connectAudio(preferences, router) {
     }
     playSample(lane, name, sample);
   }
-  function playSample(lane, name, sample) {
+  function playSample(lane, name, sample, finished) {
     const sources = active[lane];
     const source = context.createBufferSource();
     source.buffer = sample;
@@ -113,6 +128,7 @@ export function connectAudio(preferences, router) {
       source.disconnect();
       sources.delete(source);
       if (lane === 'voice') void drainVoice();
+      finished?.();
     };
     source.start();
     if (import.meta.env.DEV) {
@@ -120,13 +136,51 @@ export function connectAudio(preferences, router) {
       if (samples.length > 120) samples.shift();
     }
   }
-  function speak(names, priority, lifetime = 1800) {
+  function speak(names, priority, lifetime = 1800, ordered = false) {
     if (!voiceEnabled() || !names.length) return;
     const expires = performance.now() + lifetime;
     voiceQueue.push(...names.map(name => ({ name, priority, expires })));
-    voiceQueue.sort((a, b) => b.priority - a.priority);
-    voiceQueue.length = Math.min(voiceQueue.length, 8);
+    if (!ordered) voiceQueue.sort((a, b) => b.priority - a.priority);
+    voiceQueue.length = Math.min(voiceQueue.length, ordered ? 32 : 8);
     void drainVoice();
+  }
+
+  async function drainDemoEffects() {
+    if (playingDemoEffect || !effectsEnabled() || !demoEffects.length) return;
+    const token = demoEffectGeneration;
+    playingDemoEffect = true;
+    while (demoEffects.length) {
+      const name = demoEffects.shift();
+      const sample = await buffer('effects/' + name + '.wav');
+      if (token !== demoEffectGeneration || !effectsEnabled()) return;
+      if (!sample) continue;
+      playSample('effects', name, sample, () => {
+        playingDemoEffect = false;
+        void drainDemoEffects();
+      });
+      return;
+    }
+    playingDemoEffect = false;
+  }
+
+  function actionClip(item) {
+    return actionVoice[item.type === 'HU' && item.selfDraw ? 'SELF_DRAW' : item.type];
+  }
+  function discardClip(item) {
+    if (item.type === 'DISCARD' && item.seat === 0) return tileVoice[item.face];
+  }
+  function demoEvent(item) {
+    if (!item.demo || !item.eventId || demoSeen.has(item.eventId)) return;
+    demoSeen.add(item.eventId);
+    const effect = effects[item.type];
+    if (effect && effectsEnabled() && demoEffects.length < 48) {
+      if (item.type === 'DEAL' && item.standalone) demoEffects.push(effects.SHUFFLE);
+      demoEffects.push(effect);
+      // Reduced-motion playback can deliver the entire sequence in one frame.
+      void drainDemoEffects();
+    }
+    const voice = item.type === 'OPEN' ? 'system/game_start' : actionClip(item) || discardClip(item);
+    if (voice) speak([voice], 0, 20000, true);
   }
   async function drainVoice() {
     if (!voiceEnabled() || loadingVoice || active.voice.size) return;
@@ -229,7 +283,7 @@ export function connectAudio(preferences, router) {
     if (item.demo || item.roundId !== roundId || !item.eventId || seen.has(item.eventId)) return;
     seen.add(item.eventId);
     clip('effects', effects[item.type]);
-    const action = actionVoice[item.type === 'HU' && item.selfDraw ? 'SELF_DRAW' : item.type];
+    const action = actionClip(item);
     if (item.type === 'HU' || item.type === 'DRAWN') {
       const key = roundId + ':terminal-voice';
       if (seen.has(key)) return;
@@ -242,8 +296,9 @@ export function connectAudio(preferences, router) {
       speak([...announcements, 'system/game_over'], 3, 6000);
     } else if (action) {
       speak([action], action.startsWith('system/') ? 3 : 2);
-    } else if (item.seat === 0 && item.type === 'DISCARD' && tileVoice[item.face]) {
-      speak([tileVoice[item.face]], 1);
+    } else {
+      const tile = discardClip(item);
+      if (tile) speak([tile], 1);
     }
   }
   function select() {
@@ -275,7 +330,7 @@ export function connectAudio(preferences, router) {
   window.addEventListener('pagehide', pageHidden);
   window.addEventListener('pageshow', visibility);
   return {
-    begin, turn, event, select, settle, cancelClips,
+    begin, turn, event, select, settle, cancelClips, demoEvent, resetDemo,
     inspect: () => ({ unlocked: gesture, context: context?.state, music: playing, error, seen: seen.size,
       tracks: Array.from(tracks, ([name,audio]) => ({ name, paused:audio.paused, time:audio.currentTime, volume:audio.volume })),
       active: Object.fromEntries(Object.entries(active).map(([name, sources]) => [name, sources.size])), cached: [...clips.keys()],

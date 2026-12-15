@@ -69,7 +69,7 @@ export function makeDemoFlow(base, floor = base.revision) {
   }
   function deal(scrambled) {
     const baseline = demoSnapshot(base.roundId);
-    stage([['DEAL', 0]], state => {
+    stage([['DEAL', 0, { standalone: !scrambled }]], state => {
       state.own = scrambled ? shuffledHand(baseline) : baseline.own;
       state.drawnId = baseline.drawnId;
       state.counts = baseline.counts;
@@ -110,7 +110,7 @@ export function makeDemoFlow(base, floor = base.revision) {
   function discard(id, seat = 0, face) {
     const item = seat === 0 ? snapshot.own.find(tile => tile.id === id) : makeCard(id, face);
     if (!item || snapshot.settled || (seat === 0 && (!snapshot.canDiscard || snapshot.rivers[0].length >= 18))) return;
-    const events = [['DISCARD', seat, { tileId: id }]];
+    const events = [['DISCARD', seat, { tileId: id, ...(seat === 0 ? { face: item.face } : {}) }]];
     if (item.face === snapshot.bao) events.push(['FLY_BAO', seat, { tileId: id }]);
     stage(events, state => {
       state.rivers[seat].push(item);

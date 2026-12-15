@@ -5,7 +5,7 @@ const value = defineModel({ type: Number, required: true });
 
 <template>
   <label class="ui-volume">
-    <span>{{ label }}</span>
+    <span :class="{ 'ui-icon-label': $slots.icon }"><slot name="icon" />{{ label }}</span>
     <input v-model.number="value" type="range" min="0" max="100" :aria-label="label">
     <output>{{ value }}%</output>
   </label>

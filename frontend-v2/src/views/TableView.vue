@@ -1,5 +1,5 @@
 <script setup>
-import { onBeforeUnmount, onMounted, ref, watch } from 'vue';
+import { inject, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { createTable } from '../game3d/table.js';
 import { useTableStore } from '../stores/table.js';
@@ -11,6 +11,7 @@ import { usePreferences } from '../stores/preferences.js';
 
 const store = useTableStore();
 const preferences = usePreferences();
+const audio = inject('gameAudio');
 const router = useRouter();
 const route = useRoute();
 const host = ref(null);
@@ -26,7 +27,11 @@ onMounted(() => {
   store.$reset();
   try {
     table = createTable(host.value, {
-      error: value => { error.value = value; ready.value = !value; },
+      error: value => {
+        error.value = value;
+        ready.value = !value;
+        if (value) audio.cancelClips();
+      },
       snapshot: state => {
         store.canDiscard = state.canDiscard;
         store.turn = state.turn;
@@ -40,8 +45,9 @@ onMounted(() => {
       recommend: card => { store.suggested = card?.id ?? null; },
       playing: state => { store.busy = state.busy; store.paused = state.paused; store.suspended = state.suspended; },
       result: value => { store.status = value; },
-      clearFeedback: () => { cue.value = null; },
+      clearFeedback: () => { cue.value = null; audio.resetDemo(); },
       event(event, label) {
+        audio.demoEvent(event);
         if (event.type === 'DICE') store.status = '演示骰点：' + event.dice.join('、') + (event.phase ? ' · ' + event.phase : '');
         else if (label) store.status = (event.seat === null ? '' : ['东', '南', '西', '北'][event.seat] + '家 · ') + label + ' · 演示';
         if (feedbackTypes.has(event.type)) cue.value = { ...event, label };
@@ -70,14 +76,14 @@ onMounted(() => {
 });
 watch(() => preferences.motion, value => table?.setMotion(value));
 watch(() => preferences.speed, value => table?.setSpeed(demoSpeed(value)));
-onBeforeUnmount(() => { cancelAnimationFrame(openingFrame); table?.dispose(); });
+onBeforeUnmount(() => { cancelAnimationFrame(openingFrame); table?.dispose(); audio.resetDemo(); });
 function modal(source, opened) {
-  if (opened) table?.pause(source);
+  if (opened) { table?.pause(source); audio.cancelClips(); }
   else table?.resume(source);
 }
 function action(key) {
   if (!table) return;
-  if (key === 'pause') return table.pause('manual');
+  if (key === 'pause') { audio.cancelClips(); return table.pause('manual'); }
   if (key === 'resume') return table.resume('manual');
   if (key === 'skip' || key === 'cancel') {
     table[key]();

@@ -1,4 +1,5 @@
 <script setup>
+import { ArrowRight } from '@lucide/vue';
 import { reactive, ref } from 'vue';
 import { useRouter } from 'vue-router';
 import { difficulties, speeds } from '../adapters/configuration.js';
@@ -58,7 +59,7 @@ function start() {
           <GameSwitch v-model="draft.animations" label="牌桌动效" />
         </div>
         <footer class="setup-submit">
-          <GameButton variant="primary" type="submit" :disabled="starting">开始对局 </GameButton>
+          <GameButton variant="primary" type="submit" :disabled="starting">开始对局 <ArrowRight :size="23" :stroke-width="1.85" aria-hidden="true" /></GameButton>
         </footer>
         <p v-if="error" class="ui-note" role="alert">{{ error }}</p>
       </form>

@@ -65,7 +65,7 @@ function discard() {
 
 <template>
   <main class="rules-page">
-    <CloseButton class="rules-close" to="/home" />
+    <CloseButton class="rules-close" to="/home" light />
     <aside class="rules-nav">
       <div class="rules-brand">临桌 · 余干麻将</div>
       <p class="rules-progress">已完成 {{ completed.length }} / {{ lessons.length }} 课</p>

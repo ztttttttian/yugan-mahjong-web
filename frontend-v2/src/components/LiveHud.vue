@@ -1,9 +1,11 @@
 <script setup>
 import { ref } from 'vue';
+import { ClipboardList, List, LogOut, Settings } from '@lucide/vue';
 import { seats } from '../adapters/demo.js';
 import { names } from '../game3d/tiles.js';
 import { usePreferences } from '../stores/preferences.js';
 import SettingsDialog from './SettingsDialog.vue';
+import TableMenuButton from './ui/TableMenuButton.vue';
 
 defineProps({
   current: Object, visual: Object, selected: String, adviceOpen: Boolean, canHint: Boolean, hintPending: Boolean,
@@ -27,7 +29,7 @@ function actionLabel(action, phase) {
 
 <template>
   <header class="table-header" @keydown.esc="menu = false">
-    <button class="table-menu icon-button" type="button" :aria-expanded="menu" aria-label="游戏菜单" @click="menu = !menu">菜单</button>
+    <TableMenuButton :expanded="menu" @click="menu = !menu" />
     <div class="header-actions">
       <button v-if="busy" class="icon-button" aria-label="跳过动画" @click="$emit('skip')">跳过</button>
       <button v-if="current && !current.review" class="icon-button" :aria-label="current.paused ? '继续游戏' : '暂停游戏'"
@@ -35,10 +37,10 @@ function actionLabel(action, phase) {
     </div>
     <section v-if="menu" class="table-panel game-menu" aria-label="对局菜单">
       <strong>临桌 · 余干麻将</strong>
-      <button @click="settings.open($event.currentTarget)">设置</button>
-      <button v-if="current && !current.review" :disabled="busy || current.paused" @click="$emit('sort')">{{ current.sorted ? '按摸牌顺序' : '理牌' }}</button>
-      <button v-if="current?.review" @click="$emit('review', $event.currentTarget)">查看结算</button>
-      <button v-if="current" @click="$emit('exit', $event.currentTarget)">退出牌桌</button>
+      <button class="ui-icon-label" @click="settings.open($event.currentTarget)"><Settings :size="19" aria-hidden="true" />设置</button>
+      <button v-if="current && !current.review" class="ui-icon-label" :disabled="busy || current.paused" @click="$emit('sort')"><List :size="19" aria-hidden="true" />{{ current.sorted ? '按摸牌顺序' : '理牌' }}</button>
+      <button v-if="current?.review" class="ui-icon-label" @click="$emit('review', $event.currentTarget)"><ClipboardList :size="19" aria-hidden="true" />查看结算</button>
+      <button v-if="current" class="ui-icon-label" @click="$emit('exit', $event.currentTarget)"><LogOut :size="19" aria-hidden="true" />退出牌桌</button>
     </section>
   </header>
   <div v-for="(seat, index) in seats" :key="index" class="player"

@@ -45,9 +45,12 @@ defineExpose({ open, close });
 </script>
 
 <template>
-  <dialog ref="dialog" class="ui-dialog" :aria-labelledby="heading" @cancel.prevent="close" @click.self="close">
+  <dialog ref="dialog" class="ui-dialog dark-dialog" :aria-labelledby="heading" @cancel.prevent="close" @click.self="close">
     <section ref="surface" class="ui-dialog-surface">
-      <header class="ui-dialog-header"><h2 :id="heading">{{ title }}</h2><CloseButton autofocus @click="close" /></header>
+      <header class="ui-dialog-header">
+        <h2 :id="heading" :class="{ 'ui-icon-label': $slots['title-icon'] }"><slot name="title-icon" />{{ title }}</h2>
+        <CloseButton autofocus @click="close" />
+      </header>
       <slot />
     </section>
   </dialog>

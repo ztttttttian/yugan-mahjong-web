@@ -98,7 +98,39 @@ function save() { download('手牌算法实验.json', JSON.stringify({ mode: pro
 <template>
   <section class="hand-lab">
     <header class="lab-heading"><p>手牌实验</p><h1>{{ titles[mode] }}</h1>
-      <p>使用独立构造的手牌与公开牌。点击牌面添加，点击已选牌可移除。</p></header>
+      <p v-if="mode === 'hu'">把手牌拆开检查，看能否组成规则认可的胡牌牌型。</p>
+      <p v-else-if="mode === 'shape'">先看离听牌还有多远，再看哪些摸牌能让手牌前进一步。</p>
+      <p v-else>分别试打一种牌，比较打完后留下的牌形和摸牌机会。</p></header>
+    <div class="lab-teaching-grid">
+      <template v-if="mode === 'hu'">
+        <section class="lab-teaching-card"><h2>怎样拆牌</h2>
+          <p>同花色连续三张是顺子，三张相同是刻子，两张相同是对子。普通胡牌需要四组牌和一对将牌。将牌占用一对，已完成的副露也计入组数。余干麻将的全刻和十三烂按各自的牌型条件检查。</p>
+        </section>
+        <section class="lab-teaching-card"><h2>牌例 · 白板作宝</h2>
+          <p>图中用白板代替三条，与四条、五条组成顺子，再把两个东风留作将牌。点击运行默认牌例，可查看实际拆牌结果。</p>
+          <div class="lab-inline">
+            <TileStrip v-for="(types, index) in [[0,1,2],[3,4,33],[9,10,11],[18,19,20],[27,27]]"
+              :key="index" :cards="tileCards(types)" />
+          </div>
+        </section>
+      </template>
+      <template v-else-if="mode === 'shape'">
+        <section class="lab-teaching-card"><h2>向听数</h2>
+          <p>零向听表示已经听牌，一向听表示还差一步。先看手牌里已有的牌组、对子和待补组合，再分别估算普通形、全刻和散牌三条路线，取最接近的一条。</p>
+        </section>
+        <section class="lab-teaching-card"><h2>有效进张</h2>
+          <p>试摸后能降低向听，或在听牌时能直接胡的牌，就是有效牌。每种牌最多四张，扣除已见张数后才能估计剩余机会。运行默认牌例会得到零向听、估计 13 张有效牌。遇到两个同向听的弃牌方案，可以用有效余张进一步比较。</p>
+        </section>
+      </template>
+      <template v-else>
+        <section class="lab-teaching-card"><h2>怎样比较出牌</h2>
+          <p>把手中的每种牌分别移出，比较剩下的完整牌组、将牌和待补组合。先看哪种打完更接近听牌，向听相同时再比有效余张。综合评分也考虑飞宝和部分可见牌带来的安全因素。</p>
+        </section>
+        <section class="lab-teaching-card"><h2>牌例 · 同样听牌，机会多少不同</h2>
+          <p>下方默认手牌共有十四张。打出一条或五条都能保持零向听，分别估计还有 28 张和 24 张有效牌。运行实验后点击这两个候选，可比较它们各自能等到哪些牌。</p>
+        </section>
+      </template>
+    </div>
     <div class="lab-editor">
       <div class="lab-form">
         <label>预设 <select v-model="preset" @change="load"><option v-if="initialDraft" :value="-1">复盘动作前的实验草稿</option><option v-for="(item, i) in examples" :key="item.name" :value="i">{{ item.name }}</option></select></label>
@@ -153,10 +185,10 @@ function save() { download('手牌算法实验.json', JSON.stringify({ mode: pro
         </section>
       </template>
       <template v-else-if="mode === 'shape'">
-        <h2>分路径估值</h2>
+        <h2>各牌型的向听估计</h2>
         <dl class="lab-metrics"><div v-for="(value, path) in result.routes" :key="path"><dt>{{ paths[path] }}</dt>
           <dd>{{ value ?? '不适用' }}<small v-if="previous?.routes?.[path] != null">前次 {{ previous.routes[path] }}</small></dd></div></dl>
-        <p>普通路径含宝近似值。三条路径有各自约束，综合最小值用于排序。</p>
+        <p>宝牌可替补，普通牌型的距离使用近似估计。三种牌型取最低向听作为整体估计。</p>
       </template>
       <template v-else>
         <h2>候选比较</h2>
@@ -165,9 +197,9 @@ function save() { download('手牌算法实验.json', JSON.stringify({ mode: pro
           <label>查看策略 <select v-model="selectedStrategy"><option value="challenge">挑战</option><option value="casual">休闲</option></select></label>
         </div>
         <p v-for="decision in result.decisions.filter(item => item.difficulty === selectedStrategy)" :key="decision.difficulty">
-          当前策略在仅允许弃牌的实验状态选择 <strong>{{ names[decision.face] }}</strong>。
+          规则策略采用此打法时，会打出 <strong>{{ names[decision.face] }}</strong>。
         </p>
-        <LabChart presentation :title="metric[0]" :subtitle="'真实 rankDiscards · ' + result.candidates.length + ' 个牌种'" :unit="metric[1]"
+        <LabChart presentation :title="metric[0]" :subtitle="result.candidates.length + ' 种可比较的弃牌'" :unit="metric[1]"
           :labels="result.candidates.map(row => names[row.face])" :series="[{ type:'bar', data:result.candidates.map(row => row[selectedMetric]) }]"
           :selected="chosen" @select="selectCandidate" />
         <div class="lab-candidates" aria-label="候选列表">
@@ -177,21 +209,21 @@ function save() { download('手牌算法实验.json', JSON.stringify({ mode: pro
           </button>
         </div>
         <p v-if="candidate"><b>{{ names[candidate.face] }}</b> · {{ candidate.isBao ? '本局宝牌' : '普通候选' }} · 本人暗手之外已知同种 {{ candidate.publicCopies }} 张。
-          {{ result.candidates.filter(row => row.rank === candidate.rank).length > 1 ? '同分并列，按引擎牌种编号排序。' : '' }}</p>
+          {{ result.candidates.filter(row => row.rank === candidate.rank).length > 1 ? '此牌与其他候选同分。' : '' }}</p>
         <details><summary>实际评分和策略口径</summary>
           <p>基础分 = −100 × 向听 + 0.7 × 有效余张。弃宝加飞宝奖励增量 × 向听权重（0 听 0.3、1 听 0.1、其余 0.015）× 0.15。</p>
-          <p>再加 0.2 × 对手至少三组副露的人数 × 本人手牌外已见的同种张数。接口只返回总分，固定权重，分数属于排序指标。</p>
-          <p>挑战优先排序首项，休闲在受限的前四个候选内作可重现抽样。正式引擎另会判断胡、亮四宝、杠和响应。</p>
+          <p>每有一位对手已公开三组或更多牌，手牌之外每出现一张同种牌，就给这项候选加 0.2 分。综合分用于比较出牌顺序。</p>
+          <p>挑战优先选择排名第一的牌。休闲最多从四张符合条件的候选中抽选。</p>
         </details>
       </template>
       <section v-if="mode !== 'hu'" class="lab-effective">
         <h2>有效进张</h2>
         <p>{{ kinds.length }} 种 · 估计 {{ candidate?.estimatedCopies ?? result.estimated }} 张。根据可见牌扣除，包含可能在其他玩家手中的牌张。</p>
-        <LabChart v-if="kinds.length" presentation title="逐牌种有效余张" :subtitle="'逐张调用真实判定 · ' + kinds.length + ' 种'" unit="张"
+        <LabChart v-if="kinds.length" presentation title="各牌种的有效余张" :subtitle="kinds.length + ' 种有帮助的摸牌'" unit="张"
           :labels="kinds.map(row => names[row.face])" :series="[{ type:'bar', data:kinds.map(row => row.available) }]" :selected="chosenKind" @select="chosenKind = $event" />
         <div v-if="selectedKind" class="lab-inline"><TileStrip :cards="[selectedKind]" />
-          <span>估计 {{ selectedKind.available }} 张 · {{ selectedKind.win ? '此牌可形成引擎认可的胡牌' : selectedKind.before + ' → ' + selectedKind.after + ' 向听估值' }}</span></div>
-        <p v-if="candidate?.kinds === null">源接口只返回总张数，本次逐种探测与总值未对齐。</p>
+          <span>估计 {{ selectedKind.available }} 张 · {{ selectedKind.win ? '摸到此牌可以胡' : selectedKind.before + ' → ' + selectedKind.after + ' 向听估值' }}</span></div>
+        <p v-if="candidate?.kinds === null">这项候选仅展示估计总张数。</p>
       </section>
     </div>
   </section>

@@ -197,7 +197,7 @@ onBeforeUnmount(() => {
 
 <template>
   <main class="review-page">
-    <CloseButton class="history-close" :to="closeTo" />
+    <CloseButton class="history-close" :to="closeTo" light />
     <header class="review-heading"><h1 data-page-title tabindex="-1">对局复盘</h1>
       <span v-if="data">第 {{ data.result.round }} 局 · {{ data.result.title }} · {{ data.publicRecord.source === 'import' ? '导入棋谱' : '真实本机对局' }}</span></header>
     <p v-if="error" class="review-message" role="alert">{{ error }}</p>

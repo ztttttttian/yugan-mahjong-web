@@ -43,7 +43,7 @@
 .lab-editor p { margin:0; color:var(--lab-muted); }
 .lab-editor [role="alert"] { color:#8c381e; }
 .lab-flow { margin:28px 0; }
-.lab-flow ol { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:23px; padding:0; list-style:none; }
+.lab-flow ol { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:14px; padding:0; list-style:none; }
 .lab-flow li { display:grid; justify-items:center; min-width:0; position:relative; }
 .lab-flow button { padding:10px 6px; min-height:68px; width:100%; border:1px solid #b4c8b4; border-radius:6px;
   background:#f9faf0; color:var(--lab-ink); font-weight:650; cursor:pointer; }
@@ -52,7 +52,17 @@
   margin:14px 0; padding:19px 22px; border-radius:7px; background:#e4ecdc; }
 .lab-node > div { flex:2 1 360px; min-width:0; }
 .lab-node p { margin:3px 0; }
-.lab-node code { flex:0 1 300px; font-size:.88em; overflow-wrap:anywhere; color:#375b4e; }
+.lab-teaching-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+.lab-teaching-card { min-width:0; padding:14px 16px; border:1px solid var(--lab-rule); border-radius:7px; background:#f9faf0; }
+.lab-teaching-card h2 { font-size:clamp(22px,2vw,28px); margin-bottom:8px; }
+.lab-teaching-card h2 small { font-size:.65em; color:var(--lab-muted); }
+.lab-teaching-card :is(p,dl) { margin:6px 0; }
+.lab-teaching-card dt { font-weight:750; margin-top:8px; }
+.lab-teaching-card dd { margin:0; color:var(--lab-muted); }
+.lab-results > button.lab-action { justify-self:start; }
+@container (max-width:650px) {
+  .lab-teaching-grid { grid-template-columns:1fr; }
+}
 .lab-hand { display:grid; gap:5px; margin-top:3px; }
 .lab-tiles { display:flex; flex-wrap:wrap; gap:4px; min-width:0; }
 .lab-page .lab-tiles button,.lab-candidates img { border:1px solid #d8c9a7; border-radius:4px; background:#fbf2d9; }
@@ -101,7 +111,7 @@
 .lab-page .hand-lab { --strip-tile:clamp(32px,3vw,47px); }
 @container (min-width:880px) {
   .hand-lab:has(> .lab-results) { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.18fr); gap:0 clamp(22px,3cqi,44px); }
-  .hand-lab > .lab-heading { grid-column:1/-1; }
+  .hand-lab > :is(.lab-heading,.lab-teaching-grid) { grid-column:1/-1; }
   .hand-lab > .lab-results { border-top:0; border-left:1px solid var(--lab-rule); margin:16px 0 0; padding:0 0 0 clamp(18px,2.4cqi,35px); }
 }
 @container (max-width:625px) {

@@ -1,6 +1,7 @@
 <script setup>
 import { computed, ref } from 'vue';
 import GameDialog from './ui/GameDialog.vue';
+import CloseButton from './ui/CloseButton.vue';
 import { faceUrl, names } from '../game3d/tiles.js';
 
 const props = defineProps({ result: { type: Object, required: true } });
@@ -40,7 +41,7 @@ function locate() {
       <span>{{ quickReason }}</span>
     </div>
     <button type="button" class="advice-link" @click="open($event.currentTarget)">分析</button>
-    <button type="button" class="advice-dismiss" aria-label="关闭提示" @click="$emit('dismiss')">关闭</button>
+    <CloseButton label="关闭提示" @click="$emit('dismiss')" />
   </div>
   <GameDialog ref="dialog" class="advice-dialog" :title="detail ? '候选出牌分析' : '出牌推荐'"
     @open-change="$emit('open-change', $event)">
@@ -93,9 +94,8 @@ function locate() {
 .advice-quick { display:flex; align-items:center; gap:3px; min-width:0; padding:0 3px 0 10px; border-radius:8px; background:#163940; box-shadow:inset 0 0 0 1px #bca06391; }
 .advice-callout { display:flex; gap:8px; align-items:baseline; white-space:nowrap; color:#dfede6; font-size:14px; }
 .advice-callout strong { color:#f8d58d; font-size:15px; }
-.advice-link,.advice-dismiss { display:inline-flex; align-items:center; justify-content:center; gap:5px; min-height:40px; padding:0 8px; color:#ffe0a4; border:0; border-radius:6px; background:transparent; white-space:nowrap; cursor:pointer; }
-.advice-dismiss { min-width:40px; padding:0; }
-.advice-link:hover,.advice-dismiss:hover { background:#fff2ca18; }
+.advice-link { display:inline-flex; align-items:center; justify-content:center; gap:5px; min-height:40px; padding:0 8px; color:#ffe0a4; border:0; border-radius:6px; background:transparent; white-space:nowrap; cursor:pointer; }
+.advice-link:hover { background:#fff2ca18; }
 .advice-dialog :deep(.ui-dialog-surface) { width:min(640px, calc(100vw - 26px)); }
 .advice-dialog :deep(.ui-dialog-header) { position:sticky; top:-24px; z-index:2; background:#19343b; }
 .advice-intro { display:flex; gap:12px; align-items:center; padding-bottom:12px; border-bottom:1px solid #507071; }
@@ -127,6 +127,6 @@ function locate() {
   .advice-table :is(th,td) { padding-inline:3px; }
 }
 @media (orientation:landscape) and (max-height:510px) {
-  .advice-link,.advice-dismiss { min-height:36px; }
+  .advice-link { min-height:36px; }
 }
 </style>

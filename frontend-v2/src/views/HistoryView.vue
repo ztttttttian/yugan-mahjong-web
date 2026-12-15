@@ -102,7 +102,7 @@ async function remove() {
 
 <template>
   <main class="history-page">
-    <CloseButton class="history-close" to="/home" />
+    <CloseButton class="history-close" to="/home" light />
     <div class="history-content" data-enter-content>
       <header class="history-heading"><p>临桌 · 余干麻将</p><h1 data-page-title tabindex="-1">历史对局</h1>
         <p v-if="!loading">本机战绩<span v-if="stats.imported"> · {{ stats.imported }} 份导入棋谱</span><span v-if="stats.examples"> · {{ stats.examples }} 份测试示例</span></p></header>

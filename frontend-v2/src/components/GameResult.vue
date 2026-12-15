@@ -20,17 +20,19 @@ defineExpose({ open: trigger => dialog.value.open(trigger), close: () => dialog.
 </script>
 
 <template>
-  <GameDialog ref="dialog" class="round-dialog" :title="review?.title || '本局结算'" @open-change="$emit('open-change', $event)">
+  <GameDialog ref="dialog" class="round-dialog" :class="{ 'live-round-dialog': !readonly }"
+    :title="review?.title || '本局结算'" @open-change="$emit('open-change', $event)">
     <div v-if="review" class="round-result" :data-outcome="result" data-live-result>
       <section class="result-lead">
         <div><span>第 {{ review.round }} 局 · {{ { won:'你赢了', lost:'本局已结束', draw:'流局' }[result] }}</span>
           <p>{{ review.subtitle }} 下局庄家 {{ review.players[review.nextDealer].nickname }}。</p></div>
-        <strong><b>{{ signed(me.delta) }}</b><small>本局积分</small></strong>
+        <strong><b :data-score-sign="Math.sign(me.delta)">{{ signed(me.delta) }}</b><small>本局积分</small></strong>
       </section>
       <table class="round-scores"><thead><tr><th>玩家</th><th>本局</th><th>总积分</th></tr></thead>
         <tbody><tr v-for="player in review.players" :key="player.seat">
           <th scope="row">{{ player.nickname }} <span v-if="review.winners.includes(player.seat)">胡</span></th>
-          <td>{{ signed(player.delta) }}</td><td>{{ player.score }}</td>
+          <td :data-score-sign="Math.sign(player.delta)">{{ signed(player.delta) }}</td>
+          <td :data-score-sign="Math.sign(player.score)">{{ player.score }}</td>
         </tr></tbody>
       </table>
       <div v-if="!readonly" class="result-actions">
@@ -116,5 +118,21 @@ defineExpose({ open: trigger => dialog.value.open(trigger), close: () => dialog.
 .ledger-line summary { display:grid; grid-template-columns: 1.1fr 1fr auto; align-items:center; gap:4px; cursor:pointer; }
 .ledger-line summary span:first-child { display:flex; align-items:center; gap:3px; }
 .ledger-line summary strong { color:#f4cd80; white-space:nowrap; }
+.live-round-dialog {
+  --result-positive:#8fd6aa;
+  --result-negative:#f0a5a5;
+}
+.live-round-dialog .result-lead { color:inherit; }
+.live-round-dialog [data-outcome="won"] .result-lead > div > span { color:#f4cd80; }
+.live-round-dialog :is(
+  .result-lead p, .result-lead small, .round-section p, .proof-groups span,
+  .result-bao button span, .result-ledger label, .ledger-line summary span:nth-child(2)
+) { color:var(--ui-muted); }
+.live-round-dialog .result-proof summary::after,
+.live-round-dialog .proof-groups :deep(.strip-tile small) { color:var(--ui-muted); }
+.live-round-dialog .result-ledger select { color:var(--ui-ink); }
+.live-round-dialog .round-result [data-score-sign="1"] { color:var(--result-positive); }
+.live-round-dialog .round-result [data-score-sign="-1"] { color:var(--result-negative); }
+.live-round-dialog .round-result [data-score-sign="0"] { color:var(--ui-muted); }
 @media (max-width:430px) { .round-result { --strip-tile:33px; } .proof-groups { gap:9px; } }
 </style>

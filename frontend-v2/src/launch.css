@@ -2,7 +2,11 @@
   color:var(--ui-ink); background:var(--ui-deep); min-height:100dvh;
   position:relative; isolation:isolate;
 }
-.home-screen { --gutter: max(5.3vw, 22px); display:grid; grid-template-rows:auto 1fr auto; overflow:hidden; }
+.home-screen {
+  --gutter:max(5.3vw,22px); display:grid; grid-template-rows:auto 1fr auto; overflow:hidden;
+  background-image:url('./assets/home-felt.png');
+}
+.home-screen :is(.home-header,.home-actions,.home-upcoming) svg { flex:none; stroke-width:1.85; }
 .home-header {
   display:flex; justify-content:flex-end; position:relative; z-index:2;
   padding:max(25px, env(safe-area-inset-top)) var(--gutter) 0;
@@ -29,6 +33,11 @@
 .home-actions { display:grid; align-items:start; gap:10px; max-width: min(100%, 312px); }
 .home-actions .ui-button { justify-content:flex-start; padding-inline:16px; }
 .home-actions .start-game { font-size:clamp(20px,1.65vw,26px); }
+.home-actions .start-game svg { margin-inline-start:auto; }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .start-game svg { transition:translate 150ms ease; }
+  .start-game:hover svg { translate:3px 0; }
+}
 .home-actions .resume-game, .home-header .ui-button { font-size:clamp(16px,1.43vw,21px); }
 .resume-game small { margin-left:auto; }
 .resume-game { background:#1a333a; border-color:#355058; }
@@ -119,7 +128,7 @@
   .home-footer { min-height:37px; }
   .home-dev summary { min-height:35px; }
   .setup-screen { padding:18px clamp(24px, 6vw, 60px) 12px; }
-  .setup-close { top:8px; right:12px; width:38px; min-height:38px; }
+  .setup-close { top:max(8px, env(safe-area-inset-top)); right:max(12px, env(safe-area-inset-right)); }
   .setup-shell { grid-template-columns:minmax(150px,.7fr) minmax(0,1.7fr); gap:20px; }
   .setup-heading h1 { font-size:43px; margin:7px 0 17px; }
   .setup-form { gap:9px; padding-top:3px; }

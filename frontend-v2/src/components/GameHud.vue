@@ -1,10 +1,13 @@
 <script setup>
+import { LogOut, Pause, Play, Settings, SkipForward, Volume2 } from '@lucide/vue';
 import { ref } from 'vue';
 import { seats, demo } from '../adapters/demo.js';
 import { names } from '../game3d/tiles.js';
 import { useTableStore } from '../stores/table.js';
 import { usePreferences } from '../stores/preferences.js';
 import SettingsDialog from './SettingsDialog.vue';
+import CloseButton from './ui/CloseButton.vue';
+import TableMenuButton from './ui/TableMenuButton.vue';
 
 const store = useTableStore();
 const preferences = usePreferences();
@@ -32,22 +35,25 @@ function demoAction(key) {
 
 <template>
   <header class="table-header" @keydown.esc="panel = null">
-    <button type="button" class="table-menu icon-button" :aria-expanded="panel === 'menu'" aria-controls="game-menu"
-      aria-label="游戏菜单" @click="toggle('menu')"><span>菜单</span></button>
+    <TableMenuButton :expanded="panel === 'menu'" aria-controls="game-menu" @click="toggle('menu')" />
     <div class="header-actions">
-      <button v-if="store.busy || store.paused" class="icon-button"
+      <button v-if="store.busy || store.paused" class="icon-button demo-playback-control"
         :aria-label="store.paused ? '恢复动画' : '暂停动画'" :title="store.paused ? '恢复动画' : '暂停动画'"
-        @click="$emit('action', store.paused ? 'resume' : 'pause')">{{ store.paused ? '继续' : '暂停' }}</button>
-      <button v-if="store.busy" class="icon-button" title="跳过动画" aria-label="跳过动画" @click="$emit('action', 'skip')">跳过</button>
+        @click="$emit('action', store.paused ? 'resume' : 'pause')">
+        <component :is="store.paused ? Play : Pause" :size="16" :stroke-width="1.85" aria-hidden="true" /><span>{{ store.paused ? '继续' : '暂停' }}</span>
+      </button>
+      <button v-if="store.busy" class="icon-button demo-playback-control" title="跳过动画" aria-label="跳过动画" @click="$emit('action', 'skip')">
+        <SkipForward :size="16" :stroke-width="1.85" aria-hidden="true" /><span>跳过</span>
+      </button>
       <button class="tools-toggle icon-button" aria-label="演示工具" :aria-expanded="panel === 'tools'"
         aria-controls="game-tools" @click="toggle('tools')"><span>演示工具</span></button>
     </div>
     <section v-if="panel === 'menu'" id="game-menu" class="table-panel game-menu" aria-label="游戏菜单">
       <strong>临桌 · 余干麻将</strong>
       <p>当前为三维演示，牌局数据与动作均供体验。</p>
-      <button aria-label="演示设置" @click="settings.open($event.currentTarget)">设置</button>
-      <button aria-label="声音设置" @click="settings.open($event.currentTarget, 'audio')">音频</button>
-      <button @click="panel = null; leaving.showModal(); $emit('modal', 'exit', true)">退出牌桌</button>
+      <button class="ui-icon-label" aria-label="演示设置" @click="settings.open($event.currentTarget)"><Settings :size="17" aria-hidden="true" />设置</button>
+      <button class="ui-icon-label" aria-label="声音设置" @click="settings.open($event.currentTarget, 'audio')"><Volume2 :size="17" aria-hidden="true" />音频</button>
+      <button class="ui-icon-label" @click="panel = null; leaving.showModal(); $emit('modal', 'exit', true)"><LogOut :size="17" aria-hidden="true" />退出牌桌</button>
     </section>
     <section v-if="panel === 'tools'" id="game-tools" class="table-panel game-tools" aria-label="演示工具">
       <button aria-label="掷骰" :disabled="!ready || store.busy" @click="demoAction('dice')">掷骰</button>
@@ -89,10 +95,14 @@ function demoAction(key) {
   </section>
 
   <SettingsDialog ref="settings" @open-change="$emit('modal', 'settings', $event)" />
-  <dialog ref="leaving" @close="$emit('modal', 'exit', false)">
-    <button class="dialog-close icon-button" aria-label="关闭" @click="leaving.close()">关闭</button>
+  <dialog ref="leaving" class="dark-dialog" @close="$emit('modal', 'exit', false)">
+    <CloseButton class="dialog-close" @click="leaving.close()" />
     <h2>离开牌桌？</h2>
     <p>重新进入时将从初始演示牌局开始。</p>
     <div class="dialog-actions"><button class="tool-button" @click="leaving.close()">继续体验</button><button class="commit-button" @click="$emit('leave')">退出牌桌</button></div>
   </dialog>
 </template>
+
+<style scoped>
+.demo-playback-control { padding-inline:0; gap:4px; }
+</style>

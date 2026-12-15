@@ -1,4 +1,5 @@
 <script setup>
+import { ArrowRight, BookOpen, ChevronRight, CirclePlay, FlaskConical, History, Settings } from '@lucide/vue';
 import { onMounted, ref } from 'vue';
 import GameButton from '../components/ui/GameButton.vue';
 import HomeHero from '../components/HomeHero.vue';
@@ -9,6 +10,11 @@ const settings = ref(null);
 const resume = ref(null);
 const storageNotice = ref('');
 const preferences = usePreferences();
+const links = [
+  { to:'/rules', label:'玩法教学', icon:BookOpen },
+  { to:'/algorithm', label:'算法实验室', icon:FlaskConical },
+  { to:'/history', label:'历史记录', icon:History },
+];
 onMounted(async () => {
   try {
     const { storage } = await import('../adapters/browser-game.js');
@@ -26,7 +32,7 @@ onMounted(async () => {
 <template>
   <main class="home-screen">
     <header class="home-header">
-      <GameButton variant="quiet" aria-label="设置" @click="settings.open($event.currentTarget)">设置</GameButton>
+      <GameButton variant="quiet" aria-label="设置" @click="settings.open($event.currentTarget)"><Settings :size="21" aria-hidden="true" />设置</GameButton>
     </header>
 
     <section class="home-stage" aria-labelledby="home-title">
@@ -37,16 +43,16 @@ onMounted(async () => {
           <p>余干麻将</p>
         </div>
         <div class="home-actions">
-          <GameButton to="/setup" variant="primary" class="start-game">开始游戏 </GameButton>
-          <GameButton v-if="resume" to="/game" class="resume-game">{{ resume.finished ? '查看上一局结算' : '继续对局' }}
+          <GameButton to="/setup" variant="primary" class="start-game">开始游戏 <ArrowRight :size="23" aria-hidden="true" /></GameButton>
+          <GameButton v-if="resume" to="/game" class="resume-game"><CirclePlay :size="23" aria-hidden="true" />{{ resume.finished ? '查看上一局结算' : '继续对局' }}
             <small>{{ resume.imported ? '旧版 · ' : '' }}第 {{ resume.round }} 局</small></GameButton>
-          <GameButton v-else disabled class="resume-game">继续对局 <small>暂无存档</small></GameButton>
+          <GameButton v-else disabled class="resume-game"><CirclePlay :size="23" aria-hidden="true" />继续对局 <small>暂无存档</small></GameButton>
           <small v-if="storageNotice" class="ui-note" role="status">{{ storageNotice }}</small>
         </div>
         <ul class="home-upcoming" aria-label="游戏功能">
-          <li><RouterLink class="home-rules" to="/rules">玩法教学</RouterLink></li>
-          <li><RouterLink class="home-rules" to="/algorithm">算法实验室</RouterLink></li>
-          <li><RouterLink class="home-rules" to="/history">历史记录</RouterLink></li>
+          <li v-for="{ to, label, icon } in links" :key="to">
+            <RouterLink class="home-rules" :to="to"><component :is="icon" :size="23" aria-hidden="true" />{{ label }}<ChevronRight :size="19" aria-hidden="true" /></RouterLink>
+          </li>
         </ul>
       </div>
     </section>
@@ -65,5 +71,6 @@ onMounted(async () => {
 
 <style scoped>
 .home-rules { display:flex; align-items:center; width:100%; gap:10px; color:#edf4ed; font-weight:700; text-decoration:none; }
+.home-rules svg:last-child { margin-inline-start:auto; }
 .home-rules:hover { color:#f2cd84; }
 </style>

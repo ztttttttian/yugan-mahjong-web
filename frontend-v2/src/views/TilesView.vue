@@ -1,4 +1,5 @@
 <script setup>
+import CloseButton from '../components/ui/CloseButton.vue';
 import { onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -78,7 +79,7 @@ onBeforeUnmount(() => {
   <main class="catalog">
     <header class="catalog-header">
       <div><span class="catalog-brand">临桌 · 余干麻将</span><h1>麻将模型图册</h1></div>
-      <RouterLink class="icon-button" to="/home" aria-label="关闭图册">关闭</RouterLink>
+      <CloseButton to="/home" label="关闭图册" light />
     </header>
     <div class="catalog-body">
       <section class="model-card" aria-label="三维麻将模型">

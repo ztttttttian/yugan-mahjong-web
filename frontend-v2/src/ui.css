@@ -13,6 +13,9 @@
   --ui-heading: clamp(40px, 6vw, 94px);
   --ui-body: 17px;
 }
+.ui-icon-label { display:inline-flex; align-items:center; gap:8px; }
+.ui-icon-label > svg { flex:none; }
+.game-menu button.ui-icon-label { display:flex; }
 .ui-button {
   min-height: 47px; border: 1px solid transparent; border-radius: var(--ui-radius);
   background: var(--ui-surface); color: var(--ui-ink); padding: 0 16px;
@@ -59,6 +62,18 @@
 .ui-switch input:checked + i { background:#5a9b83; }
 .ui-switch input:checked + i::after { translate:18px 0; }
 .ui-note { color:var(--ui-muted); font-size:15px; margin:6px 0 12px; }
+.dark-dialog {
+  --dialog-title:#f4f0e3;
+  --ui-ink:#e5efeb;
+  --ui-muted:#aec6c5;
+  color:var(--ui-ink);
+  color-scheme:dark;
+}
+.dark-dialog h2 { color:var(--dialog-title); }
+.dark-dialog p { color:inherit; }
+.dark-dialog .ui-note,
+.dark-dialog .ui-button:disabled:not(.ui-button--primary) { color:var(--ui-muted); }
+.dark-dialog .ui-button--primary:disabled { color:var(--ui-accent-ink); }
 .ui-volume { display:grid; grid-template-columns:minmax(92px, auto) 1fr 44px; align-items:center; gap:10px; min-height:40px; color:var(--ui-muted); font-size:15px; }
 .ui-volume input { min-width:0; width:100%; accent-color:var(--ui-accent); }
 .ui-volume output { font-variant-numeric: tabular-nums; text-align:right; }
@@ -74,6 +89,8 @@
 .settings-sections button { display:flex; align-items:center; gap:6px; padding:7px 12px; min-height:39px; border:0; border-radius:8px; background:transparent; }
 .settings-sections button[aria-pressed="true"] { background:var(--ui-raised); color:#f9da9f; }
 .settings-body { padding-top:8px; }
+.settings-dialog svg:not(.ui-close-button > svg), .table-header :is(.table-menu,.game-menu) svg { flex:none; stroke-width:1.85; }
+.settings-dialog .settings-sections button { gap:8px; }
 .settings-body .ui-switch-row + .ui-switch-row { border-top:1px solid var(--ui-line); }
 :root[data-reduced-motion] .ui-switch i::after { transition:none; }
 @media (prefers-reduced-motion: reduce) { .ui-switch i::after { transition:none; } }

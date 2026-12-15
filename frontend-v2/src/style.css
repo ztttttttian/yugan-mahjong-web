@@ -120,7 +120,6 @@ img[src*="/tiles/"][src$=".png"] { object-fit: contain; }
 .scene-error a { text-decoration: underline; }
 dialog { position: relative; color: inherit; background: #123035; padding: 25px; border: 1px solid #416164; border-radius: 16px; max-width: calc(100vw - 28px); }
 dialog h2 { margin: 0; padding-right: 38px; }
-dialog p { color: var(--muted); }
 dialog::backdrop { background: #07191ccc; }
 .dialog-actions { display: flex; gap: 8px; }
 .dialog-close { position: absolute; top: 12px; right: 12px; }
@@ -131,7 +130,6 @@ dialog::backdrop { background: #07191ccc; }
 .lobby-links { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
 .catalog { min-height: 100dvh; background: #edf3ed; color: #203936; padding: clamp(20px, 4vw, 62px); color-scheme: light; }
 .catalog-header { display: flex; justify-content: space-between; align-items: center; max-width: 1440px; margin: 0 auto 25px; gap: 12px; }
-.catalog-header .icon-button { color: #eff6f0; }
 .catalog-brand { font-size: 14px; font-weight: 700; color: #35645c; }
 .catalog h1 { font-size: clamp(28px, 4vw, 56px); line-height: 1.12; margin: 5px 0 0; }
 .catalog-body { max-width: 1440px; margin: auto; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 4vw, 60px); align-items: start; }
