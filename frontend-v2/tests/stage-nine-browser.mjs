@@ -228,17 +228,18 @@ export async function verifyVoiceReplacement({ call, evaluate, inspect, select, 
       const id = table.snapshot.own.find(card => card.face === face)?.id;
       return table.hand.find(card => card.id === id && card.visible);
     }, 45000);
+    const beforeRevision=(await inspect()).snapshot.engineRevision;
+    const beforeCount=(await tileSamples()).filter(name=>name===expected).length;
     await call('Input.dispatchTouchEvent', { type:'touchStart', touchPoints:[{ x:tile.x, y:tile.y }] });
     await call('Input.dispatchTouchEvent', { type:'touchEnd', touchPoints:[] });
     await until(() => evaluate("Boolean(document.querySelector('.commit-button:enabled'))"));
-    assert.deepEqual(await tileSamples(), beforeTiles);
+    assert.equal((await inspect()).snapshot.engineRevision,beforeRevision,'选牌不提交出牌');
     await select('.commit-button');
-    beforeTiles.push(expected);
-    await until(async () => (await tileSamples()).length >= beforeTiles.length);
-    assert.deepEqual(await tileSamples(), beforeTiles);
+    await until(async () => (await tileSamples()).filter(name=>name===expected).length > beforeCount);
   }
+  // Opponents now announce their public discards too; all clips must be tile names.
   await delay(2000);
-  assert.deepEqual(await tileSamples(), beforeTiles);
+  assert.ok((await tileSamples()).every(name=>/^tiles\/(tiao_[1-9]|wan_[1-9]|tong_[1-9]|east|south|west|north|red|green|white)$/.test(name)));
   await evaluate("location.hash='/home'");
   await until(() => evaluate("Boolean(document.querySelector('.home-screen'))"));
   const cases = [

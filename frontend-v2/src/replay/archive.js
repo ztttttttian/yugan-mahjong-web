@@ -3,11 +3,11 @@ import { roundReview } from '../adapters/round-review.js';
 
 export const format = 'lintable-mahjong-history';
 export const version = 1;
-export const engineVersion = 'v2-wind-groups-20261214';
+export const engineVersion = 'v2-winner-dealer-20261214';
 export const maxBytes = 4 * 1024 * 1024;
 const maxActions = 4200;
 const knownActions = new Set(['ROLL_DEALER','ROLL_OPEN','DEAL','BEGIN','DRAW','SUPPLEMENT','DISCARD','RESPOND','HU','KONG',
-  'REVEAL_FOUR','PAUSE','RESUME','NEXT_ROUND','ADOPT_DRAGON_RULES','ADOPT_WIND_RULES']);
+  'REVEAL_FOUR','PAUSE','RESUME','NEXT_ROUND','ADOPT_DRAGON_RULES','ADOPT_WIND_RULES','ADOPT_DEALER_RULES']);
 
 export function seal(api, state, options = {}, tracking = {}) {
   if (!state.settlement) throw Error('本局尚未终局。');

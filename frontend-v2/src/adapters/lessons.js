@@ -91,7 +91,7 @@ export const lessons = [
     return question('亮四宝后，手中四张宝是否移走？', ['全部移走', '仍留手中'], Number(next.players[0].hand.length === state.players[0].hand.length),
       '亮四宝保留手牌。另一个独立的弃宝案例记录了 ' + discarded.players[0].flyRecords[0].count + ' 次飞宝。');
   }),
-  lesson('流局与下一局', '摸牌或补牌时若牌墙已空，牌局结束。已支付的杠分等即时积分保留，流局由原庄连庄。', [], api =>
+  lesson('流局与下一局', '单人胡牌（自摸或点炮胡）由胡家坐下一局庄；一炮三响由点炮者坐下一局庄。摸牌或补牌时若牌墙已空，牌局结束，原庄连庄。已支付的杠分等即时积分保留。', [], api =>
     question('流局时会撤回已支付的杠分吗？', ['撤回', '保留'], Number(api.RULES.reservedTiles === 0), '引擎结算以本局真实累计积分为准，普通摸牌没有保留牌。')),
   lesson('看懂真实计分', '每条账本记录都包含支付家、接收家与实际金额。普通胡牌可查实际底分及倍数，固定分和奖励单独入账。', ordinary, api => {
     const review = scoreExample(api);

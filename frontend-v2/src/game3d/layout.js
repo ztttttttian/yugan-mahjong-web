@@ -68,14 +68,20 @@ export function onGround(camera, x, y) {
   return ray.ray.intersectPlane(ground, new THREE.Vector3());
 }
 
-export function handPosition(camera, portrait, index, bottomInset = 0, drawn = index === 13) {
+export function handPosition(camera, portrait, index, bottomInset = 0, drawn = index === 13,
+  { count = 14, hasDrawn = false } = {}) {
+  const gap = count > 1 ? drawnGap : 0;
   if (!portrait) return {
-    point: new THREE.Vector3((index - 6.5) * handStep + (drawn ? drawnGap : 0), 0, handDepth),
+    point: new THREE.Vector3((index - (count - 1) / 2) * handStep + (drawn ? gap : 0) - (hasDrawn ? gap / 2 : 0), 0, handDepth),
     scale: 1,
     pitch: handPitch,
   };
+  const row = Math.floor(index / 7);
   const column = index % 7;
-  const x = (column - 3) * 0.245 + (drawn ? 0.028 : 0);
+  const rowCount = Math.max(1, Math.min(7, count - row * 7));
+  const rowGap = rowCount > 1 ? 0.028 : 0;
+  const rowHasDrawn = hasDrawn && row === Math.floor((count - 1) / 7);
+  const x = (column - (rowCount - 1) / 2) * 0.245 + (drawn ? rowGap : 0) - (rowHasDrawn ? rowGap / 2 : 0);
   const y = (index < 7 ? -0.64 : -0.893) + bottomInset;
   const point = onGround(camera, x, y);
   if (!point) return { point: new THREE.Vector3(0, 0, 8), scale: 1, pitch: 0 };

@@ -45,7 +45,9 @@ export async function verifyStageSeven(browser) {
     return;
   }
   await select('.lab-flow li:nth-child(4) button');
-  assert.match(await evaluate("document.querySelector('.lab-node code').textContent"), /routeShanten/);
+  assert.deepEqual(await evaluate("Array.from(document.querySelectorAll('.lab-flow button[aria-pressed=true]')).map(node=>node.textContent.trim())"), ['4. 比较候选']);
+  assert.match(await evaluate("document.querySelector('.lab-node').textContent"), /向听和进张/);
+  assert.equal(await exists('.lab-node code'), false);
   await snap('algorithm-flow', '.lab-flow');
   await module('hu', '.lab-run');
   await select('.lab-run');
@@ -147,11 +149,12 @@ export async function verifyStageSeven(browser) {
   await value('.lab-result-control select', 'cumulative');
   await snap('mixed-100-points', '.lab-chart-wrap');
   await select('.lab-chart-save');
-  await module('performance', '.lab-complexity');
+  await module('performance', '.lab-content button.primary');
+  assert.match(await evaluate("document.querySelector('.lab-content').innerText"), /同一牌局的四种决策/);
   await select('.lab-content button.primary');
-  await until(() => exists('.lab-chart canvas'));
-  await snap('performance', '.lab-results');
-  await snap('complexity', '.lab-complexity');
+  await until(() => evaluate("document.querySelectorAll('.lab-chart canvas').length >= 2"));
+  await snap('performance', '.lab-results:has(.lab-result-columns)');
+  await snap('performance-context', '.lab-teaching-grid');
   await select('.lab-close');
   await until(() => exists('.home-screen'));
   assert.equal(await evaluate("document.querySelectorAll('.lab-chart canvas').length"), 0);

@@ -1,5 +1,5 @@
 'use strict';
-const { RULES, DRAGON_RULES, LEGACY_RULES, validateRules } = require('./config');
+const { RULES, WIND_RULES, DRAGON_RULES, LEGACY_RULES, validateRules } = require('./config');
 const { TILES, tile, countsOf, name, isSequence } = require('./tiles');
 const { freshSeed, seedValue, randomFromState, rollDice } = require('../../../web/src/engine/random.js');
 const { targetSeat, buildWall, deal } = require('../../../web/src/engine/wall.js');
@@ -124,6 +124,10 @@ function winningDescriptor(state, seat, discardId) {
   const beforeCount = discardId ? p.hand.length : state.lastDraw ? state.lastDraw.handSizeBefore : 13;
   return { seat, candidate: candidates[0], alternatives: candidates.map(c => ({ label: c.label, base: c.base, usesWild: c.usesWild })), singleWait: p.melds.length === 4 && beforeCount === 1, flyCount: flyCount(p) };
 }
+function nextDealerAfterWin(state, winners, discarder) {
+  if (state.rules.dealerPolicy === RULES.dealerPolicy) return winners.length === 3 ? discarder : winners[0];
+  return winners.includes(state.dealer) ? state.dealer : (state.dealer + 1) % 4;
+}
 function settleWin(state, seats, discarder, winningId, earth) {
   requireThat(!state.settlement, '本局已结算');
   const selfDraw = discarder === null;
@@ -135,7 +139,7 @@ function settleWin(state, seats, discarder, winningId, earth) {
   state.settlement = {
     kind: 'win', winners: seats, details: result.details, alternatives: winners.map(w => ({ seat: w.seat, choices: w.alternatives })),
     selfDraw, winningId, discarder, special, triple: result.triple,
-    nextDealer: seats.includes(state.dealer) ? state.dealer : (state.dealer + 1) % 4,
+    nextDealer: nextDealerAfterWin(state, seats, discarder),
     delta: state.players.map((p, i) => p.score - state.roundStartScores[i])
   };
   state.phase = PHASE.SETTLED; state.response = null;
@@ -194,7 +198,16 @@ function mutate(state, action) {
   if(action.type==='ADOPT_WIND_RULES'){
     requireThat(seat===null&&state.rules.dragonChow===true&&!state.rules.windChow,'当前牌局无需升级风牌规则');
     if(!state.initialRules)state.initialRules=clone(state.rules);
-    state.rules=clone(RULES);return;
+    state.rules=clone(WIND_RULES);return;
+  }
+  if(action.type==='ADOPT_DEALER_RULES'){
+    requireThat(seat===null&&state.rules.windChow===true&&state.rules.dealerPolicy!==RULES.dealerPolicy,'当前牌局无需升级接庄规则');
+    if(!state.initialRules)state.initialRules=clone(state.rules);
+    state.rules=clone(RULES);
+    // A live save may be waiting at the result screen; only its upcoming dealer changes.
+    if(state.settlement)state.settlement.nextDealer=state.settlement.kind==='draw'?state.dealer:
+      nextDealerAfterWin(state,state.settlement.winners,state.settlement.discarder);
+    return;
   }
   if (action.type === 'PAUSE' || action.type === 'RESUME') {
     requireThat(seat === 0, '仅真人可暂停或继续');
@@ -371,8 +384,8 @@ function replayRecord(state) { return { version: 1, seed: state.seed, sessionId:
 
 function adoptRules(state){
  let current=state;
- for(const [flag,type] of [['dragonChow','ADOPT_DRAGON_RULES'],['windChow','ADOPT_WIND_RULES']]){
-  if(current.rules[flag])continue;
+ for(const [flag,type] of [['dragonChow','ADOPT_DRAGON_RULES'],['windChow','ADOPT_WIND_RULES'],['dealerPolicy','ADOPT_DEALER_RULES']]){
+  if(flag==='dealerPolicy'?current.rules[flag]===RULES.dealerPolicy:current.rules[flag])continue;
   const result=dispatch(current,makeAction(current,type,null));requireThat(result.ok,result.error);current=result.state;
  }
  return current;

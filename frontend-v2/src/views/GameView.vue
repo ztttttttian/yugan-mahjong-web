@@ -3,6 +3,7 @@ import { computed, inject, nextTick, onBeforeUnmount, onMounted, ref, shallowRef
 import { useRouter } from 'vue-router';
 import { engine, storage } from '../adapters/browser-game.js';
 import { createLiveSession } from '../adapters/live-session.js';
+import { createTurnReminder } from '../adapters/turn-reminder.js';
 import { createAdviceClient } from '../adapters/advice-client.js';
 import { advicePolicy } from '../adapters/discard-advice.js';
 import { createTable } from '../game3d/table.js';
@@ -52,6 +53,18 @@ let terminalTimer;
 let restoredResult;
 let cachedAdvice;
 let hintTrigger;
+const turnReminder=createTurnReminder({
+  notify(roundId,revision){
+    if(canPickHand()&&current.value.snapshot.roundId===roundId&&current.value.revision===revision)audio.turn(roundId,revision);
+  },
+  cancel:()=>audio.cancelTurn(),
+});
+watch([current,visual,busy,suspended,failure,()=>preferences.voice,()=>preferences.voiceVolume],()=>{
+ const data=current.value;
+ turnReminder.update({roundId:data?.snapshot.roundId,revision:data?.revision,
+  canDiscard:Boolean(data?.snapshot.canDiscard&&!data.review&&!closed),
+  blocked:!canPickHand()||!preferences.voice||!preferences.voiceVolume});
+},{flush:'post'});
 const adviceKey = computed(() => {
   const data = current.value;
   if (!preferences.hints || busy.value || suspended.value || data?.paused || data?.phase !== 'DISCARD' || !data.snapshot.canDiscard) return null;
@@ -111,12 +124,6 @@ onMounted(() => {
       complete: (state, options, tracking) => history.add(seal(engine, state, options, tracking)),
       save: storage.write, abandon: storage.abandon, error: value => { notice.value = value; },
       update(value) {
-        const old = current.value;
-        const ownMove = data => data?.snapshot.turn === 0 &&
-          (data.snapshot.canDiscard || data.actions.length > 0) && !data.review;
-        if (old && ownMove(value) && (!ownMove(old) || old.phase !== value.phase)) {
-          audio.turn(value.snapshot.roundId, value.revision);
-        }
         if (current.value && (current.value.revision !== value.revision || current.value.snapshot.roundId !== value.snapshot.roundId)) {
           notice.value = '';
           table.clearSelection();
@@ -137,6 +144,7 @@ onMounted(() => {
     visibility();
     if (import.meta.env.DEV) {
       host.value.inspect = table.inspect;
+      host.value.inspectTurnReminder = turnReminder.inspect;
       host.value.measure = table.measure;
     }
   } catch (error) {
@@ -157,6 +165,7 @@ watch([current, busy], ([data, animating]) => {
   terminalTimer = setTimeout(() => openResult(), restoredResult === shownResult ? 0 : 2350);
 });
 onBeforeUnmount(() => {
+  turnReminder.dispose();
   clearTimeout(terminalTimer);
   audio.cancelClips();
   document.removeEventListener('visibilitychange', visibility);
@@ -283,6 +292,7 @@ function leave(abandon = false) {
     catch { notice.value = '无法移除当前存档。'; return; }
   } else if (!session.save()) return;
   closed = true;
+  turnReminder.dispose();
   session.dispose();
   router.push('/home');
 }

@@ -29,6 +29,8 @@ export function connectAudio(preferences, router) {
   const demoEffects = [];
   let demoEffectGeneration = 0;
   let playingDemoEffect = false;
+  let currentVoice = null;
+  let turnGeneration = 0;
   let roundId;
   let latestTick = 0;
   let ended = false;
@@ -55,6 +57,7 @@ export function connectAudio(preferences, router) {
       source.disconnect();
     }
     active[lane].clear();
+    if (lane === 'voice') currentVoice = null;
   }
   function cancelClips() {
     generation++;
@@ -73,6 +76,7 @@ export function connectAudio(preferences, router) {
   }
   function clearVoice() {
     voiceGeneration++;
+    turnGeneration++;
     voiceQueue.length = 0;
     loadingVoice = false;
     stopLane('voice');
@@ -124,22 +128,26 @@ export function connectAudio(preferences, router) {
     source.buffer = sample;
     source.connect(gains[lane]);
     sources.add(source);
+    if (lane === 'voice') currentVoice = {name,source};
     source.onended = () => {
       source.disconnect();
       sources.delete(source);
-      if (lane === 'voice') void drainVoice();
+      if (lane === 'voice') {
+        if (currentVoice?.source === source) currentVoice = null;
+        void drainVoice();
+      }
       finished?.();
     };
     source.start();
     if (import.meta.env.DEV) {
-      samples.push({ lane, name, duration: sample.duration });
+      samples.push({ lane, name, duration: sample.duration, time: performance.now() });
       if (samples.length > 120) samples.shift();
     }
   }
-  function speak(names, priority, lifetime = 1800, ordered = false) {
+  function speak(names, priority, lifetime = 1800, { ordered = false, valid = () => true } = {}) {
     if (!voiceEnabled() || !names.length) return;
     const expires = performance.now() + lifetime;
-    voiceQueue.push(...names.map(name => ({ name, priority, expires })));
+    voiceQueue.push(...names.map(name => ({ name, priority, expires, valid })));
     if (!ordered) voiceQueue.sort((a, b) => b.priority - a.priority);
     voiceQueue.length = Math.min(voiceQueue.length, ordered ? 32 : 8);
     void drainVoice();
@@ -167,7 +175,7 @@ export function connectAudio(preferences, router) {
     return actionVoice[item.type === 'HU' && item.selfDraw ? 'SELF_DRAW' : item.type];
   }
   function discardClip(item) {
-    if (item.type === 'DISCARD' && item.seat === 0) return tileVoice[item.face];
+    if (item.type === 'DISCARD' && (!item.demo || item.seat === 0)) return tileVoice[item.face];
   }
   function demoEvent(item) {
     if (!item.demo || !item.eventId || demoSeen.has(item.eventId)) return;
@@ -180,7 +188,7 @@ export function connectAudio(preferences, router) {
       void drainDemoEffects();
     }
     const voice = item.type === 'OPEN' ? 'system/game_start' : actionClip(item) || discardClip(item);
-    if (voice) speak([voice], 0, 20000, true);
+    if (voice) speak([voice], 0, 20000, { ordered: true });
   }
   async function drainVoice() {
     if (!voiceEnabled() || loadingVoice || active.voice.size) return;
@@ -188,11 +196,11 @@ export function connectAudio(preferences, router) {
     loadingVoice = true;
     try {
       while (voiceQueue.length) {
-        const { name, expires } = voiceQueue.shift();
-        if (performance.now() >= expires) continue;
+        const { name, expires, valid } = voiceQueue.shift();
+        if (!valid() || performance.now() >= expires) continue;
         const sample = await buffer('voice/' + name + '.mp3');
         if (token !== voiceGeneration || !voiceEnabled()) return;
-        if (!sample || performance.now() >= expires) continue;
+        if (!sample || !valid() || performance.now() >= expires) continue;
         playSample('voice', name, sample);
         return;
       }
@@ -273,15 +281,28 @@ export function connectAudio(preferences, router) {
     cancelClips();
     if (fresh) speak(['system/game_start'], 3);
   }
+  function cancelTurn() {
+    turnGeneration++;
+    for (let i=voiceQueue.length-1;i>=0;i--) if (voiceQueue[i].name === 'system/your_turn') voiceQueue.splice(i,1);
+    if (currentVoice?.name === 'system/your_turn') {
+      const {source}=currentVoice;
+      source.onended=null;
+      try { source.stop(); } catch { /* Already ended. */ }
+      source.disconnect();active.voice.delete(source);currentVoice=null;
+      void drainVoice();
+    }
+  }
   function turn(id, revision) {
     const key = id + ':turn:' + revision;
-    if (id !== roundId || seen.has(key)) return;
+    if (id !== roundId || seen.has(key) || !voiceEnabled()) return;
     seen.add(key);
-    speak(['system/your_turn'], 3);
+    const token=turnGeneration;
+    speak(['system/your_turn'], 3, 1800, { valid: () => token === turnGeneration });
   }
   function event(item) {
     if (item.demo || item.roundId !== roundId || !item.eventId || seen.has(item.eventId)) return;
     seen.add(item.eventId);
+    if (item.type === 'DISCARD' && item.seat === 0) cancelTurn();
     clip('effects', effects[item.type]);
     const action = actionClip(item);
     if (item.type === 'HU' || item.type === 'DRAWN') {
@@ -298,7 +319,7 @@ export function connectAudio(preferences, router) {
       speak([action], action.startsWith('system/') ? 3 : 2);
     } else {
       const tile = discardClip(item);
-      if (tile) speak([tile], 1);
+      if (tile) speak([tile], 1, 4000);
     }
   }
   function select() {
@@ -330,11 +351,11 @@ export function connectAudio(preferences, router) {
   window.addEventListener('pagehide', pageHidden);
   window.addEventListener('pageshow', visibility);
   return {
-    begin, turn, event, select, settle, cancelClips, demoEvent, resetDemo,
+    begin, turn, cancelTurn, event, select, settle, cancelClips, demoEvent, resetDemo,
     inspect: () => ({ unlocked: gesture, context: context?.state, music: playing, error, seen: seen.size,
       tracks: Array.from(tracks, ([name,audio]) => ({ name, paused:audio.paused, time:audio.currentTime, volume:audio.volume })),
       active: Object.fromEntries(Object.entries(active).map(([name, sources]) => [name, sources.size])), cached: [...clips.keys()],
-      samples: [...samples] }),
+      samples: [...samples], currentVoice: currentVoice?.name ?? null, voiceQueue: voiceQueue.map(item=>item.name) }),
     dispose() {
       ended = true;
       requests.abort();
