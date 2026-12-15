@@ -140,7 +140,7 @@ export function createTable(host, handlers, { live = false } = {}) {
     inset = 2 * safeBottom / height;
     portrait = frameTable(camera, width, height, safeBottom);
     props.extend(portrait ? Math.max(0, handPosition(camera, portrait, 13, inset).point.z - 7.8) : 0);
-    if (queue.busy) skip();
+    if (queue.busy && !queue.activeOpening) skip();
     else queue.refresh();
     const center = screenPoint(new THREE.Vector3(0, 0, 1.46), camera, stage.size);
     const west = screenPoint(new THREE.Vector3(6.62, 1.3, -7.35), camera, stage.size);
@@ -310,9 +310,20 @@ export function createTable(host, handlers, { live = false } = {}) {
   function inspect() {
     const { width, height } = stage.size;
     const point = new THREE.Vector3();
+    let dealing = null;
+    if (queue.activeType === 'DEAL') {
+      const visible = [0, 0, 0, 0]; let wallVisible = 0;
+      for (const [id, tile] of entries) {
+        if (!tile.root.visible) continue;
+        if (id.startsWith('@wall-')) wallVisible++;
+        else if (id.startsWith('@rack-')) visible[Number(id.split('-')[1])]++;
+        else if (!id.startsWith('@')) visible[0]++;
+      }
+      dealing = { visible, wallVisible };
+    }
     return {
       ...stage.profile(), width, height, portrait, graphics: stage.graphics, texturesReady: tiles.texturesReady,
-      snapshot: queue.current, goalRevision: queue.desired.revision, busy: queue.busy,
+      snapshot: queue.current, goalRevision: queue.desired.revision, busy: queue.busy, animationType: queue.activeType, dealing,
       visibleModels: [...entries.values(), ...effects].filter(tile => tile.root.visible).length,
       unknownRackFaces: [...entries].filter(([id, tile]) => /^@(rack|wall|kong)-/.test(id) && tile.face !== null).length,
       wallTiles: [...rendered.values()].filter(entry => entry.area === 'wall').map(entry => ({
@@ -341,6 +352,9 @@ export function createTable(host, handlers, { live = false } = {}) {
         return { ...screenPoint(point, camera, stage.size), id, recommended: id === suggested, previewed: id === previewed, selected: id === selected,
           lift: tile.root.position.y, visible: tile.root.visible, width: right - left, left, right, top, bottom };
       }),
+      dicePose: props.dice.filter(cube => cube.visible).map(cube => ({
+        position: cube.position.toArray(), rotation: cube.quaternion.toArray(),
+      })),
       dice: props.dice.filter(cube => cube.visible).map(cube => {
         const up = new THREE.Vector3(0, 1, 0);
         return dieNormals.findIndex(normal => normal &&
@@ -383,9 +397,9 @@ export function createTable(host, handlers, { live = false } = {}) {
     },
     pause: queue.pause, resume: queue.resume,
     setSpeed: queue.setSpeed,
-    setMotion(value) {
+    setMotion(value, options) {
       motion = value;
-      queue.setMotion(value);
+      queue.setMotion(value, options);
       if (!value) {
         queue.refresh();
         handlers.clearFeedback?.();

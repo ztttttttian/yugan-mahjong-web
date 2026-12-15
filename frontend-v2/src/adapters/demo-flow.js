@@ -78,6 +78,7 @@ export function makeDemoFlow(base, floor = base.revision) {
     });
   }
   function opening(autoSort) {
+    const first = batches.length;
     stage([['OPEN', 0]]);
     dice([2, 3], '定庄');
     dice(demoDice, '开牌');
@@ -89,6 +90,7 @@ export function makeDemoFlow(base, floor = base.revision) {
     });
     if (autoSort) sort();
     stage([['PREPARE']], state => { state.turn = 0; state.canDiscard = true; });
+    batches.slice(first).forEach(batch => { batch.opening = true; });
   }
   function draw(seat, face = 'Pin4') {
     const isOwn = seat === 0;

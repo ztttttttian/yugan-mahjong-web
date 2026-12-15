@@ -1,0 +1,236 @@
+{
+  "cases": [
+    {
+      "name": "new-game-from-setup",
+      "groups": [
+        {
+          "id": "local-1797330740189-1:1:a:0:null:ROLL_DEALER:view:DICE:1",
+          "movingFrames": 26,
+          "distinctPoses": 26,
+          "steadyMs": 1131.5,
+          "actual": [
+            6,
+            4
+          ]
+        },
+        {
+          "id": "local-1797330740189-1:1:a:1:null:ROLL_OPEN:view:DICE:1",
+          "movingFrames": 30,
+          "distinctPoses": 30,
+          "steadyMs": 1105,
+          "actual": [
+            1,
+            4
+          ]
+        }
+      ],
+      "elapsed": 11113.10000000149,
+      "round": 1,
+      "dealer": 1
+    },
+    {
+      "name": "tile-motion-off",
+      "groups": [
+        {
+          "id": "full-dice-off:1:a:0:null:ROLL_DEALER:view:DICE:1",
+          "movingFrames": 26,
+          "distinctPoses": 26,
+          "steadyMs": 1187.1000000014901,
+          "actual": [
+            6,
+            2
+          ]
+        },
+        {
+          "id": "full-dice-off:1:a:1:null:ROLL_OPEN:view:DICE:1",
+          "movingFrames": 30,
+          "distinctPoses": 30,
+          "steadyMs": 1148.3000000044703,
+          "actual": [
+            3,
+            4
+          ]
+        }
+      ],
+      "elapsed": 6663.80000000447,
+      "round": 1,
+      "dealer": 0
+    },
+    {
+      "name": "system-reduced",
+      "groups": [
+        {
+          "id": "full-dice-reduced:1:a:0:null:ROLL_DEALER:view:DICE:1",
+          "movingFrames": 25,
+          "distinctPoses": 25,
+          "steadyMs": 1120.1000000014901,
+          "actual": [
+            3,
+            1
+          ]
+        },
+        {
+          "id": "full-dice-reduced:1:a:1:null:ROLL_OPEN:view:DICE:1",
+          "movingFrames": 31,
+          "distinctPoses": 31,
+          "steadyMs": 1121.3999999985099,
+          "actual": [
+            5,
+            3
+          ]
+        }
+      ],
+      "elapsed": 6323.69999999553,
+      "round": 1,
+      "dealer": 1
+    },
+    {
+      "name": "next-round-true",
+      "groups": [
+        {
+          "id": "test-fixture:2:a:8:null:ROLL_OPEN:view:DICE:1",
+          "movingFrames": 30,
+          "distinctPoses": 30,
+          "steadyMs": 1105.8999999985099,
+          "actual": [
+            4,
+            5
+          ]
+        }
+      ],
+      "elapsed": 8043.5,
+      "round": 2,
+      "dealer": 3
+    },
+    {
+      "name": "next-round-false",
+      "groups": [
+        {
+          "id": "test-fixture:2:a:8:null:ROLL_OPEN:view:DICE:1",
+          "movingFrames": 31,
+          "distinctPoses": 31,
+          "steadyMs": 1126,
+          "actual": [
+            4,
+            5
+          ]
+        }
+      ],
+      "elapsed": 3326.39999999851,
+      "round": 2,
+      "dealer": 3
+    },
+    {
+      "name": "resize-during-roll",
+      "groups": [
+        {
+          "id": "full-dice-resize:1:a:0:null:ROLL_DEALER:view:DICE:1",
+          "movingFrames": 19,
+          "distinctPoses": 19,
+          "steadyMs": 1230.3999999985099,
+          "actual": [
+            6,
+            2
+          ]
+        },
+        {
+          "id": "full-dice-resize:1:a:1:null:ROLL_OPEN:view:DICE:1",
+          "movingFrames": 27,
+          "distinctPoses": 27,
+          "steadyMs": 1174.5,
+          "actual": [
+            4,
+            2
+          ]
+        }
+      ],
+      "elapsed": 6053.29999999702,
+      "round": 1,
+      "dealer": 0
+    },
+    {
+      "name": "pause-result-one-second",
+      "groups": [
+        {
+          "id": "full-dice-pause:1:a:0:null:ROLL_DEALER:view:DICE:1",
+          "movingFrames": 0,
+          "distinctPoses": 0,
+          "steadyMs": 1167,
+          "actual": [
+            1,
+            6
+          ]
+        },
+        {
+          "id": "full-dice-pause:1:a:1:null:ROLL_OPEN:view:DICE:1",
+          "movingFrames": 26,
+          "distinctPoses": 26,
+          "steadyMs": 1194.2999999970198,
+          "actual": [
+            1,
+            3
+          ]
+        }
+      ],
+      "elapsed": 4660.69999999553,
+      "round": 1,
+      "dealer": 2
+    },
+    {
+      "name": "manual-skip-true",
+      "groups": [
+        {
+          "id": "full-dice-skip-true:1:a:0:null:ROLL_DEALER:view:DICE:1",
+          "movingFrames": 0,
+          "distinctPoses": 0,
+          "steadyMs": 0,
+          "actual": [
+            2,
+            2
+          ]
+        },
+        {
+          "id": "full-dice-skip-true:1:a:1:null:ROLL_OPEN:view:DICE:1",
+          "movingFrames": 0,
+          "distinctPoses": 0,
+          "steadyMs": 0,
+          "actual": [
+            4,
+            3
+          ]
+        }
+      ],
+      "elapsed": 884.1000000014901,
+      "round": 1,
+      "dealer": 0
+    },
+    {
+      "name": "manual-skip-false",
+      "groups": [
+        {
+          "id": "full-dice-skip-false:1:a:0:null:ROLL_DEALER:view:DICE:1",
+          "movingFrames": 0,
+          "distinctPoses": 0,
+          "steadyMs": 152.80000000447035,
+          "actual": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "full-dice-skip-false:1:a:1:null:ROLL_OPEN:view:DICE:1",
+          "movingFrames": 0,
+          "distinctPoses": 0,
+          "steadyMs": 0,
+          "actual": [
+            4,
+            6
+          ]
+        }
+      ],
+      "elapsed": 1123.2999999970198,
+      "round": 1,
+      "dealer": 2
+    }
+  ]
+}

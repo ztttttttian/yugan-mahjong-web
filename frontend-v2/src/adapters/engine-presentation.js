@@ -39,6 +39,7 @@ export function presentationBatches(api, previous, next, options) {
   function push(items, snapshot = goal) {
     const revision = next.revision * stride + step++;
     batches.push({
+      opening: ['ROLL_DEALER', 'ROLL_OPEN', 'DEAL'].includes(action.type),
       snapshot: { ...snapshot, revision },
       events: items.map(item => ({
         seat: null, demo: false, ...item, roundId: next.roundId, revision, engineRevision: next.revision,

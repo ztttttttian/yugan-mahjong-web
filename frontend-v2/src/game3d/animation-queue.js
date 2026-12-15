@@ -8,12 +8,14 @@ export function createAnimationQueue({ animate, reconcile, state, notify, fail =
   let epoch = 0;
   let acceptedRevision = -1;
   let motion = true;
+  let playOpening = true;
   let speed = 1;
   let disposed = false;
   const pending = [];
   const seen = new Set();
   const pauses = new Set();
 
+  function isOpening(batch) { return batch?.opening === true || (batch?.events.some(event => event.type === 'DICE') ?? false); }
   function publish() {
     state({ busy: Boolean(active || pending.length), paused: pauses.has('manual'), suspended: Boolean(pauses.size), revision: current?.revision,
       queued: pending.length });
@@ -30,7 +32,8 @@ export function createAnimationQueue({ animate, reconcile, state, notify, fail =
     while (!active && pending.length) {
       const batch = pending.shift();
       const immediate = batch.events.every(event => event.type === 'PREPARE');
-      if (!motion || immediate) {
+      // Keep the entire opening presentation together, including dealing and revealing bao.
+      if (immediate || !(isOpening(batch) ? playOpening : motion)) {
         current = batch.snapshot;
         reconcile(current);
         for (const event of batch.events) notify(event);
@@ -80,7 +83,7 @@ export function createAnimationQueue({ animate, reconcile, state, notify, fail =
     if (!events.length) return false;
     desired = batch.snapshot;
     acceptedRevision = desired.revision;
-    pending.push({ events, snapshot: desired });
+    pending.push({ events, snapshot: desired, opening: batch.opening === true });
     pump();
     return true;
   }
@@ -126,7 +129,14 @@ export function createAnimationQueue({ animate, reconcile, state, notify, fail =
     get current() { return current; },
     get desired() { return desired; },
     get busy() { return Boolean(active || pending.length); },
-    setMotion(value) { motion = value; if (!value && (active || pending.length)) skip(); },
+    get activeType() { return active?.batch.events[0]?.type ?? null; },
+    get activeOpening() { return Boolean(active && isOpening(active.batch)); },
+    setMotion(value, options = {}) {
+      motion = value;
+      playOpening = options.playOpening !== false;
+      const openingWaiting = playOpening && (isOpening(active?.batch) || pending.some(isOpening));
+      if ((active || pending.length) && ((!value && !openingWaiting) || (!playOpening && isOpening(active?.batch)))) skip();
+    },
     setSpeed(value) { speed = value; active?.track?.timeScale(value); },
     refresh() { if (!active && current) reconcile(current); },
     dispose() { disposed = true; interrupt(); seen.clear(); pauses.clear(); },

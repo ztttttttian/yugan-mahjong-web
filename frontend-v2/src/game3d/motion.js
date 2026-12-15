@@ -59,6 +59,8 @@ export function rollDice(timeline, dice, values) {
       },
     }, index * 0.08);
   });
+  // Show the real, settled points for one full second before advancing.
+  timeline.to({}, { duration: 1 });
 }
 
 export const selectionMotion = (tile, target, motion, invalidate) => {
