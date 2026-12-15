@@ -1,11 +1,11 @@
-﻿<script setup>
+<script setup>
 import { computed, ref, watch } from 'vue';
 import GameDialog from './ui/GameDialog.vue';
 import GameButton from './ui/GameButton.vue';
 import TileStrip from './TileStrip.vue';
 import { names } from '../game3d/tiles.js';
 
-const props = defineProps({ review: Object, replayTools: Boolean, readonly: Boolean });
+const props = defineProps({ status: String, review: Object, replayTools: Boolean, readonly: Boolean });
 const emit = defineEmits(['leave', 'next', 'open-change', 'replay', 'export']);
 const dialog = ref(null);
 const focusSeat = ref(null);
@@ -35,6 +35,7 @@ defineExpose({ open: trigger => dialog.value.open(trigger), close: () => dialog.
           <td :data-score-sign="Math.sign(player.score)">{{ player.score }}</td>
         </tr></tbody>
       </table>
+      <p v-if="status" role="alert">{{ status }}</p>
       <div v-if="!readonly" class="result-actions">
         <GameButton v-if="replayTools" @click="emit('replay')">本局复盘</GameButton>
         <GameButton v-if="replayTools" @click="emit('export')">导出棋谱</GameButton>

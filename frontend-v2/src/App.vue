@@ -21,7 +21,7 @@ function cancel(element) {
 <template>
   <RouterView v-slot="{ Component, route }">
     <Transition :css="false" @enter="enter" @enter-cancelled="cancel" @leave="(element, done) => { cancel(element); done(); }">
-      <component :is="Component" :key="route.path" />
+      <component :is="Component" :key="route.path === '/game' ? route.fullPath : route.path" />
     </Transition>
   </RouterView>
 </template>

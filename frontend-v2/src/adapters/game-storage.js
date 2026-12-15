@@ -63,3 +63,93 @@ export function createGameStorage(game, storage, { keepLegacyResults = true } = 
   }
   return { read, write, abandon };
 }
+
+export const SESSION_SAVE = 'lintable.v2.session.';
+const MIGRATED = 'lintable.v2.migrated.';
+
+export function createSessionStorage(game, storage) {
+  const legacy = createGameStorage(game, storage);
+  const keyFor = id => SESSION_SAVE + id;
+
+  function decode(id, raw) {
+    const { format, state: serialized, createdAt, savedAt, options, paused, tracking } = JSON.parse(raw);
+    if (format !== 2 || !Number.isFinite(createdAt) || !Number.isFinite(savedAt)) throw Error('Invalid save');
+    const state = game.restore(serialized);
+    if (state.sessionId !== id) throw Error('Invalid session ID');
+    return { id, state, createdAt, savedAt, options: gameOptions(options), paused: paused === true, tracking };
+  }
+
+  function persist(state, options, paused, tracking, createdAt, savedAt = Date.now()) {
+    storage.setItem(keyFor(state.sessionId), JSON.stringify({
+      format: 2, createdAt, savedAt, state: game.serialize(state), options: gameOptions(options), paused, tracking,
+    }));
+  }
+
+  function migrate(fallback) {
+    const saved = legacy.read(fallback);
+    if (saved.error) throw Error(saved.error);
+    if (!saved.state) return;
+    const id = saved.state.sessionId;
+    const marker = MIGRATED + id;
+    if (storage.getItem(marker) !== null) return;
+    const now = Date.now();
+    if (storage.getItem(keyFor(id)) === null) {
+      persist(saved.state, saved.options, saved.paused, saved.tracking, now, now);
+    }
+    storage.setItem(marker, '1');
+  }
+
+  function list() {
+    const saves = [];
+    let invalid = 0;
+    const keys = Array.from({ length: storage.length }, (_, index) => storage.key(index));
+    for (const key of keys) {
+      if (!key?.startsWith(SESSION_SAVE)) continue;
+      try {
+        const raw = storage.getItem(key);
+        if (raw !== null) saves.push(decode(key.slice(SESSION_SAVE.length), raw));
+      } catch { invalid++; }
+    }
+    saves.sort((a, b) => b.savedAt - a.savedAt || a.id.localeCompare(b.id));
+    return { saves, invalid };
+  }
+
+  function open(id) {
+    const key = keyFor(id);
+    let expected = storage.getItem(key);
+    if (expected === null) return null;
+    const saved = decode(id, expected);
+    function check() {
+      if (storage.getItem(key) !== expected || expected === null) {
+        throw Error('此存档已在其他标签页更新或删除。请返回首页重新选择。');
+      }
+    }
+    return {
+      saved,
+      write(state, options, paused, tracking) {
+        check();
+        if (state.sessionId !== id) throw Error('Invalid session ID');
+        persist(state, options, paused, tracking, saved.createdAt);
+        expected = storage.getItem(key);
+      },
+      remove() {
+        check();
+        if (storage.getItem(MIGRATED + id) === null && legacy.read().state?.sessionId === id) {
+          storage.setItem(MIGRATED + id, '1');
+        }
+        storage.removeItem(key);
+        expected = null;
+      },
+      read() { return decode(id, expected); },
+    };
+  }
+
+  return {
+    list, migrate, open,
+    create(state, options) {
+      if (storage.getItem(keyFor(state.sessionId)) !== null) throw Error('Session already exists');
+      persist(state, options, false, undefined, Date.now());
+      return state.sessionId;
+    },
+  };
+}

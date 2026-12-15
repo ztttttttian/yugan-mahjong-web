@@ -42,7 +42,7 @@ const current = computed(() => data.value?.rows[step.value]);
 const marks = computed(() => data.value?.landmarks.filter(row => (!actionFilter.value || row.type === actionFilter.value) &&
   (seatFilter.value === '' || row.seat === Number(seatFilter.value))) ?? []);
 const markTypes = computed(() => [...new Set(data.value?.landmarks.map(row => row.type) ?? [])]);
-const closeTo = computed(() => route.query.from === 'game' ? '/game' : '/history');
+const closeTo = computed(() => route.query.from === 'game' ? { path:'/game', query:{ session:route.query.session } } : '/history');
 const base = import.meta.env.BASE_URL;
 const seekMs = ref(null);
 let table;

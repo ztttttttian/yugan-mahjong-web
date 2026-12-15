@@ -7,7 +7,7 @@ import { join, resolve } from 'node:path';
 const output = resolve(process.argv[2] || 'evidence');
 const base = process.env.V2_URL || 'http://127.0.0.1:5174/';
 const edge = process.env.EDGE_PATH || 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe';
-const profile = await mkdtemp(join(tmpdir(), 'lintable-edge-'));
+const profile = (process.env.MULTI_SAVE_REOPEN && process.env.MULTI_SAVE_PROFILE) || await mkdtemp(join(tmpdir(), 'lintable-edge-'));
 await mkdir(output, { recursive: true });
 const browser = spawn(edge, ['--headless', '--no-sandbox', ...(process.env.HARDWARE ? [] : ['--disable-gpu']),
   '--disable-features=RendererCodeIntegrity', '--disable-extensions', '--disable-background-networking',
@@ -26,11 +26,13 @@ async function until(fn, timeout = 12000) {
 
 let ws;
 try {
-  const port = await until(async () => {
-    try { return (await readFile(join(profile, 'DevToolsActivePort'), 'utf8')).split(/\r?\n/)[0]; }
-    catch { return null; }
+  const { port, pages } = await until(async () => {
+    try {
+      const port = (await readFile(join(profile, 'DevToolsActivePort'), 'utf8')).split(/\r?\n/)[0];
+      const pages = await (await fetch('http://127.0.0.1:' + port + '/json/list')).json();
+      return pages.some(page => page.type === 'page') && { port, pages };
+    } catch { return null; }
   });
-  const pages = await (await fetch('http://127.0.0.1:' + port + '/json/list')).json();
   ws = new WebSocket(pages.find(page => page.type === 'page').webSocketDebuggerUrl);
   await new Promise((res, rej) => { ws.addEventListener('open', res, { once: true }); ws.addEventListener('error', rej, { once: true }); });
   let id = 0;
@@ -132,9 +134,26 @@ try {
   await call('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'no-preference' }] });
   await dimensions(1440, 900);
   const started = performance.now();
-  const formal = process.env.DEALER_POLICY || process.env.AUDIO_POLICY || process.env.HAND_CENTER || process.env.WIND_RULES || process.env.WHITE_CHOW || process.env.AI_RECOVERY || process.env.NO_ICONS || process.env.HAND_INPUT || process.env.CHOW_TING || process.env.STAGE_FOUR || process.env.STAGE_FIVE || process.env.STAGE_EIGHT_LIVE || process.env.STAGE_NINE_LIVE;
+  const formal = process.env.MULTI_SAVE || process.env.DEALER_POLICY || process.env.AUDIO_POLICY || process.env.HAND_CENTER || process.env.WIND_RULES || process.env.WHITE_CHOW || process.env.AI_RECOVERY || process.env.NO_ICONS || process.env.HAND_INPUT || process.env.CHOW_TING || process.env.STAGE_FOUR || process.env.STAGE_FIVE || process.env.STAGE_EIGHT_LIVE || process.env.STAGE_NINE_LIVE;
   await call('Page.navigate', { url: process.env.WIDE_LAYOUT || process.env.TILE_ART || process.env.STAGE_TWO || formal || process.env.STAGE_SIX || process.env.STAGE_SEVEN || process.env.STAGE_EIGHT || process.env.STAGE_NINE || process.env.STAGE_NINE_AUDIO ? base : base + '#/prototype' });
-  if (process.env.DEMO_AUDIO) {
+  if (process.env.MULTI_SAVE) {
+    const { verifyMultiSave } = await import('./multi-save-browser.mjs');
+    await verifyMultiSave({ call, evaluate, select, shot, until, inspect, dimensions, delay, tableReady, homeReady, base, debugPort: port });
+    assert.deepEqual(issues, []);
+    if (!process.env.MULTI_SAVE_REOPEN) {
+      const exited = new Promise(resolve => browser.once('exit', resolve));
+      await call('Browser.close').catch(() => {});
+      await exited;
+      await new Promise((resolve, reject) => {
+        const child = spawn(process.execPath, [process.argv[1], output], {
+          env: { ...process.env, MULTI_SAVE_REOPEN: '1', MULTI_SAVE_PROFILE: profile },
+          stdio: 'inherit', windowsHide: true,
+        });
+        child.once('error', reject);
+        child.once('exit', code => code === 0 ? resolve() : reject(Error('Browser reopen failed: ' + code)));
+      });
+    }
+  } else if (process.env.DEMO_AUDIO) {
     const { verifyDemoAudio } = await import('./demo-audio-browser.mjs');
     await verifyDemoAudio({ call, evaluate, select, until, delay, output });
     assert.deepEqual(issues, []);
@@ -806,5 +825,5 @@ try {
   ws?.close();
   browser.kill();
   await delay(500);
-  await rm(profile, { recursive: true, force: true, maxRetries: 3 }).catch(() => {});
+  if (!process.env.MULTI_SAVE_REOPEN) await rm(profile, { recursive: true, force: true, maxRetries: 3 }).catch(() => {});
 }

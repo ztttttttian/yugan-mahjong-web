@@ -1,6 +1,6 @@
 <script setup>
 import { computed, inject, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue';
-import { useRouter } from 'vue-router';
+import { useRoute, useRouter } from 'vue-router';
 import { engine, storage } from '../adapters/browser-game.js';
 import { createLiveSession } from '../adapters/live-session.js';
 import { createTurnReminder } from '../adapters/turn-reminder.js';
@@ -21,6 +21,10 @@ import DiscardAdvice from '../components/DiscardAdvice.vue';
 import TerminalReveal from '../components/TerminalReveal.vue';
 
 const router = useRouter();
+const route = useRoute();
+let activeSave;
+let releaseSave;
+let unmounted = false;
 const preferences = usePreferences();
 const audio = inject('gameAudio');
 const host = ref(null);
@@ -37,6 +41,9 @@ const discardPrompt = ref(false);
 const current = shallowRef(null);
 const visual = shallowRef(null);
 const notice = ref('');
+const saveError = ref('');
+let archiveRecord;
+let advancing = false;
 const failure = ref('');
 const busy = ref(false);
 const suspended = ref(false);
@@ -81,14 +88,35 @@ watch(adviceKey, () => {
   dismissAdvice();
 }, { flush: 'sync' });
 
-onMounted(() => {
-  const saved = storage.read(preferences.setup);
-  if (!saved.state) {
-    failure.value = saved.error || '当前没有可继续的牌局。';
-    return;
-  }
-  restoredResult = saved.state.settlement ? saved.state.roundId : null;
+onMounted(async () => {
   try {
+    try { await storage.migrate(preferences.setup); }
+    catch (error) { notice.value = error.message; }
+    if (unmounted) return;
+    const id = route.query.session ?? storage.list().saves[0]?.id;
+    if (typeof id !== 'string') {
+      releaseSave?.();
+    failure.value = '当前没有可继续的牌局。';
+      return;
+    }
+    const release = await storage.claim(id);
+    if (unmounted) { release?.(); return; }
+    if (!release) {
+      releaseSave?.();
+    failure.value = '此对局正在另一个标签页使用。';
+      return;
+    }
+    releaseSave = release;
+    activeSave = storage.open(id);
+    if (!activeSave) {
+      releaseSave();
+      releaseSave?.();
+    failure.value = '当前没有可继续的牌局。';
+      return;
+    }
+    const { saved } = activeSave;
+    saved.state = engine.game.adoptRules(saved.state);
+    restoredResult = saved.state.settlement ? saved.state.roundId : null;
     table = createTable(host.value, {
       error(value) { notice.value = value; session?.hold('gpu', Boolean(value)); if (value) audio.cancelClips(); },
       playing(state) {
@@ -121,11 +149,25 @@ onMounted(() => {
     session = createLiveSession(engine, saved.state, {
       options: saved.options, paused: saved.paused,
       tracking: saved.tracking,
-      complete: (state, options, tracking) => history.add(seal(engine, state, options, tracking)),
-      save: storage.write, abandon: storage.abandon, error: value => { notice.value = value; },
+      complete(state, options, tracking) {
+        archiveRecord = seal(engine, state, options, tracking);
+        return history.add(archiveRecord);
+      },
+      save(...args) {
+        try {
+          activeSave.write(...args);
+          saveError.value = '';
+        } catch (error) {
+          saveError.value = error.name === 'QuotaExceededError'
+            ? '浏览器存储空间不足。请释放空间后重试保存。'
+            : error.message || '无法保存当前牌局。';
+          throw error;
+        }
+      },
+      abandon: activeSave.remove,
+      error: value => { notice.value = value; },
       update(value) {
         if (current.value && (current.value.revision !== value.revision || current.value.snapshot.roundId !== value.snapshot.roundId)) {
-          notice.value = '';
           table.clearSelection();
           selected.value = null;
         }
@@ -165,6 +207,7 @@ watch([current, busy], ([data, animating]) => {
   terminalTimer = setTimeout(() => openResult(), restoredResult === shownResult ? 0 : 2350);
 });
 onBeforeUnmount(() => {
+  unmounted = true;
   turnReminder.dispose();
   clearTimeout(terminalTimer);
   audio.cancelClips();
@@ -173,6 +216,7 @@ onBeforeUnmount(() => {
   if (!closed) session?.save();
   session?.dispose();
   table?.dispose();
+  releaseSave?.();
 });
 function visibility() { modal('background', document.hidden); }
 function modal(name, open) {
@@ -289,21 +333,28 @@ function openExit(trigger) {
 function leave(abandon = false) {
   if (abandon) {
     try { session.abandon(); }
-    catch { notice.value = '无法移除当前存档。'; return; }
+    catch { saveError.value = '无法移除当前存档。'; return; }
   } else if (!session.save()) return;
   closed = true;
   turnReminder.dispose();
   session.dispose();
   router.push('/home');
 }
-function nextRound() {
-  if (!current.value?.review) return;
-  result.value.close();
-  session.hold('result', false);
-  notice.value = '';
-  const outcome = session.nextRound();
-  if (outcome.ok) terminal.value = null;
-  else notice.value = outcome.error;
+async function nextRound() {
+  if (!current.value?.review || advancing || closed) return;
+  advancing = true;
+  try {
+    if (archiveRecord) await history.add(archiveRecord);
+    if (unmounted || closed || !session.save()) return;
+    result.value.close();
+    session.hold('result', false);
+    notice.value = '';
+    const outcome = session.nextRound();
+    if (outcome.ok) terminal.value = null;
+    else notice.value = outcome.error;
+  } catch {
+    saveError.value = '历史棋谱未能保存，请检查浏览器存储后重试。';
+  } finally { advancing = false; }
 }
 function openResult(trigger) {
   clearTimeout(terminalTimer);
@@ -312,11 +363,11 @@ function openResult(trigger) {
 }
 async function reviewRound(jump) {
   try {
-    const saved = storage.read(preferences.setup);
+    const saved = activeSave.read();
     if (!saved.state?.settlement || saved.state.roundId !== current.value?.snapshot.roundId) return;
     const record = seal(engine, saved.state, saved.options, saved.tracking);
     await history.add(record);
-    if (jump) router.push({ path:'/review', query:{ id:record.id, from:'game' } });
+    if (jump) router.push({ path:'/review', query:{ id:record.id, from:'game', session:saved.id } });
     else exportRound(record, 'json');
   } catch {
     notice.value = '无法访问本局棋谱。';
@@ -330,7 +381,7 @@ async function reviewRound(jump) {
     <ActionFeedback v-if="!terminal" :cue="cue" :paused="suspended" />
     <TerminalReveal v-if="terminal" :review="terminal" @details="openResult" />
     <LiveHud :current="current" :visual="visual" :selected="selected" :advice-open="!!advice" :busy="busy"
-      :can-hint="!!adviceKey" :hint-pending="hintPending" :status="hintPending ? '正在分析出牌…' : notice"
+      :can-hint="!!adviceKey" :hint-pending="hintPending" :status="hintPending ? '正在分析出牌…' : saveError || notice"
       :ready="!failure && !suspended" @action="act" @modal="modal" @exit="openExit" @pause="pause"
       :terminal="terminal" @ting="openTing" @skip="skip" @hint="hint" @sort="session?.sort(!current.sorted)" @review="openResult">
       <template v-if="advice" #prompt>
@@ -340,6 +391,7 @@ async function reviewRound(jump) {
     <section v-if="failure" class="scene-error" role="alert"><p>{{ failure }}</p><RouterLink to="/home">返回首页</RouterLink></section>
     <GameDialog ref="exitDialog" :title="discardPrompt ? '确认放弃本局？' : '退出牌桌？'" @open-change="modal('exit', $event)">
       <p class="ui-note">{{ discardPrompt ? '本局进行中的存档将被移除，已完成的结算和个人设置会保留。' : '你可以保存当前牌局，稍后从首页继续。' }}</p>
+      <p v-if="saveError" role="alert">{{ saveError }}</p>
       <div class="dialog-actions">
         <GameButton @click="discardPrompt ? discardPrompt = false : exitDialog.close()">{{ discardPrompt ? '返回' : '取消退出' }}</GameButton>
         <GameButton v-if="!discardPrompt" @click="discardPrompt = true">放弃本局</GameButton>
@@ -365,7 +417,7 @@ async function reviewRound(jump) {
         </article>
       </div>
     </GameDialog>
-    <GameResult ref="result" :review="current?.review" replay-tools @open-change="modal('result', $event)"
+    <GameResult ref="result" :review="current?.review" :status="saveError" replay-tools @open-change="modal('result', $event)"
       @leave="leave()" @next="nextRound" @replay="reviewRound(true)" @export="reviewRound(false)" />
   </main>
 </template>
