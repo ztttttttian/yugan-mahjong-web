@@ -1,0 +1,84 @@
+{
+  "modes": [
+    {
+      "algorithm": "rules",
+      "iterations": 0,
+      "networkEvaluations": 0,
+      "ruleEvaluations": 1,
+      "algorithmMs": 40.19999998807907
+    },
+    {
+      "algorithm": "mcts",
+      "iterations": 224,
+      "networkEvaluations": 0,
+      "ruleEvaluations": 224,
+      "algorithmMs": 93.60000002384186
+    },
+    {
+      "algorithm": "neural",
+      "iterations": 0,
+      "networkEvaluations": 13,
+      "ruleEvaluations": 0,
+      "algorithmMs": 3.399999976158142
+    },
+    {
+      "algorithm": "hybrid",
+      "iterations": 224,
+      "networkEvaluations": 793,
+      "ruleEvaluations": 823,
+      "algorithmMs": 165.5
+    }
+  ],
+  "viewports": [
+    {
+      "width": 2048,
+      "height": 1232,
+      "overflow": false,
+      "above": true,
+      "inside": true
+    },
+    {
+      "width": 1536,
+      "height": 960,
+      "overflow": false,
+      "above": true,
+      "inside": true
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "overflow": false,
+      "above": true,
+      "inside": true
+    },
+    {
+      "width": 1000,
+      "height": 580,
+      "overflow": false,
+      "above": true,
+      "inside": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "overflow": false,
+      "above": true,
+      "inside": true
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "overflow": false,
+      "above": true,
+      "inside": true
+    },
+    {
+      "width": 320,
+      "height": 700,
+      "overflow": false,
+      "above": true,
+      "inside": true
+    }
+  ],
+  "errors": []
+}

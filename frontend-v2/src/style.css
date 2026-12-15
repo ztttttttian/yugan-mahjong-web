@@ -1,6 +1,8 @@
+@import './fonts.css';
+
 :root {
   color-scheme: dark;
-  font: 16px/1.45 "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+  font: 16px/1.45 var(--font-ui);
   color: #edf6f2;
   background: #15282c;
   font-synthesis: none;
@@ -12,7 +14,7 @@
 body { margin: 0; }
 button, summary, a, input { -webkit-tap-highlight-color: transparent; }
 button, a, summary { touch-action: manipulation; }
-button, summary { font: inherit; color: inherit; }
+button, summary, input, select, textarea { font: inherit; color: inherit; }
 button, summary, a { cursor: pointer; }
 button:disabled { cursor: default; opacity: .53; }
 a { color: inherit; text-decoration: none; }
@@ -68,7 +70,7 @@ a { color: inherit; text-decoration: none; }
 .player-copy { display: grid; gap: 2px; line-height: 1.05; }
 .player-name, .player-score { display: flex; align-items: center; gap: 5px; white-space: nowrap; }
 .player-name strong { font-size: clamp(15px, 1.18vw, 21px); }
-.player-score b { font: 700 clamp(19px, 1.7vw, 29px)/1 system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+.player-score b { font: 700 clamp(19px, 1.7vw, 29px)/1 var(--font-ui); font-variant-numeric: tabular-nums; }
 .player-score span { color: #b7cecb; font-size: 12px; align-self: end; }
 .dealer { padding: 2px 3px; border-radius: 4px; font-size: 11px; color: #f2d89b; background: #645336; }
 .wind { position: absolute; bottom: -2px; right: -2px; display: grid; place-items: center; min-width: 21px; min-height: 21px; padding: 0 3px; border-radius: 6px; background: #254f55; color: #e2eddf; font-weight: 750; font-size: 13px; }

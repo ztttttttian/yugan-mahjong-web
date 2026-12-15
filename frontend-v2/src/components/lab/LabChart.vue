@@ -22,7 +22,7 @@ function render(width = root.value?.clientWidth ?? 0) {
     animation: preferences.motion && props.labels.length < 60,
     animationDuration: 220, animationDurationUpdate: 150,
     backgroundColor: '#fbfbf2',
-    textStyle: { color: '#22483f', fontSize: narrow ? 13 : 15, fontFamily: 'system-ui, "Microsoft YaHei", sans-serif' },
+    textStyle: { color: '#22483f', fontSize: narrow ? 13 : 15, fontFamily: getComputedStyle(document.documentElement).getPropertyValue('--font-ui').trim() },
     color: ['#208477', '#a96725', '#6a8eb1'],
     title: { text: props.title, subtext: props.subtitle, left: 10, right: props.presentation ? 48 : undefined, top: 10,
       textStyle: { fontSize: large ? 24 : props.presentation ? 17 : narrow ? 15 : 19 },

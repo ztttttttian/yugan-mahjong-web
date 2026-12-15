@@ -1,0 +1,44 @@
+[
+  {
+    "median": 16.700000000000273,
+    "p95": 49.90000000000009,
+    "render": {
+      "frames": 28,
+      "draws": 15,
+      "triangles": 2612,
+      "textures": 7,
+      "geometries": 7,
+      "renderMs": 0.9000000059604645,
+      "ready": true,
+      "active": true
+    }
+  },
+  {
+    "median": 16.700000000000045,
+    "p95": 33.40000000000009,
+    "render": {
+      "frames": 29,
+      "draws": 15,
+      "triangles": 2612,
+      "textures": 7,
+      "geometries": 7,
+      "renderMs": 0.6000000238418579,
+      "ready": true,
+      "active": true
+    }
+  },
+  {
+    "median": 16.700000000000045,
+    "p95": 33.399999999999864,
+    "render": {
+      "frames": 29,
+      "draws": 15,
+      "triangles": 2612,
+      "textures": 7,
+      "geometries": 7,
+      "renderMs": 0.3999999761581421,
+      "ready": true,
+      "active": true
+    }
+  }
+]

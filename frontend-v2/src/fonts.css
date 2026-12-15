@@ -1,0 +1,20 @@
+@import './assets/fonts/MiSans.css';
+
+@font-face {
+  font-family: "Source Han Serif SC";
+  src: url('./assets/fonts/LinzhuSerifSC.woff2') format('woff2');
+  font-weight: 250 900;
+  font-display: swap;
+}
+
+:root {
+  --font-ui: "MiSans", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+  --font-display: "Source Han Serif SC", "Noto Serif SC", "Songti SC", SimSun, serif;
+}
+
+h1, .home-brand p, .terminal-reveal h2, .round-dialog .ui-dialog-header h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+
+.home-brand p { font-weight: 500; }

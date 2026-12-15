@@ -1,0 +1,196 @@
+{
+  "cases": [
+    {
+      "kind": "CHOW",
+      "melds": 1,
+      "hand": 11,
+      "width": 1536,
+      "height": 960,
+      "centerErrorPx": 0
+    },
+    {
+      "kind": "CHOW",
+      "melds": 1,
+      "hand": 11,
+      "width": 390,
+      "height": 844,
+      "centerErrorPx": 5.684341886080802e-14
+    },
+    {
+      "kind": "CHOW",
+      "melds": 1,
+      "hand": 11,
+      "width": 844,
+      "height": 390,
+      "centerErrorPx": 0
+    },
+    {
+      "kind": "CHOW",
+      "melds": 1,
+      "hand": 11,
+      "width": 320,
+      "height": 700,
+      "centerErrorPx": 0
+    },
+    {
+      "kind": "PONG",
+      "melds": 1,
+      "hand": 11,
+      "width": 1536,
+      "height": 960,
+      "centerErrorPx": 0
+    },
+    {
+      "kind": "PONG",
+      "melds": 1,
+      "hand": 11,
+      "width": 390,
+      "height": 844,
+      "centerErrorPx": 5.684341886080802e-14
+    },
+    {
+      "kind": "PONG",
+      "melds": 1,
+      "hand": 11,
+      "width": 844,
+      "height": 390,
+      "centerErrorPx": 0
+    },
+    {
+      "kind": "PONG",
+      "melds": 1,
+      "hand": 11,
+      "width": 320,
+      "height": 700,
+      "centerErrorPx": 0
+    },
+    {
+      "kind": "KONG",
+      "melds": 1,
+      "hand": 11,
+      "width": 1536,
+      "height": 960,
+      "centerErrorPx": 0
+    },
+    {
+      "kind": "KONG",
+      "melds": 1,
+      "hand": 11,
+      "width": 390,
+      "height": 844,
+      "centerErrorPx": 5.684341886080802e-14
+    },
+    {
+      "kind": "KONG",
+      "melds": 1,
+      "hand": 11,
+      "width": 844,
+      "height": 390,
+      "centerErrorPx": 0
+    },
+    {
+      "kind": "KONG",
+      "melds": 1,
+      "hand": 11,
+      "width": 320,
+      "height": 700,
+      "centerErrorPx": 0
+    },
+    {
+      "kind": "CHOW",
+      "melds": 4,
+      "hand": 2,
+      "width": 1536,
+      "height": 960,
+      "centerErrorPx": 0
+    },
+    {
+      "kind": "CHOW",
+      "melds": 4,
+      "hand": 2,
+      "width": 390,
+      "height": 844,
+      "centerErrorPx": 0
+    },
+    {
+      "kind": "CHOW",
+      "melds": 4,
+      "hand": 2,
+      "width": 844,
+      "height": 390,
+      "centerErrorPx": 0
+    },
+    {
+      "kind": "CHOW",
+      "melds": 4,
+      "hand": 2,
+      "width": 320,
+      "height": 700,
+      "centerErrorPx": 0
+    },
+    {
+      "kind": "PONG",
+      "melds": 4,
+      "hand": 2,
+      "width": 1536,
+      "height": 960,
+      "centerErrorPx": 0
+    },
+    {
+      "kind": "PONG",
+      "melds": 4,
+      "hand": 2,
+      "width": 390,
+      "height": 844,
+      "centerErrorPx": 0
+    },
+    {
+      "kind": "PONG",
+      "melds": 4,
+      "hand": 2,
+      "width": 844,
+      "height": 390,
+      "centerErrorPx": 0
+    },
+    {
+      "kind": "PONG",
+      "melds": 4,
+      "hand": 2,
+      "width": 320,
+      "height": 700,
+      "centerErrorPx": 0
+    },
+    {
+      "kind": "KONG",
+      "melds": 4,
+      "hand": 2,
+      "width": 1536,
+      "height": 960,
+      "centerErrorPx": 0
+    },
+    {
+      "kind": "KONG",
+      "melds": 4,
+      "hand": 2,
+      "width": 390,
+      "height": 844,
+      "centerErrorPx": 0
+    },
+    {
+      "kind": "KONG",
+      "melds": 4,
+      "hand": 2,
+      "width": 844,
+      "height": 390,
+      "centerErrorPx": 0
+    },
+    {
+      "kind": "KONG",
+      "melds": 4,
+      "hand": 2,
+      "width": 320,
+      "height": 700,
+      "centerErrorPx": 0
+    }
+  ]
+}

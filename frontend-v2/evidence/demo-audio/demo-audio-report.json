@@ -1,0 +1,221 @@
+[
+  {
+    "label": "掷骰",
+    "effects": [
+      "dice"
+    ],
+    "voice": []
+  },
+  {
+    "label": "发牌",
+    "effects": [
+      "shuffle",
+      "deal"
+    ],
+    "voice": []
+  },
+  {
+    "label": "洗牌及码牌",
+    "effects": [
+      "shuffle",
+      "open"
+    ],
+    "voice": []
+  },
+  {
+    "label": "draw-south",
+    "effects": [
+      "draw"
+    ],
+    "voice": []
+  },
+  {
+    "label": "draw-west",
+    "effects": [
+      "draw"
+    ],
+    "voice": []
+  },
+  {
+    "label": "draw-north",
+    "effects": [
+      "draw"
+    ],
+    "voice": []
+  },
+  {
+    "label": "本家先自动出牌再摸牌",
+    "effects": [
+      "discard",
+      "draw"
+    ],
+    "voice": [
+      "tiles/tong_4"
+    ]
+  },
+  {
+    "label": "选牌无播报",
+    "effects": [],
+    "voice": []
+  },
+  {
+    "label": "确认出牌",
+    "effects": [
+      "discard"
+    ],
+    "voice": [
+      "tiles/wan_1"
+    ]
+  },
+  {
+    "label": "本家单独摸牌",
+    "effects": [
+      "draw"
+    ],
+    "voice": []
+  },
+  {
+    "label": "理牌无专用音频",
+    "effects": [],
+    "voice": []
+  },
+  {
+    "label": "concealed",
+    "effects": [
+      "concealed-kong"
+    ],
+    "voice": [
+      "system/angang"
+    ]
+  },
+  {
+    "label": "added",
+    "effects": [
+      "added-kong"
+    ],
+    "voice": [
+      "system/bugang"
+    ]
+  },
+  {
+    "label": "four-bao",
+    "effects": [
+      "four-bao"
+    ],
+    "voice": [
+      "actions/sibao"
+    ]
+  },
+  {
+    "label": "self-draw",
+    "effects": [
+      "hu"
+    ],
+    "voice": [
+      "actions/zimo"
+    ]
+  },
+  {
+    "label": "drawn",
+    "effects": [
+      "drawn"
+    ],
+    "voice": [
+      "actions/liuju"
+    ]
+  },
+  {
+    "label": "飞宝",
+    "effects": [
+      "discard",
+      "draw-bao",
+      "discard",
+      "fly-bao"
+    ],
+    "voice": [
+      "tiles/tong_4",
+      "tiles/white",
+      "actions/feibao"
+    ]
+  },
+  {
+    "label": "完整开局（有动画）",
+    "effects": [
+      "dice",
+      "dice",
+      "shuffle",
+      "open",
+      "deal"
+    ],
+    "voice": [
+      "system/game_start"
+    ]
+  },
+  {
+    "label": "连续演示（无动画）",
+    "effects": [
+      "dice",
+      "dice",
+      "shuffle",
+      "open",
+      "deal",
+      "discard",
+      "draw",
+      "draw",
+      "draw",
+      "draw-bao",
+      "discard",
+      "fly-bao",
+      "discard",
+      "chow",
+      "discard",
+      "pong",
+      "discard",
+      "exposed-kong",
+      "concealed-kong",
+      "added-kong",
+      "four-bao",
+      "hu"
+    ],
+    "voice": [
+      "system/game_start",
+      "tiles/tong_4",
+      "tiles/white",
+      "actions/feibao",
+      "actions/chi",
+      "tiles/tong_7",
+      "actions/peng",
+      "system/minggang",
+      "system/angang",
+      "system/bugang",
+      "actions/sibao",
+      "actions/zimo"
+    ]
+  },
+  {
+    "label": "关闭音效，保留语音",
+    "effects": [],
+    "voice": [
+      "actions/sibao"
+    ]
+  },
+  {
+    "label": "关闭语音，保留音效",
+    "effects": [
+      "four-bao"
+    ],
+    "voice": []
+  },
+  {
+    "label": "重置后再次播放",
+    "effects": [
+      "four-bao"
+    ],
+    "voice": [
+      "actions/sibao"
+    ]
+  },
+  {
+    "label": "关闭语音立即停止，重置及离开场景清理两条音轨"
+  }
+]

@@ -1,0 +1,360 @@
+{
+  "rows": [
+    {
+      "name": "home",
+      "width": 1440,
+      "height": 900,
+      "family": "\"Source Han Serif SC\", \"Noto Serif SC\", \"Songti SC\", SimSun, serif",
+      "loaded": [
+        "Source Han Serif SC"
+      ],
+      "pageOverflow": false
+    },
+    {
+      "name": "setup",
+      "width": 1440,
+      "height": 900,
+      "family": "MiSans, \"Noto Sans SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+      "loaded": [
+        "MiSans",
+        "MiSans",
+        "MiSans",
+        "MiSans",
+        "MiSans",
+        "MiSans",
+        "MiSans",
+        "MiSans",
+        "MiSans",
+        "MiSans",
+        "MiSans"
+      ],
+      "pageOverflow": false
+    },
+    {
+      "name": "game",
+      "width": 1440,
+      "height": 900,
+      "family": "MiSans, \"Noto Sans SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+      "loaded": [
+        "MiSans"
+      ],
+      "pageOverflow": false
+    },
+    {
+      "name": "menu",
+      "width": 1440,
+      "height": 900,
+      "family": "MiSans, \"Noto Sans SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+      "loaded": [
+        "MiSans",
+        "MiSans",
+        "MiSans",
+        "MiSans",
+        "MiSans",
+        "MiSans",
+        "MiSans",
+        "MiSans"
+      ],
+      "pageOverflow": false
+    },
+    {
+      "name": "settings",
+      "width": 1440,
+      "height": 900,
+      "family": "MiSans, \"Noto Sans SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+      "loaded": [
+        "MiSans",
+        "MiSans"
+      ],
+      "pageOverflow": false
+    },
+    {
+      "name": "history",
+      "width": 1440,
+      "height": 900,
+      "family": "\"Source Han Serif SC\", \"Noto Serif SC\", \"Songti SC\", SimSun, serif",
+      "loaded": [
+        "Source Han Serif SC"
+      ],
+      "pageOverflow": false
+    },
+    {
+      "name": "result",
+      "width": 1440,
+      "height": 900,
+      "family": "\"Source Han Serif SC\", \"Noto Serif SC\", \"Songti SC\", SimSun, serif",
+      "loaded": [
+        "Source Han Serif SC"
+      ],
+      "pageOverflow": false
+    },
+    {
+      "name": "replay",
+      "width": 1440,
+      "height": 900,
+      "family": "\"Source Han Serif SC\", \"Noto Serif SC\", \"Songti SC\", SimSun, serif",
+      "loaded": [
+        "Source Han Serif SC"
+      ],
+      "pageOverflow": false
+    },
+    {
+      "name": "rules",
+      "width": 1440,
+      "height": 900,
+      "family": "\"Source Han Serif SC\", \"Noto Serif SC\", \"Songti SC\", SimSun, serif",
+      "loaded": [
+        "Source Han Serif SC"
+      ],
+      "pageOverflow": false
+    },
+    {
+      "name": "algorithm",
+      "width": 1440,
+      "height": 900,
+      "family": "\"Source Han Serif SC\", \"Noto Serif SC\", \"Songti SC\", SimSun, serif",
+      "loaded": [
+        "Source Han Serif SC"
+      ],
+      "pageOverflow": false
+    },
+    {
+      "name": "home",
+      "width": 390,
+      "height": 844,
+      "family": "\"Source Han Serif SC\", \"Noto Serif SC\", \"Songti SC\", SimSun, serif",
+      "loaded": [
+        "Source Han Serif SC"
+      ],
+      "pageOverflow": false
+    },
+    {
+      "name": "setup",
+      "width": 390,
+      "height": 844,
+      "family": "MiSans, \"Noto Sans SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+      "loaded": [
+        "MiSans",
+        "MiSans",
+        "MiSans",
+        "MiSans",
+        "MiSans",
+        "MiSans",
+        "MiSans",
+        "MiSans",
+        "MiSans",
+        "MiSans",
+        "MiSans"
+      ],
+      "pageOverflow": false
+    },
+    {
+      "name": "game",
+      "width": 390,
+      "height": 844,
+      "family": "MiSans, \"Noto Sans SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+      "loaded": [
+        "MiSans"
+      ],
+      "pageOverflow": false
+    },
+    {
+      "name": "menu",
+      "width": 390,
+      "height": 844,
+      "family": "MiSans, \"Noto Sans SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+      "loaded": [
+        "MiSans",
+        "MiSans",
+        "MiSans",
+        "MiSans",
+        "MiSans",
+        "MiSans",
+        "MiSans",
+        "MiSans"
+      ],
+      "pageOverflow": false
+    },
+    {
+      "name": "settings",
+      "width": 390,
+      "height": 844,
+      "family": "MiSans, \"Noto Sans SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+      "loaded": [
+        "MiSans",
+        "MiSans"
+      ],
+      "pageOverflow": false
+    },
+    {
+      "name": "history",
+      "width": 390,
+      "height": 844,
+      "family": "\"Source Han Serif SC\", \"Noto Serif SC\", \"Songti SC\", SimSun, serif",
+      "loaded": [
+        "Source Han Serif SC"
+      ],
+      "pageOverflow": false
+    },
+    {
+      "name": "result",
+      "width": 390,
+      "height": 844,
+      "family": "\"Source Han Serif SC\", \"Noto Serif SC\", \"Songti SC\", SimSun, serif",
+      "loaded": [
+        "Source Han Serif SC"
+      ],
+      "pageOverflow": false
+    },
+    {
+      "name": "replay",
+      "width": 390,
+      "height": 844,
+      "family": "\"Source Han Serif SC\", \"Noto Serif SC\", \"Songti SC\", SimSun, serif",
+      "loaded": [
+        "Source Han Serif SC"
+      ],
+      "pageOverflow": false
+    },
+    {
+      "name": "rules",
+      "width": 390,
+      "height": 844,
+      "family": "\"Source Han Serif SC\", \"Noto Serif SC\", \"Songti SC\", SimSun, serif",
+      "loaded": [
+        "Source Han Serif SC"
+      ],
+      "pageOverflow": false
+    },
+    {
+      "name": "algorithm",
+      "width": 390,
+      "height": 844,
+      "family": "\"Source Han Serif SC\", \"Noto Serif SC\", \"Songti SC\", SimSun, serif",
+      "loaded": [
+        "Source Han Serif SC"
+      ],
+      "pageOverflow": false
+    },
+    {
+      "name": "home",
+      "width": 844,
+      "height": 390,
+      "family": "\"Source Han Serif SC\", \"Noto Serif SC\", \"Songti SC\", SimSun, serif",
+      "loaded": [
+        "Source Han Serif SC"
+      ],
+      "pageOverflow": false
+    },
+    {
+      "name": "setup",
+      "width": 844,
+      "height": 390,
+      "family": "MiSans, \"Noto Sans SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+      "loaded": [
+        "MiSans",
+        "MiSans",
+        "MiSans",
+        "MiSans",
+        "MiSans",
+        "MiSans",
+        "MiSans",
+        "MiSans",
+        "MiSans",
+        "MiSans",
+        "MiSans"
+      ],
+      "pageOverflow": false
+    },
+    {
+      "name": "game",
+      "width": 844,
+      "height": 390,
+      "family": "MiSans, \"Noto Sans SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+      "loaded": [
+        "MiSans"
+      ],
+      "pageOverflow": false
+    },
+    {
+      "name": "menu",
+      "width": 844,
+      "height": 390,
+      "family": "MiSans, \"Noto Sans SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+      "loaded": [
+        "MiSans",
+        "MiSans",
+        "MiSans",
+        "MiSans",
+        "MiSans",
+        "MiSans",
+        "MiSans",
+        "MiSans"
+      ],
+      "pageOverflow": false
+    },
+    {
+      "name": "settings",
+      "width": 844,
+      "height": 390,
+      "family": "MiSans, \"Noto Sans SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+      "loaded": [
+        "MiSans",
+        "MiSans"
+      ],
+      "pageOverflow": false
+    },
+    {
+      "name": "history",
+      "width": 844,
+      "height": 390,
+      "family": "\"Source Han Serif SC\", \"Noto Serif SC\", \"Songti SC\", SimSun, serif",
+      "loaded": [
+        "Source Han Serif SC"
+      ],
+      "pageOverflow": false
+    },
+    {
+      "name": "result",
+      "width": 844,
+      "height": 390,
+      "family": "\"Source Han Serif SC\", \"Noto Serif SC\", \"Songti SC\", SimSun, serif",
+      "loaded": [
+        "Source Han Serif SC"
+      ],
+      "pageOverflow": false
+    },
+    {
+      "name": "replay",
+      "width": 844,
+      "height": 390,
+      "family": "\"Source Han Serif SC\", \"Noto Serif SC\", \"Songti SC\", SimSun, serif",
+      "loaded": [
+        "Source Han Serif SC"
+      ],
+      "pageOverflow": false
+    },
+    {
+      "name": "rules",
+      "width": 844,
+      "height": 390,
+      "family": "\"Source Han Serif SC\", \"Noto Serif SC\", \"Songti SC\", SimSun, serif",
+      "loaded": [
+        "Source Han Serif SC"
+      ],
+      "pageOverflow": false
+    },
+    {
+      "name": "algorithm",
+      "width": 844,
+      "height": 390,
+      "family": "\"Source Han Serif SC\", \"Noto Serif SC\", \"Songti SC\", SimSun, serif",
+      "loaded": [
+        "Source Han Serif SC"
+      ],
+      "pageOverflow": false
+    }
+  ],
+  "issues": [],
+  "externals": []
+}
