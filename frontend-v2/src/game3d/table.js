@@ -3,7 +3,7 @@ import { createStage } from './renderer.js';
 import { createTileKit, tileSize } from './tiles.js';
 import { createProps, dieNormals } from './props.js';
 import { demo, seats } from '../adapters/demo.js';
-import { demoDice, demoSnapshot, makeDemoFlow } from '../adapters/demo-flow.js';
+import { demoClaim, demoDice, demoSnapshot, makeDemoFlow } from '../adapters/demo-flow.js';
 import { eventLabel } from '../adapters/public-events.js';
 import { frameTable, handPosition, place, screenPoint } from './layout.js';
 import { killSelection, selectionMotion, showDice } from './motion.js';
@@ -12,6 +12,7 @@ import { animateBatch } from './table-animations.js';
 import { createAnimationQueue } from './animation-queue.js';
 import { wallSize } from './wall-layout.js';
 import { bindHandInput } from './hand-input.js';
+import { fourBaoLayout } from './demo-four-bao.js';
 
 export function createTable(host, handlers, { live = false } = {}) {
   const stage = createStage(host, { resize, error: handlers.error, context: recoverContext,
@@ -20,7 +21,7 @@ export function createTable(host, handlers, { live = false } = {}) {
   const tiles = createTileKit(scene, invalidate, Math.min(8, renderer.capabilities.getMaxAnisotropy()));
   const props = createProps(scene, tiles.ivory, live ? { round: '', remaining: 0, turn: null } : demo, seats);
   const entries = new Map();
-  const concealedInstances = live ? tiles.createConcealedInstances(wallSize) : null;
+  const concealedInstances = tiles.createConcealedInstances(wallSize);
   const pool = new Map();
   const effects = [];
   const ray = new THREE.Raycaster();
@@ -33,20 +34,25 @@ export function createTable(host, handlers, { live = false } = {}) {
   let suggested = null;
   let previewed = null;
   let motion = true;
+  let fourBaoShowing = false;
   let roundSerial = 0;
   let lastProducedRevision = 0;
   let rendered = new Map();
   const history = [];
   const boxes = new THREE.Box3();
   const lift = () => portrait ? 0.45 : 0.34;
-  const layout = snapshot => arrangement(snapshot, { camera, portrait, inset, height: stage.size.height, baoDock: props.baoDock });
+  const layout = snapshot => arrangement(snapshot, { camera, portrait, inset, baoDock: props.baoDock });
   const queue = createAnimationQueue({
     animate(before, batch, feedback, done) {
       killSelection([...entries.values()]);
+      const event = batch.events[0];
+      const showcase = event.demo && event.type === 'FOUR_BAO' && event.publicCards?.length === 4;
+      fourBaoShowing = showcase;
       return animateBatch({
         before: layout(before), after: layout(batch.snapshot), batch, get, entries,
-        temporary, dice: props.dice, invalidate, emit: feedback, done,
+        temporary, dice: props.dice, invalidate, emit: feedback, done, portrait,
         wallProgress: remaining => props.updateDisplay({ ...before, remaining }),
+        fourBao: showcase ? layoutFourBao(event.publicCards) : null,
       });
     },
     reconcile,
@@ -92,12 +98,14 @@ export function createTable(host, handlers, { live = false } = {}) {
     entries.set(entry.id, tile);
     return tile;
   }
-  function temporary(face) {
+  function temporary(face, entityId = null) {
     const tile = acquire(face);
+    tile.entityId = entityId;
     effects.push(tile);
     return tile;
   }
   function reconcile(snapshot) {
+    fourBaoShowing = false;
     effects.splice(0).forEach(release);
     const next = layout(snapshot);
     for (const [id, tile] of entries) {
@@ -161,6 +169,22 @@ export function createTable(host, handlers, { live = false } = {}) {
       left: Math.min(...points.map(p => p.x)), right: Math.max(...points.map(p => p.x)),
       top: Math.min(...points.map(p => p.y)), bottom: Math.max(...points.map(p => p.y)),
     };
+  }
+  function layoutFourBao(cards) {
+    const replaced = new Set(cards.map(card => card.renderId).concat('@bao'));
+    const obstacles = [...entries].filter(([id, tile]) => tile.root.visible && !replaced.has(id))
+      .map(([, tile]) => {
+        tile.root.updateMatrixWorld(true);
+        return bounds(tile);
+      });
+    const origin = host.getBoundingClientRect();
+    for (const element of host.parentElement.querySelectorAll('.table-header, .player, .center-note, .table-controls')) {
+      const rect = element.getBoundingClientRect();
+      if (rect.width <= 1 || rect.height <= 1) continue;
+      obstacles.push({ left: rect.left - origin.left, right: rect.right - origin.left,
+        top: rect.top - origin.top, bottom: rect.bottom - origin.top });
+    }
+    return fourBaoLayout(camera, stage.size, obstacles, props.baoDock);
   }
   const rackEntries = () => [...rendered.values()].filter(tile => tile.area === 'rack');
   function placeControls() {
@@ -230,6 +254,9 @@ export function createTable(host, handlers, { live = false } = {}) {
     pointer.set((event.clientX - rect.left) / rect.width * 2 - 1, 1 - (event.clientY - rect.top) / rect.height * 2);
     ray.setFromCamera(pointer, camera);
     const map = new Map(queue.current.own.map(({ id }) => [entries.get(id)?.root, id]).filter(([root]) => root?.visible));
+    // A newly shuffled hand can reuse a model from another slot before the
+    // next render. Pick against the transforms of the current hand.
+    if (!live) for (const root of map.keys()) root.updateMatrixWorld(true);
     const hit = ray.intersectObjects([...map.keys()], true)[0];
     let node = hit?.object;
     while (node && !map.has(node)) node = node.parent;
@@ -259,7 +286,12 @@ export function createTable(host, handlers, { live = false } = {}) {
   function reset() {
     begin(demoSnapshot('demo-' + ++roundSerial));
   }
-  function skip() { queue.skip(); handlers.clearFeedback?.(); }
+  function skip() {
+    const resumeFourBao = fourBaoShowing;
+    queue.skip();
+    if (resumeFourBao) queue.resume('manual');
+    handlers.clearFeedback?.();
+  }
   function cancel() { queue.cancel(); handlers.clearFeedback?.(); }
   function recoverContext(lost) {
     if (lost) queue.pause('context');
@@ -267,9 +299,20 @@ export function createTable(host, handlers, { live = false } = {}) {
   }
   function play(key, options = {}) {
     if (live || queue.busy) return false;
-    if (['opening', 'continuous'].includes(key)) begin(demoSnapshot('demo-' + ++roundSerial, true));
-    else if (key === 'deal') reset();
-    const flow = makeDemoFlow(queue.desired, lastProducedRevision);
+    if (['opening', 'continuous', 'deal'].includes(key)) {
+      begin(demoSnapshot('demo-' + ++roundSerial, true, null, key === 'deal'));
+    }
+    let flow = makeDemoFlow(queue.desired, lastProducedRevision);
+    function prepareExample(scenario) {
+      begin(demoSnapshot('demo-' + ++roundSerial, false, scenario, queue.current.dealLayout));
+      flow = makeDemoFlow(queue.desired);
+    }
+    function claim(type, seat = 0) {
+      const scenario = demoClaim(type, seat);
+      if (flow.claim(scenario)) return;
+      prepareExample(scenario);
+      flow.claim(scenario);
+    }
     switch (key) {
       case 'opening': flow.opening(options.sorted); break;
       case 'continuous': flow.continuous(options.sorted); break;
@@ -283,18 +326,19 @@ export function createTable(host, handlers, { live = false } = {}) {
       case 'draw-west': flow.draw(2); break;
       case 'draw-north': flow.draw(3); break;
       case 'discard': flow.discard(selected); break;
-      case 'chow': flow.claim('CHOW'); break;
-      case 'pong': flow.claim('PONG'); break;
-      case 'kong': flow.claim('EXPOSED_KONG'); break;
-      case 'concealed': flow.claim('CONCEALED_KONG', 2); break;
-      case 'added': flow.claim('ADDED_KONG'); break;
+      case 'chow': claim('CHOW'); break;
+      case 'pong': claim('PONG'); break;
+      case 'kong': claim('EXPOSED_KONG'); break;
+      case 'concealed': claim('CONCEALED_KONG', 2); break;
+      case 'added': claim('ADDED_KONG'); break;
       case 'hu': flow.finish('HU', 2); break;
       case 'self-draw': flow.finish('HU', 2, true); break;
       case 'four-bao': flow.fourBao(); break;
       case 'fly-bao': {
-        if (queue.current.own.length === 14) flow.discard(queue.current.own.at(-1).id);
-        flow.draw(0, queue.current.bao || 'Haku');
-        flow.discard('draw-' + flow.batches.at(-1)?.snapshot.revision);
+        if (!flow.flyBao()) {
+          prepareExample({ flyBao: true });
+          flow.flyBao();
+        }
         break;
       }
       case 'drawn': flow.finish('DRAWN'); break;
@@ -315,6 +359,11 @@ export function createTable(host, handlers, { live = false } = {}) {
       snapshot: queue.current, goalRevision: queue.desired.revision, busy: queue.busy,
       visibleModels: [...entries.values(), ...effects].filter(tile => tile.root.visible).length,
       unknownRackFaces: [...entries].filter(([id, tile]) => /^@(rack|wall|kong)-/.test(id) && tile.face !== null).length,
+      ...(queue.current.demo ? {
+        visibleFaces: [...entries, ...effects.map(tile => [tile.entityId, tile])]
+          .filter(([, tile]) => tile.root.visible && tile.face)
+          .map(([id, tile]) => ({ id, face: tile.face })),
+      } : {}),
       wallTiles: [...rendered.values()].filter(entry => entry.area === 'wall').map(entry => ({
         x: entry.point.x, y: entry.point.y, z: entry.point.z, visible: entries.get(entry.id).root.visible,
       })),

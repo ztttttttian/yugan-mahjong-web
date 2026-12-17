@@ -12,13 +12,6 @@ const drawnGap = 0.25;
 export const seatAngle = seat => seat * PI / 2;
 export const seatPoint = (seat, x, z, y = 0) => new THREE.Vector3(x, y, z).applyAxisAngle(yAxis, seatAngle(seat));
 
-export function riverPosition(seat, index) {
-  const side = seat % 2 === 1;
-  const column = seat === 0 ? [-1, 0, 1, -2, 2, 3][index % 6] : (index % 6) - (side ? 1.5 : 2.5);
-  return seatPoint(seat, column * 0.82,
-    (side ? 4.96 : seat === 0 ? 3.03 : 2.89) + Math.floor(index / 6) * 1.01);
-}
-
 export function place(tile, point, yaw = 0, pitch = 0, scale = 1) {
   tile.root.position.copy(point);
   tile.root.rotation.y = yaw;

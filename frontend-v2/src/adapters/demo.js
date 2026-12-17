@@ -8,14 +8,7 @@ export const seats = [
 export const demo = {
   round: '东一局',
   bao: 'Haku',
-  remaining: 78,
+  remaining: 59,
   turn: 0,
-  hand: ['Man1', 'Man2', 'Man3', 'Man5', 'Man6', 'Man7', 'Sou2', 'Sou3',
-    'Sou5', 'Sou6', 'Pin6', 'Pin9', 'Chun', 'Pin4'],
-  rivers: [
-    ['Shaa', 'Sou4', 'Pin5'],
-    ['Man1', 'Pei', 'Sou2', 'Pin2'],
-    ['Ton', 'Pin3', 'Man2', 'Sou2', 'Haku', 'Man3'],
-    ['Sou8', 'Pin1', 'Nan', 'Man9'],
-  ],
+  riverCounts: [3, 4, 6, 4],
 };

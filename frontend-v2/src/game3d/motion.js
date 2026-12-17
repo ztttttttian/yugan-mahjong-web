@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { place } from './layout.js';
 import { dieNormals } from './props.js';
 
-export function moveTile(timeline, tile, target, yaw, pitch, scale, at = 0, duration = 0.62, lift = 1.08, lane = 0) {
+export function moveTile(timeline, tile, target, yaw, pitch, scale, at = 0, duration = 0.62, lift = 1.08, lane = 0, clearance = 0) {
   const from = tile.root.position.clone();
   const fromYaw = tile.root.rotation.y;
   const fromPitch = tile.pivot.rotation.x;
@@ -11,13 +11,22 @@ export function moveTile(timeline, tile, target, yaw, pitch, scale, at = 0, dura
   const travel = { progress: 0 };
   const point = new THREE.Vector3();
   const turn = Math.atan2(Math.sin(yaw - fromYaw), Math.cos(yaw - fromYaw));
+  const ramp = 0.22;
   timeline.to(travel, {
     progress: 1, duration, ease: 'power2.inOut',
     onUpdate() {
-      const t = travel.progress;
+      const progress = travel.progress;
+      // Keep the takeoff and landing within the same animation window.
+      // Cross the wall only after the base of the tile has cleared the stacks.
+      const t = clearance ? THREE.MathUtils.smoothstep(progress, ramp, 1 - ramp) : progress;
       point.copy(from).lerp(target, t);
-      point.y += Math.sin(t * Math.PI) * lift;
-      point.z += Math.sin(t * Math.PI) * lane;
+      point.y += Math.max(Math.sin(t * Math.PI) * lift,
+        clearance * Math.min(progress / ramp, 1, (1 - progress) / ramp));
+      const spread = Math.sin(t * Math.PI) * lane;
+      if (clearance) {
+        point.x += Math.cos(yaw) * spread;
+        point.z -= Math.sin(yaw) * spread;
+      } else point.z += spread;
       place(tile, point, fromYaw + turn * t,
         THREE.MathUtils.lerp(fromPitch, pitch, t), THREE.MathUtils.lerp(fromScale, scale, t));
     },

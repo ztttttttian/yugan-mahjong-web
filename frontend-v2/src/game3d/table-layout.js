@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { flatAngle, tileSize } from './tiles.js';
-import { handPosition, onGround, riverPosition, seatAngle, seatPoint } from './layout.js';
+import { handPosition, onGround, seatAngle, seatPoint } from './layout.js';
 import { stacksPerSide, wallSlots } from './wall-layout.js';
 
 export function wallSlot(index, layer = 0) {
@@ -31,10 +31,29 @@ function liveRiver(seat, index, count) {
   };
 }
 
-function meldBand(groups, side) {
+// Demo rivers share a central area inside the full wall. Reserve two rows
+// even when the river is empty so the first discard has a stable position.
+const demoRiverBands = [[1.68, 1.77], [2.93, 1.45], [2.05, 1.79], [2.93, 1.45]];
+function demoRiver(seat, index, count, portraitNearRiver) {
+  const columns = 9;
+  const rows = Math.max(2, Math.ceil(count / columns));
+  const near = seat === 0 && portraitNearRiver !== null;
+  const [inner, depthAvailable] = near ? [portraitNearRiver, 1.85] : demoRiverBands[seat];
+  const widthAvailable = near ? 5.65 : 4.25;
+  const width = tileSize.width + 0.07;
+  const depth = tileSize.height + 0.10;
+  const scale = Math.min(widthAvailable / (columns * width), depthAvailable / (rows * depth));
+  return {
+    point: seatPoint(seat, (index % columns - (columns - 1) / 2) * width * scale,
+      inner + (Math.floor(index / columns) + 0.5) * depth * scale),
+    scale,
+  };
+}
+
+function meldBand(groups, side, maxWidth = zones.meld.maxWidth) {
   const total = groups.reduce((sum, group) => sum + (group.hidden ? group.count : group.cards.length), 0);
   const spacing = 0.25;
-  const scale = Math.min(side ? 0.64 : 0.72, (zones.meld.maxWidth - spacing * Math.max(0, groups.length - 1)) / (Math.max(1, total) * 0.99));
+  const scale = Math.min(side ? 0.64 : 0.72, (maxWidth - spacing * Math.max(0, groups.length - 1)) / (Math.max(1, total) * 0.99));
   let start = (total * scale * 0.99 + spacing * Math.max(0, groups.length - 1)) / 2;
   return groups.map(group => {
     start -= (group.hidden ? group.count : group.cards.length) * scale * 0.99;
@@ -44,30 +63,32 @@ function meldBand(groups, side) {
   });
 }
 
-export function arrangement(snapshot, { camera, portrait, inset, height, baoDock }) {
+export function arrangement(snapshot, { camera, portrait, inset, baoDock }) {
   const entries = new Map();
   const add = (id, face, area, seat, point, yaw = 0, pitch = 0, scale = 1) =>
     entries.set(id, { id, face, area, seat, point, yaw, pitch, scale });
-  for (const slot of wallSlots(snapshot.wall, snapshot.demo ? 0 : snapshot.wallHead)) {
+  const displayLayout = snapshot.demo && !snapshot.dealLayout;
+  const portraitNearRiver = snapshot.demo && portrait ? onGround(camera, 0, 0.20).z : null;
+  for (const slot of wallSlots(snapshot.wall, displayLayout ? 0 : snapshot.wallHead)) {
     const { order, side, column, layer } = slot;
     const scattered = snapshot.wallPose === 'shuffle';
     const { radius, scale, step } = zones.wall;
-    const point = snapshot.demo ? (scattered ? shuffleSlot(order) : wallSlot(order, layer))
+    const point = displayLayout ? (scattered ? shuffleSlot(order) : wallSlot(order, layer))
       : seatPoint(side, (column - (stacksPerSide - 1) / 2) * step, radius, layer * tileSize.depth * scale);
     // Live shuffle shows the anonymous stacks entering the perimeter from the center.
-    if (!snapshot.demo && scattered) { point.x *= 0.85; point.z *= 0.85; }
+    if (!displayLayout && scattered) { point.x *= 0.85; point.z *= 0.85; }
     add('@wall-' + order, null, 'wall', null, point,
-      snapshot.demo ? (scattered ? 0.32 * Math.sin(order * 2.4) : 0) : seatAngle(side),
-      -flatAngle, snapshot.demo ? (scattered ? 0.64 : 0.83) : scale);
+      displayLayout ? (scattered ? 0.32 * Math.sin(order * 2.4) : 0) : seatAngle(side),
+      -flatAngle, displayLayout ? (scattered ? 0.64 : 0.83) : scale);
   }
   // Center the remaining concealed hand, independently of its exposed melds.
-  const handLayout = snapshot.demo ? undefined : {
+  const handLayout = displayLayout ? undefined : {
     count: snapshot.own.length,
     hasDrawn: Boolean(snapshot.drawnId && snapshot.own.at(-1)?.id === snapshot.drawnId),
   };
   snapshot.own.forEach(({ id, face }, index) => {
     const drawn = snapshot.drawnId === id && index === snapshot.own.length - 1;
-    const slot = snapshot.demo && drawn ? 13 : index;
+    const slot = displayLayout && drawn ? 13 : index;
     const { point, pitch, scale } = handPosition(camera, portrait, slot, inset, drawn, handLayout);
     add(id, face, 'hand', 0, point, 0, pitch, scale);
   });
@@ -84,33 +105,25 @@ export function arrangement(snapshot, { camera, portrait, inset, height, baoDock
     }
   }
   snapshot.rivers.forEach((river, seat) => river.forEach(({ id, face }, index) => {
-    const compact = snapshot.demo ? null : liveRiver(seat, index, river.length);
-    const point = compact?.point ?? riverPosition(seat, index);
-    if (snapshot.demo && seat === 0 && portrait) point.z += onGround(camera, 0, 0.04).z - riverPosition(0, 0).z;
-    add(id, face, 'river', seat, point, seatAngle(seat), flatAngle, compact?.scale ?? 0.82);
+    const { point, scale } = snapshot.demo ? demoRiver(seat, index, river.length, portraitNearRiver)
+      : liveRiver(seat, index, river.length);
+    add(id, face, 'river', seat, point, seatAngle(seat), flatAngle, scale);
   }));
   snapshot.melds.forEach((groups, seat) => {
-    const band = snapshot.demo ? null : meldBand(groups, seat % 2);
+    const side = seat % 2 === 1;
+    const band = meldBand(groups, side, snapshot.demo ? 7.55 : undefined);
+    // In portrait the near river and melds sit between the status display and the hand.
+    const radius = snapshot.demo ? (seat === 0 && portrait ? onGround(camera, 0, 0.015).z : [4.12, 4.97, 4.72, 4.97][seat])
+      : side ? zones.meld.sideRadius : zones.meld.radius;
     groups.forEach((group, index) => {
-    const cards = group.hidden
-      ? Array.from({ length: group.count }, (_, i) => ({ id: '@kong-' + seat + '-' + index + '-' + i, face: null }))
-      : group.cards;
-    cards.forEach(({ id, face }, i) => {
-      const side = seat % 2 === 1;
-      let x = (side ? -0.8 + index * 3.3 : index === 0 ? 5.15 : -4.5 + (index - 1) * 3.32) + i * 0.82;
-      let z = side ? 6.53 : 4.52;
-      if (seat === 0 && portrait) {
-        x = (index === 0 ? 2.6 : -5.6 + (index - 1) * 3.35) + i * 0.78;
-        z = onGround(camera, 0, 0.04).z - 0.6;
-      } else if (seat === 0 && height <= 510) z = 3.72;
-      let scale = 0.82;
-      if (band) {
-        scale = band[index].scale;
-        x = band[index].x + i * scale * 0.99;
-        z = side ? zones.meld.sideRadius : zones.meld.radius;
-      }
-      add(id, face, 'meld', seat, seatPoint(seat, x, z), seatAngle(seat), face ? flatAngle : -flatAngle, scale);
-    });
+      const cards = group.hidden
+        ? Array.from({ length: group.count }, (_, i) => ({ id: '@kong-' + seat + '-' + index + '-' + i, face: null }))
+        : group.cards;
+      const { x, scale } = band[index];
+      cards.forEach(({ id, face }, i) => {
+        add(id, face, 'meld', seat, seatPoint(seat, x + i * scale * 0.99, radius),
+          seatAngle(seat), face ? flatAngle : -flatAngle, scale);
+      });
     });
   });
   if (snapshot.winningGroups?.length) {
@@ -164,6 +177,7 @@ export function arrangement(snapshot, { camera, portrait, inset, height, baoDock
       }
     }
   }
+  // This labeled position displays the active bao, separate from the wall indicator.
   if (snapshot.bao) add('@bao', snapshot.bao, 'bao', null, baoDock, 0, flatAngle, 0.82);
   return entries;
 }

@@ -1,10 +1,12 @@
 import { gsap } from 'gsap';
 import * as THREE from 'three';
 import { claimTypes } from '../adapters/public-events.js';
-import { flatAngle } from './tiles.js';
+import { flatAngle, tileSize } from './tiles.js';
 import { place, seatAngle, seatPoint } from './layout.js';
-import { wallSlot } from './table-layout.js';
+import { wallSlot, zones } from './table-layout.js';
 import { moveTile, rollDice } from './motion.js';
+import { moveDemoDealTile } from './demo-deal-motion.js';
+import { fourBaoDrop, fourBaoScale } from './demo-four-bao.js';
 
 const delays = { OPEN: 0.2, FOUR_BAO: 0.88, HU: 0.78, DRAWN: 0.72, SETTLE: 0.58, PREPARE: 0.01 };
 
@@ -20,12 +22,13 @@ function dealOffsets(after, dealer, sources) {
   let taken = 0;
   return new Map(group.flatMap((entries, pack) => entries.map((entry, i) => {
     const slot = sources[taken++];
-    return [entry.id, { time: pack * 0.105 + i * 0.022, slot, taken,
+    const batchTime = pack * 0.105;
+    return [entry.id, { time: batchTime + i * 0.022, batchTime, slot, taken, pack, index: i, groupSize: entries.length,
       source: slot?.point ?? wallSlot(10 + (pack * 4 + i) % 10) }];
   })));
 }
 
-export function animateBatch({ before, after, batch, get, entries, temporary, dice, invalidate, emit, done, wallProgress }) {
+export function animateBatch({ before, after, batch, get, entries, temporary, dice, invalidate, emit, done, wallProgress, portrait = false, fourBao }) {
   const first = batch.events[0];
   const type = first.type;
   const track = gsap.timeline({ paused: true, onComplete: done, onUpdate: invalidate });
@@ -36,6 +39,9 @@ export function animateBatch({ before, after, batch, get, entries, temporary, di
   const rackSources = Array.from({ length: 4 }, (_, seat) =>
     removals.filter(entry => entry.area === 'rack' && entry.seat === seat));
   const drawSource = wallSources[0];
+  const demoWall = batch.snapshot.demo && batch.snapshot.dealLayout;
+  const clearance = demoWall ? 2 * tileSize.depth * zones.wall.scale + 0.12 : 0;
+  const outsideWall = point => Math.max(Math.abs(point.x), Math.abs(point.z)) > zones.wall.radius;
   const typesWithTravel = type !== 'PREPARE' && type !== 'DICE';
   for (const entry of removals) {
     const prior = entries.get(entry.id);
@@ -58,7 +64,8 @@ export function animateBatch({ before, after, batch, get, entries, temporary, di
         track.call(wallProgress, [batch.snapshot.wall + wallSources.length - deal.taken], deal.time);
       }
       track.set(tile.root, { visible: true }, deal.time);
-      moveTile(track, tile, target.point, target.yaw, target.pitch, target.scale, deal.time, 0.46, 0.73);
+      if (demoWall) moveDemoDealTile(track, tile, target, deal, 0.46, deal.taken === movingDeal.size, portrait);
+      else moveTile(track, tile, target.point, target.yaw, target.pitch, target.scale, deal.time, 0.46, 0.73);
       continue;
     }
     if (!typesWithTravel) continue;
@@ -73,7 +80,7 @@ export function animateBatch({ before, after, batch, get, entries, temporary, di
         pitch = removed.pitch;
       } else if (target.area === 'wall') {
         const index = Number(target.id.slice(6));
-        source = batch.snapshot.demo
+        source = batch.snapshot.demo && !batch.snapshot.dealLayout
           ? new THREE.Vector3((index % 5 - 2) * 0.81, Math.floor(index / 10) * 0.53, -5.65 + (index % 2) * 0.96)
           : target.point.clone().multiply(new THREE.Vector3(0.72, 1, 0.72));
       }
@@ -85,8 +92,10 @@ export function animateBatch({ before, after, batch, get, entries, temporary, di
       prior?.area === target.area ? 0.06 : 0.84;
     const lane = type === 'SORT' ? (target.point.x > tile.root.position.x ? -0.68 : -0.08) : 0;
     const time = isClaim ? groupIndex++ * 0.065 : target.area === 'wall' ? (groupIndex++ % 10) * 0.023 : 0;
+    const crossesWall = target.area !== 'wall' &&
+      ((!prior && drawSource) || outsideWall(tile.root.position) !== outsideWall(target.point));
     moveTile(track, tile, target.point, target.yaw, target.pitch, target.scale, time,
-      type === 'SORT' ? 0.36 : target.area === 'wall' ? 0.52 : 0.58, lift, lane);
+      type === 'SORT' ? 0.36 : target.area === 'wall' ? 0.52 : 0.58, lift, lane, crossesWall ? clearance : 0);
   }
 
   if (type === 'REVEAL_BAO' && batch.snapshot.indicator) {
@@ -94,25 +103,42 @@ export function animateBatch({ before, after, batch, get, entries, temporary, di
     if (target) {
       const bao = entries.get(target.id);
       bao.root.visible = false;
-      const indicator = temporary(batch.snapshot.indicator.face);
+      const indicator = temporary(batch.snapshot.indicator.face, first.demo ? batch.snapshot.indicator.id : null);
       const start = drawSource?.point ?? wallSlot(13);
       place(indicator, start, 0, -flatAngle, 0.82);
       const display = target.point.clone();
-      moveTile(track, indicator, display, 0, flatAngle, 0.82, 0, 0.67, 0.8);
+      moveTile(track, indicator, display, 0, flatAngle, 0.82, 0, 0.67, 0.8, 0, clearance);
       track.set(indicator.root, { visible: false }, 0.86);
       track.set(bao.root, { visible: true }, 0.86);
     }
   }
-  if (type === 'FOUR_BAO') (first.publicCards || []).forEach(({ face }, i) => {
-    const shown = temporary(face);
-    const position = seatPoint(first.seat, (i - 1.5) * 0.72, first.seat ? 6 : 4.53);
-    place(shown, position, seatAngle(first.seat), flatAngle, 0.7);
-  });
+  if (type === 'FOUR_BAO' && (!first.demo || fourBao)) {
+    const reference = first.demo && entries.get('@bao');
+    // Show the four physical tiles alone during the demonstration.
+    if (reference && first.publicCards?.length === 4) reference.root.visible = false;
+    (first.publicCards || []).forEach(({ id, face, renderId }, i) => {
+      const original = first.demo && entries.get(renderId);
+      const showingOriginal = original?.face === face;
+      if (original && !showingOriginal) original.root.visible = false;
+      const shown = showingOriginal ? original : temporary(face, first.demo ? id : null);
+      if (first.demo) {
+        shown.markBao(false);
+        const position = fourBao.points[i];
+        const start = position.clone();
+        start.y += fourBaoDrop;
+        place(shown, start, 0, flatAngle, fourBaoScale);
+        track.to(shown.root.position, { y: position.y, duration: 0.22, ease: 'power2.out' }, 0);
+      } else {
+        const position = seatPoint(first.seat, (i - 1.5) * 0.72, first.seat ? 6 : 4.53);
+        place(shown, position, seatAngle(first.seat), flatAngle, 0.7);
+      }
+    });
+  }
 
   let length = Math.max(track.duration(), delays[type] ?? 0.12);
   for (const [index, event] of batch.events.entries()) {
     const time = index === 0 ? 0 : Math.min(length, index * 0.31);
-    track.call(emit, [event], time);
+    track.call(emit, [event.type === 'FOUR_BAO' && fourBao ? { ...event, caption: fourBao.caption } : event], time);
     if (event.type === 'FLY_BAO') length = Math.max(length, time + 0.49);
   }
   track.to({}, { duration: 0 }, length);

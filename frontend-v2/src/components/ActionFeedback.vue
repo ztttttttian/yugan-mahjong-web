@@ -27,7 +27,8 @@ onBeforeUnmount(() => track?.kill());
 </script>
 
 <template>
-  <div v-show="visible" class="table-cue" :data-seat="cue?.seat ?? 'center'" aria-hidden="true">
+  <div v-show="visible" class="table-cue" :data-seat="cue?.seat ?? 'center'" aria-hidden="true"
+    :style="cue?.caption ? { left: cue.caption.left + 'px', top: cue.caption.top + 'px', translate: '-50% -100%' } : undefined">
     <strong ref="node">{{ cue?.label }}</strong>
   </div>
 </template>
