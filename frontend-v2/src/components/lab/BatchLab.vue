@@ -1,4 +1,5 @@
 <script setup>
+import {randomId} from "../../utils/random-id.js";
 import { computed, onBeforeUnmount, ref, shallowRef, watch } from 'vue';
 import { buildVersion, settings, strategyNames, summarize, windNames } from '../../lab/batch.js';
 import { download, localRecords, roundsCsv, storeRecords, summaryCsv } from '../../lab/export.js';
@@ -66,7 +67,7 @@ function begin(input = form.value) {
     const config = settings(input);
     fault.value = '';
     comparison.value = '';
-    record.value = { id: crypto.randomUUID(), status:'running', config, rows: [], version: buildVersion, elapsedMs: 0 };
+    record.value = { id: randomId(), status:'running', config, rows: [], version: buildVersion, elapsedMs: 0 };
     start('start', { config });
   } catch (error) { fault.value = error.message; }
 }
@@ -99,7 +100,7 @@ async function importRecord(event) {
       ['win', 'draw', 'limit', 'error'].includes(row.status) &&
       (['limit', 'error'].includes(row.status) || row.scores?.length === 4 && row.decisions?.length === 4 &&
         row.winners?.every(seat => Number.isInteger(seat) && seat >= 0 && seat < 4)))) throw Error('逐局字段无效。');
-    record.value = { ...data, config, id: crypto.randomUUID(), status: data.status === 'cancelled' ? 'cancelled' : 'finished',
+    record.value = { ...data, config, id: randomId(), status: data.status === 'cancelled' ? 'cancelled' : 'finished',
       imported: true, summary: summarize(data.rows) };
     remember(record.value);
   } catch (error) { fault.value = '无法导入 · ' + error.message; }

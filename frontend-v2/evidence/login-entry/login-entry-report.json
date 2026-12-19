@@ -1,0 +1,44 @@
+{
+  "passed": true,
+  "base": "http://127.0.0.1:5174/",
+  "loginEntries": 2,
+  "views": [
+    {
+      "width": 1440,
+      "height": 900,
+      "visibleHeader": true,
+      "headerOpensLogin": true,
+      "mainOpensLogin": true
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "visibleHeader": true,
+      "headerOpensLogin": true,
+      "mainOpensLogin": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "visibleHeader": true,
+      "headerOpensLogin": true,
+      "mainOpensLogin": true
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "visibleHeader": true,
+      "headerOpensLogin": true,
+      "mainOpensLogin": true
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "visibleHeader": true,
+      "headerOpensLogin": true,
+      "mainOpensLogin": true
+    }
+  ],
+  "accountApi": true,
+  "project": "c3b34253aba1a8af"
+}

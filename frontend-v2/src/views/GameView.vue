@@ -194,7 +194,7 @@ onMounted(async () => {
     failure.value = '无法打开当前牌桌。你的存档仍可从首页查看。';
   }
 });
-watch([() => preferences.motion, skipOpening], ([motion, skipping]) => table?.setMotion(motion && !skipping));
+watch([() => preferences.motion, skipOpening], ([motion, skipping]) => table?.setMotion(motion && !skipping, { playOpening: !skipping }));
 watch(() => current.value?.phase, phase => {
   if (!opening.has(phase)) skipOpening.value = false;
 });

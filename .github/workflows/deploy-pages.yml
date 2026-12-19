@@ -1,6 +1,7 @@
 name: Deploy Mahjong to GitHub Pages
 
 on:
+  workflow_dispatch:
   push:
     branches:
       - feature/frontend-experience
@@ -36,7 +37,16 @@ jobs:
 
       - name: Build frontend
         working-directory: frontend-v2
-        run: npm run build -- --base=/yugan-mahjong-web/
+        env:
+          VITE_PAGES_SITE: 'true'
+          VITE_ONLINE_APP_URL: ${{ vars.ONLINE_APP_URL }}
+        run: |
+          npm run build -- --base=/yugan-mahjong-web/
+          node scripts/write-deployment.mjs
+
+      - name: Verify game and account tests
+        working-directory: frontend-v2
+        run: node --test tests/*.test.mjs
 
       - name: Setup GitHub Pages
         uses: actions/configure-pages@v6
@@ -65,3 +75,18 @@ jobs:
         uses: actions/deploy-pages@v5
         with:
           artifact_name: github-pages
+
+      - name: Verify published website revision
+        env:
+          SITE_URL: ${{ steps.deployment.outputs.page_url }}
+          EXPECTED_SHA: ${{ github.sha }}
+        run: |
+          node --input-type=module <<'JS'
+          const url=new URL('deployment.json',process.env.SITE_URL);
+          url.searchParams.set('v',process.env.EXPECTED_SHA);
+          for(let attempt=0;attempt<30;attempt++){
+            try{const res=await fetch(url,{signal:AbortSignal.timeout(8000),headers:{'Cache-Control':'no-cache'}});if(res.ok){const data=await res.json();if(data.commit===process.env.EXPECTED_SHA){console.log('Published revision verified: '+data.commit);process.exit(0);}}}catch{}
+            await new Promise(resolve=>setTimeout(resolve,5000));
+          }
+          throw Error('Published website does not match this commit yet');
+          JS

@@ -12,3 +12,16 @@
 !/evidence/stage-five/advice-390x844.png
 !/evidence/stage-five/advice-844x390.png
 !/evidence/ai-algorithms/03-setup-2048x1232.png
+
+# Accounts, sessions and private replay files
+/server/data/
+
+# Machine-specific integration notes and generated import fixtures
+/evidence/login-entry/integration.json
+/evidence/login-entry/online/import-fixture.json
+
+# Keep public summaries; other login checks remain local
+/evidence/login-entry/**
+!/evidence/login-entry/login-entry-report.json
+!/evidence/login-entry/online/
+!/evidence/login-entry/online/report.json

@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "browsers": 2,
+  "code": "ZSN4W4",
+  "opening": [
+    "DICE",
+    "SHUFFLE",
+    "STACK",
+    "DEAL",
+    "REVEAL_BAO",
+    "SORT"
+  ],
+  "openingMs": 14919,
+  "diceSamples": 48,
+  "base": "http://127.0.0.1:5184/",
+  "diceResultHeld": true,
+  "privateHands": true,
+  "doubleClickSynchronized": true,
+  "imported": 1,
+  "otherAccountRecords": 0,
+  "relogin": true
+}

@@ -148,7 +148,7 @@ export function createTable(host, handlers, { live = false } = {}) {
     inset = 2 * safeBottom / height;
     portrait = frameTable(camera, width, height, safeBottom);
     props.extend(portrait ? Math.max(0, handPosition(camera, portrait, 13, inset).point.z - 7.8) : 0);
-    if (queue.busy) skip();
+    if (queue.busy && !queue.activeOpening) skip();
     else queue.refresh();
     const center = screenPoint(new THREE.Vector3(0, 0, 1.46), camera, stage.size);
     const west = screenPoint(new THREE.Vector3(6.62, 1.3, -7.35), camera, stage.size);
@@ -356,7 +356,7 @@ export function createTable(host, handlers, { live = false } = {}) {
     const point = new THREE.Vector3();
     return {
       ...stage.profile(), width, height, portrait, graphics: stage.graphics, texturesReady: tiles.texturesReady,
-      snapshot: queue.current, goalRevision: queue.desired.revision, busy: queue.busy,
+      snapshot: queue.current, goalRevision: queue.desired.revision, busy: queue.busy, animationType: queue.activeType,
       visibleModels: [...entries.values(), ...effects].filter(tile => tile.root.visible).length,
       unknownRackFaces: [...entries].filter(([id, tile]) => /^@(rack|wall|kong)-/.test(id) && tile.face !== null).length,
       ...(queue.current.demo ? {
@@ -432,9 +432,9 @@ export function createTable(host, handlers, { live = false } = {}) {
     },
     pause: queue.pause, resume: queue.resume,
     setSpeed: queue.setSpeed,
-    setMotion(value) {
+    setMotion(value, options) {
       motion = value;
-      queue.setMotion(value);
+      queue.setMotion(value, options);
       if (!value) {
         queue.refresh();
         handlers.clearFeedback?.();

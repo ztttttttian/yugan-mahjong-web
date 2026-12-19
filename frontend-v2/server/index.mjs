@@ -1,0 +1,10 @@
+import {createServer} from 'node:http';
+import {readFileSync,existsSync,statSync} from 'node:fs';
+import {resolve,extname,sep} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {createService} from './app.mjs';
+const root=fileURLToPath(new URL('../dist/',import.meta.url)),service=createService({dataDir:process.env.MAHJONG_DATA_DIR});
+const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json','.png':'image/png','.svg':'image/svg+xml','.woff2':'font/woff2','.mp3':'audio/mpeg','.wav':'audio/wav'};
+const server=createServer(async(req,res)=>{try{if(await service.handle(req,res))return;let path=resolve(root,'.'+decodeURIComponent(new URL(req.url,'http://local').pathname));if(path!==resolve(root)&&!path.startsWith(resolve(root)+sep)){res.writeHead(403);res.end();return;}if(!existsSync(path)||!statSync(path).isFile())path=resolve(root,'index.html');if(!existsSync(path)){res.writeHead(503,{'Content-Type':'text/plain; charset=utf-8'});res.end('请先执行 npm run build');return;}res.writeHead(200,{'Content-Type':mime[extname(path)]??'application/octet-stream','X-Content-Type-Options':'nosniff'});res.end(readFileSync(path));}catch{res.writeHead(500);res.end('服务暂时不可用');}});
+const port=Number(process.env.PORT??5174);server.listen(port,process.env.HOST??'0.0.0.0',()=>console.log('临桌多人牌局：http://localhost:'+port));
+for(const signal of ['SIGINT','SIGTERM'])process.on(signal,()=>{service.close();server.close(()=>process.exit());});

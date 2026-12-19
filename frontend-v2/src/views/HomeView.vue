@@ -8,6 +8,7 @@ import { algorithms } from '../ai/catalog.js';
 import HomeHero from '../components/HomeHero.vue';
 import SettingsDialog from '../components/SettingsDialog.vue';
 import { usePreferences } from '../stores/preferences.js';
+import {account,ensureAccount} from '../online/client.js';
 
 const settings = ref(null);
 const saves = ref([]);
@@ -23,7 +24,7 @@ const preferences = usePreferences();
 const links = [
   { to:'/rules', label:'玩法教学', icon:BookOpen },
   { to:'/algorithm', label:'算法实验室', icon:FlaskConical },
-  { to:'/history', label:'历史记录', icon:History },
+  { to:'/history', label:'棋谱导入与历史', icon:History },
 ];
 function refresh() {
   try {
@@ -62,6 +63,7 @@ async function remove() {
   } finally { deleting.value = false; }
 }
 onMounted(async () => {
+  void ensureAccount();
   window.addEventListener('storage', changed);
   try {
     ({ storage } = await import('../adapters/browser-game.js'));
@@ -78,6 +80,7 @@ onBeforeUnmount(() => window.removeEventListener('storage', changed));
 <template>
   <main class="home-screen">
     <header class="home-header">
+      <GameButton to="/login" :variant="account.user ? 'secondary' : 'primary'" class="home-account" data-account-entry="header">{{account.user ? '我的账号' : '登录 / 注册'}}</GameButton>
       <GameButton variant="quiet" aria-label="设置" @click="settings.open($event.currentTarget)"><Settings :size="21" aria-hidden="true" />设置</GameButton>
     </header>
 
@@ -89,6 +92,8 @@ onBeforeUnmount(() => window.removeEventListener('storage', changed));
           <p>余干麻将</p>
         </div>
         <div class="home-actions">
+          <GameButton to="/login" class="home-login-entry" data-account-entry="main"><span>{{account.user ? '我的账号' : '登录 / 注册'}}</span><small>{{account.user ? account.user.nickname : '保存棋谱 · 好友联机'}}</small></GameButton>
+          <GameButton to="/rooms" class="online-room-entry">联机牌局 · 与好友同桌</GameButton>
           <GameButton to="/setup" variant="primary" class="start-game">开始游戏 <ArrowRight :size="23" aria-hidden="true" /></GameButton>
           <GameButton :disabled="!saves.length" class="resume-game" @click="openPicker">
             <CirclePlay :size="23" aria-hidden="true" />继续对局

@@ -1,0 +1,12 @@
+.git
+**/node_modules
+**/dist
+**/evidence
+**/server/data
+**/.env
+**/.env.*
+**/*.log
+.codex
+.agents
+.aws
+.openai

@@ -68,6 +68,7 @@ export function rollDice(timeline, dice, values) {
       },
     }, index * 0.08);
   });
+  timeline.to({}, { duration: 1 });
 }
 
 export const selectionMotion = (tile, target, motion, invalidate) => {

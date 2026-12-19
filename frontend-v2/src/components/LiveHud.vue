@@ -7,7 +7,7 @@ import { usePreferences } from '../stores/preferences.js';
 import SettingsDialog from './SettingsDialog.vue';
 import TableMenuButton from './ui/TableMenuButton.vue';
 
-defineProps({
+const props=defineProps({
   current: Object, visual: Object, selected: String, adviceOpen: Boolean, canHint: Boolean, hintPending: Boolean,
   busy: Boolean, status: String, ready: Boolean, terminal: Object,
 });
@@ -16,6 +16,7 @@ const menu = ref(false);
 const settings = ref(null);
 const preferences = usePreferences();
 const base = import.meta.env.BASE_URL;
+const windAt=index=>props.current?.snapshot?.winds?.[index]??seats[index].wind;
 const labels = { CHOW: '吃', PONG: '碰', KONG: '杠', HU: '胡', PASS: '过', REVEAL_FOUR: '亮四宝' };
 function avatar(seat, nickname) { return (seats.find(item => item.name === nickname) ?? seat).avatar; }
 function actionLabel(action, phase) {
@@ -32,7 +33,7 @@ function actionLabel(action, phase) {
     <TableMenuButton :expanded="menu" @click="menu = !menu" />
     <div class="header-actions">
       <button v-if="busy" class="icon-button" aria-label="跳过动画" @click="$emit('skip')">跳过</button>
-      <button v-if="current && !current.review" class="icon-button" :aria-label="current.paused ? '继续游戏' : '暂停游戏'"
+      <button v-if="current && !current.review && current.canPause !== false" class="icon-button" :aria-label="current.paused ? '继续游戏' : '暂停游戏'"
         @click="$emit('pause')">{{ current.paused ? '继续' : '暂停' }}</button>
     </div>
     <section v-if="menu" class="table-panel game-menu" aria-label="对局菜单">
@@ -46,7 +47,7 @@ function actionLabel(action, phase) {
   <div v-for="(seat, index) in seats" :key="index" class="player"
     :class="['player-' + index, { 'is-acting': visual?.turn === index }]">
     <div class="player-portrait">
-      <img :src="base + 'avatars/' + avatar(seat, visual?.players?.[index]?.nickname) + '.svg'" alt=""><span class="wind">{{ seat.wind }}</span>
+      <img :src="base + 'avatars/' + avatar(seat, visual?.players?.[index]?.nickname) + '.svg'" alt=""><span class="wind">{{ windAt(index) }}</span>
     </div>
     <div class="player-copy">
       <div class="player-name"><strong>{{ visual?.players?.[index]?.nickname || seat.name }}</strong>
@@ -60,7 +61,7 @@ function actionLabel(action, phase) {
   </div>
   <div v-if="visual" class="center-note">
     <strong>{{ visual.roundText }}</strong><span>余 {{ visual.remaining }} 张<span v-if="visual.bao"> · {{ names[visual.bao] }}宝牌</span>
-    <span v-if="visual.turn !== null"> · {{ seats[visual.turn].wind }}家行动</span></span>
+    <span v-if="visual.turn !== null"> · {{ windAt(visual.turn) }}家行动</span></span>
   </div>
   <div v-if="current && !$slots.prompt" class="status-line live-status" data-live-status role="status"
     :class="{ 'has-ting': current.waits?.length && !current.review }">{{ current.paused ? '对局已暂停' : status || current.status }}</div>

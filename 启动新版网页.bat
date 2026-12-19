@@ -1,6 +1,6 @@
 @echo off
 setlocal DisableDelayedExpansion
-set "YUGAN_V2_URL=http://localhost:5174/?v=20261214-wind-groups#/home"
+set "YUGAN_V2_URL=http://localhost:5174/?v=accounts-rooms-entry-1#/home"
 
 pushd "%~dp0frontend-v2" 2>nul
 if errorlevel 1 goto missing_project
@@ -17,7 +17,7 @@ call npm.cmd --version >nul 2>nul
 if errorlevel 1 goto missing_npm
 
 rem Check for this game's Vite app before attempting to use the fixed port.
-node.exe -e "const base='http://127.0.0.1:5174'; const get=path=>fetch(base+path,{signal:AbortSignal.timeout(2500),redirect:'manual',headers:{connection:'close'}}); get('/').then(async response=>{const html=await response.text(); if(!response.ok||!html.includes('/@vite/client')||!html.includes('/src/main.js'))return 2; const main=await get('/src/main.js'); return main.ok&&(await main.text()).includes('views/HomeView.vue')?0:2},()=>1).catch(()=>2).then(code=>{process.exitCode=code})"
+node.exe -e "const base='http://127.0.0.1:5174'; const get=path=>fetch(base+path,{signal:AbortSignal.timeout(2500),redirect:'manual',headers:{connection:'close'}}); get('/').then(async response=>{const html=await response.text(); if(!response.ok||!html.includes('/@vite/client')||!html.includes('/src/main.js'))return 2; const main=await get('/src/main.js'); if(!main.ok||!(await main.text()).includes('views/AccountView.vue'))return 2; const health=await get('/api/health'); if(!health.ok)return 2; const data=await health.json(); const project=require('node:crypto').createHash('sha256').update(require('node:path').resolve(process.cwd()).toLowerCase()).digest('hex').slice(0,16); return data.ok&&data.seats===4&&data.project===project?0:2},()=>1).catch(()=>2).then(code=>{process.exitCode=code})"
 if errorlevel 2 goto port_in_use
 if not errorlevel 1 goto open_existing
 
@@ -61,8 +61,8 @@ goto fail_in_project
 echo ERROR: npm.cmd could not run. Check your Node.js installation and PATH.
 goto fail_in_project
 :port_in_use
-echo ERROR: Port 5174 is already in use by a different service.
-echo Stop that service and run this launcher again.
+echo ERROR: Port 5174 is running a different folder or an older webpage.
+echo Close the previous server window, then run this launcher again.
 goto fail_in_project
 :install_failed
 echo ERROR: Frontend dependencies are incomplete. See the installation or validation error above.

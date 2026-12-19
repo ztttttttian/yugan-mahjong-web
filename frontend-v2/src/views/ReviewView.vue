@@ -172,6 +172,7 @@ onMounted(async () => {
   try {
     const item = await history.get(String(route.query.id || ''));
     if (!item) throw Error('找不到这份棋谱。');
+    perspective.value = item.viewerSeat ?? 0;
     const opened = await request('open', { record: item });
     if (destroyed) return;
     data.value = opened;
@@ -199,7 +200,7 @@ onBeforeUnmount(() => {
   <main class="review-page">
     <CloseButton class="history-close" :to="closeTo" light />
     <header class="review-heading"><h1 data-page-title tabindex="-1">对局复盘</h1>
-      <span v-if="data">第 {{ data.result.round }} 局 · {{ data.result.title }} · {{ data.publicRecord.source === 'import' ? '导入棋谱' : '真实本机对局' }}</span></header>
+      <span v-if="data">第 {{ data.result.round }} 局 · {{ data.result.title }} · {{ data.publicRecord.source === 'import' ? '导入棋谱' : data.publicRecord.source === 'online' ? '联机对局' : '真实本机对局' }}</span></header>
     <p v-if="error" class="review-message" role="alert">{{ error }}</p>
     <p v-else-if="!data" class="review-message">正在校验已提交动作…</p>
     <template v-if="data">

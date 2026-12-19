@@ -1,5 +1,6 @@
 import { HISTORY } from '../adapters/game-storage.js';
 import { seal } from './archive.js';
+import {account,ensureAccount,request} from '../online/client.js';
 
 const dbName = 'lintable.v2.history';
 const collection = 'rounds';
@@ -29,7 +30,7 @@ async function transaction(mode, run) {
   });
 }
 
-export const history = {
+const localHistory = {
   list: async () => (await transaction('readonly', store => store.getAll())).filter(row => !row.deleted),
   get: async id => {
     const value = await transaction('readonly', store => store.get(id));
@@ -51,7 +52,17 @@ export const history = {
   }),
 };
 
+export const history = {
+ async list(){await ensureAccount();return account.user?(await request('records')).records:localHistory.list();},
+ async get(id){await ensureAccount();return account.user?(await request('records/'+encodeURIComponent(id))).record:localHistory.get(id);},
+ async add(record){await ensureAccount();return account.user?request('records',{method:'POST',body:{record,source:record.source==='local'?'local':'import'}}):localHistory.add(record);},
+ async remove(id){await ensureAccount();return account.user?request('records/'+encodeURIComponent(id),{method:'DELETE'}):localHistory.remove(id);},
+ async clear(){await ensureAccount();return account.user?request('records',{method:'DELETE'}):localHistory.clear();},
+};
+
 export async function migrateResults(api, storage = localStorage) {
+  await ensureAccount();
+  if(account.user)return 0;
   let invalid = 0;
   const saved = Array.from({ length: storage.length }, (_, index) => storage.key(index))
     .filter(key => key?.startsWith(HISTORY));

@@ -192,12 +192,12 @@ export function createProps(scene, ivory, demo, seats) {
     }
     return cube;
   });
-  return { dice, baoDock, updateDisplay({ remaining, turn, roundText = demo.round }) {
-    const signature = remaining + ':' + turn + ':' + roundText;
+  return { dice, baoDock, updateDisplay({ remaining, turn, roundText = demo.round, winds }) {
+    const signature = remaining + ':' + turn + ':' + roundText + ':' + (winds?.join('')??'');
     if (signature === lastDisplay) return;
     lastDisplay = signature;
     const canvas = display.image;
-    paintCompass(canvas.getContext('2d'), canvas.width, canvas.height, { round: roundText, remaining, turn }, seats);
+    paintCompass(canvas.getContext('2d'), canvas.width, canvas.height, { round: roundText, remaining, turn }, winds?.length===4?seats.map((seat,index)=>({...seat,wind:winds[index]})):seats);
     display.needsUpdate = true;
   }, extend(extraDepth) {
     rim.position.z = trim.position.z = surface.position.z = extraDepth / 2;

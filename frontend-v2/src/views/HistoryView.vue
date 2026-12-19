@@ -10,6 +10,8 @@ import { importEnvelope, maxBytes } from '../replay/archive.js';
 import { useReplayWorker } from '../replay/useReplayWorker.js';
 import { exportRound } from '../replay/export.js';
 import './history.css';
+import {account} from '../online/client.js';
+import {reviewForSeat} from '../online/review-perspective.js';
 
 const list = shallowRef([]);
 const visible = shallowRef(null);
@@ -28,7 +30,7 @@ const capacity = ref('');
 const { request, stop } = useReplayWorker();
 const periodDays = { week: 7, month: 30 };
 const time = timestamp => timestamp ? new Date(timestamp).toLocaleString('zh-CN', { hour12: false }) : '时间未记录';
-const resultKind = item => item.result.kind === 'draw' ? 'draw' : item.result.winners.includes(0) ? 'won' : 'lost';
+const resultKind = item => item.result.kind === 'draw' ? 'draw' : item.result.winners.includes(item.viewerSeat??0) ? 'won' : 'lost';
 const matches = computed(() => list.value.filter(item => (!mode.value || item.difficulty === mode.value) &&
   (!outcome.value || resultKind(item) === outcome.value) && (!ending.value || item.result.title === ending.value) &&
   (!period.value || item.endedAt && item.endedAt >= Date.now() - periodDays[period.value] * 86400000)).sort((a,b) =>
@@ -37,10 +39,10 @@ const endings = computed(() => [...new Set(list.value.map(item => item.result.ti
 const stats = computed(() => {
   const total = { games: 0, won: 0, lost: 0, draw: 0, points: 0, scored: 0, imported: 0, examples: 0 };
   for (const item of list.value) {
-    if (item.source === 'local') {
+    if (item.source === 'local' || item.source === 'online') {
       total.games++;
       total[resultKind(item)]++;
-      const delta = item.result.players[0].delta;
+      const delta = item.result.players[item.viewerSeat??0].delta;
       if (Number.isFinite(delta)) { total.scored++; total.points += delta; }
     } else if (item.source === 'import') total.imported++;
     else total.examples++;
@@ -50,6 +52,7 @@ const stats = computed(() => {
 const winRate = computed(() => stats.value.games ? (stats.value.won / stats.value.games).toLocaleString('zh-CN', {
   style: 'percent', maximumFractionDigits: 1,
 }) : '—');
+async function exportItem(item){try{const record=await history.get(item.id);exportRound(record,'json');}catch(error){notice.value=error.message;}}
 const labels = { casual: '休闲', challenge: '挑战' };
 const outcomes = { won: '胜利', lost: '失败', draw: '流局' };
 function sign(value) { return Number.isFinite(value) ? value > 0 ? '+' + value : value : '—'; }
@@ -86,7 +89,7 @@ async function loadFile(event) {
   finally { importing.value = false; stop(); }
 }
 function show(item, trigger) {
-  visible.value = item.result;
+  visible.value = reviewForSeat(item.result,item.viewerSeat??0);
   result.value.open(trigger);
 }
 function ask(item, trigger) { target.value = item; confirm.value.open(trigger); }
@@ -105,13 +108,13 @@ async function remove() {
     <CloseButton class="history-close" to="/home" light />
     <div class="history-content" data-enter-content>
       <header class="history-heading"><p>临桌 · 余干麻将</p><h1 data-page-title tabindex="-1">历史对局</h1>
-        <p v-if="!loading">本机战绩<span v-if="stats.imported"> · {{ stats.imported }} 份导入棋谱</span><span v-if="stats.examples"> · {{ stats.examples }} 份测试示例</span></p></header>
-      <dl v-if="!loading" class="history-stats" aria-label="本机正式对局统计">
+        <p v-if="!loading">{{account.user?'账号战绩':'本机战绩'}}<span v-if="stats.imported"> · {{ stats.imported }} 份导入棋谱</span><span v-if="stats.examples"> · {{ stats.examples }} 份测试示例</span></p></header>
+      <dl v-if="!loading" class="history-stats" aria-label="正式对局统计">
         <div><dt>总对局</dt><dd data-stat="games">{{ stats.games }}</dd></div>
         <div><dt>胜利</dt><dd data-stat="won">{{ stats.won }}</dd></div>
         <div><dt>失败</dt><dd data-stat="lost">{{ stats.lost }}</dd></div>
         <div><dt>流局</dt><dd data-stat="draw">{{ stats.draw }}</dd></div>
-        <div><dt>胜率</dt><dd data-stat="rate">{{ winRate }}</dd><small>胜局占全部本机对局</small></div>
+        <div><dt>胜率</dt><dd data-stat="rate">{{ winRate }}</dd><small>胜局占全部正式对局</small></div>
         <div><dt>累计净积分</dt><dd data-stat="points">{{ stats.scored ? sign(stats.points) : '—' }}</dd>
           <small v-if="stats.scored < stats.games">{{ stats.scored }} 局有积分记录</small></div>
       </dl>
@@ -136,18 +139,18 @@ async function remove() {
       </div>
       <div v-else class="history-rows">
         <section v-for="item in matches" :key="item.id" class="history-row" :data-source="item.source">
-          <div class="history-row-summary"><span class="history-eyebrow">第 {{ item.result.round }} 局 · {{ labels[item.difficulty] || '模式未记录' }}<span v-if="item.source !== 'local'"> · {{ item.source === 'import' ? '导入棋谱' : '测试示例' }}</span></span>
+          <div class="history-row-summary"><span class="history-eyebrow">第 {{ item.result.round }} 局 · {{ labels[item.difficulty] || '模式未记录' }}<span v-if="!['local','online'].includes(item.source)"> · {{ item.source === 'import' ? '导入棋谱' : '测试示例' }}</span></span>
             <h2>{{ item.result.title }}</h2>
             <p>{{ item.result.winners.length ? item.result.winners.map(seat => item.result.players[seat].nickname).join('、') + ' 胡' : '流局' }}
-              · {{ time(item.endedAt) }} · {{ item.replay.actions.filter(action => action.roundId === item.roundId).length }} 个动作</p></div>
+              · {{ time(item.endedAt) }} · {{ item.actionCount ?? item.replay.actions.filter(action => action.roundId === item.roundId).length }} 个动作</p></div>
           <div class="history-score">
-            <strong class="history-delta" :class="{ 'is-gain': item.result.players[0].delta > 0, 'is-loss': item.result.players[0].delta < 0 }">{{ sign(item.result.players[0].delta) }}</strong>
-            <span>{{ outcomes[resultKind(item)] }} · {{ Number.isFinite(item.result.players[0].delta) ? '本局积分' : '积分未记录' }}</span>
+            <strong class="history-delta" :class="{ 'is-gain': item.result.players[item.viewerSeat??0].delta > 0, 'is-loss': item.result.players[item.viewerSeat??0].delta < 0 }">{{ sign(item.result.players[item.viewerSeat??0].delta) }}</strong>
+            <span>{{ outcomes[resultKind(item)] }} · {{ Number.isFinite(item.result.players[item.viewerSeat??0].delta) ? '本局积分' : '积分未记录' }}</span>
           </div>
           <div class="history-row-actions">
             <RouterLink :to="{ path:'/review', query:{ id:item.id } }" class="history-action primary">复盘 </RouterLink>
             <button class="history-action" type="button" @click="show(item, $event.currentTarget)">结算</button>
-            <button class="history-action quiet" type="button" @click="exportRound(item, 'json')">导出</button>
+            <button class="history-action quiet" type="button" @click="exportItem(item)">导出</button>
             <button class="history-action quiet" type="button" @click="ask(item, $event.currentTarget)">删除</button>
           </div>
         </section>

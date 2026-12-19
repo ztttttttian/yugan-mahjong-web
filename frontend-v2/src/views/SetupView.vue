@@ -1,4 +1,5 @@
 <script setup>
+import {randomId} from "../utils/random-id.js";
 import { ArrowRight } from '@lucide/vue';
 import { reactive, ref } from 'vue';
 import { useRouter } from 'vue-router';
@@ -23,7 +24,7 @@ function create() {
   starting.value = true;
   let id;
   try {
-    const state = engine.game.createGame({ sessionId: crypto.randomUUID(), names: ['我', '圆圆', '阿万', '小竹'] });
+    const state = engine.game.createGame({ sessionId: randomId(), names: ['我', '圆圆', '阿万', '小竹'] });
     id = storage.create(state, draft);
   } catch {
     error.value = '无法创建或保存新牌局，请检查浏览器存储。';

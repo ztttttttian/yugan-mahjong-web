@@ -309,3 +309,12 @@ test('all public dice values accepted, but invalid faces and mixed-round batches
     assert.equal(validateBatch(flow.batches[0]), false);
   }
 });
+
+
+test('full opening survives disabled table motion and only explicit skip cancels it',()=>{
+ const {queue,tracks}=harness();const base=demoSnapshot('mandatory-opening',true);queue.begin(base);queue.setMotion(false);
+ const flow=makeDemoFlow(base);flow.opening(true);flow.batches.forEach(queue.accept);assert.equal(queue.activeOpening,true);queue.setMotion(false);assert.equal(tracks[0].killed,false);
+ let count=0;while(queue.busy){const track=tracks[count++];assert.ok(track);track.complete();}
+ assert.ok(count>=8);assert.equal(queue.current.canDiscard,true);assert.equal(queue.current.own.length,14);
+ const next=makeDemoFlow(queue.current);next.dice();next.batches.forEach(queue.accept);assert.equal(queue.activeType,'DICE');queue.setMotion(false,{playOpening:false});assert.equal(queue.busy,false);assert.equal(tracks.at(-1).killed,true);
+});

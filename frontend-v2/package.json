@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite --host 127.0.0.1 --port 5174 --strictPort",
+    "dev": "vite --host 0.0.0.0 --port 5174 --strictPort",
     "build": "vite build",
     "preview": "vite preview --host 127.0.0.1",
     "test:browser": "node tests/browser.mjs",
@@ -24,7 +24,11 @@
     "test:algorithms": "node --test tests/algorithms.test.mjs",
     "test:algorithms:browser": "node tests/run-algorithms-browser.mjs",
     "test:wind": "node --test tests/wind-rules.test.mjs",
-    "test:wind:browser": "node tests/run-wind-browser.mjs"
+    "test:wind:browser": "node tests/run-wind-browser.mjs",
+    "start": "node server/index.mjs",
+    "test:online": "node --test tests/online*.test.mjs",
+    "test:online:browser": "node tests/run-online-browser.mjs",
+    "test:login-entry:browser": "node tests/run-login-entry-browser.mjs evidence/login-entry"
   },
   "dependencies": {
     "@lucide/vue": "1.92.0",

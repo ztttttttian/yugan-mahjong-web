@@ -1,3 +1,4 @@
+import {randomId} from "../utils/random-id.js";
 import { isAlgorithm } from '../ai/catalog.js';
 import { roundReview } from '../adapters/round-review.js';
 
@@ -39,8 +40,8 @@ export function importEnvelope(input) {
   if (input?.format && (input.format !== format || input.version !== version)) throw Error('棋谱格式版本不支持。');
   const replay = checkReplay(input?.format === format ? input.replay : input);
   return {
-    format, version, engineVersion: input?.engineVersion ?? null, id: 'import:' + crypto.randomUUID(),
-    source: 'import', roundId: input?.format === format ? input.roundId : replay.actions.at(-1).roundId,
+    format, version, engineVersion: input?.engineVersion ?? null, id: 'import:' + randomId(),
+    source: 'import', viewerSeat: Number.isInteger(input?.viewerSeat) && input.viewerSeat >= 0 && input.viewerSeat < 4 ? input.viewerSeat : 0, roundId: input?.format === format ? input.roundId : replay.actions.at(-1).roundId,
     sessionId: replay.sessionId, algorithm: isAlgorithm(input?.algorithm) ? input.algorithm : 'rules', difficulty: ['casual','challenge'].includes(input?.difficulty) ? input.difficulty : null,
     startedAt: Number.isFinite(input?.startedAt) ? input.startedAt : null, endedAt: Number.isFinite(input?.endedAt) ? input.endedAt : null,
     replay, final: typeof input?.final === 'string' ? input.final : null,

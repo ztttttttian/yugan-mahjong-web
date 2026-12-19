@@ -211,7 +211,7 @@ export function connectAudio(preferences, router) {
 
   function music() {
     const next = !document.hidden && preferences.music && preferences.musicVolume
-      ? router.currentRoute.value.path === '/game' ? 'table' : 'hall' : '';
+      ? (router.currentRoute.value.path === '/game' || router.currentRoute.value.path.startsWith('/online/')) ? 'table' : 'hall' : '';
     const target = preferences.musicVolume / 100;
     if (next && !tracks.has(next)) {
       const audio = new Audio(asset(musicFiles[next]));

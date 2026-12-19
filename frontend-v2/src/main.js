@@ -4,6 +4,7 @@ import { createRouter, createWebHashHistory } from 'vue-router';
 import App from './App.vue';
 import { connectPreferences, usePreferences } from './stores/preferences.js';
 import { connectAudio } from './audio.js';
+import {onlineTarget} from './online/deployment.js';
 import './style.css';
 import './ui.css';
 import './launch.css';
@@ -14,6 +15,10 @@ const router = createRouter({
     { path: '/', redirect: '/home' },
     { path: '/home', component: () => import('./views/HomeView.vue') },
     { path: '/setup', component: () => import('./views/SetupView.vue') },
+    { path: '/login', component: () => import('./views/AccountView.vue') },
+    { path: '/rooms', component: () => import('./views/RoomsView.vue') },
+    { path: '/rooms/:code', component: () => import('./views/RoomsView.vue') },
+    { path: '/online/:code', component: () => import('./views/OnlineGameView.vue') },
     { path: '/prototype', component: () => import('./views/TableView.vue') },
     { path: '/game', component: () => import('./views/GameView.vue') },
     { path: '/rules', component: () => import('./views/RulesView.vue') },
@@ -24,6 +29,7 @@ const router = createRouter({
     { path: '/:rest(.*)', redirect: '/home' },
   ],
 });
+router.beforeEach(to=>{const target=onlineTarget(to.fullPath);if(!target)return true;location.assign(target);return false;});
 const pinia = createPinia();
 const app = createApp(App).use(pinia).use(router);
 app.onUnmount(connectPreferences(pinia));
