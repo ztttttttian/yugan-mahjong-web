@@ -6,7 +6,7 @@
 
 [打开新版网页](https://ztttttttian.github.io/yugan-mahjong-web/#/home)。推送到 feature/frontend-experience 后，GitHub Actions 自动测试、构建、部署并核对线上提交版本。
 
-当前 Pages 部署提供单机功能；注册登录、账号棋谱和联机需要另行运行 Node 后端。提交、自动发布和接通后端的具体操作见[部署步骤](DEPLOYMENT.md)。
+Pages 提供单机功能；登录与联机入口已接入 [Render 完整服务](https://yugan-mahjong-web.onrender.com)。当前免费实例使用临时存储，重启或重新部署可能清除测试账号与棋谱。提交、自动发布和服务维护见[部署步骤](DEPLOYMENT.md)。
 
 ## 界面预览
 

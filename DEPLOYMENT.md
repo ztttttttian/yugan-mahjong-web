@@ -8,7 +8,11 @@
 - 工作流：.github/workflows/deploy-pages.yml。
 - 版本核对：https://ztttttttian.github.io/yugan-mahjong-web/deployment.json。
 
-GitHub Pages 仅托管静态网页。当前没有后端服务器，线上提供单机对局、规则教学、算法实验、本机棋谱导入及复盘；账号与联机入口会明确显示服务尚未接入。完整的注册、登录、账号棋谱及四人联机代码保存在 frontend-v2/server/，本地新版可直接使用。
+GitHub Pages 继续提供单机对局、规则教学、算法实验、本机棋谱导入及复盘。账号与四人联机已接入 Render 完整服务：https://yugan-mahjong-web.onrender.com 。仓库 Actions 变量 ONLINE_APP_URL 已指向这个地址，Pages 的登录和联机入口会跳转到相应页面。
+
+当前 Render 使用 Free 实例，MAHJONG_DATA_DIR=/tmp/mahjong-data；没有付费磁盘。账号、房间和棋谱为临时数据，服务重启、休眠或重新部署后可能丢失。修改部署分支可能触发 Render 自动重新部署，测试账号可能需要重新注册。
+
+验证服务：https://yugan-mahjong-web.onrender.com/api/health 。登录入口：https://yugan-mahjong-web.onrender.com/#/login 。完整服务代码保存在 frontend-v2/server/。
 
 ## 每次更新网页的操作
 
@@ -24,7 +28,7 @@ GitHub Pages 仅托管静态网页。当前没有后端服务器，线上提供�
 
 如果只需重新部署同一份代码，可以在 Actions → Deploy Mahjong to GitHub Pages → Run workflow 中选择 feature/frontend-experience。
 
-## 以后接通账号与联机服务
+## 完整服务的部署与维护
 
 需要一台可运行 Node.js 或 Docker 的服务器，GitHub Pages 自身无法运行这些接口。不要把本机账号数据、密码、访问令牌或 server/data/ 上传到 GitHub。
 
