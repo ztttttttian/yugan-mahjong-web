@@ -77,7 +77,7 @@ export function discard(state, type) {
   return next;
 }
 export function heuristicValue(api, state) {
-  const route = api.routeShanten(state.hand, state.melds, state.bao,(state.rules||api.RULES).dragonSequence===true,(state.rules||api.RULES).windSequence===true).best;
+  const route = api.routeShanten(state.hand, state.melds, state.bao,(state.rules||api.RULES).dragonSequence===true,(state.rules||api.RULES).windSequence===true,(state.rules||api.RULES).sevenPairs===true).best;
   return clamp((7 - Math.max(0, route)) / 8);
 }
 export function rolloutDiscard(state, rng) {

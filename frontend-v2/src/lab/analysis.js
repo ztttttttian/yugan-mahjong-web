@@ -2,8 +2,8 @@ import { adviceInput, analyzeDiscards } from '../adapters/discard-advice.js';
 import { faceOfType, publicCard } from '../adapters/public-events.js';
 import { timing } from './batch.js';
 
-export const paths = { normal: '普通胡', triplets: '碰碰胡', scattered: '十三烂类', best: '排序采用的最小估值' };
-export const proofNames = { sequence: '顺子', triplet: '刻子', pair: '将牌', scattered: '散牌结构' };
+export const paths = { normal: '普通胡', triplets: '碰碰胡', scattered: '十三烂类', sevenPairs:'七小对', best: '排序采用的最小估值' };
+export const proofNames = { sequence: '顺子', triplet: '刻子', pair: '对子（将牌）', scattered: '散牌结构' };
 export const examples = [
   { name: '普通顺子 · 含宝', hand: [0,1,2,3,4,33,9,10,11,18,19,20,27,27], bao: 33 },
   { name: '全刻 · 碰碰胡', hand: [0,0,0,8,8,8,13,13,13,20,20,20,27,27], bao: 33 },
@@ -16,6 +16,8 @@ export const examples = [
   ] },
   { name: '任意三风 · 无宝普通胡', hand: [0,1,2,3,4,5,9,10,11,27,28,29,18,18], bao: 33 },
   { name: '任意三风 · 宝代东', hand: [0,1,2,3,4,5,9,10,11,33,28,29,18,18], bao: 33 },
+  { name:'七小对 · 无宝替代', hand:[0,0,3,3,6,6,9,9,12,12,15,15,27,27], bao:33 },
+  { name:'七小对 · 宝补对子', hand:[0,0,3,3,6,6,9,9,12,12,15,15,27,33], bao:33 },
 ];
 
 export function experimentInput(api, draft, mode) {

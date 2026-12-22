@@ -123,7 +123,7 @@ export function shapeSeries(api, index, seat) {
     if (row.type !== 'DISCARD' || row.seat !== seat) return null;
     const state = index.stateAt(row.step);
     const { hand, melds } = state.players[seat];
-    const result = api.routeShanten(api.countsOf(hand), melds, state.baoType);
+    const result = api.routeShanten(api.countsOf(hand), melds, state.baoType,state.rules?.dragonSequence===true,state.rules?.windSequence===true,state.rules?.sevenPairs===true);
     return ['normal','triplets','scattered'].map(key => Number.isFinite(result[key]) ? result[key] : null);
   });
 }

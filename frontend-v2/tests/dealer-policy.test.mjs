@@ -74,7 +74,7 @@ test('旧实时存档已结算未开下一局时，接庄规则升级修正下�
    assert.deepEqual(next[key],paused[key],key);
   assert.deepEqual({...next.settlement,nextDealer:0},{...paused.settlement,nextDealer:0});
   assert.equal(next.settlement.nextDealer,expected);assert.deepEqual(next.initialRules,paused.initialRules);
-  assert.equal(next.actionLog.at(-1).type,'ADOPT_DEALER_RULES');assert.deepEqual(next.rules,api.RULES);
+  assert.equal(next.actionLog.at(-1).type,'ADOPT_SEVEN_PAIRS_RULES');assert.deepEqual(next.rules,api.RULES);
   assert.equal(game.adoptRules(next),next);
   checkNextRound(act(next,'RESUME',0),expected);
  }

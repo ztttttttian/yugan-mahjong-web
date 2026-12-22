@@ -113,7 +113,7 @@ test('升级已有三元规则牌局仅更换规则和记录，不改牌墙手�
  assert.deepEqual(game.replay(game.replayRecord(dragon)),dragon);
  const paused=act(dragon,'PAUSE',0),updated=game.adoptRules(paused);
  for(const key of ['players','wall','ledger','discards','response','paused','currentSeat','phase','lastDraw','baoType'])assert.deepEqual(updated[key],paused[key],key);
- assert.deepEqual(updated.actionLog.slice(-2).map(a=>a.type),['ADOPT_WIND_RULES','ADOPT_DEALER_RULES']);assert.equal(updated.rules.windChow,true);
+ assert.deepEqual(updated.actionLog.slice(-3).map(a=>a.type),['ADOPT_WIND_RULES','ADOPT_DEALER_RULES','ADOPT_SEVEN_PAIRS_RULES']);assert.equal(updated.rules.windChow,true);
  assert.equal(game.adoptRules(updated),updated);
  assert.deepEqual(checkReplay(game.replayRecord(updated)),game.replayRecord(updated));
  assert.deepEqual(game.replay(game.replayRecord(updated)),updated);

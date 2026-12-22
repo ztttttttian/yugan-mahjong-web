@@ -137,6 +137,18 @@ function evidence(ids, bao, pattern) {
   return { groups, substitutions, usesWild: substitutions.length > 0 };
 }
 
+function sevenPairsPattern(counts, bao) {
+  const work=counts.slice(), groups=[];
+  let wild=bao===null?0:work[bao];
+  if(bao!==null)work[bao]=0;
+  for(let type=0;type<34;type++) {
+    for(let n=0;n<Math.floor(work[type]/2);n++)groups.push({kind:'pair',types:[type,type]});
+    if(work[type]%2){if(!wild)return null;wild--;groups.push({kind:'pair',types:[type,type]});}
+  }
+  if(wild%2)return null;
+  while(wild>0){groups.push({kind:'pair',types:[bao,bao]});wild-=2;}
+  return groups.length===7?{groups}:null;
+}
 function evaluateHand(input) {
   const rules=input.rules||RULES;
   const ids = input.hand;
@@ -154,6 +166,11 @@ function evaluateHand(input) {
     if (!pattern) continue;
     const proof = evidence(ids, bao, pattern);
     results.push(Object.assign({ type: mode, label: mode === 'normal' ? '普通胡' : '碰碰胡', base: RULES.bases[mode + (proof.usesWild ? 'Wild' : 'Natural')], openMelds: melds }, proof));
+  }
+  if(rules.sevenPairs===true && melds.length===0) {
+    const pattern=sevenPairsPattern(counts,null)||sevenPairsPattern(counts,bao);
+    if(pattern){const proof=evidence(ids,bao,pattern);
+      results.push({type:'sevenPairs',label:'七小对',base:RULES.bases[proof.usesWild?'tripletsWild':'tripletsNatural'],openMelds:[],...proof});}
   }
   if (melds.length === 0) for (const seven of [false, true]) {
     let target = scatteredPattern(counts, bao, seven, false);

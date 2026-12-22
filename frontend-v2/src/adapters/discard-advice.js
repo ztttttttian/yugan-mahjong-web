@@ -29,7 +29,7 @@ export function analyzeDiscards(input, rank) {
     if (value !== rankings[index - 1]?.value) position = index + 1;
     return {
       type, ...publicCard({ type, id: tileId }), rank: position, shanten, estimatedCopies: effective,
-      value, routes: Object.fromEntries(['normal', 'triplets', 'scattered'].map(route =>
+      value, routes: Object.fromEntries(['normal', 'triplets', 'scattered', ...(input.rules?.sevenPairs?['sevenPairs']:[])].map(route =>
         [route, Number.isFinite(routes[route]) ? routes[route] : null])),
       isBao: type === input.baoType,
     };

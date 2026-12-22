@@ -1,5 +1,5 @@
 'use strict';
-const { RULES, WIND_RULES, DRAGON_RULES, LEGACY_RULES, validateRules } = require('./config');
+const { RULES, DEALER_RULES, WIND_RULES, DRAGON_RULES, LEGACY_RULES, validateRules } = require('./config');
 const { TILES, tile, countsOf, name, isSequence } = require('./tiles');
 const { freshSeed, seedValue, randomFromState, rollDice } = require('../../../web/src/engine/random.js');
 const { targetSeat, buildWall, deal } = require('../../../web/src/engine/wall.js');
@@ -203,11 +203,16 @@ function mutate(state, action) {
   if(action.type==='ADOPT_DEALER_RULES'){
     requireThat(seat===null&&state.rules.windChow===true&&state.rules.dealerPolicy!==RULES.dealerPolicy,'当前牌局无需升级接庄规则');
     if(!state.initialRules)state.initialRules=clone(state.rules);
-    state.rules=clone(RULES);
+    state.rules=clone(DEALER_RULES);
     // A live save may be waiting at the result screen; only its upcoming dealer changes.
     if(state.settlement)state.settlement.nextDealer=state.settlement.kind==='draw'?state.dealer:
       nextDealerAfterWin(state,state.settlement.winners,state.settlement.discarder);
     return;
+  }
+  if(action.type==='ADOPT_SEVEN_PAIRS_RULES'){
+    requireThat(seat===null&&state.rules.dealerPolicy===RULES.dealerPolicy&&!state.rules.sevenPairs,'当前牌局无需升级七小对规则');
+    if(!state.initialRules)state.initialRules=clone(state.rules);
+    state.rules=clone(RULES);return;
   }
   if (action.type === 'PAUSE' || action.type === 'RESUME') {
     requireThat(seat === 0, '仅真人可暂停或继续');
@@ -384,7 +389,7 @@ function replayRecord(state) { return { version: 1, seed: state.seed, sessionId:
 
 function adoptRules(state){
  let current=state;
- for(const [flag,type] of [['dragonChow','ADOPT_DRAGON_RULES'],['windChow','ADOPT_WIND_RULES'],['dealerPolicy','ADOPT_DEALER_RULES']]){
+ for(const [flag,type] of [['dragonChow','ADOPT_DRAGON_RULES'],['windChow','ADOPT_WIND_RULES'],['dealerPolicy','ADOPT_DEALER_RULES'],['sevenPairs','ADOPT_SEVEN_PAIRS_RULES']]){
   if(flag==='dealerPolicy'?current.rules[flag]===RULES.dealerPolicy:current.rules[flag])continue;
   const result=dispatch(current,makeAction(current,type,null));requireThat(result.ok,result.error);current=result.state;
  }

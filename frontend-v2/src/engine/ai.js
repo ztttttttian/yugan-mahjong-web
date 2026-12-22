@@ -87,8 +87,8 @@ function scatteredShanten(counts, wild) {
   }
   return 13 - Math.min(14, retained + wild);
 }
-function routeShanten(counts, melds, bao,dragonSequence=true,windSequence=true) {
-  const key = counts.join('') + '/' + bao + '/' + dragonSequence + '/' + windSequence + '/' + melds.map(m => m.kind).sort().join(',');
+function routeShanten(counts, melds, bao,dragonSequence=true,windSequence=true,sevenPairs=true) {
+  const key = counts.join('') + '/' + bao + '/' + dragonSequence + '/' + windSequence + '/' + sevenPairs + '/' + melds.map(m => m.kind).sort().join(',');
   if (routeCache.has(key)) return routeCache.get(key);
   const noBao = counts.slice();
   const wild = bao === null ? 0 : counts[bao];
@@ -97,7 +97,10 @@ function routeShanten(counts, melds, bao,dragonSequence=true,windSequence=true) 
   const normal = Math.min(standardShanten(counts, melds.length,dragonSequence,windSequence), standardShanten(noBao, melds.length,dragonSequence,windSequence) - wild);
   const triplets = melds.some(m => m.kind === 'CHOW') ? Infinity : Math.min(tripletsShanten(counts, melds.length, 0), tripletsShanten(noBao, melds.length, wild));
   const scattered = melds.length ? Infinity : Math.min(scatteredShanten(counts, 0), scatteredShanten(noBao, wild));
-  return boundedSet(routeCache, key, { normal, triplets, scattered, best: Math.max(-1, Math.min(normal, triplets, scattered)) }, 9000);
+  const odd=noBao.reduce((n,c)=>n+c%2,0), matched=Math.min(odd,wild);
+  const pairCount=noBao.reduce((n,c)=>n+Math.floor(c/2),0)+matched+Math.floor((wild-matched)/2);
+  const pairs=sevenPairs&&!melds.length?6-pairCount:Infinity;
+  return boundedSet(routeCache, key, { normal, triplets, scattered, ...(sevenPairs?{sevenPairs:pairs}:{}), best: Math.max(-1, Math.min(normal, triplets, scattered,pairs)) }, 9000);
 }
 function visibleCounts(view) {
   const visible = countsOf(view.hand.map(t => t.id));
@@ -113,7 +116,7 @@ function hypotheticalWin(ids, melds, bao, type,rules=RULES) {
 }
 function quality(ids, melds, view, known) {
   const counts = countsOf(ids);
-  const routes = routeShanten(counts, melds, view.baoType,(view.rules||RULES).dragonSequence===true,(view.rules||RULES).windSequence===true);
+  const routes = routeShanten(counts, melds, view.baoType,(view.rules||RULES).dragonSequence===true,(view.rules||RULES).windSequence===true,(view.rules||RULES).sevenPairs===true);
   let shanten = Math.max(0, routes.best);
   let effective = 0;
   for (let type = 0; type < 34; type++) {
@@ -122,7 +125,7 @@ function quality(ids, melds, view, known) {
     if (shanten === 0) { if (hypotheticalWin(ids, melds, view.baoType, type,view.rules||RULES)) effective += available; }
     else {
       counts[type]++;
-      if (routeShanten(counts, melds, view.baoType,(view.rules||RULES).dragonSequence===true,(view.rules||RULES).windSequence===true).best < shanten) effective += available;
+      if (routeShanten(counts, melds, view.baoType,(view.rules||RULES).dragonSequence===true,(view.rules||RULES).windSequence===true,(view.rules||RULES).sevenPairs===true).best < shanten) effective += available;
       counts[type]--;
     }
   }

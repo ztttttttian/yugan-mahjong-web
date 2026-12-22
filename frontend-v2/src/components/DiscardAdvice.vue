@@ -53,7 +53,7 @@ function locate() {
     <div class="advice-candidate">
       <strong>{{ names[candidate.face] }}<span v-if="candidate.isBao"> · 本局宝牌</span></strong>
       <button type="button" class="advice-link" @click="locate">定位手牌</button>
-      <p v-if="detail">分路径估值：普通 {{ route(candidate.routes.normal) }} · 碰碰胡 {{ route(candidate.routes.triplets) }} · 十三烂类 {{ route(candidate.routes.scattered) }}</p>
+      <p v-if="detail">分路径估值：普通 {{ route(candidate.routes.normal) }} · 碰碰胡 {{ route(candidate.routes.triplets) }} · 十三烂类 {{ route(candidate.routes.scattered) }}<template v-if="candidate.routes.sevenPairs !== undefined"> · 七小对 {{ route(candidate.routes.sevenPairs) }}</template></p>
     </div>
     <div class="advice-table-scroll" :class="{ 'advice-table-full': detail }">
       <table class="advice-table" aria-label="候选出牌对比">

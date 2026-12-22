@@ -13,7 +13,7 @@ const marked = ref(null);
 const me = computed(() => props.review?.players[0]);
 const result = computed(() => props.review?.kind === 'draw' ? 'draw' : props.review?.winners.includes(0) ? 'won' : 'lost');
 const entries = computed(() => props.review.entries.filter(line => focusSeat.value === null || line.from === focusSeat.value || line.to === focusSeat.value));
-const groupName = { sequence: '顺子', triplet: '刻子', pair: '将牌', scattered: '散牌结构' };
+const groupName = { sequence: '顺子', triplet: '刻子', pair: '对子（将牌）', scattered: '散牌结构' };
 const signed = number => number > 0 ? '+' + number : String(number);
 watch(() => props.review?.roundId, () => { focusSeat.value = null; marked.value = null; });
 defineExpose({ open: trigger => dialog.value.open(trigger), close: () => dialog.value.close() });

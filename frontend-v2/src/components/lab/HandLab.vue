@@ -104,7 +104,7 @@ function save() { download('手牌算法实验.json', JSON.stringify({ mode: pro
     <div class="lab-teaching-grid">
       <template v-if="mode === 'hu'">
         <section class="lab-teaching-card"><h2>怎样拆牌</h2>
-          <p>同花色连续三张是顺子，三张相同是刻子，两张相同是对子。普通胡牌需要四组牌和一对将牌。将牌占用一对，已完成的副露也计入组数。余干麻将的全刻和十三烂按各自的牌型条件检查。</p>
+          <p>同花色连续三张是顺子，三张相同是刻子，两张相同是对子。普通胡牌需要四组牌和一对将牌。将牌占用一对，已完成的副露也计入组数。七小对要求没有副露，14张牌组成七个对子，四张相同牌可计两对；宝牌可补对子。全刻和十三烂按各自条件检查。</p>
         </section>
         <section class="lab-teaching-card"><h2>牌例 · 白板作宝</h2>
           <p>图中用白板代替三条，与四条、五条组成顺子，再把两个东风留作将牌。点击运行默认牌例，可查看实际拆牌结果。</p>
